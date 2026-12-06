@@ -181,6 +181,29 @@ the EU English text over again, and the game names its save after the region (`m
 `tests/port/mods.py` boots each language (the opening's map and `records_language`, and the mod off still at the
 screen) and runs `new_game`'s route from the opening in French, whose new game has the French deck names.
 
+### USA memory card conversion
+
+Players bringing a save from the USA version of Digimon World 3 to the European version used by Definitive Edition
+can use `tools/convert_usa_save.py`. The converter changes supported USA v3 save slots to the EU v4 layout, renames
+the memory-card directory identifier from `BASLUS-01436DMW3-USA` to `BESLES-03936DMW3-EUR`, and recalculates the
+directory XOR checksum.
+
+Run a dry-run first to validate the input without writing an output file:
+
+```bash
+python tools/convert_usa_save.py input.mcr output.mcd --dry-run
+```
+
+If validation succeeds, run the conversion without `--dry-run`:
+
+```bash
+python tools/convert_usa_save.py input.mcr output.mcd
+```
+
+The converter writes a separate output file and never modifies the original memory card. It only converts the
+`.mcd`/`.mcr`; it does not read, create, or modify `card1.def.json`. The launcher handles that file's migration
+automatically when the game starts.
+
 ### Logs (the DEBUG group)
 
 The game's commentary is one switch, `debug.logs` in `settings.json`: `off` (the default) prints nothing, `soft` prints
