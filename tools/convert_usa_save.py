@@ -12,8 +12,8 @@ It combines two required operations:
      XOR checksum for the modified 128-byte directory frame.
 
 Usage:
-  python dw3_usa_to_definitive_mcd.py input.mcr output.mcd
-  python dw3_usa_to_definitive_mcd.py card1.mcd converted/card1.mcd --dry-run
+  python tools/convert_usa_save.py input.mcr output.mcd
+  python tools/convert_usa_save.py card1.mcd converted/card1.mcd --dry-run
 
 The input file is never modified. Existing EU v4 slots are validated and kept.
 Empty slots are kept unchanged. The script refuses unsupported versions or
