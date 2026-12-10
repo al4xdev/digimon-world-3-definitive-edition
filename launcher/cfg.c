@@ -167,6 +167,7 @@ void cfg_defaults(Cfg *c) {
     c->subpixel = 1;
     c->backup_max = 10;
     c->update_check = 1;
+    c->notice_ver[0] = '\0';
     c->sync_enabled = 1;
     c->sync_interval_min = 10;
     /* Fight on the bottom face button, Tag on the right (the "Fight button" row restores the
@@ -559,6 +560,7 @@ void cfg_load(Cfg *c) {
         else if (!strcmp(line, "backup_max")) c->backup_max = n < 1 ? 1 : n > 100 ? 100 : n;
         else if (!strcmp(line, "sync_enabled")) c->sync_enabled = n != 0;
         else if (!strcmp(line, "update_check")) c->update_check = n != 0;
+        else if (!strcmp(line, "notice_ver")) snprintf(c->notice_ver, sizeof(c->notice_ver), "%s", v);
         else if (!strcmp(line, "hide_cursor")) c->hide_cursor = n != 0;
         else if (!strcmp(line, "kb_hints")) c->kb_hints = n != 0;
         else if (!strncmp(line, "key_", 4)) {
@@ -808,7 +810,7 @@ int cfg_save(const Cfg *c) {
     snprintf(line, sizeof(line), "logs=%d\nlang=%d\nlang_on=1\nbackup_max=%d\nsync_enabled=%d\nsync_interval=%d\nupdate_check=%d\n",
              c->logs, c->lang, c->backup_max, c->sync_enabled, c->sync_interval_min, c->update_check);
     strcat(text, line);
-    snprintf(line, sizeof(line), "hide_cursor=%d\nkb_hints=%d\n", c->hide_cursor, c->kb_hints);
+    snprintf(line, sizeof(line), "hide_cursor=%d\nkb_hints=%d\nnotice_ver=%s\n", c->hide_cursor, c->kb_hints, c->notice_ver);
     strcat(text, line);
     for (int i = 0; i < KB_COUNT; i++) {
         snprintf(line, sizeof(line), "key_%s=%s\n", kb_button[i], c->keys[i]);

@@ -33,9 +33,9 @@
 enum {
     S_SPLASH, S_HOME, S_GAME, S_VIDEO, S_HUD, S_CONTROLS, S_KEYBOARD, S_SAVES, S_BACKUPS, S_BACKUP_CONFIRM,
     S_CLOUD, S_PAIR_HOST, S_PAIR_ENTER, S_DEVICES, S_REVOKE_CONFIRM, S_CONFLICT, S_CONFLICT_CONFIRM,
-    S_DEBUG, S_BROWSE, S_LED, S_LED1, S_LED2, S_RESET, S_CLEAN, S_LOADING, S_DISC, S_ERROR, S_UPDATING, S_UPDATE_ASK
+    S_DEBUG, S_COMMUNITY, S_BROWSE, S_LED, S_LED1, S_LED2, S_RESET, S_CLEAN, S_LOADING, S_DISC, S_NOTICE, S_ERROR, S_UPDATING, S_UPDATE_ASK
 };
-enum { HI_PLAY, HI_GAME, HI_VIDEO, HI_HUD, HI_CONTROLS, HI_KEYBOARD, HI_SAVES, HI_LED, HI_DEBUG, HI_RESET, HI_COUNT };
+enum { HI_PLAY, HI_GAME, HI_VIDEO, HI_HUD, HI_CONTROLS, HI_KEYBOARD, HI_SAVES, HI_LED, HI_DEBUG, HI_COMMUNITY, HI_RESET, HI_COUNT };
 
 static Cfg c;
 static CloudState cloud;
@@ -118,11 +118,12 @@ static void build_home_list(void) {
     home_items[home_n++] = HI_SAVES;
     if (!is_pc) home_items[home_n++] = HI_LED;
     home_items[home_n++] = HI_DEBUG;
+    if (is_pc) home_items[home_n++] = HI_COMMUNITY;
     home_items[home_n++] = HI_RESET;
 }
 
 static int home_step(void) {
-    return home_n > 8 ? 34 : home_n > 7 ? 38 : 44;
+    return home_n > 9 ? 29 : home_n > 8 ? 34 : home_n > 7 ? 38 : 44;
 }
 
 /* The GAME screen's rows; the last is the disc image, which PortMaster does not show. */
@@ -243,9 +244,11 @@ static int row_target_y(int s, int idx) {
     case S_GAME: return 90 + idx * game_step() - 4;
     case S_VIDEO: return 90 + idx * video_step() - 4;
     case S_DEBUG: return 92 + idx * 48 - 4;
+    case S_COMMUNITY: return 112 + idx * 54 - 4;
     case S_SAVES: return 86 + idx * 46 - 4;
     case S_CLOUD: return 206 + idx * 44 - 4;
     case S_CONFLICT: return (conflict_n > 3 ? 186 + idx * 44 : 194 + idx * 52) - 4;
+    case S_NOTICE: return 194 + idx * 52 - 4;
     case S_BACKUPS: return 114 + (idx - bk_scroll) * 38 - 4;
     case S_DEVICES: return 114 + (idx - dev_scroll) * 38 - 4;
     case S_BROWSE: return 114 + (idx - b_scroll) * 36 - 4;
@@ -294,7 +297,7 @@ static void modal(const char *title, const char *l1, const char *l2, const char 
 
 /* ---- screens ---- */
 static const char *home_name[HI_COUNT] = {
-    "PLAY", "GAME", "VIDEO", "BATTLE HUD", "CONTROLS", "KEYBOARD", "SAVES & CLOUD", "LED BAR", "DEBUG", "RESET SETTINGS"
+    "PLAY", "GAME", "VIDEO", "BATTLE HUD", "CONTROLS", "KEYBOARD", "SAVES & CLOUD", "LED BAR", "DEBUG", "COMMUNITY", "RESET SETTINGS"
 };
 static const char *home_hint[HI_COUNT] = {
     "Start Digimon World 3 with your saved settings.", "Language, fast-forward, faster loading and skipping.",
@@ -303,6 +306,7 @@ static const char *home_hint[HI_COUNT] = {
     "Your keyboard keys, and whether the game shows them.",
     "Cloud cross-play sync, 1-100 local save rotation and backup restore.",
     "The handheld's LED bar follows your Digimon's HP.", "Logs for the people who help you fix a crash.",
+    "Project website, GitHub repository and Discord server.",
     "Put every setting back to the tuned defaults."};
 
 static const char *home_value(int id, int *on) {
@@ -321,6 +325,7 @@ static const char *home_value(int id, int *on) {
         return sv;
     case HI_LED: { int s = led_state(&c); *on = s == LED_ON; return s == LED_NONE ? "INSTALL" : s == LED_ON ? "ON" : "OFF"; }
     case HI_DEBUG: return "SETTINGS";
+    case HI_COMMUNITY: return "LINKS";
     case HI_RESET: return "ASK";
     }
     return NULL;
@@ -397,6 +402,7 @@ static void draw_home(void) {
             break;
         case HI_LED: for (int k = 0; k < 4; k++) rect(ix - 10 + k * 6, iy - 3 - (k % 2) * 5, 4, 10 + (k % 2) * 6, ic, 256); break;
         case HI_DEBUG: tri(ix, iy - 10, ix - 10, iy + 8, ix + 10, iy + 8, ic); break;
+        case HI_COMMUNITY: ring(ix, iy, 9, 2, ic); circle(ix - 3, iy - 2, 2, ic, 256); circle(ix + 3, iy - 2, 2, ic, 256); break;
         case HI_RESET: ring(ix, iy, 9, 2, ic); tri(ix + 2, iy - 12, ix + 2, iy - 4, ix + 10, iy - 8, ic); break;
         }
         text(104, y + 3, home_name[id], id == HI_PLAY ? 24 : 20, i == sel ? C_GOLD : C_TEXT);
@@ -1021,6 +1027,58 @@ static void draw_conflict(void) {
     foot_2("CHOOSE", "BACK");
 }
 
+static const char *notice_ver_cur(void) {
+#ifdef DW3_LAUNCHER_STAMP
+    if (DW3_LAUNCHER_STAMP[0]) return DW3_LAUNCHER_STAMP;
+#endif
+#ifdef DW3_LAUNCHER_VERSION
+    if (DW3_LAUNCHER_VERSION[0]) return DW3_LAUNCHER_VERSION;
+#endif
+    return "dev";
+}
+
+static int notice_pending(void) {
+    return is_pc && strcmp(c.notice_ver, notice_ver_cur()) != 0;
+}
+
+static void draw_community(void) {
+    header("DIGIMON WORLD 3", "COMMUNITY");
+    int gy = (int)(cur_y >= 0 && cur_screen == S_COMMUNITY ? cur_y : row_target_y(S_COMMUNITY, sel));
+    draw_focus(40, gy, W - 80, 38, 8, 0);
+    row(row_target_y(S_COMMUNITY, 0) + 4, "WEBSITE", "dw3.al4x.dev", sel == 0, 0, 1, 0);
+    row(row_target_y(S_COMMUNITY, 1) + 4, "GITHUB", "al4xdev/digimon-world-3-definitive-edition", sel == 1, 0, 0, 0);
+    row(row_target_y(S_COMMUNITY, 2) + 4, "DISCORD", "discord.gg/6wjUsySXDn", sel == 2, 0, 1, 0);
+
+    const char *hint = sel == 0 ? "Opens the project website in your browser."
+                     : sel == 1 ? "Opens the GitHub repository in your browser."
+                                : "Opens the Discord server invite in your browser.";
+    rect(40, 368, W - 80, 1, C_EDGE, 256);
+    text(44, 380, status[0] ? status : hint, 15, status[0] ? C_GOLD : C_NOTE);
+    foot_2("OPEN", "BACK");
+}
+
+static void draw_notice(void) {
+    header("DIGIMON WORLD 3", "COMMUNITY NOTICE");
+    rrect(40, 74, W - 80, 102, 10, C_PANEL, 256);
+    rrect_line(40, 74, W - 80, 102, 10, C_CYAN);
+    text(58, 86, "JOIN THE OFFICIAL DISCORD SERVER", 17, C_GOLD);
+    text(58, 114, "Bug reports, updates, sprite packs and mods.", 15, C_TEXT);
+    text(58, 140, "https://discord.gg/6wjUsySXDn", 15, C_CYAN);
+
+    int gy = (int)(cur_y >= 0 && cur_screen == S_NOTICE ? cur_y : row_target_y(S_NOTICE, sel));
+    draw_focus(40, gy, W - 80, 38, 8, 0);
+    row(row_target_y(S_NOTICE, 0) + 4, "CONTINUE", "ASK NEXT TIME", sel == 0, 0, 0, 0);
+    row(row_target_y(S_NOTICE, 1) + 4, "JOIN DISCORD", "discord.gg/6wjUsySXDn", sel == 1, 0, 1, 0);
+    row(row_target_y(S_NOTICE, 2) + 4, "IGNORE THIS UPDATE", "DO NOT SHOW AGAIN", sel == 2, 0, 0, 0);
+
+    const char *hint = sel == 0 ? "Continue to the launcher and ask again next time."
+                     : sel == 1 ? "Opens https://discord.gg/6wjUsySXDn in your browser."
+                                : "Dismisses this notice permanently.";
+    rect(40, 368, W - 80, 1, C_EDGE, 256);
+    text(44, 380, hint, 15, C_NOTE);
+    foot_2("CHOOSE", "BACK");
+}
+
 static void draw_conflict_confirm(void) {
     draw_conflict();
     int act = conflict_acts[conflict_choice < conflict_n ? conflict_choice : 0];
@@ -1316,6 +1374,7 @@ static void draw_screen(void) {
     case S_CONFLICT: draw_conflict(); break;
     case S_CONFLICT_CONFIRM: draw_conflict_confirm(); break;
     case S_DEBUG: draw_debug(); break;
+    case S_COMMUNITY: draw_community(); break;
     case S_BROWSE: draw_browse(); break;
     case S_LED: draw_led(); break;
     case S_LED1: draw_home();
@@ -1342,6 +1401,7 @@ static void draw_screen(void) {
     case S_UPDATING: draw_updating(); break;
 #endif
     case S_DISC: draw_disc(); break;
+    case S_NOTICE: draw_notice(); break;
     case S_ERROR: draw_error(); break;
     }
 }
@@ -1986,6 +2046,7 @@ static void home_enter(void) {
         } else { c.led = !c.led; cfg_save(&c); }
         return;
     case HI_DEBUG: go(S_DEBUG, 0, 1, fy); return;
+    case HI_COMMUNITY: status[0] = 0; go(S_COMMUNITY, 0, 1, fy); return;
     case HI_RESET: start_trans(1, fy); screen = S_RESET; return;
     }
 }
@@ -1995,7 +2056,11 @@ static void on_press(int code) {
     int ok = code == btn_ok(), back = code == btn_back();
     int is_start = code == btn_start(), is_select = code == btn_select();
     if (code == K_KEY && !(screen == S_KEYBOARD && capture)) return; /* a key's name only matters while one is awaited */
-    if (screen == S_SPLASH) { go(S_HOME, 0, 1, H / 2); return; }
+    if (screen == S_SPLASH) {
+        int next = notice_pending() ? S_NOTICE : S_HOME;
+        go(next, next == S_NOTICE ? 1 : 0, 1, H / 2);
+        return;
+    }
     if (screen == S_LOADING) { load_press(code); return; }
 #ifdef DW3_TARGET_PC
     if (screen == S_UPDATING) {
@@ -2087,8 +2152,10 @@ static void on_press(int code) {
     case S_BACKUPS: n = bk_count; break;
     case S_CLOUD: n = cloud_n(); break;
     case S_CONFLICT: n = conflict_n; break;
+    case S_NOTICE: n = 3; break;
     case S_DEVICES: n = dev_count; break;
     case S_DEBUG: n = debug_n(); break;
+    case S_COMMUNITY: n = 3; break;
     case S_BROWSE: n = b_count; break;
     }
     if (n && code == K_UP) sel = (sel + n - 1) % n;
@@ -2547,6 +2614,36 @@ static void on_press(int code) {
     case S_CLEAN:
         if (back) { start_trans(-1, 188 + 14); screen = S_DEBUG; }
         if (ok) { snprintf(status, sizeof(status), "REMOVED %d FILES", logs_clean()); start_trans(-1, 188 + 14); screen = S_DEBUG; }
+        break;
+    case S_COMMUNITY: {
+        static const char *const urls[] = {
+            "https://dw3.al4x.dev/",
+            "https://github.com/al4xdev/digimon-world-3-definitive-edition",
+            "https://discord.gg/6wjUsySXDn"
+        };
+        if (back) {
+            int hi = home_index(HI_COMMUNITY);
+            status[0] = 0;
+            go(S_HOME, hi, -1, 92 + hi * home_step() + 14);
+        } else if (ok && (unsigned)sel < 3) {
+            if (plat_open_url(urls[sel]) != 0) snprintf(status, sizeof(status), "OPEN %s", urls[sel]);
+            else status[0] = 0;
+        }
+        break;
+    }
+    case S_NOTICE:
+        if (back) { go(S_HOME, 0, -1, H / 2); break; }
+        if (ok) {
+            if (sel == 0) go(S_HOME, 0, -1, H / 2);
+            else if (sel == 1) {
+                if (plat_open_url("https://discord.gg/6wjUsySXDn") != 0)
+                    snprintf(status, sizeof(status), "OPEN https://discord.gg/6wjUsySXDn");
+            } else {
+                snprintf(c.notice_ver, sizeof(c.notice_ver), "%s", notice_ver_cur());
+                cfg_save(&c);
+                go(S_HOME, 0, -1, H / 2);
+            }
+        }
         break;
     case S_DISC:
         /* RecompLauncher writes the disc into settings.json on every start, and PortMaster's is game/: picking one
@@ -3692,8 +3789,9 @@ int main(int argc, char **argv) {
         if (dt < 1) dt = 1;
         if (dt > 60) dt = 60;
         if (screen == S_SPLASH && now - splash_t0 >= SPLASH_MS) {
+            int next = notice_pending() ? S_NOTICE : S_HOME;
             draw();
-            go(S_HOME, 0, 1, H / 2);
+            go(next, next == S_NOTICE ? 1 : 0, 1, H / 2);
         }
         if (screen == S_CONFLICT_CONFIRM) {
             float target = (float)(conflict_step - 1);
