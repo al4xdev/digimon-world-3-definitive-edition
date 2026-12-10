@@ -200,9 +200,11 @@ If validation succeeds, run the conversion without `--dry-run`:
 python tools/convert_usa_save.py input.mcr output.mcd
 ```
 
-The converter writes a separate output file and never modifies the original memory card. It only converts the
-`.mcd`/`.mcr`; it does not read, create, or modify `card1.def.json`. The launcher handles that file's migration
-automatically when the game starts.
+The converter writes a separate output file and never modifies the original memory card. Rename the output to
+`card1.mcd` and put it where the game keeps its card (back up the `card1.mcd` already there first). It only converts
+the `.mcd`/`.mcr`; it does not read, create, or modify `card1.def.json`: an original USA save has none, and the game
+starts the expansion state fresh beside it. Like any original PS1 save, run `tools/convert_save_mp.py card1.mcd` once
+afterwards for the new MP and TP tables.
 
 ### Logs (the DEBUG group)
 
