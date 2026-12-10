@@ -23,6 +23,12 @@ extern s32 fieldstg_rush_asking(void); /* the Overlevel Rush's question is up: t
  * They set event_running, not menu_open (the scripts read menu_open), so the icons, which hide only for menu_open,
  * still drew over them: an exit's arrow on layer 0x1002's entry 1, above the screens' panels on entry 2 (issue #37). */
 static s32 fieldstg_port_screen;
+static struct {
+    s32 active;
+    s32 count;
+    s32 x[2];
+    s32 y[2];
+} fieldstg_sprint_trail;
 #endif
 
 /* A frame of a sprite animation (fieldstg_actor_effect_anims, fieldstg_spots_open_anim, fieldstg_spots_effect_anims):
@@ -3454,7 +3460,11 @@ void fieldstg_player_control_height(FieldstgActor *obj) {
                 obj->voice = -1;
             }
         }
+#ifdef PC_PORT
+        if ((gfx_module.funcs.get_frames() & (def_on() && obj->base.key1 == 0x147 ? 1 : 7)) == 0) {
+#else
         if ((gfx_module.funcs.get_frames() & 7) == 0) {
+#endif
             if (held & 0x20) {
                 obj->reload = 1;
                 obj->dir = (obj->dir + 1) & 7;
@@ -3582,20 +3592,36 @@ void fieldstg_player_control(FieldstgActor *obj) {
         pressed = (pad_state.get_pressed(0) & 0x2000) != 0;
         flag = gamestate_flags.get_flag(0x12, 1);
         if (pressed || flag) {
+#ifdef PC_PORT
+            s32 interacted = 0;
+#endif
             obj->get_front(obj, &pos);
             /* Evidence (class B, register priority only; docs/MATCHING.md "LOOP_BLOCK and LOOP_BARRIER"): the block's loop-weighted
              * references give the original's saved registers (with scheduling off only registers differ). */
             LOOP_BLOCK(
                 if (gamestate_flags.get_flag(0x8004, 1) == 0 || flag || (sel = fieldstg_spots_find(&pos.x, 1)) == NULL) {
-                    if (fieldstg_actor_talk_to(obj, &pos) && flag) {
-                        gamestate_flags.set_flag(0x12, 0);
+                    if (fieldstg_actor_talk_to(obj, &pos)) {
+#ifdef PC_PORT
+                        interacted = 1;
+#endif
+                        if (flag) {
+                            gamestate_flags.set_flag(0x12, 0);
+                        }
                     }
                 } else {
                     fieldstg_stage.actor_busy = 1;
                     obj->base.set_step(obj, 0x49);
                     sel->base.set_state(sel, OBJECT_STATE_DONE);
+#ifdef PC_PORT
+                    interacted = 1;
+#endif
                 }
             );
+#ifdef PC_PORT
+            if (def_on() && !interacted && dir != 0) {
+                fieldstg_actor_set_move(obj, dir);
+            }
+#endif
         } else {
             fieldstg_actor_set_move(obj, dir);
         }
@@ -3959,11 +3985,40 @@ void fieldstg_actor_draw(void *arg0, void *arg1, s32 arg) {
         poly->clut = getClut(vram->clut_x, vram->clut_y);
         poly->tpage = getTPage(0, 0, vram->tpage_x, vram->tpage_y);
 #ifdef PC_PORT
-        if (!own_art)
-#endif
+        if (!own_art) {
+            POLY_FT4 base_poly = *poly;
+            addPrim(ot, poly);
+            poly++;
+            if (def_on() && obj->base.key2 == 0 && fieldstg_sprint_trail.active && fieldstg_sprint_trail.count >= 2) {
+                static const u8 ghost_rgb[2][3] = { { 0x58, 0x70, 0x80 }, { 0x34, 0x48, 0x58 } };
+                s32 gi;
+                for (gi = 0; gi < 2; gi++) {
+                    s32 gx = fieldstg_sprint_trail.x[gi] - obj->pixel_pos.x;
+                    s32 gy = fieldstg_sprint_trail.y[gi] - (obj->pixel_pos.y - (obj->height >> 8));
+                    *poly = base_poly;
+                    poly->x0 += gx;
+                    poly->x1 += gx;
+                    poly->x2 += gx;
+                    poly->x3 += gx;
+                    poly->y0 += gy;
+                    poly->y1 += gy;
+                    poly->y2 += gy;
+                    poly->y3 += gy;
+                    setSemiTrans(poly, 1);
+                    setRGB0(poly, ghost_rgb[gi][0], ghost_rgb[gi][1], ghost_rgb[gi][2]);
+                    addPrim(ot, poly);
+                    poly++;
+                }
+            }
+        } else {
+            poly++;
+        }
+        pos.y += obj->height >> 8;
+#else
         addPrim(ot, poly);
         pos.y += obj->height >> 8;
         poly++;
+#endif
         if (obj->has_shadow != 0) {
             ot = layer->get_ot_entry(layer, obj->depth + 1);
             shadow = obj->shadow_vram;
@@ -4054,7 +4109,7 @@ void fieldstg_actor_update_sprite(FieldstgActor *obj) {
     }
     script = cdload_module.get_subfile_by_id(obj->anim_scripts[i]);
 #ifdef PC_PORT
-    if (def_on() && (obj->base.key1 == 0x146 || obj->base.key1 == 0x147 || obj->base.step == 0x4E)) {
+    if (def_on() && (obj->base.step == 0x4D || obj->base.step == 0x4E)) {
         s32 step = gfx_module.funcs.get_frame_ticks() * 5;
 
         if (obj->anim_time <= 0) {
@@ -4188,6 +4243,12 @@ void fieldstg_actor_run_state(FieldstgActor *obj, void **data) {
     FieldstgTalk *talk;
     s32 special;
 
+#ifdef PC_PORT
+    if (obj->base.key2 == 0 && obj->base.step != 3) {
+        fieldstg_sprint_trail.active = 0;
+        fieldstg_sprint_trail.count = 0;
+    }
+#endif
     switch (obj->base.step) {
     case 1:
         switch (obj->base.substep) {
@@ -4227,6 +4288,43 @@ void fieldstg_actor_run_state(FieldstgActor *obj, void **data) {
         case 1:
             break;
         }
+#ifdef PC_PORT
+        if (!(obj->base.key2 & 0xE)) {
+            s32 is_digmon = def_on() && obj->base.key2 == 0 && obj->base.key1 == 0x146;
+            s32 is_sprint = def_on() && obj->base.key2 == 0 && obj->base.key1 != 0x146 && obj->base.key1 != 0x147 &&
+                            fieldstg_stage.menu_open == 0 && fieldstg_stage.event_running == 0 &&
+                            fieldstg_stage.battle_starting == 0 && (pad_state.get_held(0) & 0x2000) != 0;
+            s32 substeps = (is_digmon || is_sprint) ? 5 : 1;
+            s32 si;
+
+            if (is_sprint) {
+                fieldstg_sprint_trail.active = 1;
+                fieldstg_sprint_trail.count = 2;
+                fieldstg_sprint_trail.x[1] = obj->pos.x >> 8;
+                fieldstg_sprint_trail.y[1] = (obj->pos.y - obj->height) >> 8;
+            } else if (obj->base.key2 == 0) {
+                fieldstg_sprint_trail.active = 0;
+                fieldstg_sprint_trail.count = 0;
+            }
+            for (si = 0; si < substeps; si++) {
+                if (is_sprint && si == 2) {
+                    fieldstg_sprint_trail.x[0] = obj->pos.x >> 8;
+                    fieldstg_sprint_trail.y[0] = (obj->pos.y - obj->height) >> 8;
+                }
+                fieldstg_attr.get_step(&obj->pixel_pos, obj->speed, obj->dir, &run);
+                obj->pos.x += run.x;
+                obj->pos.y += run.y;
+                obj->pixel_pos.x = obj->pos.x >> 8;
+                obj->pixel_pos.y = (obj->pos.y - obj->climb_height) >> 8;
+                if (gamestate_data.funcs.get_map() != 0x22D && obj->base.key2 == 0) {
+                    fieldstg_actor_collide(obj);
+                    obj->pixel_pos.x = obj->pos.x >> 8;
+                    obj->pixel_pos.y = (obj->pos.y - obj->climb_height) >> 8;
+                }
+            }
+        }
+        fieldstg_actor_play_steps(obj, 1, 1);
+#else
         if (!(obj->base.key2 & 0xE)) {
             fieldstg_attr.get_step(&obj->pixel_pos, obj->speed, obj->dir, &run);
             obj->pos.x += run.x;
@@ -4236,6 +4334,7 @@ void fieldstg_actor_run_state(FieldstgActor *obj, void **data) {
         if (gamestate_data.funcs.get_map() != 0x22D && obj->base.key2 == 0) {
             fieldstg_actor_collide(obj);
         }
+#endif
         break;
     case 0x4C:
         switch (obj->base.substep) {
@@ -4252,10 +4351,27 @@ void fieldstg_actor_run_state(FieldstgActor *obj, void **data) {
             if (obj->speed < 0) {
                 obj->speed = 0;
             }
+#ifdef PC_PORT
+            {
+                s32 substeps = (def_on() && obj->base.key2 == 0 && obj->base.key1 == 0x147) ? 5 : 1;
+                s32 si;
+                for (si = 0; si < substeps; si++) {
+                    fieldstg_attr.get_flat_step(&obj->pixel_pos, obj->speed, obj->dir, &slide);
+                    obj->pos.x += slide.x;
+                    obj->pos.y += slide.y;
+                    obj->pixel_pos.x = obj->pos.x >> 8;
+                    obj->pixel_pos.y = (obj->pos.y - obj->climb_height) >> 8;
+                    fieldstg_actor_collide(obj);
+                    obj->pixel_pos.x = obj->pos.x >> 8;
+                    obj->pixel_pos.y = (obj->pos.y - obj->climb_height) >> 8;
+                }
+            }
+#else
             fieldstg_attr.get_flat_step(&obj->pixel_pos, obj->speed, obj->dir, &slide);
             obj->pos.x += slide.x;
             obj->pos.y += slide.y;
             fieldstg_actor_collide(obj);
+#endif
         }
         break;
     case 0x4B:
@@ -4277,11 +4393,29 @@ void fieldstg_actor_run_state(FieldstgActor *obj, void **data) {
         } else if (obj->speed > 0x266) {
             obj->speed = 0x266;
         }
+#ifdef PC_PORT
+        {
+            s32 substeps = (def_on() && obj->base.key2 == 0 && obj->base.key1 == 0x147) ? 5 : 1;
+            s32 si;
+            for (si = 0; si < substeps; si++) {
+                fieldstg_attr.get_flat_step(&obj->pixel_pos, obj->speed, obj->dir, &slide);
+                obj->pos.x += slide.x;
+                obj->pos.y += slide.y;
+                obj->pixel_pos.x = obj->pos.x >> 8;
+                obj->pixel_pos.y = (obj->pos.y - obj->climb_height) >> 8;
+                fieldstg_actor_collide(obj);
+                obj->pixel_pos.x = obj->pos.x >> 8;
+                obj->pixel_pos.y = (obj->pos.y - obj->climb_height) >> 8;
+            }
+        }
+        fieldstg_actor_play_steps(obj, 1, 1);
+#else
         fieldstg_attr.get_flat_step(&obj->pixel_pos, obj->speed, obj->dir, &slide);
         obj->pos.x += slide.x;
         obj->pos.y += slide.y;
         fieldstg_actor_play_steps(obj, 1, 1);
         fieldstg_actor_collide(obj);
+#endif
         break;
     case 4:
         switch (obj->base.substep) {
