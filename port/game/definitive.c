@@ -1220,11 +1220,11 @@ void def_party_turn_begins(void) {
         return;
     }
     m = fightstg_battle.state.current[0] % 3;
-    if (resist_turns[0][m] != 0 && --resist_turns[0][m] == 0) { /* an enemy's Resist Down on us wears off */
-        memset(resist_mod[0][m], 0, sizeof(resist_mod[0][0]));
-    }
     def_chain_party_turn(&chain);
     if (!chain.cur_extra) {
+        if (resist_turns[0][m] != 0 && --resist_turns[0][m] == 0) { /* an enemy's Resist Down on us wears off */
+            memset(resist_mod[0][m], 0, sizeof(resist_mod[0][0]));
+        }
         def_blast_overheat_turn(m);
         for (k = 0; k < 3; k++) {
             if (mod_turns[0][m][k] != 0 && --mod_turns[0][m][k] == 0) {
@@ -2914,5 +2914,30 @@ int def_revive_hp(int item, int max_hp) {
         return 0;
     }
     hp = max_hp * pct / 100;
+    return hp < 1 ? 1 : hp;
+}
+
+int def_revive_tech_hp(int tech, int caster_side, int max_hp) {
+    int s = caster_side != 0;
+    int slot, mp, wisdom, chance, roll, hp;
+    FightstgStats *st;
+
+    if (max_hp <= 0 || tech <= 0) {
+        return 0;
+    }
+    slot = fightstg_battle.state.current[s] % 3;
+    mp = records_techniques[tech - 1].mp_cost;
+    st = fightstg_rules.get_stats(s ? 0x10 : 0, 0, slot);
+    wisdom = st != NULL ? st->stats[3] : 0;
+    chance = def_revive_tech_chance(mp, wisdom);
+    roll = (int)(pad_random.next() % 100);
+    if (log_on()) {
+        LOG("revive tech 0x%X mp=%d wis=%d chance=%d%% roll=%d -> %s", tech, mp, wisdom, chance, roll,
+            roll < chance ? "ok" : "miss");
+    }
+    if (roll >= chance) {
+        return 0;
+    }
+    hp = max_hp * DEF_REVIVE_TECH_HP_PCT / 100;
     return hp < 1 ? 1 : hp;
 }

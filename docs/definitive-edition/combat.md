@@ -298,7 +298,7 @@ is free (`DEF_BATON_PASS_MP` 0) and offered only while the enemy is staggered. *
 Their names: multipliers and affinities are fixed point in thousandths (`DEF_MULT_ONE` 1000): `DEF_MULT_WEAK` 500,
 `DEF_MULT_STAGGER` 200, `DEF_MULT_RESISTED` 500, `DEF_AFF_SINGLE_MAX` 400 (Fire, Wind; resist 999), `DEF_AFF_PAIR_MAX`
 800 (Water+Ice, Thunder+Machine; both 999), `DEF_AFF_DARK_MAX` 800. `DEF_PLAYER_REF_RESIST` 100 is the baseline resistance when an enemy's element hits the player; from `DEF_ENEMY_ELEM_LV_START` (28) to `DEF_ENEMY_ELEM_LV_FULL` (34) enemy elemental attacks scale up to `DEF_ENEMY_ELEM_MAX` (2500, 2.5×) or `DEF_ENEMY_ELEM_STRONG_MAX` (3100, 3.1×, when `MP ≥ 60` or `power ≥ 350`) against the player's 5-stat sum (`DEF_ENEMY_ELEM_STAT_LO` 45 .. `DEF_ENEMY_ELEM_STAT_HI` 105 per enemy level, capped at `DEF_ENEMY_ELEM_STAT_CAP` 4995), tempered linearly to `1.0×` by the player's Fire stat at `min(enemy_lv × DEF_ENEMY_ELEM_FIRE_PER_LV, DEF_ENEMY_ELEM_FIRE_CAP)` (16 per level, cap 999). Resist Down / Mega Break: `DEF_BREAK_SLOW_DELTA` 80,
-`DEF_BREAK_MEGA_DELTA` 100, `DEF_BREAK_TURNS` 3; on a boss the original made immune, a stat debuff is scaled by
+`DEF_BREAK_MEGA_DELTA` 100, `DEF_BREAK_TURNS` 9; on a boss the original made immune, a stat debuff is scaled by
 `DEF_BOSS_DEBUFF_PCT` (100). `DEF_RELAY_MP` 50. TP: `DEF_TP_GAIN_LV_2_20` 7, `DEF_TP_GAIN_LV_21_40` 9,
 `DEF_TP_GAIN_LV_41_50` 30, `DEF_TP_GAIN_LV_51_UP` 0, `DEF_TP_CAP` 999. Short digivolution: hold Circle or Cross
 `DEF_EVO_SKIP_HOLD_FRAMES` (4) frames.
@@ -452,12 +452,12 @@ speed), not an accumulating sum:
 | 2 | +35% | -25% |
 | 3 | +50% | -35% |
 
-- Duration is in **turns of the affected Digimon**: 2 (short), 3 (base) or 4 (long); a damage technique with a side
-  debuff is tier 1 for 2 turns.
+- Duration is in **turns of the affected Digimon**: 6 (short), 9 (base) or 12 (long); a damage technique with a side
+  debuff is tier 1 for 6 turns.
 - **No stacking.** Same sign: the stronger tier wins and the same or a weaker tier only refreshes the turns. Opposite
   sign: the new effect overwrites the old.
-- Per-technique specs live in `def_mod_tech_spec` (`definitive.c`): 198 and 200 are +2 for 4 turns, 199 and 201 are +3,
-  194, 205, 134, 81 and 136 are -2, 195, 204 and 206 are -3, and 132, 108 and 131 are -1 for 2 turns. Only technique IDs
+- Per-technique specs live in `def_mod_tech_spec` (`definitive.c`): 198 and 200 are +2 for 12 turns, 199 and 201 are +3,
+  194, 205, 134, 81 and 136 are -2, 195, 204 and 206 are -3, and 132, 108 and 131 are -1 for 6 turns. Only technique IDs
   with the enemy bit clear are changed, so enemy techniques keep their roles.
 - Bosses take debuffs in full (`DEF_BOSS_DEBUFF_PCT` 100); status lands on them at a reduced chance (see below).
 - Every description in `SKLINF` states effect, tier and turns (34 characters at most), e.g. "User Atk+2 (phys/mag), 3
@@ -548,6 +548,13 @@ The chance scales down by rated max HP / the target's max HP when its max HP is 
 
 Max Charge is 100% at any max HP. On a 3000 max HP ally a success costs about 10,000 Bits in Revive Disks (5 of them)
 or 15,400 in Life Disks (1.5).
+
+### Revive techniques
+
+Revive techniques (`0x64` Phoenixmon and `0x177` DNA Digivolution, both 200 MP) roll per fallen ally using
+`def_revive_tech_chance(mp, wisdom)` = `mp × 25% + Wisdom / 20`, clamped to `15%..95%` (`DEF_REVIVE_MIN_CHANCE`..`DEF_REVIVE_TECH_MAX_CHANCE`),
+restoring `100%` max HP on success (`DEF_REVIVE_TECH_HP_PCT`). At 200 MP this gives 60% at 200 Wisdom, 67% at 350 Wisdom,
+80% at 600 Wisdom, and 95% at 999 Wisdom. On `0x177`, living allies still receive the heal, status cure and Defense buff.
 
 **Healing:** heal = power x 64 + Wisdom x power / 8 (`fightstg_rules_get_heal`, cap 9999), so Wisdom is the healer's
 stat too: technique 0xB8 (power 8, 16 MP) heals 762 / 1112 / 1511 at Wisdom 250 / 600 / 999; 0xB9 (power 32, 74 MP)

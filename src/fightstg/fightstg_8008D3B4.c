@@ -1473,6 +1473,15 @@ void fightstg_revive_member(s32 rec, s32 i) {
     s32 j;
 
     if (party[i].digimon != 0) {
+#ifdef PC_PORT
+        s32 revived_hp = party[i].max_hp;
+        if (def_on() && party[i].hp == 0) {
+            revived_hp = def_revive_tech_hp(rec, 0, party[i].max_hp);
+            if (revived_hp <= 0) {
+                return;
+            }
+        }
+#endif
         for (k = 0; k < 6; k++) {
             j = fightstg_events.find_member(fightstg_revive_event_types[k], 0, i);
             if (j >= 0) {
@@ -1483,7 +1492,11 @@ void fightstg_revive_member(s32 rec, s32 i) {
             wfightmn_check_regen(i);
         }
         party[i].status = 0;
+#ifdef PC_PORT
+        party[i].hp = revived_hp;
+#else
         party[i].hp = party[i].max_hp;
+#endif
 #ifdef PC_PORT
         if (!def_mod_apply_tech(0, i, 1, rec, item->effect_power, 0)) {
             fightstg_rules.change_modifier(0, i, 1, item->effect_power);
@@ -1722,8 +1735,17 @@ void fightstg_tech_update(FightstgTech *obj, FightstgMessage **data) {
 
                             for (i = 0; i < 3; i++) {
                                 if (members[i].digimon != 0 && members[i].hp == 0) {
+#ifdef PC_PORT
+                                    s32 revived = def_on() ? def_revive_tech_hp(0x64, obj->side, members[i].max_hp)
+                                                           : members[i].max_hp;
+                                    if (revived > 0) {
+                                        members[i].hp = revived;
+                                        wfightmn_check_regen(i);
+                                    }
+#else
                                     members[i].hp = members[i].max_hp;
                                     wfightmn_check_regen(i);
+#endif
                                 }
                             }
                             obj->base.next_step(obj);

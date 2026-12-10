@@ -43,7 +43,7 @@
                                  * a habit; its description says the cost is high, so no one takes it for a bug) */
 #define DEF_BREAK_SLOW_DELTA 80 /* how far Slow Down (remade) lowers the enemy's resist of the user's best element */
 #define DEF_BREAK_MEGA_DELTA 100 /* how far Mega Break lowers each of the user's two best elements */
-#define DEF_BREAK_TURNS 3       /* the enemy's turns a lowered resist lasts */
+#define DEF_BREAK_TURNS 9       /* the enemy's turns a lowered resist lasts */
 #define DEF_FINAL_HP_PCT 150 /* percent of the HP the disc gives each of Galacticmon's three phases */
 #define DEF_BOSS_DEBUFF_PCT 100 /* strength of a stat debuff in a battle whose boss the original made immune to it */
 #define DEF_BUFF_LV1_PCT 20      /* Tier +1 stat buff: +20% of base stat */
@@ -95,9 +95,13 @@
 #define DEF_REVIVE_T3_RATED_HP 9999
 #define DEF_REVIVE_T3_SELL 3000
 #define DEF_REVIVE_MIN_CHANCE 15  /* percent: the chance never falls under this */
-#define DEF_MOD_TURNS_SHORT 2    /* Duration (turns) of secondary-effect stat debuffs on attacks */
-#define DEF_MOD_TURNS_BASE 3     /* Standard duration (turns) of dedicated stat buff/debuff skills & items */
-#define DEF_MOD_TURNS_LONG 4     /* Extended duration (turns) for single-target specialist buff/debuff skills */
+#define DEF_REVIVE_TECH_MP_PCT 25 /* percent chance per 100 MP of a revive technique (200 MP -> 50% base) */
+#define DEF_REVIVE_TECH_WIS_DIV 20 /* caster Wisdom divided by this adds to the revive technique's % chance */
+#define DEF_REVIVE_TECH_MAX_CHANCE 95 /* percent ceiling for revive techniques */
+#define DEF_REVIVE_TECH_HP_PCT 100 /* percent of max HP restored by a revive technique on success */
+#define DEF_MOD_TURNS_SHORT 6    /* Duration (turns) of secondary-effect stat debuffs on attacks */
+#define DEF_MOD_TURNS_BASE 9     /* Standard duration (turns) of dedicated stat buff/debuff skills & items */
+#define DEF_MOD_TURNS_LONG 12    /* Extended duration (turns) for single-target specialist buff/debuff skills */
 #define DEF_RESIST_MIN 250      /* resist value from which an element is "resisted" */
 #define DEF_SND_EFFECTIVE 0x800450BD /* sound id of a hit on a weakness (the menus' accept chime) */
 #define DEF_SND_NEUTRAL 0x4001C      /* of a neutral hit (the menus' confirm blip) */
@@ -126,6 +130,7 @@ int def_party_miss_strike_calc(int speed, int strike, int step_max, int step_min
 int def_poison_cap(int amount, int max_hp);
 int def_revive_tier(int item, int *chance, int *hp_pct, int *rated);
 int def_revive_chance(int chance, int rated, int max_hp);
+int def_revive_tech_chance(int mp_cost, int wisdom);
 int def_multiplier(int weak, int open, int resisted, int affinity);
 int def_enemy_elem_mult(int enemy_lv, int player_stat_sum, int player_fire, int mp_cost, int power);
 int def_enemy_elem_resist(int mult);

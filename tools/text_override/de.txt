@@ -168,7 +168,7 @@ SKLINF 77: Maschinenmagie, 3 Treffer.
 SKLINF 78: Feuermagie.
 SKLINF 79: Feuermagie.
 SKLINF 80: Magie-Angriff, K.o.-Chance.
-SKLINF 81: Dunkelmagie, Feind Ang.-2, 3 R.
+SKLINF 81: Dunkelmagie, Feind Ang.-2, 9 R.
 SKLINF 82: Maschinenmagie.
 SKLINF 83: Donnermagie.
 SKLINF 84: Dunkelmagie.
@@ -187,7 +187,7 @@ SKLINF 96: Maschinenmagie.
 SKLINF 97: Dunkelmagie.
 SKLINF 98: Maschinenmagie.
 SKLINF 99: Dunkelmagie, K.o.-Chance.
-SKLINF 100: Belebt alle Partner mit max. HP.
+SKLINF 100: Chance Partner beleben (Weish.).
 SKLINF 101: Magie-Angriff, Lähm-Chance.
 SKLINF 102: Magie-Angriff.
 SKLINF 103: Dunkelmagie, 3 Treffer.
@@ -195,7 +195,7 @@ SKLINF 104: Dunkelmagie.
 SKLINF 105: Feuermagie.
 SKLINF 106: Feuermagie.
 SKLINF 107: Eismagie.
-SKLINF 108: Eismagie, Feind Ang.-1, 2 R.
+SKLINF 108: Eismagie, Feind Ang.-1, 6 R.
 SKLINF 109: Windmagie.
 SKLINF 110: Windmagie.
 SKLINF 111: Donnermagie.
@@ -216,12 +216,12 @@ SKLINF 125: Physisch. Angriff, Krit.-Chance.
 SKLINF 126: Physisch. Angriff, Krit.-Chance.
 SKLINF 127: Physisch. Angriff, stiehlt Item.
 SKLINF 128: Physisch. Angriff, stiehlt Item.
-SKLINF 131: Physisch. Feind Abw.-1, 2 R.
-SKLINF 132: Physisch. Feind Ang.-1, 2 R.
+SKLINF 131: Physisch. Feind Abw.-1, 6 R.
+SKLINF 132: Physisch. Feind Ang.-1, 6 R.
 SKLINF 133: Physischer Angriff.
-SKLINF 134: Masch.-Magie, Feind Ang.-2, 3 R.
+SKLINF 134: Masch.-Magie, Feind Ang.-2, 9 R.
 SKLINF 135: Physischer Angriff.
-SKLINF 136: Masch.-Magie, Feind Abw.-2, 3 R.
+SKLINF 136: Masch.-Magie, Feind Abw.-2, 9 R.
 SKLINF 137: Feuermagie.
 SKLINF 138: Feuermagie.
 SKLINF 139: Feuermagie.
@@ -277,22 +277,23 @@ SKLINF 190: Heilt Gift beim Anwender.
 SKLINF 191: Heilt Gift bei allen Partnern.
 SKLINF 192: Heilt Lähmung beim Anwender.
 SKLINF 193: Heilt Lähmung bei allen.
-SKLINF 194: Feind Ang.-2 (phys/mag), 3 R.
-SKLINF 195: Feind Ang.-3 (phys/mag), 3 R.
+SKLINF 194: Feind Ang.-2 (phys/mag), 9 R.
+SKLINF 195: Feind Ang.-3 (phys/mag), 9 R.
 SKLINF 196: Heilt alle Leiden beim Anwender.
 SKLINF 197: Heilt alle Leiden bei allen.
-SKLINF 198: Anwender Ang.+2 (phys/mag), 4 R.
-SKLINF 199: Partner Ang.+3 (phys/mag), 3 R.
-SKLINF 200: Anwender Abw.+2 (alle), 4 Runden.
-SKLINF 201: Partner Abw.+3 (alle), 3 Runden.
+SKLINF 198: Anwender Ang.+2 (phys/mag), 12 R.
+SKLINF 199: Partner Ang.+3 (phys/mag), 9 R.
+SKLINF 200: Anwender Abw.+2 (alle), 12 R.
+SKLINF 201: Partner Abw.+3 (alle), 9 Runden.
 SKLINF 202: Zeigt Schwächen. Enorme MP-Kosten.
 SKLINF 203: Relay: nächster Tausch gratis.
-SKLINF 205: Feind Abw.-2 (alle), 3 Runden.
-SKLINF 206: Feind Abw.-3 (alle), 3 Runden.
-SKLINF 207: Feind Elem.-RESIST-1, 3 Runden.
-SKLINF 208: Feind 2 Elem.-RESIST-2, 3 Runden.
+SKLINF 205: Feind Abw.-2 (alle), 9 Runden.
+SKLINF 206: Feind Abw.-3 (alle), 9 Runden.
+SKLINF 207: Feind Elem.-RESIST-1, 9 Runden.
+SKLINF 208: Feind 2 Elem.-RESIST-2, 9 Runden.
 SKLINF 209: Nächster Angriff: Extra-Schaden.
 SKLINF 210: Nächster Angr.: max. Bonusschaden.
+SKLINF 375: Heilt+Abw; Belebung (Weish.).
 $LevelTpFull: <5,1><1>Level <5,2>! TP voll: trainiere!<2,2>
 $TrainPityPrefix: Glück:
 $TrainPityMarks: +- /

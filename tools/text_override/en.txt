@@ -190,7 +190,7 @@ SKLINF 77: Machine magic. 3 hits.
 SKLINF 78: Fire magic.
 SKLINF 79: Fire magic.
 SKLINF 80: Magic attack. KO chance.
-SKLINF 81: Dark magic. Foe Atk-2, 3 turns.
+SKLINF 81: Dark magic. Foe Atk-2, 9 turns.
 SKLINF 82: Machine magic.
 SKLINF 83: Thunder magic.
 SKLINF 84: Dark magic.
@@ -209,7 +209,7 @@ SKLINF 96: Machine magic.
 SKLINF 97: Dark magic.
 SKLINF 98: Machine magic.
 SKLINF 99: Dark magic. KO chance.
-SKLINF 100: Revives all allies at max HP.
+SKLINF 100: Chance to revive allies (Wisdom).
 SKLINF 101: Magic attack. Paralysis chance.
 SKLINF 102: Magic attack.
 SKLINF 103: Dark magic. 3 hits.
@@ -217,7 +217,7 @@ SKLINF 104: Dark magic.
 SKLINF 105: Fire magic.
 SKLINF 106: Fire magic.
 SKLINF 107: Ice magic.
-SKLINF 108: Ice magic. Foe Atk-1, 2 turns.
+SKLINF 108: Ice magic. Foe Atk-1, 6 turns.
 SKLINF 109: Wind magic.
 SKLINF 110: Wind magic.
 SKLINF 111: Thunder magic.
@@ -238,12 +238,12 @@ SKLINF 125: Physical attack. Crit chance.
 SKLINF 126: Physical attack. Crit chance.
 SKLINF 127: Physical attack. Steals an item.
 SKLINF 128: Physical attack. Steals an item.
-SKLINF 131: Physical. Foe Def-1, 2 turns.
-SKLINF 132: Physical. Foe Atk-1, 2 turns.
+SKLINF 131: Physical. Foe Def-1, 6 turns.
+SKLINF 132: Physical. Foe Atk-1, 6 turns.
 SKLINF 133: Physical attack.
-SKLINF 134: Mach magic. Foe Atk-2, 3 turns.
+SKLINF 134: Mach magic. Foe Atk-2, 9 turns.
 SKLINF 135: Physical attack.
-SKLINF 136: Mach magic. Foe Def-2, 3 turns.
+SKLINF 136: Mach magic. Foe Def-2, 9 turns.
 SKLINF 137: Fire magic.
 SKLINF 138: Fire magic.
 SKLINF 139: Fire magic.
@@ -299,22 +299,23 @@ SKLINF 190: Cures poison on the user.
 SKLINF 191: Cures poison on all allies.
 SKLINF 192: Cures paralysis on the user.
 SKLINF 193: Cures paralysis on all allies.
-SKLINF 194: Enemy Atk-2 (phys/mag), 3 turns.
-SKLINF 195: Enemy Atk-3 (phys/mag), 3 turns.
+SKLINF 194: Enemy Atk-2 (phys/mag), 9 turns.
+SKLINF 195: Enemy Atk-3 (phys/mag), 9 turns.
 SKLINF 196: Cures all ailments on the user.
 SKLINF 197: Cures all ailments on all allies.
-SKLINF 198: User Atk+2 (phys/mag), 4 turns.
-SKLINF 199: Allies Atk+3 (phys/mag), 3 turns.
-SKLINF 200: User Def+2 vs all dmg, 4 turns.
-SKLINF 201: Allies Def+3 vs all dmg, 3 turns.
+SKLINF 198: User Atk+2 (phys/mag), 12 turns.
+SKLINF 199: Allies Atk+3 (phys/mag), 9 turns.
+SKLINF 200: User Def+2 vs all dmg, 12 turns.
+SKLINF 201: Allies Def+3 vs all dmg, 9 turns.
 SKLINF 202: Reveals weaknesses. Huge MP cost.
 SKLINF 203: Relay: the next swap is free.
-SKLINF 205: Enemy Def-2 vs all dmg, 3 turns.
-SKLINF 206: Enemy Def-3 vs all dmg, 3 turns.
-SKLINF 207: Foe best Elem Resist-1, 3 turns.
-SKLINF 208: Foe 2 Elem Resists-2, 3 turns.
+SKLINF 205: Enemy Def-2 vs all dmg, 9 turns.
+SKLINF 206: Enemy Def-3 vs all dmg, 9 turns.
+SKLINF 207: Foe best Elem Resist-1, 9 turns.
+SKLINF 208: Foe 2 Elem Resists-2, 9 turns.
 SKLINF 209: Next attack deals extra dmg.
 SKLINF 210: Next attack deals max extra dmg.
+SKLINF 375: Heal+Def; revive chance (Wisdom).
 
 # The report's level-up message when the level's TP did not fit under the ceiling (ESFGTRPT 7's form)
 $LevelTpFull: <5,1><1>Level <5,2>! TP full: train!<2,2>

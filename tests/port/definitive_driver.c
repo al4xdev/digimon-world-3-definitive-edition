@@ -221,6 +221,12 @@ static void status_cases(void) {
     check("revive: better tiers return more HP and a higher chance", DEF_REVIVE_T2_HP_PCT > DEF_REVIVE_T1_HP_PCT &&
                                                                        DEF_REVIVE_T3_HP_PCT > DEF_REVIVE_T2_HP_PCT &&
                                                                        DEF_REVIVE_T2_CHANCE > DEF_REVIVE_T1_CHANCE);
+    check("revive tech: scales with MP and Wisdom, clamped to floor..cap",
+          def_revive_tech_chance(0, 0) == DEF_REVIVE_MIN_CHANCE &&
+              def_revive_tech_chance(200, 200) == 60 &&
+              def_revive_tech_chance(200, 350) == 67 &&
+              def_revive_tech_chance(200, 600) == 80 &&
+              def_revive_tech_chance(200, 999) == DEF_REVIVE_TECH_MAX_CHANCE);
 }
 
 int main(void) {

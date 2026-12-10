@@ -270,3 +270,22 @@ int def_revive_chance(int chance, int rated, int max_hp) {
     }
     return chance < DEF_REVIVE_MIN_CHANCE ? DEF_REVIVE_MIN_CHANCE : chance;
 }
+
+int def_revive_tech_chance(int mp_cost, int wisdom) {
+    int chance;
+
+    if (mp_cost < 0) {
+        mp_cost = 0;
+    }
+    if (wisdom < 0) {
+        wisdom = 0;
+    }
+    chance = mp_cost * DEF_REVIVE_TECH_MP_PCT / 100 + wisdom / DEF_REVIVE_TECH_WIS_DIV;
+    if (chance < DEF_REVIVE_MIN_CHANCE) {
+        return DEF_REVIVE_MIN_CHANCE;
+    }
+    if (chance > DEF_REVIVE_TECH_MAX_CHANCE) {
+        return DEF_REVIVE_TECH_MAX_CHANCE;
+    }
+    return chance;
+}

@@ -4822,7 +4822,7 @@ SKLINF 77: Magia de Máquina. 3 golpes.
 SKLINF 78: Magia de Fogo.
 SKLINF 79: Magia de Fogo.
 SKLINF 80: Ataque mágico. Chance de KO.
-SKLINF 81: Magia de Trevas. Atq-2, 3 turnos.
+SKLINF 81: Magia de Trevas. Atq-2, 9 turnos.
 SKLINF 82: Magia de Máquina.
 SKLINF 83: Magia de Trovão.
 SKLINF 84: Magia de Trevas.
@@ -4841,7 +4841,7 @@ SKLINF 96: Magia de Máquina.
 SKLINF 97: Magia de Trevas.
 SKLINF 98: Magia de Máquina.
 SKLINF 99: Magia de Trevas. Chance de KO.
-SKLINF 100: Revive aliados com HP máximo.
+SKLINF 100: Chance de reviver aliados (Sab).
 SKLINF 101: Atq Mágico. Chance de Paralisia.
 SKLINF 102: Ataque Mágico.
 SKLINF 103: Magia de Trevas. 3 acertos.
@@ -4849,7 +4849,7 @@ SKLINF 104: Magia de Trevas.
 SKLINF 105: Magia de Fogo.
 SKLINF 106: Magia de Fogo.
 SKLINF 107: Magia de Gelo.
-SKLINF 108: Gelo mág. Alvo Atq-1, 2 turnos.
+SKLINF 108: Gelo mág. Alvo Atq-1, 6 turnos.
 SKLINF 109: Magia de Vento.
 SKLINF 110: Magia de Vento.
 SKLINF 111: Magia de Trovão.
@@ -4870,12 +4870,12 @@ SKLINF 125: Atq Físico. Chance de Crítico.
 SKLINF 126: Atq Físico. Chance de Crítico.
 SKLINF 127: Atq Físico. Rouba um item.
 SKLINF 128: Atq Físico. Rouba um item.
-SKLINF 131: Físico. Alvo Def-1, 2 turnos.
-SKLINF 132: Físico. Alvo Atq-1, 2 turnos.
+SKLINF 131: Físico. Alvo Def-1, 6 turnos.
+SKLINF 132: Físico. Alvo Atq-1, 6 turnos.
 SKLINF 133: Ataque Físico.
-SKLINF 134: Máq. mág. Alvo Atq-2, 3 turnos.
+SKLINF 134: Máq. mág. Alvo Atq-2, 9 turnos.
 SKLINF 135: Ataque Físico.
-SKLINF 136: Máq. mág. Alvo Def-2, 3 turnos.
+SKLINF 136: Máq. mág. Alvo Def-2, 9 turnos.
 SKLINF 137: Magia de Fogo.
 SKLINF 138: Magia de Fogo.
 SKLINF 139: Magia de Fogo.
@@ -4931,22 +4931,23 @@ SKLINF 190: Cura veneno do usuário.
 SKLINF 191: Cura veneno de todos os aliados.
 SKLINF 192: Cura paralisia do usuário.
 SKLINF 193: Cura paralisia dos aliados.
-SKLINF 194: Alvo Atq-2 (fís/mág), 3 turnos.
-SKLINF 195: Alvo Atq-3 (fís/mág), 3 turnos.
+SKLINF 194: Alvo Atq-2 (fís/mág), 9 turnos.
+SKLINF 195: Alvo Atq-3 (fís/mág), 9 turnos.
 SKLINF 196: Cura todos os status do usuário.
 SKLINF 197: Cura todos os status dos aliados.
-SKLINF 198: Usuário Atq+2 (fís/mág), 4 turnos.
-SKLINF 199: Aliados Atq+3 (fís/mág), 3 turnos.
-SKLINF 200: Usu. Def+2 vs todo dano, 4 turnos.
-SKLINF 201: Time Def+3 vs todo dano, 3 turnos.
+SKLINF 198: Usuário Atq+2 (fís/mág), 12 t.
+SKLINF 199: Aliados Atq+3 (fís/mág), 9 turnos.
+SKLINF 200: Usu. Def+2 vs todo dano, 12 t.
+SKLINF 201: Time Def+3 vs todo dano, 9 turnos.
 SKLINF 202: Revela fraquezas. Custa muito MP.
 SKLINF 203: Relay: a próxima troca é grátis.
-SKLINF 205: Alvo Def-2 vs todo dano, 3 turnos.
-SKLINF 206: Alvo Def-3 vs todo dano, 3 turnos.
-SKLINF 207: Alvo: maior Res Elem-1, 3 turnos.
-SKLINF 208: Alvo: 2 Res Elem-2, 3 turnos.
+SKLINF 205: Alvo Def-2 vs todo dano, 9 turnos.
+SKLINF 206: Alvo Def-3 vs todo dano, 9 turnos.
+SKLINF 207: Alvo: maior Res Elem-1, 9 turnos.
+SKLINF 208: Alvo: 2 Res Elem-2, 9 turnos.
 SKLINF 209: Próx. atq causa dano extra.
 SKLINF 210: Próx. atq causa dano extra máx.
+SKLINF 375: Cura+Def; chance reviver (Sab).
 SKLNAM 131: Armor Pierce
 SKLNAM 132: Suppress Shot
 SKLNAM 134: Siege Salvo

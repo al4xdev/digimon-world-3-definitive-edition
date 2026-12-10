@@ -294,76 +294,76 @@ int main(void) {
 
     /* 3. No stacking: same tier refreshes turns only, modifier unchanged */
     reset_battle();
-    def_mod_apply_tech(0, 0, 0, 198, 48, 0); /* Double Power: +2, 4 turns -> +70 */
-    def_party_turn_begins(); /* turns: 4 -> 3 */
-    check("no-stack: after 1 turn, +2 has 3 turns left and stays +70",
-          def_mod_turns_left(0, 0, 0) == 3 && fightstg_battle.state.members[0][0].modifiers[0] == 70);
+    def_mod_apply_tech(0, 0, 0, 198, 48, 0); /* Double Power: +2, 12 turns -> +70 */
+    def_party_turn_begins(); /* turns: 12 -> 11 */
+    check("no-stack: after 1 turn, +2 has 11 turns left and stays +70",
+          def_mod_turns_left(0, 0, 0) == 11 && fightstg_battle.state.members[0][0].modifiers[0] == 70);
     def_mod_apply_tech(0, 0, 0, 198, 48, 0); /* Recast Double Power */
-    check("no-stack: recast +2 keeps modifier +70 and refreshes turns to 4",
-          def_mod_level(0, 0, 0) == 2 && def_mod_turns_left(0, 0, 0) == 4 &&
+    check("no-stack: recast +2 keeps modifier +70 and refreshes turns to 12",
+          def_mod_level(0, 0, 0) == 2 && def_mod_turns_left(0, 0, 0) == 12 &&
           fightstg_battle.state.members[0][0].modifiers[0] == 70);
 
     /* 4. Stronger tier upgrades; weaker tier of same sign does not downgrade */
-    def_mod_apply_tech(0, 0, 0, 199, 64, 0); /* Mega Strength: +3, 3 turns -> +100, turns max(4,3)=4 */
-    check("upgrade: +2 -> +3 upgrades modifier to +100 and keeps 4 turns",
-          def_mod_level(0, 0, 0) == 3 && def_mod_turns_left(0, 0, 0) == 4 &&
+    def_mod_apply_tech(0, 0, 0, 199, 64, 0); /* Mega Strength: +3, 9 turns -> +100, turns max(12,9)=12 */
+    check("upgrade: +2 -> +3 upgrades modifier to +100 and keeps 12 turns",
+          def_mod_level(0, 0, 0) == 3 && def_mod_turns_left(0, 0, 0) == 12 &&
           fightstg_battle.state.members[0][0].modifiers[0] == 100);
     def_party_turn_begins();
-    def_party_turn_begins(); /* turns: 4 -> 3 -> 2 */
-    def_mod_apply(0, 0, 0, 1, 3, 0); /* +1, 3 turns on +3, 2 turns */
-    check("no-downgrade: +1 on +3 keeps +3 (+100) and refreshes turns to 3",
-          def_mod_level(0, 0, 0) == 3 && def_mod_turns_left(0, 0, 0) == 3 &&
+    def_party_turn_begins();
+    def_party_turn_begins();
+    def_party_turn_begins(); /* turns: 12 -> 8 */
+    def_mod_apply(0, 0, 0, 1, 9, 0); /* +1, 9 turns on +3, 8 turns */
+    check("no-downgrade: +1 on +3 keeps +3 (+100) and refreshes turns to 9",
+          def_mod_level(0, 0, 0) == 3 && def_mod_turns_left(0, 0, 0) == 9 &&
           fightstg_battle.state.members[0][0].modifiers[0] == 100);
 
     /* Same for debuffs: -1 -> -3 upgrades, -1 on -3 does not downgrade */
-    def_mod_apply_tech(0x10, 0, 0, 132, -28, 8); /* Suppress Shot: -1, 2 turns */
+    def_mod_apply_tech(0x10, 0, 0, 132, -28, 8); /* Suppress Shot: -1, 6 turns */
     def_mod_apply_tech(0x10, 0, 0, 132, -28, 8);
-    check("no-stack debuff: recast -1 keeps -30 and 2 turns",
-          def_mod_level(1, 0, 0) == -1 && def_mod_turns_left(1, 0, 0) == 2 &&
+    check("no-stack debuff: recast -1 keeps -30 and 6 turns",
+          def_mod_level(1, 0, 0) == -1 && def_mod_turns_left(1, 0, 0) == 6 &&
           fightstg_battle.state.members[1][0].modifiers[0] == -30);
-    def_mod_apply_tech(0x10, 0, 0, 195, -48, 8); /* Sapping Bloom: -3, 3 turns */
-    check("upgrade debuff: -1 -> -3 upgrades to -70 and 3 turns",
-          def_mod_level(1, 0, 0) == -3 && def_mod_turns_left(1, 0, 0) == 3 &&
+    def_mod_apply_tech(0x10, 0, 0, 195, -48, 8); /* Sapping Bloom: -3, 9 turns */
+    check("upgrade debuff: -1 -> -3 upgrades to -70 and 9 turns",
+          def_mod_level(1, 0, 0) == -3 && def_mod_turns_left(1, 0, 0) == 9 &&
           fightstg_battle.state.members[1][0].modifiers[0] == -70);
 
     /* 5. Opposite sign cleanly overwrites */
-    def_mod_apply(0, 0, 0, -2, 3, 0); /* overwrite +3 on player with -2 */
-    check("overwrite: -2 on +3 cleanly sets -2 (-50) for 3 turns",
-          def_mod_level(0, 0, 0) == -2 && def_mod_turns_left(0, 0, 0) == 3 &&
+    def_mod_apply(0, 0, 0, -2, 9, 0); /* overwrite +3 on player with -2 */
+    check("overwrite: -2 on +3 cleanly sets -2 (-50) for 9 turns",
+          def_mod_level(0, 0, 0) == -2 && def_mod_turns_left(0, 0, 0) == 9 &&
           fightstg_battle.state.members[0][0].modifiers[0] == -50);
-    def_mod_apply(0, 0, 0, 1, 3, 0); /* overwrite -2 with +1 */
-    check("overwrite: +1 on -2 cleanly sets +1 (+40) for 3 turns",
-          def_mod_level(0, 0, 0) == 1 && def_mod_turns_left(0, 0, 0) == 3 &&
+    def_mod_apply(0, 0, 0, 1, 9, 0); /* overwrite -2 with +1 */
+    check("overwrite: +1 on -2 cleanly sets +1 (+40) for 9 turns",
+          def_mod_level(0, 0, 0) == 1 && def_mod_turns_left(0, 0, 0) == 9 &&
           fightstg_battle.state.members[0][0].modifiers[0] == 40);
 
     /* 6. Turn countdown & expiration (plus extra action preservation) */
     reset_battle();
-    def_mod_apply_tech(0, 0, 1, 200, 48, 0); /* Double Guard: +2 Def, 4 turns */
+    def_mod_apply_tech(0, 0, 1, 200, 48, 0); /* Double Guard: +2 Def, 12 turns */
     def_action_resolved(0, 56, 100); /* hit */
-    /* Simulate weakness extra action: should NOT consume buff turn */
-    {
-        /* Manually trigger weak hit on target 0 via def_chain_player_hit indirectly:
-         * set hit_class via stubbed battle log? Better: test normal 4-turn countdown and extra action. */
+    def_party_turn_begins(); /* 12 -> 11 */
+    check("countdown party turn 1: 11 turns left, modifier +70",
+          def_mod_turns_left(0, 0, 1) == 11 && fightstg_battle.state.members[0][0].modifiers[1] == 70);
+    for (int t = 0; t < 10; t++) {
+        def_party_turn_begins();
     }
-    def_party_turn_begins(); /* 4 -> 3 */
-    check("countdown party turn 1: 3 turns left, modifier +70",
-          def_mod_turns_left(0, 0, 1) == 3 && fightstg_battle.state.members[0][0].modifiers[1] == 70);
-    def_party_turn_begins(); /* 3 -> 2 */
-    def_party_turn_begins(); /* 2 -> 1 */
-    check("countdown party turn 3: 1 turn left, modifier +70",
+    check("countdown party turn 11: 1 turn left, modifier +70",
           def_mod_turns_left(0, 0, 1) == 1 && fightstg_battle.state.members[0][0].modifiers[1] == 70);
     def_party_turn_begins(); /* 1 -> 0 -> expire */
-    check("countdown party turn 4: expires -> level 0, turns 0, modifier 0",
+    check("countdown party turn 12: expires -> level 0, turns 0, modifier 0",
           def_mod_level(0, 0, 1) == 0 && def_mod_turns_left(0, 0, 1) == 0 &&
           fightstg_battle.state.members[0][0].modifiers[1] == 0);
 
-    /* Enemy 2-turn countdown */
-    def_mod_apply_tech(0x10, 0, 0, 132, -28, 8); /* Suppress Shot: -1, 2 turns */
-    def_enemy_turn_begins(); /* 2 -> 1 */
-    check("countdown enemy turn 1: 1 turn left, modifier -30",
+    /* Enemy 6-turn countdown */
+    def_mod_apply_tech(0x10, 0, 0, 132, -28, 8); /* Suppress Shot: -1, 6 turns */
+    for (int t = 0; t < 5; t++) {
+        def_enemy_turn_begins();
+    }
+    check("countdown enemy turn 5: 1 turn left, modifier -30",
           def_mod_turns_left(1, 0, 0) == 1 && fightstg_battle.state.members[1][0].modifiers[0] == -30);
     def_enemy_turn_begins(); /* 1 -> 0 -> expire */
-    check("countdown enemy turn 2: expires -> level 0, turns 0, modifier 0",
+    check("countdown enemy turn 6: expires -> level 0, turns 0, modifier 0",
           def_mod_level(1, 0, 0) == 0 && def_mod_turns_left(1, 0, 0) == 0 &&
           fightstg_battle.state.members[1][0].modifiers[0] == 0);
 
@@ -383,35 +383,35 @@ int main(void) {
 
     /* 9. Technique spec mapping & the technique rework's patching */
     def_mod_tech_spec(132, 0, -28, &lvl, &turns);
-    check("spec 132 Suppress Shot -> -1, 2t", lvl == -1 && turns == 2);
+    check("spec 132 Suppress Shot -> -1, 6t", lvl == -1 && turns == 6);
     def_mod_tech_spec(131, 1, -24, &lvl, &turns);
-    check("spec 131 Armor Pierce -> -1, 2t", lvl == -1 && turns == 2);
+    check("spec 131 Armor Pierce -> -1, 6t", lvl == -1 && turns == 6);
     def_mod_tech_spec(108, 0, -28, &lvl, &turns);
-    check("spec 108 Cold Slash -> -1, 2t", lvl == -1 && turns == 2);
+    check("spec 108 Cold Slash -> -1, 6t", lvl == -1 && turns == 6);
     def_mod_tech_spec(134, 0, -36, &lvl, &turns);
-    check("spec 134 Siege Salvo -> -2, 3t", lvl == -2 && turns == 3);
+    check("spec 134 Siege Salvo -> -2, 9t", lvl == -2 && turns == 9);
     def_mod_tech_spec(81, 0, -40, &lvl, &turns);
-    check("spec 81 Grisly Wing -> -2, 3t", lvl == -2 && turns == 3);
+    check("spec 81 Grisly Wing -> -2, 9t", lvl == -2 && turns == 9);
     def_mod_tech_spec(136, 1, -40, &lvl, &turns);
-    check("spec 136 Fortress Salvo -> -2, 3t", lvl == -2 && turns == 3);
+    check("spec 136 Fortress Salvo -> -2, 9t", lvl == -2 && turns == 9);
     def_mod_tech_spec(194, 0, -36, &lvl, &turns);
-    check("spec 194 Power Seal -> -2, 3t", lvl == -2 && turns == 3);
+    check("spec 194 Power Seal -> -2, 9t", lvl == -2 && turns == 9);
     def_mod_tech_spec(195, 0, -48, &lvl, &turns);
-    check("spec 195 Sapping Bloom -> -3, 3t", lvl == -3 && turns == 3);
+    check("spec 195 Sapping Bloom -> -3, 9t", lvl == -3 && turns == 9);
     def_mod_tech_spec(198, 0, 48, &lvl, &turns);
-    check("spec 198 Double Power -> +2, 4t", lvl == 2 && turns == 4);
+    check("spec 198 Double Power -> +2, 12t", lvl == 2 && turns == 12);
     def_mod_tech_spec(199, 0, 64, &lvl, &turns);
-    check("spec 199 Mega Strength -> +3, 3t", lvl == 3 && turns == 3);
+    check("spec 199 Mega Strength -> +3, 9t", lvl == 3 && turns == 9);
     def_mod_tech_spec(200, 1, 48, &lvl, &turns);
-    check("spec 200 Double Guard -> +2, 4t", lvl == 2 && turns == 4);
+    check("spec 200 Double Guard -> +2, 12t", lvl == 2 && turns == 12);
     def_mod_tech_spec(201, 1, 64, &lvl, &turns);
-    check("spec 201 Mega Protection -> +3, 3t", lvl == 3 && turns == 3);
+    check("spec 201 Mega Protection -> +3, 9t", lvl == 3 && turns == 9);
     def_mod_tech_spec(204, 0, -24, &lvl, &turns);
-    check("spec 204 Lovely Charm -> -3, 3t", lvl == -3 && turns == 3);
+    check("spec 204 Lovely Charm -> -3, 9t", lvl == -3 && turns == 9);
     def_mod_tech_spec(205, 1, -24, &lvl, &turns);
-    check("spec 205 Armor Break -> -2, 3t", lvl == -2 && turns == 3);
+    check("spec 205 Armor Break -> -2, 9t", lvl == -2 && turns == 9);
     def_mod_tech_spec(206, 1, -48, &lvl, &turns);
-    check("spec 206 Armor Off -> -3, 3t", lvl == -3 && turns == 3);
+    check("spec 206 Armor Off -> -3, 9t", lvl == -3 && turns == 9);
 
     /* Verify the technique rework's patches applied by def_log_begin() -> def_mp_hook() -> patch_techniques() */
     check("patch_techniques: 194/195 converted to element 5 Atk-down & Digimon slots updated",

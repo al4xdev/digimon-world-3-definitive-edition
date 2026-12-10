@@ -168,7 +168,7 @@ SKLINF 77: Magia de máquina. 3 golpes.
 SKLINF 78: Magia de fuego.
 SKLINF 79: Magia de fuego.
 SKLINF 80: Magia. Prob. de KO.
-SKLINF 81: Magia oscura. Atq. enemigo-2, 3 t.
+SKLINF 81: Magia oscura. Atq. enemigo-2, 9 t.
 SKLINF 82: Magia de máquina.
 SKLINF 83: Magia de rayo.
 SKLINF 84: Magia oscura.
@@ -187,7 +187,7 @@ SKLINF 96: Magia de máquina.
 SKLINF 97: Magia oscura.
 SKLINF 98: Magia de máquina.
 SKLINF 99: Magia oscura. Prob. KO.
-SKLINF 100: Revive aliados con PV máx.
+SKLINF 100: Prob. de revivir aliados (Sab).
 SKLINF 101: Ataque mágico. Prob. parálisis.
 SKLINF 102: Ataque mágico.
 SKLINF 103: Magia oscura. 3 golpes.
@@ -195,7 +195,7 @@ SKLINF 104: Magia oscura.
 SKLINF 105: Magia de fuego.
 SKLINF 106: Magia de fuego.
 SKLINF 107: Magia de hielo.
-SKLINF 108: Hielo mágico. Atq. enemigo-1, 2 t.
+SKLINF 108: Hielo mágico. Atq. enemigo-1, 6 t.
 SKLINF 109: Magia de viento.
 SKLINF 110: Magia de viento.
 SKLINF 111: Magia de rayo.
@@ -216,12 +216,12 @@ SKLINF 125: Ataque físico. Prob. crítico.
 SKLINF 126: Ataque físico. Prob. crítico.
 SKLINF 127: Ataque físico. Roba artículo.
 SKLINF 128: Ataque físico. Roba artículo.
-SKLINF 131: Físico. Def. enemigo-1, 2 t.
-SKLINF 132: Físico. Atq. enemigo-1, 2 t.
+SKLINF 131: Físico. Def. enemigo-1, 6 t.
+SKLINF 132: Físico. Atq. enemigo-1, 6 t.
 SKLINF 133: Ataque físico.
-SKLINF 134: Máq. mágica. Atq. enemigo-2, 3 t.
+SKLINF 134: Máq. mágica. Atq. enemigo-2, 9 t.
 SKLINF 135: Ataque físico.
-SKLINF 136: Máq. mágica. Def. enemigo-2, 3 t.
+SKLINF 136: Máq. mágica. Def. enemigo-2, 9 t.
 SKLINF 137: Magia de fuego.
 SKLINF 138: Magia de fuego.
 SKLINF 139: Magia de fuego.
@@ -277,22 +277,23 @@ SKLINF 190: Cura el veneno del usuario.
 SKLINF 191: Cura veneno a los aliados.
 SKLINF 192: Cura la parálisis del usuario.
 SKLINF 193: Cura parálisis a los aliados.
-SKLINF 194: Atq. enemigo-2 (fís/mág), 3 t.
-SKLINF 195: Atq. enemigo-3 (fís/mág), 3 t.
+SKLINF 194: Atq. enemigo-2 (fís/mág), 9 t.
+SKLINF 195: Atq. enemigo-3 (fís/mág), 9 t.
 SKLINF 196: Cura todo al usuario.
 SKLINF 197: Cura todo a los aliados.
-SKLINF 198: Atq. usuario+2 (fís/mág), 4 t.
-SKLINF 199: Atq. aliados+3 (fís/mág), 3 t.
-SKLINF 200: Def. usuario+2 vs todo daño, 4 t.
-SKLINF 201: Def. aliados+3 vs todo daño, 3 t.
+SKLINF 198: Atq. usuario+2 (fís/mág), 12 t.
+SKLINF 199: Atq. aliados+3 (fís/mág), 9 t.
+SKLINF 200: Def. usuario+2 vs todo daño, 12 t.
+SKLINF 201: Def. aliados+3 vs todo daño, 9 t.
 SKLINF 202: Revela debilidades. Gran coste PM.
 SKLINF 203: Relay: próximo cambio gratis.
-SKLINF 205: Def. enemigo-2 vs todo daño, 3 t.
-SKLINF 206: Def. enemigo-3 vs todo daño, 3 t.
-SKLINF 207: Enemigo: Resist elem. -1, 3 t.
-SKLINF 208: Enemigo: 2 Resist elem. -2, 3 t.
+SKLINF 205: Def. enemigo-2 vs todo daño, 9 t.
+SKLINF 206: Def. enemigo-3 vs todo daño, 9 t.
+SKLINF 207: Enemigo: Resist elem. -1, 9 t.
+SKLINF 208: Enemigo: 2 Resist elem. -2, 9 t.
 SKLINF 209: Próximo ataque hace daño extra.
 SKLINF 210: Próximo ataque, daño extra máx.
+SKLINF 375: Cura+Def; prob. revivir (Sab).
 $LevelTpFull: <5,1><1>¡NV <5,2>! TP lleno: entrena!<2,2>
 $TrainPityPrefix: Piedad:
 $TrainPityMarks: +- /
