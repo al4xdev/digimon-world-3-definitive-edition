@@ -1076,7 +1076,12 @@ static void draw_notice(void) {
                                 : "Dismisses this notice permanently.";
     rect(40, 368, W - 80, 1, C_EDGE, 256);
     text(44, 380, hint, 15, C_NOTE);
-    foot_2("CHOOSE", "BACK");
+    {
+        char ga[16];
+        glyph(btn_ok(), ga);
+        const char *k[] = {ga}, *w[] = {"CHOOSE"};
+        footer(k, w, 1);
+    }
 }
 
 static void draw_conflict_confirm(void) {
@@ -2632,7 +2637,6 @@ static void on_press(int code) {
         break;
     }
     case S_NOTICE:
-        if (back) { go(S_HOME, 0, -1, H / 2); break; }
         if (ok) {
             if (sel == 0) go(S_HOME, 0, -1, H / 2);
             else if (sel == 1) {
