@@ -795,186 +795,190 @@ int plat_poll(Ev *ev, int timeout_ms) {
     }
 #ifdef HAVE_SDL2
     if (kind_open == PLAT_SDL) {
-        SDL_Event e;
-        if (!SDL_WaitEventTimeout(&e, timeout_ms)) {
-            return 0;
-        }
-        ev->code = 0;
-        ev->x = ev->y = 0;
-        switch (e.type) {
-        case SDL_QUIT: return -1;
-        case SDL_FINGERDOWN:
-        case SDL_FINGERMOTION:
-        case SDL_FINGERUP: {
-            int ow = 0, oh = 0;
-            SDL_GetRendererOutputSize(ren, &ow, &oh);
-            if (ow <= 0 || oh <= 0) { ow = W; oh = H; }
-            float sx = (float)ow / (float)ui_w;
-            float sy = (float)oh / (float)ui_h;
-            float sc = sx < sy ? sx : sy;
-            float vw = (float)ui_w * sc, vh = (float)ui_h * sc;
-            float vx = ((float)ow - vw) * 0.5f, vy = ((float)oh - vh) * 0.5f;
-            int lx = (int)(((e.tfinger.x * (float)ow - vx) / vw) * (float)W);
-            int ly = (int)(((e.tfinger.y * (float)oh - vy) / vh) * (float)H);
-            if (lx < 0) lx = 0;
-            if (lx >= W) lx = W - 1;
-            if (ly < 0) ly = 0;
-            if (ly >= H) ly = H - 1;
-            ev->x = lx;
-            ev->y = ly;
-            ev->code = e.type == SDL_FINGERDOWN ? K_TOUCH_DOWN : e.type == SDL_FINGERUP ? K_TOUCH_UP : K_TOUCH_MOVE;
-            ev->down = e.type != SDL_FINGERUP;
-            return 1;
-        }
-        case SDL_MOUSEBUTTONDOWN:
-        case SDL_MOUSEBUTTONUP:
-            if (e.button.which == SDL_TOUCH_MOUSEID || e.button.button != SDL_BUTTON_LEFT) return 0;
-            ev->x = e.button.x * W / (ui_w > 0 ? ui_w : W);
-            ev->y = e.button.y * H / (ui_h > 0 ? ui_h : H);
-            ev->code = e.type == SDL_MOUSEBUTTONDOWN ? K_TOUCH_DOWN : K_TOUCH_UP;
-            ev->down = e.type == SDL_MOUSEBUTTONDOWN;
-            return 1;
-        case SDL_KEYDOWN: case SDL_KEYUP:
-            if (e.key.repeat) {
-                return 0;
+        long deadline = plat_now_ms() + timeout_ms;
+        for (;;) {
+            SDL_Event e;
+            if (!SDL_PollEvent(&e)) {
+                long rem = deadline - plat_now_ms();
+                if (rem <= 0) return 0;
+                if (!SDL_WaitEventTimeout(&e, (int)rem)) return 0;
             }
-            if (e.type == SDL_KEYDOWN && e.key.keysym.sym == SDLK_F11) {
-                plat_toggle_fullscreen();
-                return 0;
-            }
-            if (key_capture && e.type == SDL_KEYDOWN) {
-                snprintf(plat_key_name, sizeof(plat_key_name), "%s", SDL_GetScancodeName(e.key.keysym.scancode));
-                ev->code = K_KEY;
-                ev->down = 1;
-                return plat_key_name[0] != 0; /* a scancode without a name cannot be written down */
-            }
-            ev->key = 1;
-            if ((ev->code = kmap_code(SDL_GetScancodeName(e.key.keysym.scancode))) != 0) {
-                ev->key = 0; /* already the launcher's button: no further remap */
-                ev->down = e.type == SDL_KEYDOWN;
+            ev->code = 0;
+            ev->key = 0;
+            ev->x = ev->y = 0;
+            switch (e.type) {
+            case SDL_QUIT: return -1;
+            case SDL_FINGERDOWN:
+            case SDL_FINGERMOTION:
+            case SDL_FINGERUP: {
+                int ow = 0, oh = 0;
+                SDL_GetRendererOutputSize(ren, &ow, &oh);
+                if (ow <= 0 || oh <= 0) { ow = W; oh = H; }
+                float sx = (float)ow / (float)ui_w;
+                float sy = (float)oh / (float)ui_h;
+                float sc = sx < sy ? sx : sy;
+                float vw = (float)ui_w * sc, vh = (float)ui_h * sc;
+                float vx = ((float)ow - vw) * 0.5f, vy = ((float)oh - vh) * 0.5f;
+                int lx = (int)(((e.tfinger.x * (float)ow - vx) / vw) * (float)W);
+                int ly = (int)(((e.tfinger.y * (float)oh - vy) / vh) * (float)H);
+                if (lx < 0) lx = 0;
+                if (lx >= W) lx = W - 1;
+                if (ly < 0) ly = 0;
+                if (ly >= H) ly = H - 1;
+                ev->x = lx;
+                ev->y = ly;
+                ev->code = e.type == SDL_FINGERDOWN ? K_TOUCH_DOWN : e.type == SDL_FINGERUP ? K_TOUCH_UP : K_TOUCH_MOVE;
+                ev->down = e.type != SDL_FINGERUP;
                 return 1;
             }
-            ev->code = key_code(e.key.keysym.sym);
-            ev->down = e.type == SDL_KEYDOWN;
-            return ev->code != 0;
-        case SDL_CONTROLLERBUTTONDOWN: case SDL_CONTROLLERBUTTONUP:
-            ev->code = btn_code(e.cbutton.button);
-            ev->down = e.type == SDL_CONTROLLERBUTTONDOWN;
-            return ev->code != 0;
-        case SDL_CONTROLLERAXISMOTION: {
-            int *t = e.caxis.axis == SDL_CONTROLLER_AXIS_TRIGGERLEFT ? &trig_l : e.caxis.axis == SDL_CONTROLLER_AXIS_TRIGGERRIGHT ? &trig_r : NULL;
-            if (!t) {
-                return 0;
+            case SDL_MOUSEBUTTONDOWN:
+            case SDL_MOUSEBUTTONUP:
+                if (e.button.which == SDL_TOUCH_MOUSEID || e.button.button != SDL_BUTTON_LEFT) continue;
+                ev->x = e.button.x * W / (ui_w > 0 ? ui_w : W);
+                ev->y = e.button.y * H / (ui_h > 0 ? ui_h : H);
+                ev->code = e.type == SDL_MOUSEBUTTONDOWN ? K_TOUCH_DOWN : K_TOUCH_UP;
+                ev->down = e.type == SDL_MOUSEBUTTONDOWN;
+                return 1;
+            case SDL_KEYDOWN: case SDL_KEYUP:
+                if (e.key.repeat) continue;
+                if (e.type == SDL_KEYDOWN && e.key.keysym.sym == SDLK_F11) {
+                    plat_toggle_fullscreen();
+                    continue;
+                }
+                if (key_capture && e.type == SDL_KEYDOWN) {
+                    snprintf(plat_key_name, sizeof(plat_key_name), "%s", SDL_GetScancodeName(e.key.keysym.scancode));
+                    ev->code = K_KEY;
+                    ev->down = 1;
+                    if (plat_key_name[0] != 0) return 1;
+                    continue;
+                }
+                ev->key = 1;
+                if ((ev->code = kmap_code(SDL_GetScancodeName(e.key.keysym.scancode))) != 0) {
+                    ev->key = 0;
+                    ev->down = e.type == SDL_KEYDOWN;
+                    return 1;
+                }
+                ev->code = key_code(e.key.keysym.sym);
+                ev->down = e.type == SDL_KEYDOWN;
+                if (ev->code != 0) return 1;
+                continue;
+            case SDL_CONTROLLERBUTTONDOWN: case SDL_CONTROLLERBUTTONUP:
+                ev->code = btn_code(e.cbutton.button);
+                ev->down = e.type == SDL_CONTROLLERBUTTONDOWN;
+                if (ev->code != 0) return 1;
+                continue;
+            case SDL_CONTROLLERAXISMOTION: {
+                int *t = e.caxis.axis == SDL_CONTROLLER_AXIS_TRIGGERLEFT ? &trig_l : e.caxis.axis == SDL_CONTROLLER_AXIS_TRIGGERRIGHT ? &trig_r : NULL;
+                if (!t) continue;
+                int on = e.caxis.value > 16000;
+                if (on == *t) continue;
+                *t = on;
+                ev->code = e.caxis.axis == SDL_CONTROLLER_AXIS_TRIGGERLEFT ? K_L2 : K_R2;
+                ev->down = on;
+                return 1;
             }
-            int on = e.caxis.value > 16000;
-            if (on == *t) {
-                return 0;
+            case SDL_CONTROLLERDEVICEADDED:
+                if (!pad) {
+                    pad = SDL_GameControllerOpen(e.cdevice.which);
+                }
+                continue;
             }
-            *t = on;
-            ev->code = e.caxis.axis == SDL_CONTROLLER_AXIS_TRIGGERLEFT ? K_L2 : K_R2;
-            ev->down = on;
-            return 1;
         }
-        case SDL_CONTROLLERDEVICEADDED:
-            if (!pad) {
-                pad = SDL_GameControllerOpen(e.cdevice.which);
-            }
-            return 0;
-        }
-        return 0;
     }
 #elif defined(HAVE_SDL3)
     if (kind_open == PLAT_SDL) {
-        SDL_Event e;
-        if (!SDL_WaitEventTimeout(&e, timeout_ms)) {
-            return 0;
-        }
-        ev->code = 0;
-        ev->x = ev->y = 0;
-        switch (e.type) {
-        case SDL_EVENT_QUIT: return -1;
-        case SDL_EVENT_FINGER_DOWN:
-        case SDL_EVENT_FINGER_MOTION:
-        case SDL_EVENT_FINGER_UP: {
-            int ow = 0, oh = 0;
-            SDL_GetRenderOutputSize(ren, &ow, &oh);
-            if (ow <= 0 || oh <= 0) { ow = W; oh = H; }
-            float sx = (float)ow / (float)ui_w;
-            float sy = (float)oh / (float)ui_h;
-            float sc = sx < sy ? sx : sy;
-            float vw = (float)ui_w * sc, vh = (float)ui_h * sc;
-            float vx = ((float)ow - vw) * 0.5f, vy = ((float)oh - vh) * 0.5f;
-            int lx = (int)(((e.tfinger.x * (float)ow - vx) / vw) * (float)W);
-            int ly = (int)(((e.tfinger.y * (float)oh - vy) / vh) * (float)H);
-            if (lx < 0) lx = 0;
-            if (lx >= W) lx = W - 1;
-            if (ly < 0) ly = 0;
-            if (ly >= H) ly = H - 1;
-            ev->x = lx;
-            ev->y = ly;
-            ev->code = e.type == SDL_EVENT_FINGER_DOWN ? K_TOUCH_DOWN : e.type == SDL_EVENT_FINGER_UP ? K_TOUCH_UP : K_TOUCH_MOVE;
-            ev->down = e.type != SDL_EVENT_FINGER_UP;
-            return 1;
-        }
-        case SDL_EVENT_MOUSE_BUTTON_DOWN:
-        case SDL_EVENT_MOUSE_BUTTON_UP:
-            if (e.button.which == SDL_TOUCH_MOUSEID || e.button.button != SDL_BUTTON_LEFT) return 0;
-            ev->x = (int)(e.button.x * W / (ui_w > 0 ? ui_w : W));
-            ev->y = (int)(e.button.y * H / (ui_h > 0 ? ui_h : H));
-            ev->code = e.type == SDL_EVENT_MOUSE_BUTTON_DOWN ? K_TOUCH_DOWN : K_TOUCH_UP;
-            ev->down = e.type == SDL_EVENT_MOUSE_BUTTON_DOWN;
-            return 1;
-        case SDL_EVENT_KEY_DOWN:
-        case SDL_EVENT_KEY_UP:
-            if (e.key.repeat) {
-                return 0;
+        long deadline = plat_now_ms() + timeout_ms;
+        for (;;) {
+            SDL_Event e;
+            if (!SDL_PollEvent(&e)) {
+                long rem = deadline - plat_now_ms();
+                if (rem <= 0) return 0;
+                if (!SDL_WaitEventTimeout(&e, (int)rem)) return 0;
             }
-            if (e.type == SDL_EVENT_KEY_DOWN && e.key.key == SDLK_F11) {
-                plat_toggle_fullscreen();
-                return 0;
-            }
-            if (key_capture && e.type == SDL_EVENT_KEY_DOWN) {
-                snprintf(plat_key_name, sizeof(plat_key_name), "%s", SDL_GetScancodeName(e.key.scancode));
-                ev->code = K_KEY;
-                ev->down = 1;
-                return plat_key_name[0] != 0; /* a scancode without a name cannot be written down */
-            }
-            ev->key = 1;
-            if ((ev->code = kmap_code(SDL_GetScancodeName(e.key.scancode))) != 0) {
-                ev->key = 0; /* already the launcher's button: no further remap */
-                ev->down = e.type == SDL_EVENT_KEY_DOWN;
+            ev->code = 0;
+            ev->key = 0;
+            ev->x = ev->y = 0;
+            switch (e.type) {
+            case SDL_EVENT_QUIT: return -1;
+            case SDL_EVENT_FINGER_DOWN:
+            case SDL_EVENT_FINGER_MOTION:
+            case SDL_EVENT_FINGER_UP: {
+                int ow = 0, oh = 0;
+                SDL_GetRenderOutputSize(ren, &ow, &oh);
+                if (ow <= 0 || oh <= 0) { ow = W; oh = H; }
+                float sx = (float)ow / (float)ui_w;
+                float sy = (float)oh / (float)ui_h;
+                float sc = sx < sy ? sx : sy;
+                float vw = (float)ui_w * sc, vh = (float)ui_h * sc;
+                float vx = ((float)ow - vw) * 0.5f, vy = ((float)oh - vh) * 0.5f;
+                int lx = (int)(((e.tfinger.x * (float)ow - vx) / vw) * (float)W);
+                int ly = (int)(((e.tfinger.y * (float)oh - vy) / vh) * (float)H);
+                if (lx < 0) lx = 0;
+                if (lx >= W) lx = W - 1;
+                if (ly < 0) ly = 0;
+                if (ly >= H) ly = H - 1;
+                ev->x = lx;
+                ev->y = ly;
+                ev->code = e.type == SDL_EVENT_FINGER_DOWN ? K_TOUCH_DOWN : e.type == SDL_EVENT_FINGER_UP ? K_TOUCH_UP : K_TOUCH_MOVE;
+                ev->down = e.type != SDL_EVENT_FINGER_UP;
                 return 1;
             }
-            ev->code = is_android && e.key.key == SDLK_AC_BACK ? K_BACK : key_code(e.key.key);
-            ev->down = e.type == SDL_EVENT_KEY_DOWN;
-            return ev->code != 0;
-        case SDL_EVENT_GAMEPAD_BUTTON_DOWN:
-        case SDL_EVENT_GAMEPAD_BUTTON_UP:
-            ev->code = btn_code(e.gbutton.button);
-            ev->down = e.type == SDL_EVENT_GAMEPAD_BUTTON_DOWN;
-            return ev->code != 0;
-        case SDL_EVENT_GAMEPAD_AXIS_MOTION: {
-            int *t = e.gaxis.axis == SDL_GAMEPAD_AXIS_LEFT_TRIGGER ? &trig_l :
-                     e.gaxis.axis == SDL_GAMEPAD_AXIS_RIGHT_TRIGGER ? &trig_r : NULL;
-            if (!t) {
-                return 0;
+            case SDL_EVENT_MOUSE_BUTTON_DOWN:
+            case SDL_EVENT_MOUSE_BUTTON_UP:
+                if (e.button.which == SDL_TOUCH_MOUSEID || e.button.button != SDL_BUTTON_LEFT) continue;
+                ev->x = (int)(e.button.x * W / (ui_w > 0 ? ui_w : W));
+                ev->y = (int)(e.button.y * H / (ui_h > 0 ? ui_h : H));
+                ev->code = e.type == SDL_EVENT_MOUSE_BUTTON_DOWN ? K_TOUCH_DOWN : K_TOUCH_UP;
+                ev->down = e.type == SDL_EVENT_MOUSE_BUTTON_DOWN;
+                return 1;
+            case SDL_EVENT_KEY_DOWN:
+            case SDL_EVENT_KEY_UP:
+                if (e.key.repeat) continue;
+                if (e.type == SDL_EVENT_KEY_DOWN && e.key.key == SDLK_F11) {
+                    plat_toggle_fullscreen();
+                    continue;
+                }
+                if (key_capture && e.type == SDL_EVENT_KEY_DOWN) {
+                    snprintf(plat_key_name, sizeof(plat_key_name), "%s", SDL_GetScancodeName(e.key.scancode));
+                    ev->code = K_KEY;
+                    ev->down = 1;
+                    if (plat_key_name[0] != 0) return 1;
+                    continue;
+                }
+                ev->key = 1;
+                if ((ev->code = kmap_code(SDL_GetScancodeName(e.key.scancode))) != 0) {
+                    ev->key = 0;
+                    ev->down = e.type == SDL_EVENT_KEY_DOWN;
+                    return 1;
+                }
+                ev->code = is_android && e.key.key == SDLK_AC_BACK ? K_BACK : key_code(e.key.key);
+                ev->down = e.type == SDL_EVENT_KEY_DOWN;
+                if (ev->code != 0) return 1;
+                continue;
+            case SDL_EVENT_GAMEPAD_BUTTON_DOWN:
+            case SDL_EVENT_GAMEPAD_BUTTON_UP:
+                ev->code = btn_code(e.gbutton.button);
+                ev->down = e.type == SDL_EVENT_GAMEPAD_BUTTON_DOWN;
+                if (ev->code != 0) return 1;
+                continue;
+            case SDL_EVENT_GAMEPAD_AXIS_MOTION: {
+                int *t = e.gaxis.axis == SDL_GAMEPAD_AXIS_LEFT_TRIGGER ? &trig_l :
+                         e.gaxis.axis == SDL_GAMEPAD_AXIS_RIGHT_TRIGGER ? &trig_r : NULL;
+                if (!t) continue;
+                int on = e.gaxis.value > 16000;
+                if (on == *t) continue;
+                *t = on;
+                ev->code = e.gaxis.axis == SDL_GAMEPAD_AXIS_LEFT_TRIGGER ? K_L2 : K_R2;
+                ev->down = on;
+                return 1;
             }
-            int on = e.gaxis.value > 16000;
-            if (on == *t) {
-                return 0;
+            case SDL_EVENT_GAMEPAD_ADDED:
+                if (!pad) {
+                    pad = SDL_OpenGamepad(e.gdevice.which);
+                }
+                continue;
             }
-            *t = on;
-            ev->code = e.gaxis.axis == SDL_GAMEPAD_AXIS_LEFT_TRIGGER ? K_L2 : K_R2;
-            ev->down = on;
-            return 1;
         }
-        case SDL_EVENT_GAMEPAD_ADDED:
-            if (!pad) {
-                pad = SDL_OpenGamepad(e.gdevice.which);
-            }
-            return 0;
-        }
-        return 0;
     }
 #endif
     return 0;
