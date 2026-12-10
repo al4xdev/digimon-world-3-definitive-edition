@@ -368,14 +368,14 @@ $BMTitle: MARCHÉ NOIR
 $BMTabTrade: Échange
 $BMTabReplica: Répliques
 $BMHeadCores: Vos noyaux rares
-$BMHeadMats: Obtenir 12 de quel matériau ?
+$BMHeadMats: Échanger contre quel matériau ?
 $BMHeadReplicas: Répliques légendaires
 $BMGive: "Donne : "
 $BMGet: "Gain : "
 $BMHeld: "   Stock : "
 $BMTakes: "Prend : "
 $BMBits: " Bits"
-$BMCoreTrade: Échangez-en un contre 12 matériaux au choix.
+$BMCoreTrade: Échange contre matériaux (8-24 par rang).
 $BMCoreForge: Les boutiques forgent du matériel.
 $BMCoreKeep: Répliques : chacune ses noyaux.
 $BMNone: Vous n'avez aucun noyau rare à échanger.
@@ -400,6 +400,7 @@ $BMBought: Acheté. Une réplique se revend 0 Bits.
 $BMArmed: Une réplique se revend 0 Bits. L'acheter ?
 $BMMarkHint: Amaterasu : Amaterasu City, Wind Prairie
 $BMNoRoom: Pas de place : un matériau en tient 99.
+$BMTierLow: Noyau trop faible pour ce rang.
 $BMNoBits: Bits insuffisants.
 $BMBagFull: Vous ne pouvez plus en porter.
 $BMOwned: Vous possédez déjà la Marque.

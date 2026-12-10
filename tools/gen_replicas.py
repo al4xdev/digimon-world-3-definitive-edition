@@ -96,17 +96,27 @@ CORES = {
     "Bolt Power S": ("Snimon", "Raijinmon"),               # Thunder, L48 and L52
     "Metal Power S": ("BK MegaGargomon", "MetalGreymon"),  # Machine, L46 and L53
     "Dark Power S": ("Phantomon", "Armageddemon"),         # Dark, L32 and L50 (the only two)
-    "Machinegun": ("Megadramon", "Puppetmon"),             # Machine, L41 and L50
+    "Machinegun": ("Megadramon", "Armormon"),              # Machine, L41 and L27
     "Magician Rod": ("Persiamon", "Blossomon"),            # the mystics, L38 and L42
-    "Ghost Fang": ("Raremon", "Vilemon"),                  # the undead and the demon, L44 and L50
-    "Pulse Guard": ("Yanmamon", "Maildramon"),             # Thunder, L35 and L50
+    "Ghost Fang": ("Raremon", "Mammothmon"),               # L44 and L25
+    "Pulse Guard": ("Yanmamon", "Guardromon"),             # Thunder/Machine, L35 and L29
     "Drill Horn": ("BK Imperialdramon", "Triceramon"),     # a machine and a horn, L39 and L41
-    "Chain Saw": ("Okuwamon", "MetalSeadramon"),           # blades and a machine, L26 and L40
-    "Naginata": ("Vikemon", "Antylamon"),                  # Ice warriors, L43 and L46
+    "Chain Saw": ("Okuwamon", "Gesomon"),                  # blades, L26 and L23
+    "Naginata": ("Paildramon", "Antylamon"),               # L15 and L46
     "Recover Crest": ("MagnaAngemon", "Cherrymon"),        # holy and healing, L26 and L41
     "MP Mega Proxy": ("Seadramon", "Gekomon"),             # Water, L40 and L42
 }
 
+
+BITS_OVERRIDE = {
+    "Machinegun": 12000,
+    "Magician Rod": 10000,
+    "Ghost Fang": 10000,
+    "Pulse Guard": 9000,
+    "Drill Horn": 10000,
+    "Chain Saw": 10000,
+    "Naginata": 8000,
+}
 
 # Curated expansion replicas appended after the original 16 (indices 16..31, keeping 0..15 fixed for saves):
 # (item_id, bits, (core_a, core_b)). Includes exclusive crests/adapters and the 5 ultimate blacksmith weapons.
@@ -122,11 +132,11 @@ EXTRAS = [
     (334, 30000, ("Dolphmon", "Divermon")),        # Dance Wing
     (328, 30000, ("Goburimon", "Dokugumon")),      # Hack System
     (336, 25000, ("Kuwagamon", "Shellmon")),       # Runner Shoes
-    (105, 80000, ("BK WarGreymon", "Armormon")),   # Muramasa
-    (119, 80000, ("Raidenmon", "Mammothmon")),     # Super Nova
-    (131, 80000, ("Suijinmon", "Guardromon")),     # Punishment
-    (144, 80000, ("Arukenimon", "Gesomon")),       # Eternally
-    (156, 80000, ("Ebidramon", "Paildramon")),     # Invincible
+    (105, 130000, ("BK WarGreymon", "Puppetmon")), # Muramasa
+    (119, 150000, ("Raidenmon", "Vilemon")),       # Super Nova
+    (131, 140000, ("Suijinmon", "Maildramon")),    # Punishment
+    (144, 120000, ("Arukenimon", "MetalSeadramon")), # Eternally
+    (156, 130000, ("Ebidramon", "Vikemon")),       # Invincible
 ]
 
 
@@ -147,7 +157,8 @@ def table():
     cands = [i for i, it in its.items() if it["cat"] in EQUIP and i not in shop and it["sell"] > 0 and i not in events]
     cands.sort(key=lambda i: (-its[i]["sell"], i))
     t = targets()
-    rows = [(i, its[i], r1000(its[i]["sell"] * c["DEF_BM_REPLICA_BITS"]), tuple(t[n] for n in CORES[its[i]["name"]]))
+    rows = [(i, its[i], BITS_OVERRIDE.get(its[i]["name"], r1000(its[i]["sell"] * c["DEF_BM_REPLICA_BITS"])),
+             tuple(t[n] for n in CORES[its[i]["name"]]))
             for i in cands[:base_n]]
     for i, bits, cs in EXTRAS:
         rows.append((i, its[i], bits, tuple(t[n] for n in cs)))

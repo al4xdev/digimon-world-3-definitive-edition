@@ -120,7 +120,7 @@ A sleepy townsperson in a house of the first town (the same house later in the g
 see [The Velvet Room](velvet-room.md#the-velvet-room)) runs the Black Market. Talking
 to them opens two tabs (L1/R1):
 
-- **Exchange**: one rare item for 12 of any common material you pick, as long as all 12 fit under the 99 cap.
+- **Exchange**: one rare item trades for common materials of its own tier or below (`T0..T4` by target level: Lv 1–15, 16–25, 26–35, 36–45, 46+), yielding `8` at the same tier and `+4` per tier down (up to `24`), only if all fit under the 99 cap. Up-tiering is blocked (`DEF_BM_TIER_LOW`).
 - **Replicas**: 32 pieces of equipment no shop sells, as good as the original: the seven Power S accessories,
   Machinegun, Magician Rod, Ghost Fang, Pulse Guard, Drill Horn, Chain Saw, Naginata, Recover Crest and MP Mega Proxy;
   also eleven accessories no shop or chest gives (Multi Crest, Search Crest, HP Mega Proxy, Over Load,
@@ -290,9 +290,9 @@ enemy counters are untouched).
 
 - Trader: actor 42 on maps 0x20C and 0x27B, and now also `{0x20F, 42}` in the Velvet Room
   (`port/game/definitive_market_screen.c`, `traders[]`). Two tabs (L1/R1).
-- Exchange: 1 rare for 12 commons, only if all 12 fit under the 99 cap.
+- Exchange: tiered by Rare Target level (`T0..T4`) vs. common material band (`0..3`, `4..6`, `7..9`, `10..12`, `13..15`); up-tiering is refused (`DEF_BM_TIER_LOW`), same tier gives 8 and each tier below adds +4 (up to 24), only if the full lot fits under the 99 cap.
 - Replicas: 32 items, one Core of each of its own two Rare Targets (`DefReplica.cores`, hand-picked in the generator's
-  `CORES`, none shared) plus Bits (20-80k); resale 0, using one bit per replica (record 1, REC_EXTRA 26-29; the first 16
+  `CORES`, none shared) plus Bits (8–12k for mid-game weapons, 20–50k for accessories/Power S, 120–150k for Ultimate Weapons); resale 0, using one bit per replica (record 1, REC_EXTRA 26-29; all 32
   bits keep their place, so old saves still match). List: Power S x7, Machinegun, Magician Rod, Ghost Fang, Pulse Guard,
   Drill Horn, Chain Saw, Naginata, Recover Crest, MP Mega Proxy, then Multi Crest, Search Crest, HP Mega
   Proxy, Over Load, EXP Adapter, BIT Adapter, Power Brace, Goggles, Dance Wing, Hack System, Runner Shoes, Muramasa,

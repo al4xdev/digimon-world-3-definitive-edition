@@ -423,14 +423,14 @@ $BMTitle: BLACK MARKET
 $BMTabTrade: Exchange
 $BMTabReplica: Replicas
 $BMHeadCores: Your Rare Cores
-$BMHeadMats: Get 12 of which material?
+$BMHeadMats: Trade for which material?
 $BMHeadReplicas: Legendary Replicas
 $BMGive: "Give: "
 $BMGet: "Get: "
 $BMHeld: "   Held: "
 $BMTakes: "Takes: "
 $BMBits: " Bits"
-$BMCoreTrade: Trade one for 12 of any Hunt Material.
+$BMCoreTrade: Trade for Hunt Materials (8-24 by tier).
 $BMCoreForge: Shops make new gear out of materials.
 $BMCoreKeep: Replicas take Cores too: each its own two.
 $BMNone: You have no Rare Cores to trade.
@@ -455,6 +455,7 @@ $BMBought: Bought. A replica resells for 0 Bits.
 $BMArmed: A replica resells for 0 Bits. Buy it?
 $BMMarkHint: Amaterasu: Amaterasu City, Wind Prairie
 $BMNoRoom: No room: a material holds 99 at most.
+$BMTierLow: Core too weak for this material tier.
 $BMNoBits: Not enough Bits.
 $BMBagFull: You can't carry any more of it.
 $BMOwned: You already hold the Mark.

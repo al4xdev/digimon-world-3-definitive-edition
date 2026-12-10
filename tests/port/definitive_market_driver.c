@@ -77,45 +77,71 @@ int main(void) {
 
     def_bestiary_reset();
 
-    /* ---- The Exchange */
+    /* ---- The Exchange (tiered: rare 0 Lv15=T0, rare 1 Lv30=T2, rare 2 Lv40=T3, rare 3 Lv20=T1) */
+    check("tiers: rare levels and common bands map to T0..T4",
+          def_bm_rare_tier(0) == 0 && def_bm_rare_tier(3) == 1 && def_bm_rare_tier(1) == 2 && def_bm_rare_tier(2) == 3 &&
+              def_bm_common_tier(0) == 0 && def_bm_common_tier(3) == 0 && def_bm_common_tier(4) == 1 &&
+              def_bm_common_tier(7) == 2 && def_bm_common_tier(10) == 3 && def_bm_common_tier(13) == 4 &&
+              def_bm_common_tier(15) == 4);
+    check("yield: same tier=8, +4 per tier down, up-tier blocked (0)",
+          def_bm_exchange_yield(0, 3) == 8 && def_bm_exchange_yield(0, 4) == 0 &&
+              def_bm_exchange_yield(0, 15) == 0 && def_bm_exchange_yield(1, 7) == 8 &&
+              def_bm_exchange_yield(1, 5) == 12 && def_bm_exchange_yield(1, 0) == 16 &&
+              def_bm_exchange_yield(2, 10) == 8 && def_bm_exchange_yield(2, 0) == 20 &&
+              def_bm_exchange_yield(2, 15) == 0);
     hold_rares(2, 0, 0, 0);
     hold_common(3, 10);
-    ok = def_bm_exchange(0, 3) == DEF_BM_OK && def_record_rare(0) == 1 && def_record_material(3) == 10 + DEF_BM_COMMONS;
-    ok &= def_bm_exchange(0, 3) == DEF_BM_OK && def_record_rare(0) == 0 && def_record_material(3) == 10 + 2 * DEF_BM_COMMONS;
-    check("an exchange: one rare item for DEF_BM_COMMONS of the common picked", ok);
+    ok = def_bm_exchange(0, 3) == DEF_BM_OK && def_record_rare(0) == 1 && def_record_material(3) == 10 + 8;
+    ok &= def_bm_exchange(0, 3) == DEF_BM_OK && def_record_rare(0) == 0 && def_record_material(3) == 10 + 16;
+    check("an exchange: one T0 rare item for 8 of a T0 common", ok);
     check("without the rare item: refused, nothing moves",
-          def_bm_exchange(0, 3) == DEF_BM_NO_RARE && def_record_rare(0) == 0 && def_record_material(3) == 10 + 2 * DEF_BM_COMMONS);
+          def_bm_exchange(0, 3) == DEF_BM_NO_RARE && def_record_rare(0) == 0 && def_record_material(3) == 10 + 16);
     hold_rares(1, 0, 0, 0);
-    hold_common(5, DEF_HUNT_MATERIAL_CAP - DEF_BM_COMMONS);
-    check("a lot that just fits: taken, the common at the cap",
-          def_bm_exchange(0, 5) == DEF_BM_OK && def_record_material(5) == DEF_HUNT_MATERIAL_CAP && def_record_rare(0) == 0);
-    hold_rares(1, 0, 0, 0);
-    hold_common(5, DEF_HUNT_MATERIAL_CAP - DEF_BM_COMMONS + 1);
+    check("up-tier exchange (T0 rare -> T1/T4 common): refused with DEF_BM_TIER_LOW",
+          def_bm_exchange(0, 5) == DEF_BM_TIER_LOW && def_bm_exchange(0, 15) == DEF_BM_TIER_LOW &&
+              def_record_rare(0) == 1 && def_record_material(5) == 0 && def_record_material(15) == 0);
+    hold_rares(0, 1, 0, 0); /* rare 1 is T2; common 5 is T1 -> yield 12 */
+    hold_common(5, DEF_HUNT_MATERIAL_CAP - 12);
+    check("a down-tier lot (T2 -> T1 = 12) that just fits: taken, the common at the cap",
+          def_bm_exchange(1, 5) == DEF_BM_OK && def_record_material(5) == DEF_HUNT_MATERIAL_CAP && def_record_rare(1) == 0);
+    hold_rares(0, 1, 0, 0);
+    hold_common(5, DEF_HUNT_MATERIAL_CAP - 12 + 1);
     check("a lot that would pass the cap: refused, nothing lost",
-          def_bm_exchange(0, 5) == DEF_BM_NO_ROOM && def_record_rare(0) == 1 &&
-              def_record_material(5) == DEF_HUNT_MATERIAL_CAP - DEF_BM_COMMONS + 1);
-    check("a common or a rare out of range: refused", def_bm_exchange(0, -1) == DEF_BM_NO_ROOM &&
-                                                          def_bm_exchange(0, DEF_HUNT_MATERIALS) == DEF_BM_NO_ROOM &&
+          def_bm_exchange(1, 5) == DEF_BM_NO_ROOM && def_record_rare(1) == 1 &&
+              def_record_material(5) == DEF_HUNT_MATERIAL_CAP - 12 + 1);
+    check("a common or a rare out of range: refused", def_bm_exchange(1, -1) == DEF_BM_NO_ROOM &&
+                                                          def_bm_exchange(1, DEF_HUNT_MATERIALS) == DEF_BM_NO_ROOM &&
                                                           def_bm_exchange(4, 0) == DEF_BM_NO_RARE &&
-                                                          def_bm_exchange(-1, 0) == DEF_BM_NO_RARE && def_record_rare(0) == 1);
-    /* Many exchanges, any rare to any common, some refused: the stock in commons never moves, nothing passes a cap. */
+                                                          def_bm_exchange(-1, 0) == DEF_BM_NO_RARE && def_record_rare(1) == 1);
+    /* Many exchanges, any rare to any common, some refused: every accepted exchange adds exact yield, nothing passes cap. */
     def_bestiary_reset();
     hold_rares(30, 20, 9, 4);
     for (i = 0; i < DEF_HUNT_MATERIALS; i++) {
         hold_common(i, i * 6);
     }
-    before = stock();
     seed = 12345;
     ok = 1;
     for (i = 0; i < 400; i++) {
+        int r, c, r0, c0, qty, rc;
         seed = seed * 1103515245 + 12345;
-        def_bm_exchange((seed >> 8) & 3, (seed >> 12) & 15);
-        ok &= stock() == before;
+        r = (seed >> 8) & 3;
+        c = (seed >> 12) & 15;
+        r0 = def_record_rare(r);
+        c0 = def_record_material(c);
+        qty = def_bm_exchange_yield(r, c);
+        rc = def_bm_exchange(r, c);
+        if (rc == DEF_BM_OK) {
+            ok &= qty > 0 && def_record_rare(r) == r0 - 1 && def_record_material(c) == c0 + qty;
+        } else {
+            ok &= def_record_rare(r) == r0 && def_record_material(c) == c0;
+        }
     }
     for (i = 0; i < DEF_HUNT_MATERIALS; i++) {
         ok &= def_record_material(i) <= DEF_HUNT_MATERIAL_CAP;
     }
-    check("400 exchanges: no value made or lost outside the rate, no common past the cap", ok);
+    check("400 exchanges: exact tiered yield on success, untouched on refusal, no common past cap", ok);
+    (void)before;
+    (void)stock;
 
     /* ---- The replicas' rare items: their own two */
     def_bestiary_reset();

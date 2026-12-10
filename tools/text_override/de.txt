@@ -368,14 +368,14 @@ $BMTitle: SCHWARZMARKT
 $BMTabTrade: Tausch
 $BMTabReplica: Replikate
 $BMHeadCores: Deine seltenen Kerne
-$BMHeadMats: 12 von welchem Material?
+$BMHeadMats: Gegen welches Material tauschen?
 $BMHeadReplicas: Legendäre Replikate
 $BMGive: "Gibt: "
 $BMGet: "Erhält: "
 $BMHeld: "   Besitz: "
 $BMTakes: "Nimmt: "
 $BMBits: " Bits"
-$BMCoreTrade: Eins gegen 12 beliebige Jagdmaterialien.
+$BMCoreTrade: Tausch gegen Material (8-24 nach Rang).
 $BMCoreForge: Läden fertigen Ausrüstung aus Material.
 $BMCoreKeep: Replikate brauchen Kerne auch: je ihre zwei.
 $BMNone: Du hast keine seltenen Kerne zum Tauschen.
@@ -400,6 +400,7 @@ $BMBought: Gekauft. Ein Replikat bringt 0 Bits.
 $BMArmed: Ein Replikat bringt 0 Bits. Kaufen?
 $BMMarkHint: Amaterasu: Amaterasu City, Wind Prairie
 $BMNoRoom: Kein Platz: Material max. 99.
+$BMTierLow: Kern zu schwach für diesen Rang.
 $BMNoBits: Nicht genug Bits.
 $BMBagFull: Du kannst nichts mehr tragen.
 $BMOwned: Du besitzt das Mal schon.

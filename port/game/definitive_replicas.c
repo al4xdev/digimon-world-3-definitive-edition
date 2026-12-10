@@ -11,13 +11,13 @@ const DefReplica def_replicas[DEF_REPLICAS] = {
     { 353, { 0, 38 }, 40000 }, /* Bolt Power S: sells for 2000; Snimon, Raijinmon */
     { 356, { 1, 40 }, 40000 }, /* Metal Power S: sells for 2000; BK MegaGargomon, MetalGreymon */
     { 359, { 12, 44 }, 40000 }, /* Dark Power S: sells for 2000; Phantomon, Armageddemon */
-    { 121, { 68, 53 }, 30000 }, /* Machinegun: sells for 1500; Megadramon, Puppetmon */
-    { 133, { 25, 64 }, 30000 }, /* Magician Rod: sells for 1500; Persiamon, Blossomon */
-    { 146, { 60, 56 }, 30000 }, /* Ghost Fang: sells for 1500; Raremon, Vilemon */
-    { 200, { 48, 59 }, 30000 }, /* Pulse Guard: sells for 1500; Yanmamon, Maildramon */
-    { 208, { 47, 43 }, 30000 }, /* Drill Horn: sells for 1500; BK Imperialdramon, Triceramon */
-    { 177, { 49, 66 }, 25000 }, /* Chain Saw: sells for 1250; Okuwamon, MetalSeadramon */
-    { 184, { 51, 3 }, 25000 }, /* Naginata: sells for 1250; Vikemon, Antylamon */
+    { 121, { 68, 27 }, 12000 }, /* Machinegun: sells for 1500; Megadramon, Armormon */
+    { 133, { 25, 64 }, 10000 }, /* Magician Rod: sells for 1500; Persiamon, Blossomon */
+    { 146, { 60, 19 }, 10000 }, /* Ghost Fang: sells for 1500; Raremon, Mammothmon */
+    { 200, { 48, 4 }, 9000 }, /* Pulse Guard: sells for 1500; Yanmamon, Guardromon */
+    { 208, { 47, 43 }, 10000 }, /* Drill Horn: sells for 1500; BK Imperialdramon, Triceramon */
+    { 177, { 49, 11 }, 10000 }, /* Chain Saw: sells for 1250; Okuwamon, Gesomon */
+    { 184, { 26, 3 }, 8000 }, /* Naginata: sells for 1250; Paildramon, Antylamon */
     { 320, { 24, 69 }, 20000 }, /* Recover Crest: sells for 1000; MagnaAngemon, Cherrymon */
     { 324, { 61, 46 }, 20000 }, /* MP Mega Proxy: sells for 1000; Seadramon, Gekomon */
     { 316, { 55, 54 }, 50000 }, /* Multi Crest: sells for 500; Boltmon, Lynxmon */
@@ -31,10 +31,10 @@ const DefReplica def_replicas[DEF_REPLICAS] = {
     { 334, { 33, 58 }, 30000 }, /* Dance Wing: sells for 1000; Dolphmon, Divermon */
     { 328, { 57, 13 }, 30000 }, /* Hack System: sells for 1000; Goburimon, Dokugumon */
     { 336, { 14, 15 }, 25000 }, /* Runner Shoes: sells for 1000; Kuwagamon, Shellmon */
-    { 105, { 62, 27 }, 80000 }, /* Muramasa: sells for 0; BK WarGreymon, Armormon */
-    { 119, { 36, 19 }, 80000 }, /* Super Nova: sells for 0; Raidenmon, Mammothmon */
-    { 131, { 37, 4 }, 80000 }, /* Punishment: sells for 0; Suijinmon, Guardromon */
-    { 144, { 41, 11 }, 80000 }, /* Eternally: sells for 0; Arukenimon, Gesomon */
-    { 156, { 50, 26 }, 80000 }, /* Invincible: sells for 0; Ebidramon, Paildramon */
+    { 105, { 62, 53 }, 130000 }, /* Muramasa: sells for 0; BK WarGreymon, Puppetmon */
+    { 119, { 36, 56 }, 150000 }, /* Super Nova: sells for 0; Raidenmon, Vilemon */
+    { 131, { 37, 59 }, 140000 }, /* Punishment: sells for 0; Suijinmon, Maildramon */
+    { 144, { 41, 66 }, 120000 }, /* Eternally: sells for 0; Arukenimon, MetalSeadramon */
+    { 156, { 50, 51 }, 130000 }, /* Invincible: sells for 0; Ebidramon, Vikemon */
 };
 const int def_replica_count = 32;

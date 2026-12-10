@@ -39,7 +39,7 @@
 
 extern const unsigned char def_str_BMTitle[], def_str_BMTabTrade[], def_str_BMTabReplica[], def_str_BMGive[],
     def_str_BMGet[], def_str_BMHeld[], def_str_BMBits[], def_str_BMNone[], def_str_BMNoneWhere[], def_str_BMTraded[],
-    def_str_BMBought[], def_str_BMArmed[], def_str_BMMarkHint[], def_str_BMNoRoom[], def_str_BMNoBits[],
+    def_str_BMBought[], def_str_BMArmed[], def_str_BMMarkHint[], def_str_BMNoRoom[], def_str_BMTierLow[], def_str_BMNoBits[],
     def_str_BMBagFull[], def_str_BMOwned[], def_str_BMKeysTrade[], def_str_BMKeysPick[], def_str_BMKeysReplica[], def_str_BMKeysArmed[],
     def_str_BMHeadCores[], def_str_BMHeadMats[], def_str_BMHeadReplicas[], def_str_BMCoreTrade[], def_str_BMCoreForge[],
     def_str_BMCoreKeep[], def_str_BMKindWeapon[], def_str_BMKindTwo[], def_str_BMKindArmor[], def_str_BMKindAcc[],
@@ -333,6 +333,8 @@ static const unsigned char *bm_note_text(void) {
         return def_str_BMNone;
     case DEF_BM_NO_ROOM:
         return def_str_BMNoRoom;
+    case DEF_BM_TIER_LOW:
+        return def_str_BMTierLow;
     case DEF_BM_NO_BITS:
         return def_str_BMNoBits;
     case DEF_BM_BAG_FULL:
@@ -471,7 +473,7 @@ static s32 bm_cost_line(int r, unsigned char *buf, int size) {
 static void bm_fill_trade(void) {
     unsigned char *a = bm_line_text[0], *b = bm_line_text[1];
     int pa = 0, pb = 0, size = sizeof(bm_line_text[0]);
-    s32 rare = bm_ui.sel < bm_ui.rows ? bm_ui.rares[bm_ui.sel] : -1, fits;
+    s32 rare = bm_ui.sel < bm_ui.rows ? bm_ui.rares[bm_ui.sel] : -1, qty, why;
 
     if (bm_ui.mode != BM_PICK || rare < 0) {
         bm_line(0, rare < 0 ? def_str_BMNone : def_str_BMCoreTrade, BM_PAL_TEXT);
@@ -488,19 +490,26 @@ static void bm_fill_trade(void) {
     bm_put_number(a, &pa, size, 1);
     def_glyph_put(a, &pa, size, def_str_BMHeld);
     bm_put_number(a, &pa, size, def_record_rare(rare));
+    qty = def_bm_exchange_yield(rare, bm_ui.common);
+    why = def_bm_exchange_check(rare, bm_ui.common);
+    bm_line(0, a, BM_PAL_TEXT);
+    if (qty <= 0) {
+        bm_line(1, def_str_BMTierLow, BM_PAL_HOT);
+        bm_line(2, NULL, BM_PAL_TEXT);
+        bm_line(3, NULL, BM_PAL_TEXT);
+        return;
+    }
     def_glyph_put(b, &pb, size, def_str_BMGet);
     def_glyph_put(b, &pb, size, def_hunt_material_name(bm_ui.common));
     def_glyph_put(b, &pb, size, def_str_HuntSpace);
     def_glyph_put(b, &pb, size, def_str_HuntHeld);
-    bm_put_number(b, &pb, size, DEF_BM_COMMONS);
+    bm_put_number(b, &pb, size, qty);
     def_glyph_put(b, &pb, size, def_str_BMHeld);
     bm_put_number(b, &pb, size, def_record_material(bm_ui.common));
     def_glyph_put(b, &pb, size, def_str_Slash);
     bm_put_number(b, &pb, size, DEF_HUNT_MATERIAL_CAP);
-    fits = def_bm_exchange_check(rare, bm_ui.common) != DEF_BM_NO_ROOM;
-    bm_line(0, a, BM_PAL_TEXT);
-    bm_line(1, b, fits ? BM_PAL_TEXT : BM_PAL_HOT);
-    bm_line(2, fits ? NULL : def_str_BMNoRoom, BM_PAL_HOT);
+    bm_line(1, b, why != DEF_BM_NO_ROOM ? BM_PAL_TEXT : BM_PAL_HOT);
+    bm_line(2, why != DEF_BM_NO_ROOM ? NULL : def_str_BMNoRoom, BM_PAL_HOT);
     bm_line(3, NULL, BM_PAL_TEXT);
 }
 
@@ -581,13 +590,16 @@ static void bm_fill(void) {
         palette = k == sel ? BM_PAL_HOT : BM_PAL_TEXT;
         right = BM_PAL_TEXT;
         if (picking) {
-            /* a material and what is held of it against the cap, grey when the lot would not fit */
+            /* a material and what is held of it against the cap, grey when blocked by tier or cap */
+            s32 prare = bm_ui.sel < bm_ui.rows ? bm_ui.rares[bm_ui.sel] : -1;
+            s32 pqty = def_bm_exchange_yield(prare, k);
+
             def_glyph_put(bm_row_text[i], &p, sizeof(bm_row_text[i]), def_hunt_material_name(k));
             p = 0;
             bm_put_number(bm_count_text[i], &p, sizeof(bm_count_text[i]), def_record_material(k));
             def_glyph_put(bm_count_text[i], &p, sizeof(bm_count_text[i]), def_str_Slash);
             bm_put_number(bm_count_text[i], &p, sizeof(bm_count_text[i]), DEF_HUNT_MATERIAL_CAP);
-            if (def_record_material(k) + DEF_BM_COMMONS > DEF_HUNT_MATERIAL_CAP) {
+            if (pqty <= 0 || def_record_material(k) + pqty > DEF_HUNT_MATERIAL_CAP) {
                 right = BM_PAL_DIM;
                 palette = palette == BM_PAL_TEXT ? BM_PAL_DIM : palette;
             }
@@ -617,7 +629,7 @@ static void bm_fill(void) {
     }
     /* a result or a refusal takes the last line (a full material's warning is already the line above it) */
     note = bm_note_text();
-    if (note != NULL && !(picking && bm_ui.note == DEF_BM_NO_ROOM)) {
+    if (note != NULL && !(picking && (bm_ui.note == DEF_BM_NO_ROOM || bm_ui.note == DEF_BM_TIER_LOW))) {
         bm_line(3, note, bm_ui.note == DEF_BM_OK ? BM_PAL_GOOD : BM_PAL_HOT);
     }
     if (bm_ui.tab == BM_TRADE) {

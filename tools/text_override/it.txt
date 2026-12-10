@@ -368,14 +368,14 @@ $BMTitle: MERCATO NERO
 $BMTabTrade: Scambio
 $BMTabReplica: Repliche
 $BMHeadCores: I tuoi Nuclei rari
-$BMHeadMats: Ottieni 12 di quale materiale?
+$BMHeadMats: Scambia con quale materiale?
 $BMHeadReplicas: Repliche leggendarie
 $BMGive: "Dai: "
 $BMGet: "Ottieni: "
 $BMHeld: "   Hai: "
 $BMTakes: "Richiede: "
 $BMBits: " Bits"
-$BMCoreTrade: Scambia uno con 12 di un materiale.
+$BMCoreTrade: Scambia per materiali (8-24 per grado).
 $BMCoreForge: I negozi forgiano con i materiali.
 $BMCoreKeep: Anche le repliche usano i Nuclei: due a testa.
 $BMNone: Non hai Nuclei rari da scambiare.
@@ -400,6 +400,7 @@ $BMBought: Acquistato. Una replica si rivende a 0 Bits.
 $BMArmed: Una replica si rivende a 0 Bits. Comprarla?
 $BMMarkHint: Amaterasu: Amaterasu City, Wind Prairie
 $BMNoRoom: Spazio esaurito: max 99 per materiale.
+$BMTierLow: Nucleo troppo debole per questo grado.
 $BMNoBits: Bits insufficienti.
 $BMBagFull: Non puoi portarne altri.
 $BMOwned: Possiedi già il Marchio.

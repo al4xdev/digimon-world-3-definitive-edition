@@ -65,16 +65,77 @@ void def_bm_sweep(void) {
     }
 }
 
-/* ---- The Exchange */
+/* ---- The Exchange (tiered by Rare Target level vs. common material progression band) */
+int def_bm_rare_tier(int rare) {
+    int lv;
+
+    if (rare < 0 || rare >= def_hunt_target_count) {
+        return -1;
+    }
+    lv = def_hunt_targets[rare].level;
+    if (lv <= 15) {
+        return 0;
+    }
+    if (lv <= 25) {
+        return 1;
+    }
+    if (lv <= 35) {
+        return 2;
+    }
+    if (lv <= 45) {
+        return 3;
+    }
+    return 4;
+}
+
+int def_bm_common_tier(int common) {
+    if (common < 0 || common >= DEF_HUNT_MATERIALS) {
+        return -1;
+    }
+    if (common <= 3) {
+        return 0;
+    }
+    if (common <= 6) {
+        return 1;
+    }
+    if (common <= 9) {
+        return 2;
+    }
+    if (common <= 12) {
+        return 3;
+    }
+    return 4;
+}
+
+int def_bm_exchange_yield(int rare, int common) {
+    int rt = def_bm_rare_tier(rare);
+    int ct = def_bm_common_tier(common);
+    int qty;
+
+    if (rt < 0 || ct < 0 || ct > rt) {
+        return 0;
+    }
+    qty = DEF_BM_YIELD_BASE + (rt - ct) * DEF_BM_YIELD_STEP;
+    return qty > DEF_BM_YIELD_MAX ? DEF_BM_YIELD_MAX : qty;
+}
+
 int def_bm_exchange_check(int rare, int common) {
+    int qty;
+
     if (!def_on()) {
         return DEF_BM_OFF;
     }
     if (rare < 0 || rare >= def_hunt_target_count || def_record_rare(rare) < 1) {
         return DEF_BM_NO_RARE;
     }
-    if (common < 0 || common >= DEF_HUNT_MATERIALS ||
-        def_record_material(common) + DEF_BM_COMMONS > DEF_HUNT_MATERIAL_CAP) {
+    if (common < 0 || common >= DEF_HUNT_MATERIALS) {
+        return DEF_BM_NO_ROOM;
+    }
+    qty = def_bm_exchange_yield(rare, common);
+    if (qty <= 0) {
+        return DEF_BM_TIER_LOW;
+    }
+    if (def_record_material(common) + qty > DEF_HUNT_MATERIAL_CAP) {
         return DEF_BM_NO_ROOM;
     }
     return DEF_BM_OK;
@@ -82,14 +143,16 @@ int def_bm_exchange_check(int rare, int common) {
 
 int def_bm_exchange(int rare, int common) {
     int why = def_bm_exchange_check(rare, common);
+    int qty;
 
     if (why != DEF_BM_OK) {
         return why;
     }
+    qty = def_bm_exchange_yield(rare, common);
     def_record_rare_add(rare, -1);
-    def_record_material_add(common, DEF_BM_COMMONS);
-    port_log("market: rare %d for common %d x%d (now %d, rare left %d)", rare, common, DEF_BM_COMMONS,
-             def_record_material(common), def_record_rare(rare));
+    def_record_material_add(common, qty);
+    port_log("market: rare %d (T%d) for common %d (T%d) x%d (now %d, rare left %d)", rare, def_bm_rare_tier(rare), common,
+             def_bm_common_tier(common), qty, def_record_material(common), def_record_rare(rare));
     return DEF_BM_OK;
 }
 
