@@ -1725,11 +1725,19 @@ static inline void fieldstg_manager_warp(FieldstgManager *obj, FieldstgManagerDa
         obj->base.next_substep(obj);
     case 1:
         if (obj->base.timer < 60) {
+#ifdef PC_PORT
+            obj->base.timer += gfx_module.funcs.get_frame_ticks() * (def_on() ? 5 : 1);
+#else
             obj->base.timer += gfx_module.funcs.get_frame_ticks();
+#endif
             break;
         }
         data->fade = inn_fade_create(0x1002);
+#ifdef PC_PORT
+        data->fade->start(data->fade, 0, def_on() ? 4 : 20);
+#else
         data->fade->start(data->fade, 0, 20);
+#endif
         obj->base.next_substep(obj);
     case 2:
         if (data->fade->base.state == OBJECT_STATE_DONE) {
@@ -1737,7 +1745,11 @@ static inline void fieldstg_manager_warp(FieldstgManager *obj, FieldstgManagerDa
             data->background->set_state(data->background, OBJECT_STATE_END);
             data->sprites->set_state(data->sprites, OBJECT_STATE_END);
             data->warp_picture = fieldstg_warp_picture_create(obj->warp_type);
+#ifdef PC_PORT
+            data->fade->start(data->fade, 1, def_on() ? 4 : 20);
+#else
             data->fade->start(data->fade, 1, 20);
+#endif
             obj->base.next_substep(obj);
         }
         break;
@@ -4041,26 +4053,72 @@ void fieldstg_actor_update_sprite(FieldstgActor *obj) {
         i = 8 - obj->dir;
     }
     script = cdload_module.get_subfile_by_id(obj->anim_scripts[i]);
-    /* Evidence (class C, block placement; docs/MATCHING.md "LOOP_BLOCK and LOOP_BARRIER"): the original places the end-of-script (-1)
-     * block out of line, after the dir < 5 branch. */
-    LOOP_BLOCK(
-        if (obj->anim_time > 0) {
-            break;
+#ifdef PC_PORT
+    if (def_on() && (obj->base.key1 == 0x146 || obj->base.key1 == 0x147 || obj->base.step == 0x4E)) {
+        s32 step = gfx_module.funcs.get_frame_ticks() * 5;
+
+        if (obj->anim_time <= 0) {
+            if (script[obj->anim_pos] == -1) {
+                obj->anim_time = 0x7FFFFF;
+                obj->anim_done = 1;
+            } else {
+                if (script[obj->anim_pos] == 0) {
+                    obj->anim_pos = 0;
+                }
+                obj->anim_time = script[obj->anim_pos++];
+                obj->frame_file = script[obj->anim_pos++] | file;
+                obj->frame_x = script[obj->anim_pos++];
+                obj->frame_y = script[obj->anim_pos++];
+            }
         }
-        if (script[obj->anim_pos] == -1) {
-            obj->anim_time = 0x7FFFFF;
-            obj->anim_done = 1;
-            break;
+        if (obj->anim_done == 0) {
+            obj->anim_time -= step;
+            while (obj->anim_time <= 0) {
+                s32 dur;
+
+                if (script[obj->anim_pos] == -1) {
+                    obj->anim_time = 0x7FFFFF;
+                    obj->anim_done = 1;
+                    break;
+                }
+                if (script[obj->anim_pos] == 0) {
+                    obj->anim_pos = 0;
+                }
+                dur = script[obj->anim_pos++];
+                obj->frame_file = script[obj->anim_pos++] | file;
+                obj->frame_x = script[obj->anim_pos++];
+                obj->frame_y = script[obj->anim_pos++];
+                if (dur <= 0) {
+                    obj->anim_time = 0;
+                    break;
+                }
+                obj->anim_time += dur;
+            }
         }
-        if (script[obj->anim_pos] == 0) {
-            obj->anim_pos = 0;
-        }
-        obj->anim_time = script[obj->anim_pos++];
-        obj->frame_file = script[obj->anim_pos++] | file;
-        obj->frame_x = script[obj->anim_pos++];
-        obj->frame_y = script[obj->anim_pos++];
-    );
-    obj->anim_time -= gfx_module.funcs.get_frame_ticks();
+    } else
+#endif
+    {
+        /* Evidence (class C, block placement; docs/MATCHING.md "LOOP_BLOCK and LOOP_BARRIER"): the original places the end-of-script (-1)
+         * block out of line, after the dir < 5 branch. */
+        LOOP_BLOCK(
+            if (obj->anim_time > 0) {
+                break;
+            }
+            if (script[obj->anim_pos] == -1) {
+                obj->anim_time = 0x7FFFFF;
+                obj->anim_done = 1;
+                break;
+            }
+            if (script[obj->anim_pos] == 0) {
+                obj->anim_pos = 0;
+            }
+            obj->anim_time = script[obj->anim_pos++];
+            obj->frame_file = script[obj->anim_pos++] | file;
+            obj->frame_x = script[obj->anim_pos++];
+            obj->frame_y = script[obj->anim_pos++];
+        );
+        obj->anim_time -= gfx_module.funcs.get_frame_ticks();
+    }
     if (obj->reload != 0) {
         obj->anim_time = script[obj->anim_pos - 4];
         obj->frame_file = script[obj->anim_pos - 3] | file;
@@ -4600,7 +4658,11 @@ void fieldstg_actor_run_state(FieldstgActor *obj, void **data) {
         case 0:
         default:
             if (obj->base.timer < 20) {
+#ifdef PC_PORT
+                obj->base.timer += gfx_module.funcs.get_frame_ticks() * (def_on() ? 5 : 1);
+#else
                 obj->base.timer += gfx_module.funcs.get_frame_ticks();
+#endif
                 break;
             }
             fieldstg_actor_set_anim(obj, 0x54);

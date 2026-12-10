@@ -322,6 +322,19 @@ void fieldstg_warp_picture_update(FieldstgWarpPicture *obj) {
         break;
     case OBJECT_STATE_RUN:
         if (obj->type == 0) {
+#ifdef PC_PORT
+            if (def_on()) {
+                obj->time -= gfx_module.funcs.get_frame_ticks() * 5;
+                while (obj->time <= 0 && obj->image != -1) {
+                    obj->frame++;
+                    obj->image = fieldstg_warp_picture_anim[obj->frame].image;
+                    if (obj->image == -1) {
+                        break;
+                    }
+                    obj->time += fieldstg_warp_picture_anim[obj->frame].time;
+                }
+            } else
+#endif
             if (obj->time <= 0) {
                 obj->frame++;
                 obj->image = fieldstg_warp_picture_anim[obj->frame].image;
@@ -340,37 +353,69 @@ void fieldstg_warp_picture_update(FieldstgWarpPicture *obj) {
     }
     if (obj->base.state == OBJECT_STATE_RUN || obj->base.state == OBJECT_STATE_DONE) {
         if (obj->type != 0) {
-            while (1) {
-                if (obj->time <= 0) {
+#ifdef PC_PORT
+            if (def_on()) {
+                s32 step = gfx_module.funcs.get_frame_ticks() * 5;
+
+                obj->time -= step;
+                while (obj->time <= 0) {
                     obj->frame++;
                     obj->image = fieldstg_warp_picture_loop_anim[obj->frame].image;
-                    obj->time = fieldstg_warp_picture_loop_anim[obj->frame].time;
-                } else {
-                    obj->time -= gfx_module.funcs.get_frame_ticks();
+                    if (obj->image == -1) {
+                        obj->frame = fieldstg_warp_picture_loop_anim[obj->frame].time;
+                        continue;
+                    }
+                    obj->time += fieldstg_warp_picture_loop_anim[obj->frame].time;
                 }
-                if (obj->image != -1) {
-                    break;
-                }
-                obj->frame = obj->time;
-                obj->time = -1;
-            }
-            while (1) {
-                if (obj->time_2 <= 0) {
+                obj->time_2 -= step;
+                while (obj->time_2 <= 0) {
                     obj->frame_2++;
                     obj->image_2 = fieldstg_warp_picture_loop_anim_2[obj->frame_2].image;
-                    obj->time_2 = fieldstg_warp_picture_loop_anim_2[obj->frame_2].time;
-                } else {
-                    obj->time_2 -= gfx_module.funcs.get_frame_ticks();
+                    if (obj->image_2 == -1) {
+                        obj->frame_2 = fieldstg_warp_picture_loop_anim_2[obj->frame_2].time;
+                        continue;
+                    }
+                    obj->time_2 += fieldstg_warp_picture_loop_anim_2[obj->frame_2].time;
                 }
-                if (obj->image_2 != -1) {
-                    break;
+                obj->base.timer += step;
+                if (obj->base.timer > 160) {
+                    obj->base.set_state(obj, OBJECT_STATE_DONE);
                 }
-                obj->frame_2 = obj->time_2;
-                obj->time_2 = -1;
-            }
-            obj->base.timer += gfx_module.funcs.get_frame_ticks();
-            if (obj->base.timer > 160) {
-                obj->base.set_state(obj, OBJECT_STATE_DONE);
+            } else
+#endif
+            {
+                while (1) {
+                    if (obj->time <= 0) {
+                        obj->frame++;
+                        obj->image = fieldstg_warp_picture_loop_anim[obj->frame].image;
+                        obj->time = fieldstg_warp_picture_loop_anim[obj->frame].time;
+                    } else {
+                        obj->time -= gfx_module.funcs.get_frame_ticks();
+                    }
+                    if (obj->image != -1) {
+                        break;
+                    }
+                    obj->frame = obj->time;
+                    obj->time = -1;
+                }
+                while (1) {
+                    if (obj->time_2 <= 0) {
+                        obj->frame_2++;
+                        obj->image_2 = fieldstg_warp_picture_loop_anim_2[obj->frame_2].image;
+                        obj->time_2 = fieldstg_warp_picture_loop_anim_2[obj->frame_2].time;
+                    } else {
+                        obj->time_2 -= gfx_module.funcs.get_frame_ticks();
+                    }
+                    if (obj->image_2 != -1) {
+                        break;
+                    }
+                    obj->frame_2 = obj->time_2;
+                    obj->time_2 = -1;
+                }
+                obj->base.timer += gfx_module.funcs.get_frame_ticks();
+                if (obj->base.timer > 160) {
+                    obj->base.set_state(obj, OBJECT_STATE_DONE);
+                }
             }
         }
         sprite_init(&spr);
@@ -408,6 +453,11 @@ s32 fieldstg_warp_effect_step(FieldstgAnimTrack *track, FieldstgAnimFrame *frame
     if (ticks > 4) {
         ticks = 4;
     }
+#ifdef PC_PORT
+    if (def_on()) {
+        ticks *= 5;
+    }
+#endif
     if (depth == 0) {
         track->time -= ticks;
     }
@@ -418,6 +468,11 @@ s32 fieldstg_warp_effect_step(FieldstgAnimTrack *track, FieldstgAnimFrame *frame
         if (frame->image == 0xFF) {
             return 0xFF;
         }
+#ifdef PC_PORT
+        if (def_on()) {
+            return fieldstg_warp_effect_step(track, frames, depth + 1);
+        }
+#endif
         fieldstg_warp_effect_step(track, frames, depth + 1);
     }
     return frame->image;
