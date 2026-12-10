@@ -1031,3 +1031,5 @@ $GymT7P0: Un BUFF monte une stat (attaque,<1>défense, vitesse) ; un DEBUFF la<1
 $GymT8: Forgé par les flammes
 $GymT8P0: Face aux ennemis plus forts, leurs<1>coups élémentaires (☆ ★ ● ◆ ■ ▲ ▼)<1>frappent bien plus dur si vos stats<1>principales restent faibles là-bas.
 $GymT8P1: Votre affinité ☆ Feu tempère ce<1>coup : plus vous entraînez ☆ Feu,<1>moins TOUT élément ennemi ajoute<1>de dégâts, jusqu'à les annuler.<1>Astuce : entraînez ☆ Feu si la<1>magie ennemie frappe trop fort.
+CARDST 9: Annule la carte CP juste<1>jouée vers la corbeille.
+CARDST 48: Annule la CP marron juste<1>jouée vers la corbeille.

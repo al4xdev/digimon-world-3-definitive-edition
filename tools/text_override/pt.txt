@@ -232,7 +232,7 @@ CARDST 5: Ganhe 1 ponto de<1>Energia S−Branca.
 CARDST 6: Traga Patamon para o<1>campo na Fase de Compilação.
 CARDST 7: Retorne todos os Digimon não<1>azuis para suas Mãos.
 CARDST 8: Pegue 1 <1>Digimon do seu oponente do campo.
-CARDST 9: Coloque a PG Card<1>recém−comprada no lixo.
+CARDST 9: Anula a PG Card recém−jogada<1>e a envia ao descarte.
 CARDST 10: Retorne 1 Digimon<1>de volta para sua Mão.
 CARDST 11: Ganhe 1 ponto de<1>Energia S−Azul.
 CARDST 12: Traga Gomamon para o<1>campo na Fase de Compilação.
@@ -271,7 +271,7 @@ CARDST 44: Escolha um Card PG do <1>Deck e adicione à Mão.
 CARDST 45: Compre um Card do Deck e<1>descarte 1 da Mão.
 CARDST 46: Coloque 2 Cards do <1>Deck do oponente na pilha de descarte.
 CARDST 47: 30 de dano para 1 Digimon Brown<1>do oponente.
-CARDST 48: Coloque um Card PG Brown<1>acabado de comprar no descarte.
+CARDST 48: Anula a PG Card Marrom<1>recém−jogada no descarte.
 CARDST 49: Coloque 1 Digimon Brown da<1>Mão do oponente no descarte.
 CARDST 50: Traga 2 Hagurumon para o<1>campo na Fase de Compilação.
 CARDST 51: Subtraia 2 pontos da<1>White S−Energy do oponente.

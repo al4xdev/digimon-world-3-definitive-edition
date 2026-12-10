@@ -1031,3 +1031,5 @@ $GymT7P0: Un BUFF sube un atributo (ataque,<1>defensa, velocidad); un DEBUFF lo<
 $GymT8: Forjado en llamas
 $GymT8P0: Ante enemigos más fuertes, sus<1>golpes elementales (☆ ★ ● ◆ ■ ▲ ▼)<1>pegan mucho más duro si tus stats<1>principales aún son bajos allí.
 $GymT8P1: Tu afinidad con ☆ Fuego templa<1>ese golpe: cuanto más ☆ Fuego<1>entrenas, menos daño extra hace<1>CUALQUIER elemento enemigo, hasta<1>anularlo por completo.<1>Consejo: entrena ☆ Fuego si la<1>magia enemiga pega demasiado.
+CARDST 9: Anula la Carta PG recién<1>jugada y la descarta.
+CARDST 48: Anula la Carta PG marrón<1>recién jugada y descarta.

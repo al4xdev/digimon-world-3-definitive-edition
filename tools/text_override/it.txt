@@ -1031,3 +1031,5 @@ $GymT7P0: Un BUFF alza una stat (attacco,<1>difesa, velocità); un DEBUFF la<1>a
 $GymT8: Temprato dal fuoco
 $GymT8P0: Contro nemici più forti, i loro<1>colpi elementali (☆ ★ ● ◆ ■ ▲ ▼)<1>colpiscono molto più duro se le tue<1>stat principali sono ancora basse.
 $GymT8P1: L'affinità ☆ Fuoco tempra il colpo:<1>più ☆ Fuoco alleni, meno danni<1>extra infligge OGNI elemento<1>nemico, fino ad azzerarli.<1>Consiglio: allena ☆ Fuoco se la<1>magia nemica fa troppo male.
+CARDST 9: Annulla la carta progr.<1>appena giocata (scarti).
+CARDST 48: Annulla la carta pr. marr.<1>appena giocata (scarti).

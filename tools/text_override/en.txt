@@ -1178,3 +1178,5 @@ $GymT7P0: A BUFF raises a stat (attack,<1>defense, speed); a DEBUFF lowers it.<1
 $GymT8: Tempered by fire
 $GymT8P0: Against stronger foes, their<1>elemental hits (☆ ★ ● ◆ ■ ▲ ▼)<1>strike much harder when your main<1>stats are still low for that area.
 $GymT8P1: Your ☆ Fire affinity tempers that<1>blow: the more ☆ Fire you train,<1>the less extra damage ANY enemy<1>element deals, down to none at all.<1>Tip: train ☆ Fire when enemy magic<1>starts hitting too hard.
+CARDST 9: Cancels the PG Card just<1>played into trash can.
+CARDST 48: Cancels the Brown PG Card<1>just played into trash.
