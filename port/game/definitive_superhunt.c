@@ -539,14 +539,16 @@ int def_super_heal(int side, int amount) {
     return amount > cap ? (int)cap : amount;
 }
 
-/* The player's hit on a Super Rare (the shape of it is DEF_SUPER_ACTION_CAP_PCT's comment). The tutorial's hits are whole.
- * The action's damage may reach the target as `damage` times `hits` (the game adds them and cuts at 9999), and the
- * target's HP is an s16: the total is kept under the cap, never past what could wrap it. */
+/* The player's hit on a Super Rare (the tutorial's hits are whole). Scales by the target's damage_pct, the
+ * meeting buff (DEF_SUPER_BUFF_PCT) and any under-level penalty, capped only at the game's normal 9999 per hit
+ * so s16 HP never wraps. */
 int def_super_damage(int side, int damage, int hits, int level, int hp_now) {
     const DefSuperRare *t;
-    long total, room;
+    long total;
     int pct, factor, i;
 
+    (void)hits;
+    (void)hp_now;
     if (damage <= 0 || !def_super_battle_ready() || st.active == DEF_SUPER_TUTORIAL || !def_on()) {
         return damage;
     }
@@ -555,7 +557,6 @@ int def_super_damage(int side, int damage, int hits, int level, int hp_now) {
         total = (long)damage * (t->atk_pct > 0 ? t->atk_pct : 100) / 100;
         return total < 1 ? 1 : (int)total;
     }
-    hits = hits < 1 ? 1 : hits;
     pct = t->damage_pct > 0 ? t->damage_pct : 100;
     total = (long)damage * pct / 100;
     total = total * 100 / (100 + DEF_SUPER_BUFF_PCT * st.meets); /* tougher each time it is met */
@@ -567,21 +568,9 @@ int def_super_damage(int side, int damage, int hits, int level, int hp_now) {
         factor = factor < DEF_SUPER_UNDER_FLOOR_PCT ? DEF_SUPER_UNDER_FLOOR_PCT : factor;
         total = total * factor / 100;
     }
-    total *= hits;
-    room = (long)run.hp_max * DEF_SUPER_ACTION_CAP_PCT / 100; /* what one action may take, in the battle's units */
-    if (total > room) {
-        total = room;
+    if (total > 9999) {
+        total = 9999;
     }
-    if (!run.blasted && hp_now > 0) { /* it flees at DEF_SUPER_FLEE_PCT on its turn: do not go far past it before then */
-        room = (long)hp_now - ((long)run.hp_start - (long)run.hp_max * (DEF_SUPER_FLEE_PCT + DEF_SUPER_ACTION_CAP_PCT) / 100);
-        if (room < hits) {
-            room = hits;
-        }
-        if (total > room) {
-            total = room;
-        }
-    }
-    total /= hits;
     return total < 1 ? 1 : (int)total;
 }
 

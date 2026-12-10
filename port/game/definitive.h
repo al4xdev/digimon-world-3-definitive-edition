@@ -453,18 +453,15 @@ void def_hunt_savestate(struct PortState *s);
 #define DEF_SUPER_FLEE_PCT 25        /* of its full HP lost in one battle: it flees */
 /* What the player's hits do to a Super Rare (but the tutorial's; def_super_damage, definitive_superhunt.c). Every target has
  * the same bar (HP 30000 or less) and its own DefSuperRare.damage_pct, so the hunts all last about the same for a player of
- * the recommended level: the damage the stats of that level do, times the target's percent. Then, in this order:
+ * the recommended level: the damage the stats of that level do, times the target's percent. Then:
  *  - the party's level (the one that strikes) below the hunt's recommended: DEF_SUPER_UNDER_LEVEL_PCT per missing level,
  *    never under DEF_SUPER_UNDER_FLOOR_PCT, so a hunt cannot be done early with stats alone; above it nothing changes;
- *  - an action takes at most DEF_SUPER_ACTION_CAP_PCT of the full bar (the hits of a multi-hit action share it), so no
- *    build, critical or Blast flattens a hunt however high its level; it does not loosen with the level;
- *  - a battle never takes it under DEF_SUPER_FLEE_PCT + the action cap below where it started (the flight is only
- *    checked on its turn, an extra action may come before), unless the blessed Blast keeps it from fleeing.
+ *  - no per-action or per-battle artificial damage cap (only the game's 9999 per-hit ceiling), so strategic setups
+ *    (buffs, debuffs, weaknesses, stagger, One More, Blast) deal their full scaled damage.
  * Its own blows on the party are its DefSuperRare.atk_pct of what they were: the game's enemy damage counts stat_scale twice
  * (the technique's power and the Attack), which made the targets with a high scale fell a partner in two blows and the
  * low ones harmless. The meeting buff (DEF_SUPER_BUFF_PCT) is taken off its damage taken, not put on its stats, for the
  * same reason (on the stats it grew its blows by its square). */
-#define DEF_SUPER_ACTION_CAP_PCT 8   /* of its full bar */
 #define DEF_SUPER_UNDER_LEVEL_PCT 85 /* the damage left for each level the party is under the hunt's */
 #define DEF_SUPER_UNDER_FLOOR_PCT 5  /* ...and the least it falls to */
 /* The blessed Blast: the tutorial hunt's battle, and the first Blast of the whole game wherever it comes (a player who
@@ -492,7 +489,7 @@ typedef struct DefSuperRare {
     short species;         /* the target's species (its name on the Sepikmon's list) */
     unsigned short price;  /* its crystal's price at the Black Market, in Bits */
     short stat_scale;      /* base stat_scale (/ 16), 0 keeps the source battle's */
-    short damage_pct;      /* percent of the player's damage it takes (0 = 100): the hunt's pace, see DEF_SUPER_ACTION_CAP_PCT */
+    short damage_pct;      /* percent of the player's damage it takes (0 = 100): the hunt's pace */
     short atk_pct;         /* percent of its own damage on the party (0 = 100): a typical partner falls in ~3.5 of its blows */
 } DefSuperRare;
 extern const DefSuperRare def_super_rares[DEF_SUPER_COUNT];

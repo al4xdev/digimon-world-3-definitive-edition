@@ -390,21 +390,20 @@ int main(void) {
               def_super_damage(0, 0, 1, 50, 20000) == 0);
     check("its percent: 300% at the recommended level", def_super_damage(0, 100, 1, 50, 20000) == 300);
     check("above the recommended level nothing is added", def_super_damage(0, 100, 1, 99, 20000) == 300);
-    check("an action takes at most DEF_SUPER_ACTION_CAP_PCT of the bar (1600 of 20000)", def_super_damage(0, 1000, 1, 50, 20000) == 1600);
-    check("the hits of an action share the cap: 4 hits, 400 each", def_super_damage(0, 1000, 4, 50, 20000) == 400);
+    check("no per-action cap: full scaled damage lands (3000 on 1000 at 300%)", def_super_damage(0, 1000, 1, 50, 20000) == 3000);
+    check("multi-hit actions are not split by an artificial cap", def_super_damage(0, 1000, 4, 50, 20000) == 3000);
     check("under the level: 85% of the damage left per missing level, down to the floor",
           def_super_damage(0, 100, 1, 48, 20000) == 216 && def_super_damage(0, 100, 1, 45, 20000) == 129 &&
               def_super_damage(0, 100, 1, 40, 20000) == 51 && def_super_damage(0, 100, 1, 30, 20000) == 15 &&
               def_super_damage(0, 100, 1, 1, 20000) == 15);
     check("a level not known (0) is not punished", def_super_damage(0, 100, 1, 0, 20000) == 300);
-    check("a battle does not take it past DEF_SUPER_FLEE_PCT + the cap below its start: what is left before the floor, then 1",
-          def_super_damage(0, 1000, 1, 50, 14000) == 600 && def_super_damage(0, 1000, 1, 50, 13400) == 1 &&
-              def_super_damage(0, 1000, 1, 50, 13000) == 1 && def_super_damage(0, 1000, 2, 50, 14000) == 300);
-    check("the s16 of its HP is safe: a hit of 9999 at 300% is cut to the cap, not wrapped",
-          def_super_damage(0, 9999, 1, 50, 20000) == 1600 && def_super_damage(0, 9999, 20, 50, 20000) == 80);
+    check("no per-battle floor: full scaled damage still lands past flee threshold",
+          def_super_damage(0, 1000, 1, 50, 14000) == 3000 && def_super_damage(0, 1000, 1, 50, 13000) == 3000);
+    check("the game's 9999 per-hit cap still holds so s16 HP cannot wrap",
+          def_super_damage(0, 9999, 1, 50, 20000) == 9999 && def_super_damage(0, 5000, 1, 50, 20000) == 9999);
     def_super_blast_note();
-    check("the blessed Blast keeps it from fleeing: the floor of the battle is gone, the cap of the action stays",
-          def_super_damage(0, 1000, 1, 50, 13000) == 1600);
+    check("blessed Blast keeps it from fleeing and deals full scaled damage",
+          def_super_damage(0, 1000, 1, 50, 13000) == 3000);
     def_super_battle_end(0, 20000);
     def_super_step(def_super_map(), 0, 0);
     def_super_set_points(points, 3, 0, 0);

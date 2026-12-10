@@ -62,12 +62,9 @@
   - **Level**: the damage of the striking partner under the hunt's recommended level keeps `DEF_SUPER_UNDER_LEVEL_PCT`
     (85%) per missing level, never under `DEF_SUPER_UNDER_FLOOR_PCT` (5%); level above it adds nothing (the stats of the
     level are the bonus).
-  - **Cap per action**: an action takes at most `DEF_SUPER_ACTION_CAP_PCT` (8%) of its full bar, shared among the hits of
-    a multi-hit; it does not loosen with the level, so a level 99 never flattens a hunt. Without it a forte physical
-    blow with a critical or Misshukikou (technique 210) took 50-105% of the bar at 300%.
-  - **Floor per battle**: it never goes under `DEF_SUPER_FLEE_PCT` + the cap below where the battle started (the
-    flight is only checked on its turn, an extra action may come before), unless the blessed Blast keeps it from
-    fleeing.
+  - **No artificial damage cap**: there is no per-action or per-battle damage cap (only the game's standard 9999 per-hit
+    ceiling), so strategic setups (buffs, debuffs, weaknesses, stagger, One More, Blast) deal their full scaled damage;
+    the target still flees on its turn once it has lost `DEF_SUPER_FLEE_PCT` (25%) of its bar in that battle.
   - **Its blows**: the game's enemy damage counts `stat_scale` twice (the technique's power and the Attack), so a high
     scale made a target fell a partner in two blows and a low one harmless. Each target's `atk_pct` (38% to 175%) sets
     its strongest action at ~3.5 blows to fell a typical partner of the recommended level. The meeting buff is on the
