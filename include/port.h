@@ -302,6 +302,8 @@ struct FightstgStats;
 int def_status_blocked(int k);
 int def_revive_hp(int item, int max_hp);
 int def_revive_tech_hp(int tech, int caster_side, int max_hp);
+int def_dash_unlocked(void);
+void def_dash_unlock(void);
 int def_status_chance(int k, int value, const struct FightstgStats *atk, const struct FightstgStats *tgt, int resist_sum);
 int def_poison_dot(const struct FightstgStats *atk, int base_power);
 int def_party_hit(s32 id); /* the party's hit roll by its own Speed (1-5% miss, more on a multi-hit's extra strikes), -1 for the disc's rule */

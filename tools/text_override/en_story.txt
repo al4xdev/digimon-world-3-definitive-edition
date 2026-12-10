@@ -92,7 +92,7 @@ DMG400:3 3: <7>Seiryu Leader<7>Then take this with<1>you, <8,1><5,1>.<2,2>
 DMG400:3 4: <7><9><7>The Seiryu Badge...<1>and a Silver Ticket.<2,2>
 DMG400:3 5: <7>Seiryu Leader<7>You will need them in<1>the battles ahead.<2,2><3>They are important, so<1>don't lose them.<2,2>
 DMG400:3 6: <7><9><7>Thank you, Seiryu<1>Leader.<2,2>
-DMG400:3 7: <7>Seiryu Leader<7>Challenge the Suzaku<1>Leader in South Sector<1>next.<2,2><3>You still have a long<1>way ahead.<2,2><3>But you can do it.<1>Good luck.<2,2>
+DMG400:3 7: <7>Seiryu Leader<7>Challenge the Suzaku<1>Leader in South Sector<1>next.<2,2><3>You still have a long<1>way ahead.<2,2><3>Take Seiryu’s Wind<1>Dash: hold Confirm<1>while walking to dash!<2,2><3>But you can do it.<1>Good luck.<2,2>
 DMG400:29 1: <7><9><7>...Hello? Who's in<1>charge here?<2,2><3>Where is everyone?<2,2>
 DMG400:29 2: Beep Beep...<2,2><3>POWER ON.<2,2><3>SYSTEM REBOOT.<2,2>
 DMG400:29 3: <7><9><7>Whoa...! What?!<2,2>

@@ -541,7 +541,7 @@ DMG400:3 3: <7>Líder Seiryu<7>Pues guarda esto con<1>orgullo, <8,1><5,1>.<2,2>
 DMG400:3 4: <7><9><7>El Pin de Seiryu...<1>¡y un Ticket de Plata!<2,2>
 DMG400:3 5: <7>Líder Seiryu<7>Los necesitarás en lo<1>que viene ahora.<2,2><3>Cuídalos bien.<2,2>
 DMG400:3 6: <7><9><7>¡Sin problema, Líder!<1>¡Muchas gracias!<2,2>
-DMG400:3 7: <7>Líder Seiryu<7>Tu siguiente reto es<1>la Líder Suzaku, en<1>el Sector Sur.<2,2><3>El camino es largo y<1>el nivel solo subirá.<2,2><3>Confío en ti.<1>Buena suerte.<2,2>
+DMG400:3 7: <7>Líder Seiryu<7>Tu siguiente reto es<1>la Líder Suzaku, en<1>el Sector Sur.<2,2><3>El camino es largo y<1>el nivel solo subirá.<2,2><3>Lleva el Impulso del<1>Viento: mantén Confirmar<1>al caminar para correr!<2,2><3>Confío en ti.<1>Buena suerte.<2,2>
 DMG400:4 1: <7><9><7>¿Eh... qué es todo<1>este ruido?!<2,2>
 DMG400:4 2: ¡Código Rojo! ¡Código Rojo!<2,2><3>¡Parada de emergencia por<1>motivos de seguridad!<2,2>
 DMG400:4 3: <7><9><7>¡La góndola tiembla<1>entera!<1>¿Un terremoto?!<2,2>

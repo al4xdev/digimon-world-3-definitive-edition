@@ -541,7 +541,7 @@ DMG400:3 3: <7>Seiryu Leader<7>Dann trag’ dies mit<1>Stolz, <8,1><5,1>.<2,2>
 DMG400:3 4: <7><9><7>Das Seiryu−Abzeichen<1>und ein Silber−Ticket!<2,2>
 DMG400:3 5: <7>Seiryu Leader<7>Die wirst du auf<1>deinem Weg noch<1>brauchen.<2,2><3>Pass’ gut darauf auf.<2,2>
 DMG400:3 6: <7><9><7>Mach’ ich, Leader!<1>Vielen Dank!<2,2>
-DMG400:3 7: <7>Seiryu Leader<7>Deine nächste Prüfung<1>ist der Suzaku Leader<1>im Südsektor.<2,2><3>Der Weg ist lang und<1>die Gegner werden<1>härter.<2,2><3>Ich glaube an dich.<1>Viel Glück.<2,2>
+DMG400:3 7: <7>Seiryu Leader<7>Deine nächste Prüfung<1>ist der Suzaku Leader<1>im Südsektor.<2,2><3>Der Weg ist lang und<1>die Gegner werden<1>härter.<2,2><3>Nimm Seiryus Windstoß:<1>halte Bestätigen beim<1>Gehen zum Sprinten!<2,2><3>Ich glaube an dich.<1>Viel Glück.<2,2>
 DMG400:4 1: <7><9><7>Hä... was ist denn das<1>für ein Krach?!<2,2>
 DMG400:4 2: Alarmstufe Rot! Alarmstufe Rot!<2,2><3>Notstopp aus Sicherheitsgründen!<2,2>
 DMG400:4 3: <7><9><7>Die Gondel wackelt<1>total!<1>Ein Erdbeben?!<2,2>

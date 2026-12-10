@@ -1032,6 +1032,8 @@ void def_guide_savestate(struct PortState *s);
 void def_gym_savestate(struct PortState *s); /* the gym's question and guide (definitive_gym_guide.c) */
 unsigned def_gym_read(void); /* the gym guide's checklist (definitive_gym_save.c): bit n, topic n read */
 void def_gym_mark(int topic);
+int def_dash_unlocked(void);
+void def_dash_unlock(void);
 #define DEF_GYM_TOPIC_BITS 100 /* Bits a gym guide topic pays once all its pages are read, once a save (owner) */
 void def_quest_savestate(struct PortState *s);
 /* The Black Market's screen (definitive_market_screen.c) and the Velvet Room (definitive_velvet.c) in a save state. */

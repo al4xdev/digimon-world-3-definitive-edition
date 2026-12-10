@@ -18,7 +18,7 @@
 
 #define SCHEMA_TUI_STATE 3 /* 0 -> 1: Fight/60Hz defaults; 1 -> 2: drop USA lang (6 -> 0, 7 -> 6);
                               2 -> 3: drop cyber_arenas (the mod is gone) */
-#define SCHEMA_SAVE 4      /* 2 -> 3: 0.9.1+ ("story") -> 3; saves from before 0.9.1 are not migrated; 3 -> 4: "gym" */
+#define SCHEMA_SAVE 5      /* 2 -> 3: 0.9.1+ ("story") -> 3; 3 -> 4: "gym"; 4 -> 5: "dash" granted to old saves */
 
 enum { MIGRATE_NONE = 0, MIGRATE_DONE = 1, MIGRATE_NEWER = 2, MIGRATE_FAILED = -1 };
 

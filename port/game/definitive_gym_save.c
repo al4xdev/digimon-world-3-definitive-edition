@@ -48,3 +48,37 @@ static void savestate(struct PortState *s) {
 }
 
 const DefExpansionSection def_gym_section = { "gym", reset, load, save, any, NULL, savestate };
+
+static int dash_on;
+
+int def_dash_unlocked(void) {
+    return dash_on != 0;
+}
+
+void def_dash_unlock(void) {
+    dash_on = 1;
+}
+
+static void dash_reset(void) {
+    dash_on = 0;
+}
+
+static void dash_load(const cJSON *section) {
+    const cJSON *v = cJSON_IsObject(section) ? cJSON_GetObjectItemCaseSensitive(section, "on") : NULL;
+
+    dash_on = cJSON_IsNumber(v) && v->valuedouble != 0 ? 1 : 0;
+}
+
+static void dash_save(cJSON *section) {
+    cJSON_AddNumberToObject(section, "on", dash_on);
+}
+
+static int dash_any(void) {
+    return dash_on != 0;
+}
+
+static void dash_savestate(struct PortState *s) {
+    PORT_STATE_VAR(s, dash_on);
+}
+
+const DefExpansionSection def_dash_section = { "dash", dash_reset, dash_load, dash_save, dash_any, NULL, dash_savestate };

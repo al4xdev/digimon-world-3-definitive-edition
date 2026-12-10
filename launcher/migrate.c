@@ -182,7 +182,47 @@ static int save_3_to_4(char **text) {
     return 0;
 }
 
-static const MigrateStep save_steps[] = {NULL, NULL, save_2_to_3, save_3_to_4}; /* save_steps[N] takes version N to N + 1 */
+/* 4 -> 5: Seiryu's Wind Dash ("dash": {"on": 1}) is granted automatically to every slot carried from an older version,
+ * so existing players keep Dash regardless of story progress. Inserts `"dash":{"on":1},` before each `"gen":` entry. */
+static int save_4_to_5(char **text) {
+    static const char ins[] = "\"dash\":{\"on\":1},";
+    size_t ilen = sizeof(ins) - 1;
+    const char *s = *text, *p = s;
+    size_t count = 0;
+    while ((p = strstr(p, "\"gen\"")) != NULL) {
+        const char *q = p + 5;
+        while (*q == ' ' || *q == '\t' || *q == '\n' || *q == '\r') q++;
+        if (*q == ':') count++;
+        p += 5;
+    }
+    if (count == 0) return 0;
+    size_t slen = strlen(s);
+    char *out = malloc(slen + count * ilen + 1);
+    if (!out) return -1;
+    char *d = out;
+    p = s;
+    const char *hit;
+    while ((hit = strstr(p, "\"gen\"")) != NULL) {
+        const char *q = hit + 5;
+        while (*q == ' ' || *q == '\t' || *q == '\n' || *q == '\r') q++;
+        size_t chunk = (size_t)(hit - p);
+        memcpy(d, p, chunk);
+        d += chunk;
+        if (*q == ':') {
+            memcpy(d, ins, ilen);
+            d += ilen;
+        }
+        memcpy(d, "\"gen\"", 5);
+        d += 5;
+        p = hit + 5;
+    }
+    strcpy(d, p);
+    free(*text);
+    *text = out;
+    return 0;
+}
+
+static const MigrateStep save_steps[] = {NULL, NULL, save_2_to_3, save_3_to_4, save_4_to_5}; /* save_steps[N] takes version N to N + 1 */
 
 int migrate_save_text(char **text, int *from_out) {
     size_t at, len;

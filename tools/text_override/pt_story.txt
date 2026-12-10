@@ -541,7 +541,7 @@ DMG400:3 3: <7>Líder Seiryu<7>Pois guarde isto com<1>orgulho, <8,1><5,1>.<2,2>
 DMG400:3 4: <7><9><7>O Distintivo Seiryu...<1>e um Ticket de Prata!<2,2>
 DMG400:3 5: <7>Líder Seiryu<7>Vai precisar deles no<1>que vem pela frente.<2,2><3>Cuide bem disso.<2,2>
 DMG400:3 6: <7><9><7>Pode deixar, Líder!<1>Valeu mesmo!<2,2>
-DMG400:3 7: <7>Líder Seiryu<7>Seu próximo desafio é<1>a Líder de Suzaku, no<1>Setor Sul.<2,2><3>A estrada é longa e o<1>nível só vai subir.<2,2><3>Eu confio em você.<1>Boa sorte.<2,2>
+DMG400:3 7: <7>Líder Seiryu<7>Seu próximo desafio é<1>a Líder de Suzaku, no<1>Setor Sul.<2,2><3>A estrada é longa e o<1>nível só vai subir.<2,2><3>Leve o Impulso do<1>Vento de Seiryu: segure<1>Confirmar ao andar!<2,2><3>Eu confio em você.<1>Boa sorte.<2,2>
 DMG400:4 1: <7><9><7>Ué... que barulheira é<1>essa?!<2,2>
 DMG400:4 2: Código Vermelho! Código Vermelho!<2,2><3>Parada de emergência por<1>motivos de segurança!<2,2>
 DMG400:4 3: <7><9><7>A gôndola tá<1>balançando toda!<1>Terremoto?!<2,2>

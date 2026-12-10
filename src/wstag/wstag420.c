@@ -44,6 +44,9 @@ void wstag420_event_71_end(void) {
     gamestate_flags.set_flag(0x8028, 1);
     gamestate_flags.set_flag(0x8009, 1);
     gamestate_data.progress = 5;
+#ifdef PC_PORT
+    def_dash_unlock();
+#endif
 }
 
 void wstag420_setup(void) {

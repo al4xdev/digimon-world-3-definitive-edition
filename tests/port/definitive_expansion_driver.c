@@ -259,7 +259,7 @@ int main(int argc, char **argv) {
 
     /* A newer version's file: read as empty, never overwritten. A file that is not JSON: moved aside. */
     {
-        const char *newer = "{\"version\": 5, \"slots\": [{\"gen\": 6, \"personas\": {\"1\": {\"solved\": true}}}]}";
+        const char *newer = "{\"version\": 99, \"slots\": [{\"gen\": 6, \"personas\": {\"1\": {\"solved\": true}}}]}";
 
         spit(path, newer);
         check("a newer version: not taken", load(0) == 0 && !def_persona_record_solved(1));

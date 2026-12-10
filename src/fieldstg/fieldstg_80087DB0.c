@@ -4291,9 +4291,10 @@ void fieldstg_actor_run_state(FieldstgActor *obj, void **data) {
 #ifdef PC_PORT
         if (!(obj->base.key2 & 0xE)) {
             s32 is_digmon = def_on() && obj->base.key2 == 0 && obj->base.key1 == 0x146;
-            s32 is_sprint = def_on() && obj->base.key2 == 0 && obj->base.key1 != 0x146 && obj->base.key1 != 0x147 &&
-                            fieldstg_stage.menu_open == 0 && fieldstg_stage.event_running == 0 &&
-                            fieldstg_stage.battle_starting == 0 && (pad_state.get_held(0) & 0x2000) != 0;
+            s32 is_sprint = def_on() && def_dash_unlocked() && obj->base.key2 == 0 && obj->base.key1 != 0x146 &&
+                            obj->base.key1 != 0x147 && fieldstg_stage.menu_open == 0 &&
+                            fieldstg_stage.event_running == 0 && fieldstg_stage.battle_starting == 0 &&
+                            (pad_state.get_held(0) & 0x2000) != 0;
             s32 substeps = (is_digmon || is_sprint) ? 5 : 1;
             s32 si;
 

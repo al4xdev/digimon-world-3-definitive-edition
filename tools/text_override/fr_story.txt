@@ -541,7 +541,7 @@ DMG400:3 3: <7>Chef de Seiryu<7>Garde ceci avec<1>fierté, <8,1><5,1>.<2,2>
 DMG400:3 4: <7><9><7>Le Badge Seiryu...<1>et un Ticket Argent !<2,2>
 DMG400:3 5: <7>Chef de Seiryu<7>Tu en auras besoin<1>pour la suite.<2,2><3>Prends−en bien soin.<2,2>
 DMG400:3 6: <7><9><7>Compte sur moi, Chef !<1>Merci beaucoup !<2,2>
-DMG400:3 7: <7>Chef de Seiryu<7>Ton prochain défi est<1>la Chef de Suzaku, au<1>Secteur Sud.<2,2><3>La route est longue et<1>le niveau va monter.<2,2><3>Je te fais confiance.<1>Bonne chance.<2,2>
+DMG400:3 7: <7>Chef de Seiryu<7>Ton prochain défi est<1>la Chef de Suzaku, au<1>Secteur Sud.<2,2><3>La route est longue et<1>le niveau va monter.<2,2><3>Prends l’Élan du Vent<1>de Seiryu : maintiens<1>Confirmer en marchant !<2,2><3>Je te fais confiance.<1>Bonne chance.<2,2>
 DMG400:4 1: <7><9><7>Hein ? C’est quoi ce<1>boucan ?!<2,2>
 DMG400:4 2: Code Rouge ! Code Rouge !<2,2><3>Arrêt d’urgence pour<1>raisons de sécurité !<2,2>
 DMG400:4 3: <7><9><7>La barge secoue dans<1>tous les sens !<1>Un séisme ?!<2,2>

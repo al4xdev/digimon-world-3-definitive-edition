@@ -541,7 +541,7 @@ DMG400:3 3: <7>Gov. di Seiryu<7>Allora custodiscilo<1>con orgoglio,<1><8,1><5,1>
 DMG400:3 4: <7><9><7>Lo Stemma Seiryu...<1>e un’ID argento!<2,2>
 DMG400:3 5: <7>Gov. di Seiryu<7>Ti serviranno in ciò<1>che ti attende.<2,2><3>Abbine cura.<2,2>
 DMG400:3 6: <7><9><7>Puoi contarci!<1>Grazie davvero!<2,2>
-DMG400:3 7: <7>Gov. di Seiryu<7>La prossima sfida è<1>la governatrice di<1>Suzaku.<2,2><3>La trovi nel Settore<1>Sud.<2,2><3>La strada è lunga e il<1>livello salirà ancora.<2,2><3>Ho fiducia in te.<1>Buona fortuna.<2,2>
+DMG400:3 7: <7>Gov. di Seiryu<7>La prossima sfida è<1>la governatrice di<1>Suzaku.<2,2><3>La trovi nel Settore<1>Sud.<2,2><3>La strada è lunga e il<1>livello salirà ancora.<2,2><3>Prendi lo Scatto del<1>Vento: tieni Conferma<1>mentre cammini!<2,2><3>Ho fiducia in te.<1>Buona fortuna.<2,2>
 DMG400:4 1: <7><9><7>Eh... cos’è tutto<1>questo fracasso?!<2,2>
 DMG400:4 2: Codice Rosso! Codice Rosso!<2,2><3>Fermata d’emergenza per<1>motivi di sicurezza!<2,2>
 DMG400:4 3: <7><9><7>La gondola balla<1>tutta! Terremoto?!<2,2>
