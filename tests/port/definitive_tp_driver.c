@@ -35,12 +35,12 @@ int main(void) {
 
     check("tp_add(90, 20)", def_tp_add(90, 20, &lost), 97);
     check("tp_add(90, 20) lost", lost, 0);
-    check("tp_add(95, 20)", def_tp_add(95, 20, &lost), 99);
-    check("tp_add(95, 20) lost", lost, 3);
-    check("tp_add(80, 41)", def_tp_add(80, 41, &lost), 99);
-    check("tp_add(80, 41) lost", lost, 11);
-    check("tp_add(99, 51)", def_tp_add(99, 51, &lost), 99);
-    check("tp_add(99, 51) lost", lost, 0);
+    check("tp_add(995, 20)", def_tp_add(995, 20, &lost), 999);
+    check("tp_add(995, 20) lost", lost, 3);
+    check("tp_add(980, 41)", def_tp_add(980, 41, &lost), 999);
+    check("tp_add(980, 41) lost", lost, 11);
+    check("tp_add(999, 51)", def_tp_add(999, 51, &lost), 999);
+    check("tp_add(999, 51) lost", lost, 0);
 
     return failures ? 1 : 0;
 }

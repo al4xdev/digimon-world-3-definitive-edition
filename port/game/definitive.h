@@ -256,7 +256,7 @@ void def_mp_apply(void);
 #define DEF_TP_GAIN_LV_21_40 9    /* levels 21..40 */
 #define DEF_TP_GAIN_LV_41_50 30   /* levels 41..50 */
 #define DEF_TP_GAIN_LV_51_UP 0    /* after 50 only the Train Chip gives TP */
-#define DEF_TP_CAP 99             /* the TP ceiling, the original's on purpose: no hoarding for the last gym */
+#define DEF_TP_CAP 999            /* the TP ceiling (raised from the original's 99) */
 int def_tp_gain(int level);
 int def_tp_total(int level);
 int def_tp_add(int tp, int level, int *lost);
@@ -1288,7 +1288,7 @@ unsigned char *def_record3_buffer(void);
 #define DEF_PURIFY_SIM_PCT 90     /* a form in the simulator: its first stats and HP times this / 100 */
 #define DEF_PURIFY_WEAK 60        /* its lowest resistances, as the enemy table's weaknesses (DEF_WEAK_MAX) */
 #define DEF_PURIFY_STRONG 300     /* its highest, as a strong resistance */
-#define DEF_PURIFY_TP_CAP 99      /* the TP the game's level-ups stop at (stfgtrep) */
+#define DEF_PURIFY_TP_CAP DEF_TP_CAP /* the TP ceiling (same as level-ups) */
 /* The Time Room (definitive_time_room.c): the gatekeeper before the Warp Gate to the Gunslinger, the
  * point of no return. Three trials in a row against the room's challengers, each one battle of the challenger's three
  * members (tools/gen_time_room.py); no prize, no game over: a defeat or a step back starts the run over. */

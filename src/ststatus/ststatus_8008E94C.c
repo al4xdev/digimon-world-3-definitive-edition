@@ -8,6 +8,9 @@
 #include "records.h"
 #include "message.h"
 #include "ststatus.h"
+#ifdef PC_PORT
+#include "port/game/definitive.h"
+#endif
 
 /* The items page (ststatus_create_items_page): the party's panels, the item categories, and the item list
  * (ststatus_create_item_list) it opens; a usable item is then used on a party member. */
@@ -338,6 +341,19 @@ void ststatus_items_use(StstatusItemsPage *obj, StstatusItemsPageData *data) {
         }
         break;
     case 17:
+#ifdef PC_PORT
+        {
+            s32 tp_cap = def_on() ? DEF_TP_CAP : 99;
+            if (rec->stats.values[1] < tp_cap) {
+                rec->stats.values[1] += e->amount;
+                amount = e->amount;
+                result = 1;
+                if (rec->stats.values[1] > tp_cap) {
+                    rec->stats.values[1] = tp_cap;
+                }
+            }
+        }
+#else
         if (rec->stats.values[1] < 99) {
             rec->stats.values[1] += e->amount;
             amount = e->amount;
@@ -346,6 +362,7 @@ void ststatus_items_use(StstatusItemsPage *obj, StstatusItemsPageData *data) {
                 rec->stats.values[1] = 99;
             }
         }
+#endif
         break;
     default:
         for (i = 0; ststatus_stat_raises[i].effect != -1; i++) {

@@ -300,7 +300,7 @@ Their names: multipliers and affinities are fixed point in thousandths (`DEF_MUL
 800 (Water+Ice, Thunder+Machine; both 999), `DEF_AFF_DARK_MAX` 800. `DEF_PLAYER_REF_RESIST` 100 is the baseline resistance when an enemy's element hits the player; from `DEF_ENEMY_ELEM_LV_START` (28) to `DEF_ENEMY_ELEM_LV_FULL` (34) enemy elemental attacks scale up to `DEF_ENEMY_ELEM_MAX` (2500, 2.5×) or `DEF_ENEMY_ELEM_STRONG_MAX` (3100, 3.1×, when `MP ≥ 60` or `power ≥ 350`) against the player's 5-stat sum (`DEF_ENEMY_ELEM_STAT_LO` 45 .. `DEF_ENEMY_ELEM_STAT_HI` 105 per enemy level, capped at `DEF_ENEMY_ELEM_STAT_CAP` 4995), tempered linearly to `1.0×` by the player's Fire stat at `min(enemy_lv × DEF_ENEMY_ELEM_FIRE_PER_LV, DEF_ENEMY_ELEM_FIRE_CAP)` (16 per level, cap 999). Resist Down / Mega Break: `DEF_BREAK_SLOW_DELTA` 80,
 `DEF_BREAK_MEGA_DELTA` 100, `DEF_BREAK_TURNS` 3; on a boss the original made immune, a stat debuff is scaled by
 `DEF_BOSS_DEBUFF_PCT` (100). `DEF_RELAY_MP` 50. TP: `DEF_TP_GAIN_LV_2_20` 7, `DEF_TP_GAIN_LV_21_40` 9,
-`DEF_TP_GAIN_LV_41_50` 30, `DEF_TP_GAIN_LV_51_UP` 0, `DEF_TP_CAP` 99. Short digivolution: hold Circle or Cross
+`DEF_TP_GAIN_LV_41_50` 30, `DEF_TP_GAIN_LV_51_UP` 0, `DEF_TP_CAP` 999. Short digivolution: hold Circle or Cross
 `DEF_EVO_SKIP_HOLD_FRAMES` (4) frames.
 
 ### How combat hooks into the game

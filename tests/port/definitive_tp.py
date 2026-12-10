@@ -44,14 +44,14 @@ def make_synthetic_card():
     init_slot(0, [
         (0, 1, 0, 100, 100),     # Kotemon lv 1 -> +0 TP (0), MP +40 -> 140
         (1, 20, 10, 580, 580),   # Kumamon lv 20 -> +38 TP -> 48
-        (2, 40, 20, 1835, 1835), # Monmon lv 40 -> +118 TP -> 99 (lost 39)
-        (3, 50, 0, 1000, 1000),  # Agumon lv 50 -> +368 TP -> 99 (lost 269)
-        (4, 70, 15, 3600, 3600), # Veemon lv 70 -> +368 TP -> 99 (lost 284)
+        (2, 40, 20, 1835, 1835), # Monmon lv 40 -> +118 TP -> 138
+        (3, 50, 0, 1000, 1000),  # Agumon lv 50 -> +368 TP -> 368
+        (4, 70, 700, 3600, 3600), # Veemon lv 70 -> +368 TP -> 999 (lost 69)
     ])
     # Slot 1: already MPV1 -> only TP should be updated, MP untouched
     init_slot(1, [
         (0, 20, 5, 1223, 1223),  # Kotemon lv 20 -> +38 TP -> 43, MP stays 1223
-        (1, 30, 50, 1800, 1800), # Kumamon lv 30 -> total(30)=223, 5*29=145, delta=78 -> 99 (lost 29)
+        (1, 30, 50, 1800, 1800), # Kumamon lv 30 -> total(30)=223, 5*29=145, delta=78 -> 128
     ], marker=b"MPV1")
     # Slot 2: left empty (version 0)
     return bytes(buf)
@@ -143,11 +143,11 @@ def main():
     checks = [
         ("slot0 d0 tp=0, mp=140", read_dig(0, 0)[1] == 0 and read_dig(0, 0)[4:6] == (140, 140)),
         ("slot0 d1 tp=48", read_dig(0, 1)[1] == 48),
-        ("slot0 d2 tp=99", read_dig(0, 2)[1] == 99),
-        ("slot0 d3 tp=99", read_dig(0, 3)[1] == 99),
-        ("slot0 d4 tp=99", read_dig(0, 4)[1] == 99),
+        ("slot0 d2 tp=138", read_dig(0, 2)[1] == 138),
+        ("slot0 d3 tp=368", read_dig(0, 3)[1] == 368),
+        ("slot0 d4 tp=999", read_dig(0, 4)[1] == 999),
         ("slot1 d0 tp=43, mp=1223", read_dig(1, 0)[1] == 43 and read_dig(1, 0)[4:6] == (1223, 1223)),
-        ("slot1 d1 tp=99", read_dig(1, 1)[1] == 99),
+        ("slot1 d1 tp=128", read_dig(1, 1)[1] == 128),
     ]
     for slot_idx in (0, 1):
         off = 1 * conv.BLOCK + conv.SLOT_HDR + slot_idx * conv.SLOT_STRIDE

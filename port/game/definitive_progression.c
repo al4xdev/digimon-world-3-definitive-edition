@@ -3,7 +3,7 @@
 #include "definitive.h"
 
 /* ---- TP by the band of the level reached (the original gives 5 a level, to 99). After 50 only the Train Chip
- * gives TP. The ceiling stays DEF_TP_CAP on purpose: TP cannot be hoarded for the last gym. */
+ * gives TP. The ceiling is DEF_TP_CAP (999). */
 int def_tp_gain(int level) {
     if (level <= 1) {
         return 0;
