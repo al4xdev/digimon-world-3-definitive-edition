@@ -542,3 +542,59 @@ jobs:
         run: |
           gh workflow run release.yaml -R "$PM_REPO" --ref main
           echo "### Synced \`ports/dw3\` and triggered \`release.yaml\` on \`$PM_REPO\`" >> "$GITHUB_STEP_SUMMARY"
+
+  virustotal:
+    name: VirusTotal scan
+    needs: [release]
+    if: ${{ !cancelled() && needs.release.result == 'success' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      HAS_VT_KEY: ${{ secrets.VT_API_KEY != '' }}
+    steps:
+      - name: Check VirusTotal API key
+        if: env.HAS_VT_KEY != 'true'
+        run: |
+          echo "### VirusTotal scan skipped" >> "$GITHUB_STEP_SUMMARY"
+          echo "Set the repository secret \`VT_API_KEY\` to scan the release packages on VirusTotal after creating the draft release." >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/checkout@v7
+        if: env.HAS_VT_KEY == 'true'
+        with:
+          sparse-checkout: .ci-cd/common/virustotal_scan.py
+          sparse-checkout-cone-mode: false
+
+      - uses: actions/download-artifact@v8
+        if: env.HAS_VT_KEY == 'true'
+        with:
+          name: dw2003-appimage
+          path: dist
+
+      - uses: actions/download-artifact@v8
+        if: env.HAS_VT_KEY == 'true'
+        with:
+          name: dw2003-windows
+          path: dist
+
+      - uses: actions/download-artifact@v8
+        if: env.HAS_VT_KEY == 'true'
+        with:
+          name: dw2003-portmaster
+          path: dist
+
+      - uses: actions/download-artifact@v8
+        if: env.HAS_VT_KEY == 'true'
+        with:
+          name: dw2003-android
+          path: dist
+
+      - name: Scan release packages on VirusTotal
+        if: env.HAS_VT_KEY == 'true'
+        env:
+          VT_API_KEY: ${{ secrets.VT_API_KEY }}
+        run: |
+          python3 .ci-cd/common/virustotal_scan.py \
+            dist/*.AppImage \
+            dist/*-windows-x86_64.zip \
+            dist/dw3.zip \
+            dist/*-android-arm64-v8a.apk
