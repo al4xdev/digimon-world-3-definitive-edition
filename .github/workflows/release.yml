@@ -407,7 +407,7 @@ jobs:
       - name: Keep the Android APK (the run's artifact)
         uses: actions/upload-artifact@v7
         with:
-          name: dw2003-android-${{ matrix.abi }}
+          name: release-android-${{ matrix.abi }}
           path: |
             dist/dw2003-*-android-${{ matrix.abi }}.apk
             dist/SHA256SUMS-android-${{ matrix.abi }}
@@ -447,7 +447,7 @@ jobs:
 
       - uses: actions/download-artifact@v8
         with:
-          pattern: dw2003-android-*
+          pattern: release-android-*
           merge-multiple: true
           path: dist
 
@@ -596,7 +596,7 @@ jobs:
       - uses: actions/download-artifact@v8
         if: env.HAS_VT_KEY == 'true'
         with:
-          pattern: dw2003-android-*
+          pattern: release-android-*
           merge-multiple: true
           path: dist
 
