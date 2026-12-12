@@ -45,7 +45,7 @@ VERSION = r"[A-Za-z0-9._+-]+"
 ASSETS = [rf"dw2003-{VERSION}-x86_64\.AppImage", rf"dw2003-{VERSION}-x86_64\.debug", r"SHA256SUMS",
           rf"dw2003-{VERSION}-windows-x86_64\.zip", rf"dw2003-{VERSION}-windows-x86_64-symbols\.zip",
           r"SHA256SUMS-windows", r"dw3\.zip", r"SHA256SUMS-portmaster",
-          rf"dw2003-{VERSION}-android-arm64-v8a\.apk", r"SHA256SUMS-android"]
+          rf"dw2003-{VERSION}-android-arm64-v8a\.apk", rf"dw2003-{VERSION}-android-armeabi-v7a\.apk", r"SHA256SUMS-android"]
 
 
 def allowed(rel, patterns):
@@ -133,7 +133,7 @@ def main(argv):
                 b, n = check_zip(dist / name, SYMBOLS, name, cap=False)
             elif name == "dw3.zip":
                 b, n = check_zip(dist / name, PORTMASTER, name, top_dir=False)
-            elif name.endswith("-android-arm64-v8a.apk"):
+            elif name.endswith(("-android-arm64-v8a.apk", "-android-armeabi-v7a.apk")):
                 b, n = check_zip(dist / name, ANDROID, name, top_dir=False)
             else:
                 continue
