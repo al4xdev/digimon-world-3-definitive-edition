@@ -1,6 +1,6 @@
 #!/bin/bash
-# build_android.sh: build the Android (arm64-v8a) APK using .ci-cd/android/Dockerfile (or host SDK/NDK if
-# DW3_ANDROID_LOCAL=1). Outputs dist/dw2003-<version>-android-arm64-v8a.apk.
+# build_android.sh: build an Android APK using .ci-cd/android/Dockerfile (or host SDK/NDK if
+# DW3_ANDROID_LOCAL=1). Outputs an ABI-specific APK.
 set -euo pipefail
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"   # .ci-cd/android/: the Dockerfile
@@ -19,8 +19,10 @@ fi
 export DW3_VERSION="$VER"
 
 if [ "${DW3_ANDROID_LOCAL:-0}" = "1" ]; then
-    echo "=== Building Android APK locally ($VER, arm64-v8a) ==="
-    gradle -p "$REPO/android" --no-daemon assembleRelease
+    echo "=== Building Android APK locally ($VER, ${DW3_ANDROID_ABI:-arm64-v8a}) ==="
+    ABI_PROP=()
+    if [ -n "${DW3_ANDROID_ABI:-}" ]; then ABI_PROP=(-PabiFilters="${DW3_ANDROID_ABI}"); fi
+    gradle -p "$REPO/android" --no-daemon "${ABI_PROP[@]}" assembleRelease
 else
     if ! command -v docker >/dev/null 2>&1; then
         echo "Error: docker is required (or set DW3_ANDROID_LOCAL=1 with ANDROID_HOME/NDK/SDL2)." >&2
@@ -30,7 +32,7 @@ else
         echo "Building Android toolchain image $IMAGE..."
         docker build -t "$IMAGE" -f "$HERE/Dockerfile" "$HERE"
     fi
-    echo "=== Building Android APK in Docker ($VER, arm64-v8a) ==="
+    echo "=== Building Android APK in Docker ($VER, ${DW3_ANDROID_ABI:-arm64-v8a}) ==="
     mkdir -p "$REPO/.dumps/gradle-home" "$REPO/.dumps/android-home" "$REPO/.dumps/android-shaders"
     for hlsl in "$REPO"/psxstack/shaders/*.hlsl; do
         name=$(basename "$hlsl" .hlsl)
