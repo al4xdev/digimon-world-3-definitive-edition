@@ -177,5 +177,7 @@ Never attach game files or a disc image.
 ## AI-assisted contributions
 
 Most of this project was written with AI coding agents, and AI-assisted pull requests are welcome on the same terms as
-any other: you are responsible for the change, you have run the checks above, and you can explain it. Say in the pull
-request which parts were AI-generated.
+any other: you are responsible for the change, you have run the checks above, and you can explain it. You don't need to
+declare AI tool usage for code (even [the Linux kernel dropped obligatory AI confessions](https://www.theregister.com/ai-and-ml/2026/10/14/linux-kernel-devs-drop-obligatory-confession-of-ai-tool-usage/5303140)).
+Whether it was AI-assisted or typed by hand doesn't matter. Only mention it if you are submitting media assets (images,
+music or video) generated directly by AI models.

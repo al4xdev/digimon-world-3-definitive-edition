@@ -11,11 +11,13 @@ on:
 
 jobs:
   notify:
-    if: ${{ secrets.DISCORD_WEBHOOK_URL != '' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 5
+    env:
+      HAS_DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK_URL != '' }}
     steps:
       - name: Post release changelog to Discord
+        if: env.HAS_DISCORD_WEBHOOK == 'true'
         env:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
           GH_TOKEN: ${{ github.token }}
