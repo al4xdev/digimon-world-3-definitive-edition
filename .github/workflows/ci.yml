@@ -486,13 +486,19 @@ jobs:
           python3 .ci-cd/common/check_release_contents.py portmaster dist/dw3.zip
           (cd dist && sha256sum -c SHA256SUMS-portmaster)
 
-  # Android (arm64-v8a): fourth CI line alongside Linux, Windows, and PortMaster.
-  # Builds the parallel touch launcher + game + native controller + floating virtual pad into an arm64-v8a APK.
+  # Android: build both 64-bit and 32-bit APKs.
   android:
     needs: areas
     if: needs.areas.outputs.android == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        abi:
+          - arm64-v8a
+          - armeabi-v7a
+
     steps:
       - uses: actions/checkout@v7
         with:
@@ -513,8 +519,8 @@ jobs:
           cache-from: type=gha,scope=android-builder
           cache-to: type=gha,scope=android-builder,mode=max
 
-      # build_android.sh compiles psxstack's HLSL to SPIR-V on the host before it enters Docker, so the job needs the
-      # pinned dxc (scripts/setup.sh dxc) the appimage and windows jobs already install and cache.
+      # build_android.sh compiles psxstack's HLSL to SPIR-V on the host before it enters Docker.
+      # The job therefore needs the pinned dxc installed and cached.
       - name: Cached dxc (the renderer's shaders, HLSL to SPIR-V)
         uses: actions/cache@v6
         with:
@@ -535,13 +541,23 @@ jobs:
           key: gradle-deps-${{ hashFiles('android/**/*.gradle', 'android/gradle.properties', '.ci-cd/android/Dockerfile') }}
           restore-keys: gradle-deps-
 
-      - name: Build and verify Android arm64-v8a APK
+      - name: Build and verify Android APK
+        env:
+          DW3_ANDROID_ABI: ${{ matrix.abi }}
         run: |
           .ci-cd/android/build_android.sh
-          apk="$(ls -1 dist/dw2003-*-android-arm64-v8a.apk)"
+          apk="$(ls -1 dist/dw2003-*-android-${DW3_ANDROID_ABI}.apk)"
+          test -n "$apk"
           python3 .ci-cd/common/check_release_contents.py android "$apk"
           (cd dist && sha256sum -c SHA256SUMS-android)
           docker run --rm -v "$PWD:/work:ro" dw3-android-builder:latest bash -c "
             /opt/android-sdk/build-tools/34.0.0/apksigner verify /work/$apk
-            /opt/android-sdk/build-tools/34.0.0/aapt2 dump badging /work/$apk | grep -q \"native-code: 'arm64-v8a'\"
+            /opt/android-sdk/build-tools/34.0.0/aapt2 dump badging /work/$apk | grep -q \"native-code: '$DW3_ANDROID_ABI'\"
           "
+
+      - name: Upload Android APK
+        uses: actions/upload-artifact@v7
+        with:
+          name: dw2003-android-${{ matrix.abi }}
+          path: dist/dw2003-*-android-${{ matrix.abi }}.apk
+          if-no-files-found: error

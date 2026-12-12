@@ -13,7 +13,7 @@ size cap catches a disc track or an extracted movie under an allowed name.
 Usage: .ci-cd/common/check_release_contents.py appimage DIR        an AppDir, or an extracted AppImage (squashfs-root)
        .ci-cd/common/check_release_contents.py windows ZIP [SYMBOLS_ZIP]
        .ci-cd/common/check_release_contents.py portmaster ZIP    the PortMaster ARM zip (dw3.zip)
-       .ci-cd/common/check_release_contents.py android APK       the Android arm64-v8a APK
+       .ci-cd/common/check_release_contents.py android APK       an Android APK (arm64-v8a or armeabi-v7a)
        .ci-cd/common/check_release_contents.py dist DIR            the release's assets: their names and all zips' contents
 Exit 0 when every file is allowed, 1 otherwise (each offending path printed).
 """
@@ -40,7 +40,7 @@ PORTMASTER = [r"Digimon World 3\.sh", r"port\.json", r"README\.md", r"gameinfo\.
               r"dw3/README\.txt", r"dw3/" + MOD, r"dw3/licenses/[A-Za-z0-9._-]+"]
 ANDROID = [r"AndroidManifest\.xml", r"classes\d*\.dex", r"resources\.arsc", r"res/.*",
            # SDL3 on Android is a shared library (libSDL3.so) the SDL3 build ships next to libmain.so.
-           r"lib/arm64-v8a/lib(SDL2|SDL3|main)\.so", r"META-INF/.*", r"assets/.*", r"DebugProbesKt\.bin"]
+           r"lib/(arm64-v8a|armeabi-v7a)/lib(SDL2|SDL3|main)\.so", r"META-INF/.*", r"assets/.*", r"DebugProbesKt\.bin"]
 VERSION = r"[A-Za-z0-9._+-]+"
 ASSETS = [rf"dw2003-{VERSION}-x86_64\.AppImage", rf"dw2003-{VERSION}-x86_64\.debug", r"SHA256SUMS",
           rf"dw2003-{VERSION}-windows-x86_64\.zip", rf"dw2003-{VERSION}-windows-x86_64-symbols\.zip",
