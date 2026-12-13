@@ -5092,13 +5092,13 @@ $GymT8: Moldado pelas chamas
 $GymT8P0: Contra inimigos mais fortes, golpes<1>elementais deles (☆ ★ ● ◆ ■ ▲ ▼)<1>podem bater muito mais pesado se<1>os seus atributos principais ainda<1>estiverem baixos para aquela área.
 $GymT8P1: A afinidade com ☆ Fogo tempera<1>esse impacto: quanto mais ☆ Fogo<1>você treina, menor o dano extra de<1>QUALQUER elemento inimigo, até<1>sumir por completo.<1>Dica: treine ☆ Fogo se a magia<1>inimiga começar a doer demais.
 
-$ChaHint0A: "<7><9><7>(Hmm... sinto que falta<1>uns "
+$ChaHint0A: "<7><9><7>(Hmm... sinto que faltam<1>uns "
 $ChaHint0B: " de algum<1>atributo...)<2,2><3>(...só não sei qual.)<2,2>"
 $ChaHint1A: "<7><9><7>(Nem me levou a sério...<1>parece que faltam "
 $ChaHint1B: "<1>de alguma coisa...)<2,2><3>(...mas o quê?)<2,2>"
 $ChaHint2A: "<7><9><7>(Precisamos de mais "
 $ChaHint2B: "<1>de algum status pra<1>isso...)<2,2><3>(Pena que não sei qual.)<2,2>"
-$ChaHint3A: "<7><9><7>(Que estranho... falta<1>uns "
+$ChaHint3A: "<7><9><7>(Que estranho... faltam<1>uns "
 $ChaHint3B: " de algo em nós.)<2,2><3>(Só não faço ideia do<1>quê.)<2,2>"
 $ChaHint4A: "<7><9><7>(Ainda não deu... sinto<1>falta de "
 $ChaHint4B: " em algum<1>atributo...)<2,2><3>(...mas qual será?)<2,2>"
