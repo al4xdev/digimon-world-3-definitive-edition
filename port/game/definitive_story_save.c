@@ -13,6 +13,7 @@
 static unsigned char ext_answers[STORY_ANSWER_BYTES];
 static short ext_bonds[DEF_STORY_BONDS];
 static short ext_rep;
+static short ext_charisma;
 static short ext_npc_seen[DEF_STORY_NPC_SLOTS];
 static int ext_npc_init;
 
@@ -105,6 +106,25 @@ void def_story_rep_add(int delta) {
     ext_rep = (short)v;
 }
 
+int def_story_charisma(void) {
+    return ext_charisma;
+}
+
+void def_story_charisma_add(int delta) {
+    int v;
+
+    if (delta == 0) {
+        return;
+    }
+    v = ext_charisma + delta;
+    if (v < 0) {
+        v = 0;
+    } else if (v > 1500) {
+        v = 1500;
+    }
+    ext_charisma = (short)v;
+}
+
 int def_story_npc_seen_stage(int npc_id) {
     ensure_npc_init();
     if (npc_id < 0 || npc_id >= DEF_STORY_NPC_SLOTS) {
@@ -129,6 +149,7 @@ static void reset(void) {
     memset(ext_answers, 0, sizeof(ext_answers));
     memset(ext_bonds, 0, sizeof(ext_bonds));
     ext_rep = 0;
+    ext_charisma = 0;
     for (i = 0; i < DEF_STORY_NPC_SLOTS; i++) {
         ext_npc_seen[i] = -1;
     }
@@ -178,6 +199,16 @@ static void load(const cJSON *section) {
         }
         ext_rep = (short)v;
     }
+    item = cJSON_GetObjectItemCaseSensitive(section, "charisma");
+    if (cJSON_IsNumber(item)) {
+        int v = (int)item->valuedouble;
+        if (v < 0) {
+            v = 0;
+        } else if (v > 1500) {
+            v = 1500;
+        }
+        ext_charisma = (short)v;
+    }
     obj = cJSON_GetObjectItemCaseSensitive(section, "npc_seen");
     if (cJSON_IsObject(obj)) {
         cJSON_ArrayForEach(item, obj) {
@@ -214,6 +245,9 @@ static void save(cJSON *section) {
         }
     }
     cJSON_AddNumberToObject(section, "rep", ext_rep);
+    if (ext_charisma != 0) {
+        cJSON_AddNumberToObject(section, "charisma", ext_charisma);
+    }
     seen = cJSON_AddObjectToObject(section, "npc_seen");
     if (seen != NULL) {
         for (i = 0; i < DEF_STORY_NPC_SLOTS; i++) {
@@ -229,7 +263,7 @@ static int any(void) {
     int i;
 
     ensure_npc_init();
-    if (ext_rep != 0) {
+    if (ext_rep != 0 || ext_charisma != 0) {
         return 1;
     }
     for (i = 0; i < STORY_ANSWER_BYTES; i++) {
@@ -254,6 +288,7 @@ static void savestate(struct PortState *s) {
     PORT_STATE_VAR(s, ext_answers);
     PORT_STATE_VAR(s, ext_bonds);
     PORT_STATE_VAR(s, ext_rep);
+    PORT_STATE_VAR(s, ext_charisma);
     PORT_STATE_VAR(s, ext_npc_seen);
     PORT_STATE_VAR(s, ext_npc_init);
 }

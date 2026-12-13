@@ -1148,6 +1148,9 @@ static void choice_apply_fx(const DefStoryChoice *c, int ans) {
     if (c->rep_delta[i] != 0) {
         def_story_rep_add(c->rep_delta[i]);
     }
+    if (c->cha_delta[i] != 0) {
+        def_story_charisma_add(c->cha_delta[i]);
+    }
 }
 
 /* fieldstg_event's dialog command is about to show event text `msg` on actor `*actor`: 1 holds the script on it while

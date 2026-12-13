@@ -203,6 +203,7 @@ typedef struct DefStoryChoice {
     signed char bond_ally[3]; /* -1: none, 0..4: Teddy, Ivy, Lisa, Keith, Kurt */
     signed char bond_delta[3];
     signed char rep_delta[3];
+    short cha_delta[3];
 } DefStoryChoice;
 extern const DefStoryLine *const def_story_lines[DEF_STORY_LANGS], *const def_kaili_lines[DEF_STORY_LANGS];
 extern const int def_story_line_count[DEF_STORY_LANGS], def_kaili_line_count[DEF_STORY_LANGS];
@@ -1190,6 +1191,8 @@ int def_story_bond(int ally);
 void def_story_bond_add(int ally, int delta);
 int def_story_rep(void);
 void def_story_rep_add(int delta);
+int def_story_charisma(void);
+void def_story_charisma_add(int delta);
 int def_story_npc_seen_stage(int npc_id);
 void def_story_npc_mark_seen(int npc_id, int stage);
 int def_record_story_answer(int question);

@@ -427,8 +427,8 @@ ALLY_MAP = {"teddy": 0, "ivy": 1, "lisa": 2, "keith": 3, "kurt": 4}
 
 
 def parse_choice_fx(label):
-    """Extract optional `[teddy:+1,rep:-1]` tag from the end of a choice label."""
-    ally, bdelta, rdelta = -1, 0, 0
+    """Extract optional `[teddy:+1,rep:-1,cha:+10]` tag from the end of a choice label."""
+    ally, bdelta, rdelta, cdelta = -1, 0, 0, 0
     m = re.search(r"\s*\[([^\]]+)\]\s*$", label)
     if m:
         label = label[:m.start()].rstrip()
@@ -438,16 +438,18 @@ def parse_choice_fx(label):
             val = int(v.strip())
             if k == "rep":
                 rdelta = val
+            elif k == "cha":
+                cdelta = val
             elif k in ALLY_MAP:
                 ally = ALLY_MAP[k]
                 bdelta = val
             else:
                 sys.exit(f"unknown choice effect {k!r} in [{m.group(1)}]")
-    return label, ally, bdelta, rdelta
+    return label, ally, bdelta, rdelta, cdelta
 
 
 def load_choices(path):
-    """`Q<n> FILE[:sub] index@<k>: label [fx] | text` -> {(name, index): (n, [(k, label, text, ally, bdelta, rdelta)])}."""
+    """`Q<n> FILE[:sub] index@<k>: label [fx] | text` -> {(name, index): (n, [(k, label, text, ally, bdelta, rdelta, cdelta)])}."""
     out = {}
     if not path.exists():
         return out
@@ -458,13 +460,13 @@ def load_choices(path):
         if not m:
             sys.exit(f"{path.name}:{n}: expected `Q<n> FILE index@<k>: label | text`")
         q, name, idx, k, raw_label, text = int(m[1]), m[2].upper(), int(m[3]), int(m[4]), m[5], m[6].strip()
-        label, ally, bdelta, rdelta = parse_choice_fx(raw_label)
+        label, ally, bdelta, rdelta, cdelta = parse_choice_fx(raw_label)
         if len(label) > 26:
             sys.exit(f"{path.name}:{n}: the label is longer than 26 letters ({label!r})")
         key = (name, idx)
         if key in out and out[key][0] != q:
             sys.exit(f"{path.name}:{n}: {name} {idx} has two question numbers")
-        out.setdefault(key, (q, []))[1].append((k, label, text, ally, bdelta, rdelta))
+        out.setdefault(key, (q, []))[1].append((k, label, text, ally, bdelta, rdelta, cdelta))
     # a question on several entries is one scene's copies (the partner packs' DMG200:3/4/5...): one plays, the same
     # options in each
     count = {}
@@ -615,20 +617,20 @@ def render_story(tables, inv, en_rows, lang_rows):
             if q != rq or sorted(o[0] for o in opts) != sorted(o[0] for o in ropts):
                 sys.exit(f"{src}: Q{q} {name} {idx}: not the question number and options of the source's Q{rq}")
             fx = {o[0]: o[3:] for o in ropts}
-            if any(o[3:] != (-1, 0, 0) and o[3:] != fx[o[0]] for o in opts):
+            if any(o[3:] != (-1, 0, 0, 0) and o[3:] != fx[o[0]] for o in opts):
                 sys.exit(f"{src}: Q{q} {name} {idx}: an effect tag differs from the source's")
             # a choice's lines are said in both heroes' games as written: no name the Kaili mode swaps, and no entry
             # that mode says its own way
             if key in kaili_keys[code]:
                 sys.exit(f"{src}: Q{q} {name} {idx} has a line of its own in {story_src(code, 'kaili').name}")
-            if any(NAMES.search(text) for _, _, text, _, _, _ in opts):
+            if any(NAMES.search(text) for _, _, text, _, _, _, _ in opts):
                 sys.exit(f"{src}: Q{q} {name} {idx} names Junior, Ivy or Kail (the Kaili mode cannot swap it)")
     keys = sorted(ref, key=lambda k: (jpn_id(k[0]), k[1]))
     for c, key in enumerate(keys):
         for code in STORY_LANGS:
             if key in loaded[code]:
                 src = story_src(code, "choices").name
-                for k, label, text, _, _, _ in sorted(loaded[code][key][1]):
+                for k, label, text, _, _, _, _ in sorted(loaded[code][key][1]):
                     lines.append(arr(f"st_choice_{c}_{code}_label_{k}",
                                      encode(label, inv, src).replace(b"\xe6", b"\x01\x09") + b"\0"))
                     lines.append(arr(f"st_choice_{c}_{code}_line_{k}", encode(text, inv, src) + b"\0"))
@@ -646,12 +648,15 @@ def render_story(tables, inv, en_rows, lang_rows):
         q, opts = ref[key]
         opts = sorted(opts)
         n = len(opts)
+        pt_opts = sorted(loaded["pt"][key][1]) if key in loaded.get("pt", {}) else []
+        cd_vals = [x[6] if x[6] != 0 or i >= len(pt_opts) else pt_opts[i][6] for i, x in enumerate(opts)]
         allies = ", ".join(str(x[3]) for x in opts) + ", -1" * (3 - n)
         bdeltas = ", ".join(str(x[4]) for x in opts) + ", 0" * (3 - n)
         rdeltas = ", ".join(str(x[5]) for x in opts) + ", 0" * (3 - n)
+        cdeltas = ", ".join(str(v) for v in cd_vals) + ", 0" * (3 - n)
         lines.append(f"    {{ 0x{jpn_id(key[0]):X}, {key[1]}, {q}, {n}, {cells(c, key, 'label')}, {cells(c, key, 'line')}, "
-                     f"{{ {allies} }}, {{ {bdeltas} }}, {{ {rdeltas} }} }}, /* {key[0]} {key[1]} */")
-    lines += ["    { 0, 0, 0, 0, { { 0 } }, { { 0 } }, { -1, -1, -1 }, { 0, 0, 0 }, { 0, 0, 0 } },", "};",
+                     f"{{ {allies} }}, {{ {bdeltas} }}, {{ {rdeltas} }}, {{ {cdeltas} }} }}, /* {key[0]} {key[1]} */")
+    lines += ["    { 0, 0, 0, 0, { { 0 } }, { { 0 } }, { -1, -1, -1 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 } },", "};",
               f"const int def_story_choice_count = {len(keys)};", ""]
 
     # the echoes, in the source's order (the first that holds is said): mode 0 in both heroes' games, 1 without Girls

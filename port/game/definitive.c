@@ -285,6 +285,9 @@ int def_party_charisma(void) {
             sum += stats.stats[5];
         }
     }
+    if (def_on()) {
+        sum += def_story_charisma();
+    }
     return sum;
 }
 

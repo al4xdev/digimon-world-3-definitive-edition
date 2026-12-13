@@ -391,8 +391,11 @@ s32 gamestate_check_party_stat(s32 i, s32 flag) {
     s32 id;
 #ifdef PC_PORT
     s32 req = def_charisma_req(i);
-#endif
-
+    sum = def_party_charisma();
+    (void)stats;
+    (void)n;
+    (void)id;
+#else
     for (n = 0; n < 3; n++) {
         id = gamestate_data.funcs.get_party_member(n);
         if (id >= 0) {
@@ -400,6 +403,7 @@ s32 gamestate_check_party_stat(s32 i, s32 flag) {
             sum += stats.stats[5];
         }
     }
+#endif
     if (flag) {
 #ifdef PC_PORT
         if (sum >= req) {
