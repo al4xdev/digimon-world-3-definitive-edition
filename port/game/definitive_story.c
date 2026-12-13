@@ -1349,7 +1349,7 @@ static int find_failed_charisma_flag(const u16 *flags) {
     return found;
 }
 
-void def_story_npc_charisma_check(s32 actor_id, const u16 *talk_flags, s32 msg) {
+void def_story_npc_charisma_check(s32 actor_id, const u16 *placed_flags, const u16 *talk_flags, s32 msg) {
     int idx, missing;
 
     cha_hint.phase = 0;
@@ -1358,6 +1358,9 @@ void def_story_npc_charisma_check(s32 actor_id, const u16 *talk_flags, s32 msg) 
         return;
     }
     idx = find_failed_charisma_flag(talk_flags);
+    if (idx < 0) {
+        idx = find_failed_charisma_flag(placed_flags);
+    }
     if (idx < 0) {
         return;
     }

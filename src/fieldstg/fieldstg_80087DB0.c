@@ -4722,7 +4722,7 @@ void fieldstg_actor_run_state(FieldstgActor *obj, void **data) {
                 break;
             }
             if (!special) {
-                def_story_npc_charisma_check(obj->base.key1, talk->flags_required, talk->message);
+                def_story_npc_charisma_check(obj->base.key1, obj->placed->flags_required, talk->flags_required, talk->message);
             }
 #endif
             if (obj->sprite_file != 0 && !special) {
