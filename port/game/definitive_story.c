@@ -1444,6 +1444,79 @@ static const DefNpcArc npc_arcs[] = {
     { 49, 0x270, 48, 43, 999, 1 }, /* Mail Lover Saki — Stage 1 Post-Game (prog 43+: TALK03 200) */
     { 50, 0x275, 254, 37, 38, 0 }, /* Dr. Osomatsu — Stage 0 (prog 37..38: TALK03 79, Q344) */
     { 50, 0x275, 254, 43, 999, 1 },/* Dr. Osomatsu — Stage 1 Post-Game (prog 43+: TALK03 88) */
+    /* El Dorado (Asuka, 0x213: wstag280, TALK00) — npc_id 51..56 */
+    { 51, 0x213, 45, 4, 38, 0 },   /* Item Freak Ken — Stage 0 (prog 4..38: TALK00 138, Q360) */
+    { 52, 0x213, 46, 4, 4, 0 },    /* Kimmy Boa Moça — Stage 0 (prog 4: TALK00 1129, Q361) */
+    { 52, 0x213, 46, 5, 10, 1 },   /* Kimmy Boa Moça — Stage 1 (prog 5..10: TALK00 1130) */
+    { 52, 0x213, 46, 12, 12, 2 },  /* Kimmy Boa Moça — Stage 2 (prog 12: TALK00 1131) */
+    { 52, 0x213, 46, 14, 14, 3 },  /* Kimmy Boa Moça — Stage 3 (prog 14: TALK00 1132, Q362) */
+    { 52, 0x213, 46, 15, 18, 4 },  /* Kimmy Boa Moça — Stage 4 (prog 15..18: TALK00 1133) */
+    { 52, 0x213, 46, 22, 22, 5 },  /* Kimmy Boa Moça — Stage 5 (prog 22: TALK00 1134) */
+    { 52, 0x213, 46, 24, 26, 6 },  /* Kimmy Boa Moça — Stage 6 (prog 24..26: TALK00 1135, ponte Q247) */
+    { 52, 0x213, 46, 27, 37, 7 },  /* Kimmy Boa Moça — Stage 7 (prog 27..37: TALK00 1136) */
+    { 52, 0x213, 46, 38, 38, 8 },  /* Kimmy Boa Moça — Stage 8 Finale (prog 38: TALK00 1137) */
+    { 53, 0x213, 51, 4, 4, 0 },    /* Hiroshi Gamer — Stage 0 (prog 4: TALK00 1140, Q363) */
+    { 53, 0x213, 51, 5, 10, 1 },   /* Hiroshi Gamer — Stage 1 (prog 5..10: TALK00 1141, ponte Q246) */
+    { 53, 0x213, 51, 12, 12, 2 },  /* Hiroshi Gamer — Stage 2 (prog 12: TALK00 1142, ponte Q211) */
+    { 53, 0x213, 51, 14, 14, 3 },  /* Hiroshi Gamer — Stage 3 (prog 14: TALK00 1143) */
+    { 53, 0x213, 51, 15, 18, 4 },  /* Hiroshi Gamer — Stage 4 (prog 15..18: TALK00 1144, ponte Q212) */
+    { 53, 0x213, 51, 22, 22, 5 },  /* Hiroshi Gamer — Stage 5 (prog 22: TALK00 1145, Q364) */
+    { 53, 0x213, 51, 24, 26, 6 },  /* Hiroshi Gamer — Stage 6 (prog 24..26: TALK00 1146) */
+    { 53, 0x213, 51, 27, 37, 7 },  /* Hiroshi Gamer — Stage 7 (prog 27..37: TALK00 1147, ponte Q248) */
+    { 53, 0x213, 51, 38, 38, 8 },  /* Hiroshi Gamer — Stage 8 Finale (prog 38: TALK00 1148) */
+    { 54, 0x213, 55, 4, 4, 0 },    /* Programador Eddy — Stage 0 (prog 4: TALK00 1118, Q365) */
+    { 54, 0x213, 55, 5, 10, 1 },   /* Programador Eddy — Stage 1 (prog 5..10: TALK00 1119, ponte Q204) */
+    { 54, 0x213, 55, 12, 12, 2 },  /* Programador Eddy — Stage 2 (prog 12: TALK00 1120) */
+    { 54, 0x213, 55, 14, 14, 3 },  /* Programador Eddy — Stage 3 (prog 14: TALK00 1121, ponte Q266) */
+    { 54, 0x213, 55, 15, 18, 4 },  /* Programador Eddy — Stage 4 (prog 15..18: TALK00 1122) */
+    { 54, 0x213, 55, 22, 22, 5 },  /* Programador Eddy — Stage 5 (prog 22: TALK00 1123, ponte Q267) */
+    { 54, 0x213, 55, 24, 26, 6 },  /* Programador Eddy — Stage 6 (prog 24..26: TALK00 1124, ponte Q388) */
+    { 54, 0x213, 55, 27, 37, 7 },  /* Programador Eddy — Stage 7 (prog 27..37: TALK00 1125) */
+    { 54, 0x213, 55, 38, 38, 8 },  /* Programador Eddy — Stage 8 Finale (prog 38: TALK00 1127) */
+    { 55, 0x213, 267, 4, 38, 0 },  /* Ponchomon — Stage 0 (prog 4..38: TALK00 50, Q366) */
+    { 56, 0x213, 280, 4, 38, 0 },  /* Rapper Mike — Stage 0 (prog 4..38: TALK00 163, Q367; eco 164 pós-ID) */
+    /* El Dorado (Amaterasu, 0x282: wstag281, TALK03) — npc_id 57..58 */
+    { 57, 0x282, 56, 38, 38, 0 },  /* Diana Amante de Anéis — Stage 0 Finale (prog 38: TALK03 151, Q368) */
+    { 58, 0x282, 46, 38, 38, 0 },  /* Maria Honesta — Stage 0 Finale (prog 38: TALK03 143, Q369) */
+    /* Divermon's Lake & Duel Island (Asuka 0x227/0x228 TALK06 + Amaterasu 0x297 TALK04) */
+    { 59, 0x227, 75, 10, 999, 0 },  /* Divermon do Lago — Stage 0 (TALK06 698, Q373) */
+    { 60, 0x228, 96, 10, 999, 0 },  /* Divermon Recepcionista — Stage 0 (TALK06 568, Q374) */
+    { 61, 0x228, 97, 10, 999, 0 },  /* Etemon Folder dos Deuses — Stage 0 (TALK06 477, Q375) */
+    { 62, 0x228, 99, 10, 999, 0 },  /* KingDivermon — Stage 0 (TALK06 794, Q376) */
+    { 63, 0x228, 100, 10, 999, 0 }, /* Armormon — Stage 0 (TALK06 712, ponte Q202) */
+    { 64, 0x297, 91, 32, 999, 0 },  /* Último Divermon Amaterasu — Stage 0 (TALK04 843, Q377) */
+    { 65, 0x297, 192, 32, 999, 0 }, /* KingEtemon Amaterasu — Stage 0 (TALK04 825, Q378) */
+    { 66, 0x297, 297, 32, 999, 0 }, /* Etemon do Mic Amaterasu — Stage 0 (TALK04 818, Q379) */
+    /* Mirage Hall / Room (Asuka): wstag650/655 (TALK02) */
+    { 67, 0x25B, 32, 15, 15, 0 },  /* Operador Remy — Stage 0 (prog 15: TALK02 39, Q386) */
+    { 67, 0x25B, 32, 16, 16, 1 },  /* Operador Remy — Stage 1 (prog 16: TALK02 351) */
+    { 67, 0x25B, 32, 17, 18, 2 },  /* Operador Remy — Stage 2 (prog 17..18: TALK02 352) */
+    { 67, 0x25B, 32, 20, 22, 3 },  /* Operador Remy — Stage 3 (prog 20..22: TALK02 353) */
+    { 68, 0x25B, 48, 15, 15, 0 },  /* Aiko Representante — Stage 0 (prog 15: TALK02 40, Q387) */
+    { 68, 0x25B, 48, 16, 16, 1 },  /* Aiko Representante — Stage 1 (prog 16: TALK02 348) */
+    { 68, 0x25B, 48, 17, 18, 2 },  /* Aiko Representante — Stage 2 (prog 17..18: TALK02 349) */
+    { 68, 0x25B, 48, 20, 22, 3 },  /* Aiko Representante — Stage 3 (prog 20..22: TALK02 350) */
+    { 69, 0x25B, 51, 4, 23, 0 },   /* Tamer Nakano — Stage 0 (prog 4..23: TALK02 205, Q388) */
+    { 69, 0x25B, 51, 24, 37, 1 },  /* Tamer Nakano — Stage 1 (prog 24..37: TALK02 206, ponte @divermon-lake) */
+    { 69, 0x25B, 51, 38, 38, 2 },  /* Tamer Nakano — Stage 2 (prog 38: TALK02 207) */
+    { 70, 0x25C, 122, 15, 15, 0 }, /* Líder Byakko — Stage 0 (prog 15: TALK02 25, ponte Q323) */
+    { 70, 0x25C, 122, 17, 18, 1 }, /* Líder Byakko — Stage 1 (prog 17..18: TALK02 354, Q389) */
+    { 70, 0x25C, 122, 20, 22, 2 }, /* Líder Byakko — Stage 2 (prog 20..22: TALK02 356) */
+    /* Mirage Tower / Hall / Room (Amaterasu): wstag646/651/656 (TALK07) */
+    { 71, 0x2C3, 49, 27, 37, 0 },  /* Tamer Heinrich — Stage 0 (prog 27..37: TALK07 478, Q390) */
+    { 71, 0x2C3, 49, 38, 38, 1 },  /* Tamer Heinrich — Stage 1 (prog 38: TALK07 19) */
+    { 72, 0x2C4, 37, 27, 37, 0 },  /* Guarda Banch — Stage 0 (prog 27..37: TALK07 328, Q391) */
+    { 72, 0x2C4, 37, 38, 38, 1 },  /* Guarda Banch — Stage 1 (prog 38: TALK07 31) */
+    { 72, 0x2C4, 37, 43, 999, 2 }, /* Guarda Banch — Stage 2 Post-Game (prog 43+: TALK07 337, ponte Q340) */
+    { 73, 0x2C4, 46, 27, 36, 0 },  /* Tina da Resistência — Stage 0 (prog 27..36: TALK07 323, Q392) */
+    { 73, 0x2C4, 46, 37, 37, 1 },  /* Tina da Resistência — Stage 1 (prog 37: TALK07 324) */
+    { 73, 0x2C4, 46, 38, 38, 2 },  /* Tina da Resistência — Stage 2 (prog 38: TALK07 325) */
+    { 74, 0x2C4, 47, 27, 37, 0 },  /* Tamer Takuya — Stage 0 (prog 27..37: TALK07 298, Q393) */
+    { 74, 0x2C4, 47, 38, 38, 1 },  /* Tamer Takuya — Stage 1 (prog 38: TALK07 23) */
+    { 75, 0x2C4, 55, 27, 37, 0 },  /* Tamer Murdock — Stage 0 (prog 27..37: TALK07 309, Q394) */
+    { 75, 0x2C4, 55, 38, 38, 1 },  /* Tamer Murdock — Stage 1 (prog 38: TALK07 27) */
+    { 76, 0x2C5, 45, 27, 36, 0 },  /* Kenny Corajoso — Stage 0 (prog 27..36: TALK07 339, Q395) */
+    { 76, 0x2C5, 45, 37, 38, 1 },  /* Kenny Corajoso — Stage 1 (prog 37..38: TALK07 340) */
 };
 
 static const DefNpcArc *npc_arc_active(int map, int actor_id) {

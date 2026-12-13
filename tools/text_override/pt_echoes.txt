@@ -1735,3 +1735,359 @@ Q344=1 TALK03 88: <7>Dr. Osomatsu<7>A diretoria me deu<1>medalha de sobrevivente
 Q344=2 TALK03 88: <7>Dr. Osomatsu<7>Publiquei meu artigo:<1>"Pausas Táticas em<1>Crises Digitais"!<2,2><3>O Dr. Kadomatsu tá<1>mordendo o cotovelo!<2,2>
 Q344=3 TALK03 88: <7>Dr. Osomatsu<7>Humpf! Pode chamar de<1>molenga, mas quem não<1>virou presunto fui eu!<2,2>
 Q344=0 TALK03 88: <7>Dr. Osomatsu<7>O laboratório voltou<1>ao normal! Só falta<1>consertar a descarga!<2,2>
+
+# =============================================================================
+# ETAPA 2B-EXTRA — ECOS DE EL DORADO (Asuka 0x213 TALK00 + Amaterasu 0x282 TALK03)
+# =============================================================================
+
+# ---- Kimmy Boa Moça (0x213, actor 46) — Stage 1 (prog 5..10: TALK00 1130) — Eco Q361 ----
+Q361=1 TALK00 1130: <7>Kimmy Boa Moça<7>Já que a gente tem alto<1>nível, pega a dica:<2,2><3>daqui sai pra Cargo<1>Tower e pro leilão VIP!<2,2>
+Q361=2 TALK00 1130: <7>Kimmy Boa Moça<7>Quer ver se o leilão<1>presta? É ali mesmo,<1>junto da Cargo Tower!<2,2>
+Q361=3 TALK00 1130: <7>Kimmy Boa Moça<7>Pro senhor "só vim por<1>item": daqui se chega à<1>Cargo Tower e ao leilão!<2,2>
+Q361=0 TALK00 1130: <7>Kimmy Boa Moça<7>Daqui dá pra chegar à<1>Cargo Tower. Também dá<1>pra entrar no leilão!<2,2>
+
+# ---- Kimmy Boa Moça (0x213, actor 46) — Stage 2 (prog 12: TALK00 1131) — Eco Q361 ----
+Q361=1 TALK00 1131: <7>Kimmy Boa Moça<7>Olho fino que nem o teu<1>vai pirar no leilão!<2,2><3>Tem peça rara que não<1>existe em loja nenhuma!<2,2>
+Q361=2 TALK00 1131: <7>Kimmy Boa Moça<7>Duvidou do leilão, né?<1>Os itens de lá somem<1>num piscar de olhos!<2,2><3>Se quiser um, dá lance<1>custe o que custar!<2,2>
+Q361=3 TALK00 1131: <7>Kimmy Boa Moça<7>Ainda tá só atrás de<1>item? Então prepara os<1>BITS pro leilão daqui!<2,2>
+Q361=0 TALK00 1131: <7>Kimmy Boa Moça<7>Itens de leilão não se<1>acham por aí. Se quiser<1>um, dê o maior lance!<2,2>
+
+# ---- Kimmy Boa Moça (0x213, actor 46) — Stage 4 (prog 15..18: TALK00 1133) — Eco Q362 ----
+Q362=1 TALK00 1133: <7>Kimmy Boa Moça<7>Segui teu conselho e<1>segurei a emoção no<1>leilão! Economizei bem!<2,2>
+Q362=2 TALK00 1133: <7>Kimmy Boa Moça<7>Fui no teu "tudo ou<1>nada" e quase zerei a<1>conta! Mas o item é meu!<2,2>
+Q362=3 TALK00 1133: <7>Kimmy Boa Moça<7>Pode chamar de furada,<1>mas peguei um raro de<1>dar inveja no leilão!<2,2>
+Q362=0 TALK00 1133: <7>Kimmy Boa Moça<7>Itens de leilão são<1>raríssimos! Se quiser<1>um, dá o lance logo!<2,2>
+
+# ---- Kimmy Boa Moça (0x213, actor 46) — Stage 5 (prog 22: TALK00 1134) — Eco Q362 ----
+Q362=1 TALK00 1134: <7>Kimmy Boa Moça<7>Tô de cabeça fria, mas<1>aviso: quando certa<1>pessoa pintar, é leilão!<2,2><3>Não preciso dizer quem,<1>né?<2,2>
+Q362=2 TALK00 1134: <7>Kimmy Boa Moça<7>Bora pro tudo ou nada!<1>Você sabe que o leilão<1>abriu quando vir certa<2,2><3>pessoa por aqui!<2,2>
+Q362=3 TALK00 1134: <7>Kimmy Boa Moça<7>Mesmo achando furada,<1>quando certa pessoa<1>pinta, o leilão ferve!<2,2>
+Q362=0 TALK00 1134: <7>Kimmy Boa Moça<7>Você sabe que o leilão<1>começou quando vir certa<1>pessoa. Sabe quem, né?<2,2>
+
+# ---- Kimmy Boa Moça (0x213, actor 46) — Stage 6 (prog 24..26: TALK00 1135) — PONTE Q247 (Srta. Misha) ----
+Q247=1 TALK00 1135: <7>Kimmy Boa Moça<7>Lembra da Misha fã da<1>Game Master? Tu avisou<1>da faca nas costas!<2,2><3>Tô de olho até em quem<1>aparece pro leilão!<2,2>
+Q247=2 TALK00 1135: <7>Kimmy Boa Moça<7>A Misha lá do saguão<1>falou que a Game Master<1>impõe respeito...<2,2><3>Mas agora só confio no<1>leilão e olhe lá!<2,2>
+Q247=3 TALK00 1135: <7>Kimmy Boa Moça<7>Ouvi que tu chamou a<1>Misha de puxa-saco da<1>Game Master! Hihi!<2,2><3>Pior que tu acertou!<1>Fica de olho no leilão!<2,2>
+Q247=0 TALK00 1135: <7>Kimmy Boa Moça<7>Você vai saber que o<1>leilão abriu quando vir<1>certa pessoa por aqui!<2,2>
+
+# ---- Kimmy Boa Moça (0x213, actor 46) — Stage 7 (prog 27..37: TALK00 1136) — Eco Q362 ----
+Q362=1 TALK00 1136: <7>Kimmy Boa Moça<7>Tô guardando BITS com<1>juízo! Tem itens aqui<1>de outros servidores!<2,2><3>Quero viajar pra lá<1>assim que tudo acalmar!<2,2>
+Q362=2 TALK00 1136: <7>Kimmy Boa Moça<7>Tem itens de outros<1>servidores no leilão!<1>Vou apostar tudo lá!<2,2>
+Q362=3 TALK00 1136: <7>Kimmy Boa Moça<7>Fala mal de leilão, mas<1>tem peça de outros<1>servidores aqui, viu!<2,2>
+Q362=0 TALK00 1136: <7>Kimmy Boa Moça<7>Alguns itens vêm de<1>outros servidores. Quero<1>conhecer todos logo!<2,2>
+
+# ---- Kimmy Boa Moça (0x213, actor 46) — Stage 8 Finale (prog 38: TALK00 1137) — Eco Q361 ----
+Q361=1 TALK00 1137: <7>Kimmy Boa Moça<7>A A.o.A sumiu mesmo?!<1>Clube de alto nível tá<1>salvo graças a você!<2,2><3>Agora eu saio da toca<1>sem medo!<2,2>
+Q361=2 TALK00 1137: <7>Kimmy Boa Moça<7>A A.o.A já era! Agora o<1>leilão vai voltar com<1>tudo! Que alívio!<2,2>
+Q361=3 TALK00 1137: <7>Kimmy Boa Moça<7>Até você, todo seco,<1>salvou a gente da A.o.A!<1>Já posso sair sem medo!<2,2>
+Q361=0 TALK00 1137: <7>Kimmy Boa Moça<7>A A.o.A sumiu mesmo?<1>Que bom! Eu tava com<1>muito medo de sair!<2,2>
+
+# ---- Hiroshi Gamer (0x213, actor 51) — Stage 1 (prog 5..10: TALK00 1141) — PONTE Q246 (Takashi Gamer) ----
+Q246=1 TALK00 1141: <7>Hiroshi Gamer<7>O Takashi contou que tu<1>foi estudar no Lab!<1>Boa! Esse jogo tem<2,2><3>muito mais profundidade<1>que os velhos da MAGAMI!<2,2>
+Q246=2 TALK00 1141: <7>Hiroshi Gamer<7>Hahaha! Tu pegou o<1>Takashi no pulo olhando<1>as moças do Lab!<2,2><3>O cara nem repara como<1>a MAGAMI mudou de nível!<2,2>
+Q246=3 TALK00 1141: <7>Hiroshi Gamer<7>O Takashi disse que tu<1>odeia estudar no Lab!<2,2><3>Cuidado: esse jogo da<1>MAGAMI pune quem dorme!<2,2>
+Q246=0 TALK00 1141: <7>Hiroshi Gamer<7>Os jogos da MAGAMI eram<1>fracos. Digimon Online<1>me pegou de surpresa!<2,2>
+
+# ---- Hiroshi Gamer (0x213, actor 51) — Stage 2 (prog 12: TALK00 1142) — PONTE Q211 (Gerente Sasaki) ----
+Q211=1 TALK00 1142: <7>Hiroshi Gamer<7>Soube do espião boca-<1>aberta da concorrência<1>em Seiryu! Haha!<2,2><3>Mas sério: ninguém vê o<1>novo chefe da MAGAMI!<2,2>
+Q211=2 TALK00 1142: <7>Hiroshi Gamer<7>Tu mandou a rival criar<1>jogo com alma, né? Mas<1>o novo chefe da MAGAMI<2,2><3>não mostra a cara pra<1>ninguém! Muito sinistro!<2,2>
+Q211=3 TALK00 1142: <7>Hiroshi Gamer<7>Quase entregou o espião<1>da rival pra MAGAMI?<2,2><3>Sei não... nem o chefe<1>da MAGAMI dá as caras!<1>Tem mistério aí!<2,2>
+Q211=0 TALK00 1142: <7>Hiroshi Gamer<7>A MAGAMI voou com o<1>novo presidente, mas<1>ele não vê ninguém!<2,2><3>Mistério puro isso aí.<2,2>
+
+# ---- Hiroshi Gamer (0x213, actor 51) — Stage 3 (prog 14: TALK00 1143) — Eco Q363 ----
+Q363=1 TALK00 1143: <7>Hiroshi Gamer<7>O jogo é bom mesmo, mas<1>o novo presidente da<1>MAGAMI nunca aparece!<2,2><3>Tudo isso é esquisito.<2,2>
+Q363=2 TALK00 1143: <7>Hiroshi Gamer<7>Tu achou suspeito e eu<1>confirmo: o presidente<1>da MAGAMI é um fantasma!<2,2><3>Ninguém nunca viu ele!<2,2>
+Q363=3 TALK00 1143: <7>Hiroshi Gamer<7>Tu só liga pro desafio,<1>mas olha: o chefe da<1>MAGAMI sumiu do mapa!<2,2>
+Q363=0 TALK00 1143: <7>Hiroshi Gamer<7>A MAGAMI melhorou sob o<1>novo chefe, mas ninguém<1>sabe quem o cara é!<2,2>
+
+# ---- Hiroshi Gamer (0x213, actor 51) — Stage 4 (prog 15..18: TALK00 1144) — PONTE Q212 (Sra. Olivia) ----
+Q212=1 TALK00 1144: <7>Hiroshi Gamer<7>Até a Sra. Olivia da<1>concorrência viciou?!<2,2><3>Pudera: sob o novo<1>chefe, a MAGAMI deu um<1>salto misterioso demais!<2,2>
+Q212=2 TALK00 1144: <7>Hiroshi Gamer<7>A Sra. Olivia anotou<1>tuas dicas sobre laço<1>com Digimon, né?<2,2><3>Só falta descobrir quem<1>é o chefe da MAGAMI!<2,2>
+Q212=3 TALK00 1144: <7>Hiroshi Gamer<7>A Sra. Olivia saiu de<1>Seiryu bufando contigo!<2,2><3>E olha: nem ela sabe<1>quem manda na MAGAMI!<2,2>
+Q212=0 TALK00 1144: <7>Hiroshi Gamer<7>O novo presidente da<1>MAGAMI mudou tudo, mas<1>continua um mistério.<2,2>
+
+# ---- Hiroshi Gamer (0x213, actor 51) — Stage 6 (prog 24..26: TALK00 1146) — Eco Q364 ----
+Q364=1 TALK00 1146: <7>Hiroshi Gamer<7>Caroço no angu?! Era<1>uma panela inteira!<2,2><3>A Game Master e a<1>MAGAMI eram a A.o.A!<1>Bomba atômica, chapa!<2,2>
+Q364=2 TALK00 1146: <7>Hiroshi Gamer<7>Grana de fã nada!! Era<1>dinheiro da A.o.A! A<1>MAGAMI era toda A.o.A!<2,2><3>Não te falei?!<2,2>
+Q364=3 TALK00 1146: <7>Hiroshi Gamer<7>Paranoia minha, né?!<1>Toma essa: a MAGAMI e a<1>Game Master eram A.o.A!<2,2><3>Pede desculpa pro pai!<2,2>
+Q364=0 TALK00 1146: <7>Hiroshi Gamer<7>A Game Master tava com<1>a A.o.A! A MAGAMI era a<1>A.o.A! Isso é gigante!<2,2>
+
+# ---- Hiroshi Gamer (0x213, actor 51) — Stage 7 (prog 27..37: TALK00 1147) — PONTE Q248 (Srta. Misha) ----
+Q248=1 TALK00 1147: <7>Hiroshi Gamer<7>Ainda bem que tu segurou<1>a Misha de pedir conta<1>pra ir pra MAGAMI!<2,2><3>O presidente sumiu e o<1>negócio só cresce!<2,2>
+Q248=2 TALK00 1147: <7>Hiroshi Gamer<7>Eita! Tu mandou a Misha<1>enviar CV pra MAGAMI?!<2,2><3>Logo agora que o chefe<1>sumiu nesse escândalo!<2,2>
+Q248=3 TALK00 1147: <7>Hiroshi Gamer<7>A Misha quase entrou na<1>MAGAMI só de birra tua!<2,2><3>Sorte dela que o chefe<1>já deu no pé! Que rolo!<2,2>
+Q248=0 TALK00 1147: <7>Hiroshi Gamer<7>Isso só fica maior! O<1>que aconteceu com o<1>presidente da MAGAMI?<2,2>
+
+# ---- Hiroshi Gamer (0x213, actor 51) — Stage 8 Finale (prog 38: TALK00 1148) — Eco Q364 ----
+Q364=1 TALK00 1148: <7>Hiroshi Gamer<7>A gente cantou a pedra!<1>O chefe da MAGAMI tava<1>com a A.o.A! Fui gênio!<2,2><3>E tu mandou bem demais<1>fechando essa conta!<2,2>
+Q364=2 TALK00 1148: <7>Hiroshi Gamer<7>Viu?! Até o chefe da<1>MAGAMI era A.o.A! Faro<1>de gamer nunca erra!<2,2>
+Q364=3 TALK00 1148: <7>Hiroshi Gamer<7>E aí, ainda me chama de<1>paranoico? O chefe da<1>MAGAMI era A.o.A mesmo!<2,2><3>Mas valeu por salvar o<1>meu jogo favorito!<2,2>
+Q364=0 TALK00 1148: <7>Hiroshi Gamer<7>O chefe da MAGAMI tava<1>com a A.o.A! Senti o<1>podre desde o início!<2,2>
+
+# ---- Programador Eddy (0x213, actor 55) — Stage 1 (prog 5..10: TALK00 1119) — PONTE Q204 (Jack Maníaco) ----
+Q204=1 TALK00 1119: <7>Programador Eddy<7>O Jack Maníaco lá fora<1>só perde o Guilmon na<1>padaria, mas tá certo:<2,2><3>cada Digimon precisa da<1>arma sob medida!<2,2>
+Q204=2 TALK00 1119: <7>Programador Eddy<7>Soube que tu curtiu a<1>aula de armas do Jack!<2,2><3>Boa! Agora estuda os<1>stats de cada parceiro!<2,2>
+Q204=3 TALK00 1119: <7>Programador Eddy<7>O Jack disse que você<1>falou que arma é muleta!<2,2><3>Olha o ego, hein! Sem<1>equipar bom, tu trava!<2,2>
+Q204=0 TALK00 1119: <7>Programador Eddy<7>Cada Digimon tem armas<1>próprias. Conheça bem<1>cada característica!<2,2>
+
+# ---- Programador Eddy (0x213, actor 55) — Stage 2 (prog 12: TALK00 1120) — Eco Q365 ----
+Q365=1 TALK00 1120: <7>Programador Eddy<7>Pra quem estuda detalhe<1>como tu: nem toda arma<1>vende em loja comum!<2,2><3>Juntar tudo é desafio<1>de mestre!<2,2>
+Q365=2 TALK00 1120: <7>Programador Eddy<7>Quer o que bate mais<1>forte? Então esquece<1>loja: caça as raras!<2,2>
+Q365=3 TALK00 1120: <7>Programador Eddy<7>Indo no braço você nem<1>imagina as armas raras<1>que não vendem em loja!<2,2>
+Q365=0 TALK00 1120: <7>Programador Eddy<7>Nem toda arma é vendida<1>nas lojas. Juntar todas<1>é osso duro de roer!<2,2>
+
+# ---- Programador Eddy (0x213, actor 55) — Stage 3 (prog 14: TALK00 1121) — PONTE Q266 (Programador Tony) ----
+Q266=1 TALK00 1121: <7>Programador Eddy<7>O Tony, meu colega de<1>TI, tá fuçando logs pra<1>te ajudar no Centro!<2,2><3>Eu prefiro caçar armas<1>raras fora das lojas!<2,2>
+Q266=2 TALK00 1121: <7>Programador Eddy<7>Haha, valeu avisar o<1>Tony pra não derrubar o<1>server no Ctrl+Z!<2,2><3>Se cair, perco minhas<1>armas fora de catálogo!<2,2>
+Q266=3 TALK00 1121: <7>Programador Eddy<7>O Tony ficou bolado que<1>tu chamou ele de nerd<1>xereta! Pega leve, pô!<2,2><3>Sem nerd não tinha nem<1>as armas raras do jogo!<2,2>
+Q266=0 TALK00 1121: <7>Programador Eddy<7>Nem toda arma existe em<1>loja. Completar a lista<1>exige garimpo pesado!<2,2>
+
+# ---- Programador Eddy (0x213, actor 55) — Stage 4 (prog 15..18: TALK00 1122) — Eco Q365 ----
+Q365=1 TALK00 1122: <7>Programador Eddy<7>Minha planilha de armas<1>raras só cresce! Um dia<1>eu te passo o arquivo!<2,2>
+Q365=2 TALK00 1122: <7>Programador Eddy<7>Achei uma arma fora de<1>loja que bate feito<1>caminhão! Tua cara!<2,2>
+Q365=3 TALK00 1122: <7>Programador Eddy<7>Pode rir das minhas<1>planilhas, mas quando<1>faltar dano tu volta!<2,2>
+Q365=0 TALK00 1122: <7>Programador Eddy<7>Armas exclusivas nunca<1>dão sopa em vitrine.<1>Tem que ralar pra achar!<2,2>
+
+# ---- Programador Eddy (0x213, actor 55) — Stage 5 (prog 22: TALK00 1123) — PONTE Q267 (Programador Tony) ----
+Q267=1 TALK00 1123: <7>Programador Eddy<7>Ainda bem que tu tirou<1>o disco voador da cabeça<1>do Tony! Só conspiração!<2,2><3>Eu foco no real: juntar<1>todos os sets de equip!<2,2>
+Q267=2 TALK00 1123: <7>Programador Eddy<7>Pô, tu botou pilha no<1>Tony com papo de ET?!<1>Ele não cala a boca!<2,2><3>Deixa eu sonhar em paz<1>com meus sets de equip!<2,2>
+Q267=3 TALK00 1123: <7>Programador Eddy<7>Hahaha! Chapéu de papel-<1>alumínio pro Tony! Boa!<2,2><3>Já o meu vício é sério:<1>fechar todos os sets!<2,2>
+Q267=0 TALK00 1123: <7>Programador Eddy<7>Cada Digimon tem seus<1>sets de equipamento.<1>Quero juntar todos!<2,2>
+
+# ---- Programador Eddy (0x213, actor 55) — Stage 6 (prog 24..26: TALK00 1124) — PONTE @mirage-tower Q388 (Tamer Nakano) ----
+Q388=1 TALK00 1124: <7>Programador Eddy<7>O Nakano lá de Mirage<1>Hall elogiou tua mente<1>estratégica nas cartas!<2,2><3>Então você entende meu<1>sonho: fechar os sets!<2,2>
+Q388=2 TALK00 1124: <7>Programador Eddy<7>O Nakano contou que tu<1>joga no coração do deck!<2,2><3>Improviso é legal, mas<1>um set completo de<1>equip salva vidas!<2,2>
+Q388=3 TALK00 1124: <7>Programador Eddy<7>Ei! Soube que tu chamou<1>o Nakano de planilha<1>ambulante! Doeu em mim!<2,2><3>Dados e sets completos<1>são arte pura, viu!<2,2>
+Q388=0 TALK00 1124: <7>Programador Eddy<7>Cada Digimon tem seus<1>conjuntos especiais.<1>Sonho em juntar todos!<2,2>
+
+# ---- Programador Eddy (0x213, actor 55) — Stage 7 (prog 27..37: TALK00 1125) — Eco Q365 ----
+Q365=1 TALK00 1125: <7>Programador Eddy<7>Dica de ouro pra quem<1>estuda build: cola no<1>Kulon Smith! Arma braba!<2,2>
+Q365=2 TALK00 1125: <7>Programador Eddy<7>Quer poder de fogo puro?<1>Passa no Kulon Smith!<1>Lá tem arma de derrubar!<2,2>
+Q365=3 TALK00 1125: <7>Programador Eddy<7>Mesmo indo no braço,<1>dá um pulo no Kulon<1>Smith! Tu muda de ideia!<2,2>
+Q365=0 TALK00 1125: <7>Programador Eddy<7>Já foi no Kulon Smith?<1>Dá um pulo lá pra pegar<1>arma braba de verdade!<2,2>
+
+# ---- Programador Eddy (0x213, actor 55) — Stage 8 Finale (prog 38: TALK00 1127) — Eco Q365 ----
+Q365=1 TALK00 1127: <7>Programador Eddy<7>A A.o.A caiu! Agora me<1>diz, mestre das builds:<2,2><3>o que vão fazer com os<1>itens raros deles?<2,2>
+Q365=2 TALK00 1127: <7>Programador Eddy<7>A A.o.A rodou! Se sobrar<1>arma apelona deles, me<1>avisa antes de pegar!<2,2>
+Q365=3 TALK00 1127: <7>Programador Eddy<7>Tu derrubou a A.o.A no<1>braço mesmo?! Respeito!<2,2><3>Mas se achar o estoque<1>de itens, me chama!<2,2>
+Q365=0 TALK00 1127: <7>Programador Eddy<7>Dizem que a A.o.A caiu!<1>O que será dos itens<1>raros que eles tinham?<2,2>
+
+# ---- Rapper Mike (0x213, actor 280) — Pós-ID (TALK00 164) — Eco Q367 ----
+Q367=1 TALK00 164: <7>Rapper Mike<7>Prometeu e cumpriu, yo!<1>Bem-vindo à Cidade do<1>Ouro dos mais brabos!<2,2>
+Q367=2 TALK00 164: <7>Rapper Mike<7>Com o ID na mão, abre o<1>salão! El Dorado é ouro<1>puro pra campeão, yo!<2,2>
+Q367=3 TALK00 164: <7>Rapper Mike<7>Humpf... pode falar mal<1>do meu flow, mas com ID<1>tu entra. Aproveita aí!<2,2>
+Q367=0 TALK00 164: <7>Rapper Mike<7>El Dorado é a Cidade do<1>Ouro onde os mais brabos<1>pegam itens raros, yo!<2,2>
+
+# =============================================================================
+# AMATERASU EL DORADO (0x282, TALK03) — Ecos Cruzados Pós-Oinkmon (prog 38)
+# =============================================================================
+
+# ---- Vovó Daisy (0x282, actor 58, prog 38: TALK03 154) — PONTE Q203 (Vovô Jake, Asuka 0x201) ----
+Q203=1 TALK03 154: <7>Vovó Daisy<7>Soube dum velhinho em<1>Asuka que sonhava em<1>virar Digimon grandão!<2,2><3>Fala pra ele que virar<1>Oinkmon da A.o.A não<1>tem graça nenhuma!<2,2>
+Q203=2 TALK03 154: <7>Vovó Daisy<7>Você avisou o velhinho<1>em Asuka pra cuidar do<1>que deseja, né?<2,2><3>A A.o.A realizou do pior<1>jeito! Que horror!<2,2>
+Q203=3 TALK03 154: <7>Vovó Daisy<7>Você mandou um senhor<1>em Asuka acordar pro<1>sonho de virar Digimon.<2,2><3>Depois da A.o.A, até eu<1>concordo contigo, viu!<2,2>
+Q203=0 TALK03 154: <7>Vovó Daisy<7>Transformar humanos em<1>Digimon... as coisas<1>que a A.o.A inventa!<2,2>
+
+# ---- Sam Maníaco por Itens (0x282, actor 293, prog 38: TALK03 157) — PONTE Q360 (Item Freak Ken) ----
+Q360=1 TALK03 157: <7>Sam Maníaco por Itens<7>O Ken lá de Asuka falou<1>que tu brilha no clube!<2,2><3>Então cola nessa loja<1>de sucata: tá rolando<1>coisa rara de verdade!<2,2>
+Q360=2 TALK03 157: <7>Sam Maníaco por Itens<7>Disseram que você pediu<1>ouro pro Ken em Asuka!<2,2><3>Olha nessa loja de<1>sucata aqui: tem coisa<1>que vale mais que ouro!<2,2>
+Q360=3 TALK03 157: <7>Sam Maníaco por Itens<7>Chamou o clube do Ken<1>de panelinha, né? Pois<1>dá uma olhada nessa<2,2><3>loja de sucata e muda<1>de ideia na hora!<2,2>
+Q360=0 TALK03 157: <7>Sam Maníaco por Itens<7>Visitou esta loja de<1>sucata? Algo notável<1>está rolando lá dentro!<2,2>
+
+# ---- Aluno Takeshi (0x282, actor 47, prog 38: TALK03 147) — PONTE Q365 (Programador Eddy) ----
+Q365=1 TALK03 147: <7>Aluno Takeshi<7>O Eddy falou que você<1>estuda cada stat! Então<1>caça os chefes daqui!<2,2><3>Os chefes de Amaterasu<1>largam itens de elite!<2,2>
+Q365=2 TALK03 147: <7>Aluno Takeshi<7>Se você curte arma que<1>bate forte, caça todos<1>os chefes de Amaterasu!<2,2><3>Eles carregam tesouros<1>pesados!<2,2>
+Q365=3 TALK03 147: <7>Aluno Takeshi<7>Mesmo indo no braço,<1>derruba os chefes de<1>Amaterasu! Os itens<2,2><3>deles valem a viagem!<2,2>
+Q365=0 TALK03 147: <7>Aluno Takeshi<7>Derrotou todos os chefes<1>de Amaterasu? Eles têm<1>muitos itens bons!<2,2>
+
+# ---- Ponchomon Amaterasu (0x282, actor 267: TALK03 502) — PONTE Q366 (Ponchomon Asuka) ----
+Q366=1 TALK03 502: <7>Ponchomon<7>Hola, amigo! Tua ginga<1>de Asuka chegou antes<1>de você em Amaterasu!<2,2><3>Bem-vindo ao paraíso<1>dos maníacos por itens!<2,2>
+Q366=2 TALK03 502: <7>Ponchomon<7>Jajaja! Olha quem elogia<1>sombrero bonito! Aqui<1>também é El Dorado,<2,2><3>paraíso dos itens raros!<2,2>
+Q366=3 TALK03 502: <7>Ponchomon<7>Opa, olha a carranca!<1>Relaxa, muchacho! Aqui<1>em Amaterasu também é<2,2><3>o paraíso dos itens!<2,2>
+Q366=0 TALK03 502: <7>Ponchomon<7>Hola, amigo! Este é o<1>paraíso dos maníacos<1>por itens, El Dorado!<2,2>
+
+# ---- DIVERMON'S LAKE & DUEL ISLAND — ECOS E PONTES CRUZADAS ----
+
+# Divermon Duelistas (0x228, actors 91..95/295..296/320..322: TALK06 790) — Eco Cruzado de Q373 (Divermon Lago)!
+Q373=1 TALK06 790: <7>Divermon<7>Boa batalha! Nosso<1>amigo do lago avisou<1>que você é firmeza!<2,2><3>Vamos mais uma!<2,2>
+Q373=2 TALK06 790: <7>Divermon<7>Boa luta! Aliás, o<1>cara do lago tá agora<1>mastigando vinte vezes!<2,2><3>Vamos de novo!<2,2>
+Q373=3 TALK06 790: <7>Divermon<7>Boa luta! Haha, você<1>espalhou mesmo o mico<1>do Red Snapper, né?!<2,2><3>O coitado tá roxo!<2,2>
+Q373=0 TALK06 790: <7>Divermon<7>Foi uma boa batalha!<1>Vamos fazer de novo.<2,2>
+
+# Etemon do Orgulho (0x228, actor 98: TALK06 561) — Eco Cruzado de Q375 (Etemon Folder dos Deuses)!
+Q375=1 TALK06 561: <7>Etemon<7>Ficou do lado dos<1>peixes lá com meu<1>parça, é?! Que mancada!<2,2><3>Etemon tem orgulho e<1>não perde nas cartas!<2,2>
+Q375=2 TALK06 561: <7>Etemon<7>Curti tua marra com<1>meu brother! Na mesa<1>a gente resolve tudo!<2,2><3>Etemon nunca perde<1>pra Divermon!<2,2>
+Q375=3 TALK06 561: <7>Etemon<7>Hahaha! Tu fechou no<1>sashimi com meu parça!<1>É dos nossos, baby!<2,2><3>Etemon tem orgulho e<1>domina as cartas!<2,2>
+Q375=0 TALK06 561: <7>Etemon<7>Etemon tem seu orgulho.<1>Etemon não perde para<1>Divermon nas cartas.<2,2>
+
+# Armormon (0x228, actor 100, pós-batalha: TALK06 712) — Ponte Cruzada com Q202 (Agumon Coach de Asuka)!
+Q202=1 TALK06 712: <7>Armormon<7>Eu perdi para você...<2,2><3>Aquele Agumon do<1>Ginásio tinha razão:<1>vou puxar mais ferro!<2,2>
+Q202=2 TALK06 712: <7>Armormon<7>Eu perdi para você...<2,2><3>Aprender na porrada<1>realmente forja aço!<1>Preciso treinar mais!<2,2>
+Q202=3 TALK06 712: <7>Armormon<7>Perdi pra quem só<1>pensava em lanche no<1>Ginásio de Asuka?!<2,2><3>Que vergonha... preciso<1>treinar muito mais!<2,2>
+Q202=0 TALK06 712: <7>Armormon<7>Eu perdi para você...<2,2><3>Preciso treinar mais e<1>ficar mais forte...<2,2>
+
+# Divermon Segurança sem Folder Bag (0x228, actors 361/362: TALK06 828) — Ponte Cruzada com Q340 (Guarda DO Genbu)!
+Q340=1 TALK06 828: <7>Divermon<7>Sem Folder Bag, sem<1>entrada! Até o guarda<1>de Genbu tá checando<2,2><3>crachá de Divermon!<1>Aqui é só VIP!<2,2>
+Q340=2 TALK06 828: <7>Divermon<7>Sem Folder Bag, nada<1>feito! Fica de olho<1>aberto igual em Genbu,<2,2><3>mas aqui só entra<1>Tamer de carteirinha!<2,2>
+Q340=3 TALK06 828: <7>Divermon<7>Ei! Não chama minha<1>portaria de paranoia<1>que nem fez em Genbu!<2,2><3>Sem Folder Bag você<1>não passa nem a pau!<2,2>
+Q340=0 TALK06 828: <7>Divermon<7>Aqui só entra Tamer<1>de carteirinha! Nem<1>Folder Bag você tem?!<2,2><3>Aqui você não passa<1>nem por decreto!<2,2>
+
+# KingEtemon (0x297, actor 192, pós-Sun Trophy: TALK04 829) — Eco Direto de Q378!
+Q378=1 TALK04 829: <7>KingEtemon<7>Você teve classe antes,<1>mas agora virou um<1>pé-frio de mão cheia!<2,2><3>Dá licença do meu<1>palco, tchau!<2,2>
+Q378=2 TALK04 829: <7>KingEtemon<7>Me apressou pra montar<1>o deck e ainda ganhou<1>na pura cagada?!<2,2><3>Não jogo com pé-frio<1>que nem você, tchau!<2,2>
+Q378=3 TALK04 829: <7>KingEtemon<7>Rei de araque, é?!<1>Sua sorte acabou, seu<1>pé-frio abusado!<2,2><3>Sai do meu trono<1>antes que eu grite!<2,2>
+Q378=0 TALK04 829: <7>KingEtemon<7>Não jogo com pé-frio<1>que nem você, tchau!<2,2>
+
+# Etemon Banho de Bola (0x297, actor 186: TALK04 841) — Eco Cruzado de Q377 (Último Divermon Amaterasu)!
+Q377=1 TALK04 841: <7>Etemon<7>Ouvi tu prometendo<1>vingar aquele peixe<1>chorão ali atrás!<2,2><3>Hohoho! Etemon dá<1>banho de bola em<1>qualquer Divermon!<2,2>
+Q377=2 TALK04 841: <7>Etemon<7>Revanche escondida?!<1>Aquele peixe não dura<1>dois turnos comigo!<2,2><3>Nós Etemon somos muito<1>mais espertos!<2,2>
+Q377=3 TALK04 841: <7>Etemon<7>Haha, mandou a real<1>pro último sardinha!<1>Aqui a coroa é nossa!<2,2><3>Etemon dá banho de<1>bola em Divermon!<2,2>
+Q377=0 TALK04 841: <7>Etemon<7>Nas cartas, o Etemon<1>dá banho de bola em<1>Divermon! Somos gênios!<2,2>
+
+# Etemon Filósofo (0x297, actor 187: TALK04 842) — Ponte Cruzada com @mirage-tower (Q388 Tamer Nakano)!
+Q388=1 TALK04 842: <7>Etemon<7>Falaram que você curte<1>estratégia fria igual<1>aquele Nakano de Asuka.<2,2><3>Aqui só os fortes<1>sobrevivem na mesa!<2,2>
+Q388=2 TALK04 842: <7>Etemon<7>Soube que tu disse pro<1>Nakano que o coração<1>do deck manda!<2,2><3>Gostei! Nem um Rei<1>pode baixar a guarda!<2,2>
+Q388=3 TALK04 842: <7>Etemon<7>Haha, chamou o Nakano<1>de planilha ambulante?!<1>Aí sim, sem frescura!<2,2><3>Na carta, só os fortes<1>ficam de pé!<2,2>
+Q388=0 TALK04 842: <7>Etemon<7>Em Batalha de Cartas,<1>só os fortes vencem.<2,2><3>Nem mesmo um Rei pode<1>baixar a guarda.<2,2>
+
+# MetalEtemon (0x297, actors 193/298, pós-luta: TALK04 833) — Ponte Cruzada com @el-dorado (Q367 Rapper Mike)!
+Q367=1 TALK04 833: <7>MetalEtemon<7>Soube que você fechou<1>com o Rapper Mike lá<1>em El Dorado, é?!<2,2><3>Da próxima vez meu<1>rock esmaga teu rap!<2,2>
+Q367=2 TALK04 833: <7>MetalEtemon<7>Pediu rima pro porteiro<1>de El Dorado?! Rima<1>de verdade é puro metal!<2,2><3>Na próxima não vai ter<1>moleza não, viu!<2,2>
+Q367=3 TALK04 833: <7>MetalEtemon<7>Hohoho! Zombou do flow<1>do Rapper Mike?! Sabe<1>que rock é bem melhor!<2,2><3>Mas na próxima luta<1>não tem moleza, não!<2,2>
+Q367=0 TALK04 833: <7>MetalEtemon<7>Da próxima vez não vai<1>ter moleza não, viu!<2,2>
+
+# ---- MIRAGE TOWER / HALL / ROOM — ASUKA (TALK02, mapas 0x25B / 0x25C) ----
+
+# Operador Remy (Q386) — Etapa 1 (prog 16: TALK02 351)
+Q386=1 TALK02 351: <7>Operador Remy<7>Valeu por me acalmar!<1>O Líder tá nos fundos<1>do salão, vai falar!<2,2><3>E lembra: se achar o<1>Max, puxa a orelha<1>dele por mim!<2,2>
+Q386=2 TALK02 351: <7>Operador Remy<7>O Líder tá lá nos<1>fundos do salão!<2,2><3>E vê se ajuda aquele<1>cabeça-dura do Max<1>se cruzar com ele!<2,2>
+Q386=3 TALK02 351: <7>Operador Remy<7>Humpf... o Líder tá<1>nos fundos do salão.<2,2><3>Vê se trata ele melhor<1>do que me tratou,<1>viu, esquentadinho?!<2,2>
+Q386=0 TALK02 351: <7>Operador Remy<7>O Líder deve estar<1>nos fundos do salão.<2,2>
+
+# Operador Remy (Q386) — Etapa 2 (prog 17..18: TALK02 352)
+Q386=1 TALK02 352: <7>Operador Remy<7>Você disse que ia<1>trazer o Max inteiro.<1>Tô confiando, hein!<2,2><3>O que será que fizeram<1>com Byakko City...?<2,2>
+Q386=2 TALK02 352: <7>Operador Remy<7>Tu jurou que o Max se<1>garante, mas cadê ele?!<2,2><3>Tomara que ele e<1>Byakko City estejam<1>inteiros...<2,2>
+Q386=3 TALK02 352: <7>Operador Remy<7>Desculpa ter estourado<1>antes... é que sem<1>notícia do Max e de<2,2><3>Byakko, eu tô quase<1>subindo pelas paredes!<2,2>
+Q386=0 TALK02 352: <7>Operador Remy<7>O que aconteceu com<1>Byakko City?<2,2><3>Espero que o guarda<1>Max esteja bem.<2,2>
+
+# Operador Remy (Q386) — Etapa 3 (prog 20..22: TALK02 353)
+Q386=1 TALK02 353: <7>Operador Remy<7>Tô mais calma graças<1>a você! Mas uma pulga<1>não sai da orelha:<2,2><3>como a A.o.A entrou<1>no Asuka Server sem<1>ninguém notar?!<2,2>
+Q386=2 TALK02 353: <7>Operador Remy<7>Tô torcendo pro Max<1>tá dando um coro neles!<2,2><3>Mas que coisa doida:<1>como a A.o.A invadiu<1>o Asuka Server assim?!<2,2>
+Q386=3 TALK02 353: <7>Operador Remy<7>Olha, mesmo a gente<1>tendo se bicado, uma<1>coisa me intriga:<2,2><3>como a A.o.A invadiu<1>o Asuka Server sem<1>soar nenhum alarme?!<2,2>
+Q386=0 TALK02 353: <7>Operador Remy<7>Pensando bem, isso me<1>intriga.<2,2><3>Como a A.o.A entrou<1>no Asuka Server?<2,2>
+
+# Aiko Representante (Q387) — Etapa 1 (prog 16: TALK02 348)
+Q387=1 TALK02 348: <7>Aiko Representante<7>Você mandou a real da<1>A.o.A e eu já passei<1>o recado pra turma!<2,2><3>O Numemon tirou a<1>gente da caverna. Mas<1>quem atacou Byakko?<2,2>
+Q387=2 TALK02 348: <7>Aiko Representante<7>Mais uma peça pro teu<1>quebra-cabeça: foi um<1>Numemon que salvou a<2,2><3>gente lá na caverna!<1>Bizarro, né?!<2,2>
+Q387=3 TALK02 348: <7>Aiko Representante<7>Já que tu não me conta<1>nada, eu anoto só!<2,2><3>Um Numemon tirou a<1>gente da caverna.<1>Toma essa, ô misterioso!<2,2>
+Q387=0 TALK02 348: <7>Aiko Representante<7>O Numemon nos tirou da<1>caverna subterrânea.<2,2><3>Viemos pra cá, mas...<1>quem atacou Byakko?<2,2>
+
+# Aiko Representante (Q387) — Etapa 2 (prog 17..18: TALK02 349)
+Q387=1 TALK02 349: <7>Aiko Representante<7>Já organizei o pessoal<1>aqui! E sabe de uma?<1>O Numemon é herói!<2,2><3>Nunca mais chamo ele<1>de gosmento na vida!<2,2>
+Q387=2 TALK02 349: <7>Aiko Representante<7>Se eu fosse o Tony já<1>tava inventando moda,<1>mas eu aprendi a lição:<2,2><3>o Numemon salvou nossa<1>pele! Respeito eterno!<2,2>
+Q387=3 TALK02 349: <7>Aiko Representante<7>Eu não entrei em curto<1>nada, tá vendo?!<2,2><3>E o Numemon salvou a<1>gente! Nunca mais falo<1>mal dele!<2,2>
+Q387=0 TALK02 349: <7>Aiko Representante<7>O Numemon salvou<1>nossa pele!<2,2><3>Nunca mais chamo ele<1>de gosmento!<2,2>
+
+# Aiko Representante (Q387) — Etapa 3 (prog 20..22: TALK02 350)
+Q387=1 TALK02 350: <7>Aiko Representante<7>Não dá pra ficar só<1>olhando com a A.o.A<1>solta! Com tua ajuda,<2,2><3>o Líder já deve tá<1>armando o contra-ataque!<2,2>
+Q387=2 TALK02 350: <7>Aiko Representante<7>Você disse que não ia<1>deixar a gente na mão!<2,2><3>O Líder deve tá bolando<1>um plano brabo agora!<2,2>
+Q387=3 TALK02 350: <7>Aiko Representante<7>Mesmo sem você contar<1>os segredos, eu saquei:<2,2><3>o Líder tá preparando<1>um plano! E eu vou<1>ajudar sim senhor!<2,2>
+Q387=0 TALK02 350: <7>Aiko Representante<7>Não dá pra ficar só<1>esperando aqui.<2,2><3>O Líder deve estar<1>preparando um plano.<2,2>
+
+# Tamer Nakano (0x25B, actor 51, prog 24..37: TALK02 206) — PONTE COM @divermon-lake (Q376 KingDivermon)!
+Q376=1 TALK02 206: <7>Tamer Nakano<7>Soube que tu falou pro<1>KingDivermon confiar<1>no coração do deck!<2,2><3>Poético! Vou botar um<1>capítulo só disso no<1>meu guia definitivo!<2,2>
+Q376=2 TALK02 206: <7>Tamer Nakano<7>Aí sim!! Tu mandou o<1>KingDivermon apostar<1>em combo de água!<2,2><3>Pura ciência de card!<1>Isso vai pro topo do<1>meu guia definitivo!<2,2>
+Q376=3 TALK02 206: <7>Tamer Nakano<7>Hahaha! Tu mandou o<1>KingDivermon passar a<1>coroa na cara dele?!<2,2><3>Que ousadia! Vou citar<1>essa cena no meu guia<1>de estratégia!<2,2>
+Q376=0 TALK02 206: <7>Tamer Nakano<7>Eu coleciono cards e<1>os analiso.<2,2><3>Estou criando o guia<1>de estratégia<1>definitivo!<2,2>
+
+# Tamer Nakano (Q388) — Etapa 2 Finale (prog 38: TALK02 207)
+Q388=1 TALK02 207: <7>Tamer Nakano<7>Que aperto, parceiro!<1>A A.o.A travou minha<1>coleta de dados!<2,2><3>Mas estratégia sempre<1>vence! Meu guia ainda<1>vai sair do papel!<2,2>
+Q388=2 TALK02 207: <7>Tamer Nakano<7>A A.o.A me deixou sem<1>dados novos... mas<1>lembrei do teu papo:<2,2><3>na hora H, o coração<1>do deck segura a onda!<2,2>
+Q388=3 TALK02 207: <7>Tamer Nakano<7>Olha só quem voltou!<1>A A.o.A bagunçou minha<1>coleta de dados...<2,2><3>mas a planilha aqui<1>ainda vai te dar aula!<2,2>
+Q388=0 TALK02 207: <7>Tamer Nakano<7>Puxa, estou em apuros.<2,2><3>Não consegui dados<1>por causa da A.o.A.<2,2>
+
+# Líder Byakko / ??? (0x25C, actor 122, prog 15: TALK02 25) — PONTE COM BYAKKO (Q323 Cidadão Apostador)!
+Q323=1 TALK02 25: <7>???<7>Desconfiou da aposta<1>lá em Byakko, né?<1>Faro afiado...<2,2><3>Me deixe em paz agora.<1>Preciso pensar sem<1>distrações.<2,2>
+Q323=2 TALK02 25: <7>???<7>Dobrou a aposta lá em<1>Byakko e caiu direto<1>na cilada...<2,2><3>Me deixe só. Preciso<1>traçar um plano sem<1>ninguém por perto.<2,2>
+Q323=3 TALK02 25: <7>???<7>Os 100 BIT da aposta<1>saíram caros, hein?<1>Byakko inteira caiu.<2,2><3>Me deixe em paz.<1>Quero pensar sem<1>ninguém me distrair.<2,2>
+Q323=0 TALK02 25: <7>???<7>Desculpe. Me deixe em<1>paz.<2,2><3>Quero pensar sem<1>ninguém me distrair.<2,2>
+
+# Líder Byakko (Q389) — Etapa 2 (prog 20..22: TALK02 356)
+Q389=1 TALK02 356: <7>Líder Byakko<7>Cumpriu a palavra!<1>Aquele Numemon era o<1>próprio Lucky Mouse.<2,2><3>A A.o.A pegou ele.<1>Está decidido: vamos<1>lutar lado a lado!<2,2>
+Q389=2 TALK02 356: <7>Líder Byakko<7>Lembra que eu disse<1>que aparência engana?<1>Era o Lucky Mouse!<2,2><3>A A.o.A levou ele.<1>Chegou a hora de<1>Byakko revidar!<2,2>
+Q389=3 TALK02 356: <7>Líder Byakko<7>Você me chamou de<1>escondido, né? Pois<1>o jogo virou!<2,2><3>O Numemon era o Lucky<1>Mouse! Agora vamos<1>encarar a A.o.A!<2,2>
+Q389=0 TALK02 356: <7>Líder Byakko<7>Então aquele Numemon<1>era o Lucky Mouse.<1>E a A.o.A pegou ele.<2,2><3>Está decidido. Vamos<1>lutar contra a A.o.A<1>também.<2,2>
+
+# ---- MIRAGE TOWER / HALL / ROOM — AMATERASU (TALK07, mapas 0x2C3 / 0x2C4 / 0x2C5) ----
+
+# Ponchomon (0x2C3 Mirage Tower Exterior, actor 28: TALK07 763) — PONTE COM @el-dorado (Q366 Ponchomon)!
+Q366=1 TALK07 763: <7>Ponchomon<7>Hola, amigo!! Que<1>vibe boa aquela lá em<1>El Dorado, hein?!<2,2><3>Sabe curtir a vida!<1>Como vão as coisas<1>por Amaterasu?!<2,2>
+Q366=2 TALK07 763: <7>Ponchomon<7>Hola, amigo! O meu<1>sombrero ainda tá<1>brilhando, viu?!<2,2><3>Trouxe estilo até pra<1>essa torre! Como vão<1>as coisas?!<2,2>
+Q366=3 TALK07 763: <7>Ponchomon<7>Hola, amigo apressado!<1>Saiu correndo atrás<1>do passe VIP lá, né?<2,2><3>Dá uma respirada aqui!<1>Como vão as coisas?!<2,2>
+Q366=0 TALK07 763: <7>Ponchomon<7>Hola amigo,<1>como vão as coisas?!<2,2>
+
+# Tamer Heinrich (0x2C3, actor 49, prog 27..37: TALK07 488) — PONTE COM BYAKKO (Q320 Ryan Energético)!
+Q320=1 TALK07 488: <7>Tamer Heinrich<7>Dizem que até um tal<1>de Ryan em Byakko tá<1>treinando com cabeça!<2,2><3>Mas o Líder aqui é<1>cauteloso demais! Só<1>existe um jeito: atacar!<2,2>
+Q320=2 TALK07 488: <7>Tamer Heinrich<7>Gostei de um tal Ryan<1>em Byakko que quer pôr<1>a A.o.A pra correr!<2,2><3>É disso que falta aqui!<1>Só há uma resposta:<1>partir pro ataque!<2,2>
+Q320=3 TALK07 488: <7>Tamer Heinrich<7>Soube que tu mandou um<1>garoto em Byakko baixar<1>a bola...<2,2><3>Não vem com essa pra<1>mim! Contra a A.o.A,<1>só existe atacar!<2,2>
+Q320=0 TALK07 488: <7>Tamer Heinrich<7>O Líder é cauteloso<1>demais.<2,2><3>Só há uma resposta.<1>Atacar.<2,2>
+
+# Tamer Heinrich (Q390) — Etapa 1 Finale (prog 38: TALK07 19)
+Q390=1 TALK07 19: <7>Tamer Heinrich<7>Segurei o portão feito<1>rocha como você falou!<2,2><3>Mas na próxima guerra<1>o Chuck vai ter que<1>me soltar na frente!<2,2>
+Q390=2 TALK07 19: <7>Tamer Heinrich<7>Ei! Tu derrubou a<1>A.o.A antes do sinal<1>do Chuck tocar!<2,2><3>Sacanagem! Sobrou nem<1>um capanga pra eu<1>amassar!<2,2>
+Q390=3 TALK07 19: <7>Tamer Heinrich<7>Ainda tô mordido com<1>o "porteiro", viu?!<2,2><3>Da próxima vez eu vou<1>pra linha de frente<1>antes de você!<2,2>
+Q390=0 TALK07 19: <7>Tamer Heinrich<7>O Líder acha que sou<1>fraco. Por isso fico<1>de vigia.<2,2><3>Eu também quero lutar<1>contra eles.<2,2>
+
+# Guarda Banch (Q391) — Etapa 1 Finale (prog 38: TALK07 31)
+Q391=1 TALK07 31: <7>Guarda Banch<7>Você derrotou a A.o.A<1>inteira?! E eu quase<1>te barrei na porta!<2,2><3>Que mico... sorte que<1>você manteve a calma!<2,2>
+Q391=2 TALK07 31: <7>Guarda Banch<7>Você derrubou a A.o.A<1>na raça mesmo?!<2,2><3>Ainda bem que eu não<1>aceitei testar teu<1>time no braço!<2,2>
+Q391=3 TALK07 31: <7>Guarda Banch<7>Tá bom, tá bom... tu<1>derrubou a A.o.A! Vou<1>parar de revistar sopa!<2,2><3>...Mas continuo de olho<1>nesse teu sorriso!<2,2>
+Q391=0 TALK07 31: <7>Guarda Banch<7>Você derrotou a A.o.A?<1>Assim, sem mais?<2,2><3>Veio espionar pra<1>eles?<2,2>
+
+# Guarda Banch (0x2C4, actor 37, prog 43+: TALK07 337) — PONTE COM GENBU (Q340 Guarda DO Patrulha)!
+Q340=1 TALK07 337: <7>Guarda Banch<7>Um guarda de Genbu me<1>mandou manual de como<1>checar crachá!<2,2><3>Falou que foi ideia<1>tua! Aí sim, respeito!<2,2>
+Q340=2 TALK07 337: <7>Guarda Banch<7>O patrulheiro de Genbu<1>disse que tu ajudou a<1>caçar capa preta!<2,2><3>Se você é parceiro da<1>ronda lá, tá liberado<1>aqui também!<2,2>
+Q340=3 TALK07 337: <7>Guarda Banch<7>Soube que tu chamou o<1>guarda de Genbu de<1>paranoico também!<2,2><3>Pô, a gente só tenta<1>fazer o serviço direito!<2,2>
+Q340=0 TALK07 337: <7>Guarda Banch<7>Veio lá do Asuka<1>Server? Não engulo<1>essa.<2,2><3>Veio espionar pra<1>A.o.A?<2,2>
+
+# Tina da Resistência (Q392) — Etapa 1 (prog 37: TALK07 324)
+Q392=1 TALK07 324: <7>Tina da Resistência<7>Teu elogio deu gás!<1>Os Líderes saíram pra<1>retomar as cidades!<2,2><3>A gente segura as<1>pontas aqui até eles<1>voltarem!<2,2>
+Q392=2 TALK07 324: <7>Tina da Resistência<7>Reforço de Asuka na<1>área e os Líderes já<1>partiram pro ataque!<2,2><3>Seguramos o forte aqui<1>enquanto vocês viram<1>o placar!<2,2>
+Q392=3 TALK07 324: <7>Tina da Resistência<7>Viu só?! Ninguém ficou<1>entocado! Os Líderes<1>saíram pra retomar tudo!<2,2><3>E nós seguramos a base<1>firme até o fim!<2,2>
+Q392=0 TALK07 324: <7>Tina da Resistência<7>Os Líderes foram<1>retomar suas cidades.<2,2><3>Seguramos as pontas<1>até eles voltarem.<2,2>
+
+# Tina da Resistência (Q392) — Etapa 2 Finale (prog 38: TALK07 325)
+Q392=1 TALK07 325: <7>Tina da Resistência<7>Vencemos!! Você tinha<1>razão: ninguém baixou<1>a bola aqui!<2,2><3>Unindo forças, não há<1>nada a temer!<2,2>
+Q392=2 TALK07 325: <7>Tina da Resistência<7>Vencemos!! O reforço<1>de Asuka fez história<1>com a gente!<2,2><3>Juntos a gente vira<1>qualquer placar!<2,2>
+Q392=3 TALK07 325: <7>Tina da Resistência<7>Haha, vencemos! Essa<1>torre de miragem deu<1>sorte no fim, né?<2,2><3>Unindo forças, ninguém<1>segura a gente!<2,2>
+Q392=0 TALK07 325: <7>Tina da Resistência<7>Vencemos.<2,2><3>Unindo forças, não há<1>nada a temer.<2,2>
+
+# Tamer Takuya (Q393) — Etapa 1 Finale (prog 38: TALK07 23)
+Q393=1 TALK07 23: <7>Tamer Takuya<7>Você derrotou a A.o.A<1>mesmo?! Caramba...<2,2><3>Nunca mais julgo um<1>Tamer pela casca!<1>Meus respeitos!<2,2>
+Q393=2 TALK07 23: <7>Tamer Takuya<7>Tamanho não é documento<1>mesmo, hein?! Derrubou<1>a A.o.A no café!<2,2><3>Tirei o chapéu pra<1>tua marra, chapa!<2,2>
+Q393=3 TALK07 23: <7>Tamer Takuya<7>Droga... tu venceu a<1>A.o.A e eu fiquei no<1>salão mesmo!<2,2><3>Da próxima vez eu vou<1>junto, nem vem zoar!<2,2>
+Q393=0 TALK07 23: <7>Tamer Takuya<7>Você derrotou a<1>A.o.A?<2,2><3>Não parece.<2,2>
+
+# Tamer Murdock (Q394) — Etapa 1 Finale (prog 38: TALK07 27)
+Q394=1 TALK07 27: <7>Tamer Murdock<7>Teu chacoalhão colou!<1>A gente não baixou a<1>guarda e virou o jogo!<2,2><3>Mas olho vivo: ainda<1>falta pegar o resto<1>da A.o.A.<2,2>
+Q394=2 TALK07 27: <7>Tamer Murdock<7>Chega de lamentar,<1>você disse! E deu<1>certo mesmo!<2,2><3>Só não vamos relaxar<1>até catar o último<1>agente da A.o.A.<2,2>
+Q394=3 TALK07 27: <7>Tamer Murdock<7>Tua patada doeu, mas<1>me acordou pra vida.<2,2><3>Agora fico de guarda<1>até não sobrar um<1>único A.o.A solto.<2,2>
+Q394=0 TALK07 27: <7>Tamer Murdock<7>Não podemos baixar a<1>guarda ainda.<2,2><3>Não pegamos todos da<1>A.o.A ainda.<2,2>
+
+# Kenny Corajoso (Q395) — Etapa 1 (prog 37..38: TALK07 340)
+Q395=1 TALK07 340: <7>Kenny Corajoso<7>O Chuck já saiu! Botou<1>a cara na frente, bem<1>como você falou!<2,2><3>A Resistência inteira<1>partiu pra luta!<2,2>
+Q395=2 TALK07 340: <7>Kenny Corajoso<7>Viu? Não era só lenda!<1>O Chuck puxou a fila<1>e a Resistência saiu!<2,2><3>Agora você vai ver o<1>cara em ação!<2,2>
+Q395=3 TALK07 340: <7>Kenny Corajoso<7>Toma essa! O Chuck<1>não ficou parado não!<2,2><3>Ele levou a Resistência<1>pra retomar o server<1>inteiro!<2,2>
+Q395=0 TALK07 340: <7>Kenny Corajoso<7>Chuck não está aqui.<2,2><3>A Resistência enfim<1>saiu para lutar.<2,2>
+
+# Operadora Mineri (0x2C5, actor 32, prog 38: TALK07 343) — PONTE COM SUZAKU (Q306 Líder Suzaku)!
+Q306=1 TALK07 343: <7>Operadora Mineri<7>Você e a Líder Suzaku<1>curtem cabeça fria, né?<1>Ia se dar bem com Chuck!<2,2><3>Ele fala baixo, mas na<1>hora H parte pra luta!<2,2>
+Q306=2 TALK07 343: <7>Operadora Mineri<7>Soube que você botou<1>fogo no papo com a<1>Líder Suzaku!<2,2><3>O Chuck é o oposto:<1>forte e calado, mas<1>brabo na hora H!<2,2>
+Q306=3 TALK07 343: <7>Operadora Mineri<7>Ih, ouvi dizer que tu<1>abusou no tom com a<1>Líder Suzaku!<2,2><3>Não tenta isso com o<1>Chuck: ele fala baixo,<1>mas impõe respeito!<2,2>
+Q306=0 TALK07 343: <7>Operadora Mineri<7>Chuck fala baixo. Mas<1>na hora H, ele parte<1>pra luta.<2,2><3>Do tipo forte e<1>calado.<2,2>
+
+# Vovô Marlo (0x2C5, actor 57, prog 37..38: TALK07 345) — PONTE COM GENBU (Q341 Vovô Tor)!
+Q341=1 TALK07 345: <7>Vovô Marlo<7>Meu amigo Tor de Genbu<1>escreveu: um jovem que<1>luta pelos outros!<2,2><3>Com você e o Chuck,<1>vamos retomar este<1>servidor com certeza!<2,2>
+Q341=2 TALK07 345: <7>Vovô Marlo<7>O velho Tor de Genbu<1>me contou do teu sangue<1>quente! Hahaha!<2,2><3>Você, Chuck e os outros<1>vão vencer! Eu sei!<2,2>
+Q341=3 TALK07 345: <7>Vovô Marlo<7>O Tor lá de Genbu disse<1>que tu é apressado e<1>mal-educado, hein!<2,2><3>Mas se ajudar o Chuck<1>a retomar o server,<1>eu te perdoo!<2,2>
+Q341=0 TALK07 345: <7>Vovô Marlo<7>Vamos retomar este<1>servidor.<2,2><3>Chuck e os outros vão<1>vencer. Eu sei.<2,2>
