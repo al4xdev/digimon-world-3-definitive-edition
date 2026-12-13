@@ -193,7 +193,6 @@ static VelvetDoor doors[] = {
     { 0x230, 210, 300 }, { 0x29E, 210, 300 }, /* before the painted stage, light under its lip */
     { 0x238, 504, 296 }, { 0x2A5, 504, 296 }, /* before the red double door, light through its crack */
     { 0x23F, 628, 392 }, { 0x2AC, 628, 392 }, /* before the bedside chest, its lid leaking light */
-    { 0x247, 540, 304 }, { 0x2B1, 540, 304 }, /* the canyon: at the foot of the metal ramp */
     { 0x249, 403, 187 }, { 0x2B3, 403, 187 }, /* the sand, by the pipe lying on it */
     { 0x25B, 355, 313 }, { 0x2C4, 355, 313 }, /* the floating platform, at its two pins */
     { 0x25D, 1074, 604 }, { 0x2C6, 1074, 604 }, /* the paved ledge, under a lit mortar joint */
@@ -326,8 +325,6 @@ static const VelvetLook looks[] = {
     { 0x2A5, { { VL_HINT_PIXELS, 130, 0, 255, 0, 0, 15, 0 }, { VL_HINT_GLOW, 90, 0, 90, 512, 248, 5, 11 } } }, /* light through the door's middle crack */
     { 0x23F, { { VL_HINT_SEAM, 200, 1, 0, 609, 362, 624, 368 }, { VL_HINT_SEAM, 200, 1, 0, 624, 368, 638, 361 } } }, /* light under the chest's lid */
     { 0x2AC, { { VL_HINT_SEAM, 200, 1, 0, 609, 362, 624, 368 }, { VL_HINT_SEAM, 200, 1, 0, 624, 368, 638, 361 } } }, /* light under the chest's lid */
-    { 0x247, { { VL_HINT_SEAM, 90, 0, 0, 500, 289, 544, 311 }, { VL_HINT_GLOW, 150, 0, 65, 526, 303, 12, 5 } } }, /* light from the gap under the ramp's foot, on the sand */
-    { 0x2B1, { { VL_HINT_SEAM, 90, 0, 0, 500, 289, 544, 311 }, { VL_HINT_GLOW, 150, 0, 65, 526, 303, 12, 5 } } }, /* light from the gap under the ramp's foot, on the sand */
     { 0x249, { { VL_HINT_GLOW, 215, 0, 0, 370, 173, 8, 6 }, { VL_HINT_GLOW, 110, 0, 0, 372, 177, 16, 7 } } }, /* the pipe's open end */
     { 0x2B3, { { VL_HINT_GLOW, 215, 0, 0, 370, 173, 8, 6 }, { VL_HINT_GLOW, 110, 0, 0, 372, 177, 16, 7 } } }, /* the pipe's open end */
     { 0x25B, { { VL_HINT_PIXELS, 230, 0, 255, 15, 0, 11, 0 }, { VL_HINT_GLOW, 120, 0, 120, 355, 321, 9, 4 } } }, /* the platform's two pins run blue */

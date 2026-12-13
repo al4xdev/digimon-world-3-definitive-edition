@@ -43,17 +43,17 @@ typedef struct NetNode {
     s16 map;   /* the inn's field map */
     s16 x, y;  /* pixels */
     s16 dir;
+    s16 bit; /* its bit in def_network_mask: saves keep the numbering of the 25 inns */
 } NetNode;
 
-#define NT_NODES 25
+#define NT_NODES 23
 static const NetNode nodes[NT_NODES] = {
-    { 0x20A, 207, 208, 3 },  { 0x223, 153, 181, 3 }, { 0x230, 376, 428, 5 },  { 0x238, 160, 328, 3 },
-    { 0x23F, 720, 416, 5 },  { 0x247, 400, 224, 3 }, { 0x249, 279, 307, 3 },  { 0x25B, 215, 297, 3 },
-    { 0x25D, 1086, 516, 5 }, { 0x263, 315, 267, 3 }, { 0x269, 429, 206, 5 },  { 0x26D, 256, 456, 3 },
-    { 0x26F, 1200, 897, 5 }, { 0x279, 207, 208, 3 }, { 0x292, 153, 181, 3 },  { 0x29E, 376, 428, 5 },
-    { 0x2A5, 160, 328, 3 },  { 0x2AC, 720, 416, 5 }, { 0x2B1, 400, 224, 3 },  { 0x2B3, 279, 307, 3 },
-    { 0x2C4, 215, 297, 3 },  { 0x2C6, 1086, 516, 5 }, { 0x2CB, 315, 267, 3 }, { 0x2D1, 429, 206, 5 },
-    { 0x2D6, 1200, 897, 5 },
+    { 0x20A, 207, 208, 3, 0 }, { 0x223, 153, 181, 3, 1 }, { 0x230, 376, 428, 5, 2 }, { 0x238, 160, 328, 3, 3 },
+    { 0x23F, 720, 416, 5, 4 }, { 0x249, 279, 307, 3, 6 }, { 0x25B, 215, 297, 3, 7 }, { 0x25D, 1086, 516, 5, 8 },
+    { 0x263, 315, 267, 3, 9 }, { 0x269, 429, 206, 5, 10 }, { 0x26D, 256, 456, 3, 11 }, { 0x26F, 1200, 897, 5, 12 },
+    { 0x279, 207, 208, 3, 13 }, { 0x292, 153, 181, 3, 14 }, { 0x29E, 376, 428, 5, 15 }, { 0x2A5, 160, 328, 3, 16 },
+    { 0x2AC, 720, 416, 5, 17 }, { 0x2B3, 279, 307, 3, 19 }, { 0x2C4, 215, 297, 3, 20 }, { 0x2C6, 1086, 516, 5, 21 },
+    { 0x2CB, 315, 267, 3, 22 }, { 0x2D1, 429, 206, 5, 23 }, { 0x2D6, 1200, 897, 5, 24 },
 };
 
 /* The screen's layout (320x240), in the bestiary's colours and panel shapes: a title bar, two columns of places and the
@@ -62,7 +62,7 @@ static const NetNode nodes[NT_NODES] = {
 #define NT_LINE 14       /* a row's pitch: the 14-pixel font's height */
 #define NT_TITLE_H 23
 #define NT_TOP 30        /* the list's first row */
-#define NT_COL_ROWS 13   /* places a column holds: two columns of 25 */
+#define NT_COL_ROWS 12   /* places a column holds: two columns of 23 */
 #define NT_COL_X 2
 #define NT_COL_W 156
 #define NT_COL_DX 160
@@ -123,7 +123,7 @@ static int nt_node_of(s32 map) {
 
 /* The node's joke: the 13 places are the first meeting's own lines; the Amaterasu server's copies of them say the same
  * (the Chamber Room has none, and the last copy stands for Genbu City). */
-static const u8 nt_joke[NT_NODES] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12 };
+static const u8 nt_joke[NT_NODES] = { 0, 1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 0, 1, 2, 3, 4, 6, 7, 8, 9, 10, 12 };
 
 static const unsigned char *nt_talk_text(s32 node, s32 page) {
     static const unsigned char *const jokes[13] = {
@@ -156,7 +156,7 @@ static int nt_active(void) {
 }
 
 static int nt_unlocked(int node) {
-    return node >= 0 && node < NT_NODES && ((def_network_mask() >> node) & 1) != 0;
+    return node >= 0 && node < NT_NODES && ((def_network_mask() >> nodes[node].bit) & 1) != 0;
 }
 
 /* The place's name in ?SHPNAM: STGMCARD's own entry for the inn's 0xC.. save screen (stgmcard_map_names). */
@@ -514,7 +514,7 @@ int dw3_travel_leave(s32 map, s32 next) {
     nt.fresh = 0;
     if (!nt_unlocked(node)) {
         nt.fresh = 1;
-        def_network_unlock(node);
+        def_network_unlock(nodes[node].bit);
         port_log("network: the Guardromon of map 0x%X registered (mask 0x%X)", map, def_network_mask());
     }
     cdload_module.queue_file(records_language + 0x94); /* the places' names, read by the list */

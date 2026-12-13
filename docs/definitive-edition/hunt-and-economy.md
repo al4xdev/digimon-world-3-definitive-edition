@@ -394,7 +394,7 @@ enemy counters are untouched).
   - Test: `tests/port/definitive_quest.py` (a line per step, item variants, missions, auction state/price/travel,
     notices once per change, replay; tables against the game's: the 16 auctions against `fieldstg_flag_events`, every
     step 0..45 has a plain line after the variants, every text in `en.txt` fits the window's lines).
-- **Guardromon network**: 25 inns (13 plus 12 copies of the second half); `nodes[]` in `definitive_travel.c` and
+- **Guardromon network**: 23 inns (the two South Badland ones, 0x247 and 0x2B1, are out: no teleport, no Velvet Room door; mask bits keep the 25-inn numbering); `nodes[]` in `definitive_travel.c` and
   `gs_inns[]` in `game_mods.c`; SAVE and TELEPORT; the network mask is REC_EXTRA 4-7.
 - **Overlevel Rush floating panel**: `def_rush_apply_quiet` (in STFGTREP) applies the report's rewards in the same order
   without the screen; the panel draws on layer 0x1004, does not set `event_running` and closes when the field holds the
