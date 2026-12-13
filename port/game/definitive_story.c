@@ -1322,8 +1322,13 @@ int def_story_npc_talk(s32 actor_id, s32 msg) {
     return 0;
 }
 
+/* The tier a talk entry says the party falls short of, or -1. The game's tamers keep a ladder of talks on the party's
+ * Charisma (flag type 0x72): "below tier i" alone is the refusal (a sibling at "tier i reached" starts the duel), while
+ * "tier j reached, below tier i" is a middle rung: the duel offer, or "you're too strong for me". Only the bottom rung
+ * is a refusal, so a list that also passes a tier (value 1) gets no hint. */
 static int find_failed_charisma_flag(const u16 *flags) {
     int k;
+    int found = -1;
 
     if (flags == NULL) {
         return -1;
@@ -1332,14 +1337,16 @@ static int find_failed_charisma_flag(const u16 *flags) {
         u16 flag = flags[k];
         u16 val = flags[k + 1];
 
-        if (((flag >> 8) & ~1) == 0x72 && val == 0) {
-            int idx = (int)(flag & 0x1FF);
-            if (idx >= 0 && idx < 15) {
-                return idx;
+        if (((flag >> 8) & ~1) == 0x72) {
+            if (val != 0) {
+                return -1;
+            }
+            if (found < 0 && (int)(flag & 0x1FF) < 15) {
+                found = (int)(flag & 0x1FF);
             }
         }
     }
-    return -1;
+    return found;
 }
 
 void def_story_npc_charisma_check(s32 actor_id, const u16 *placed_flags, const u16 *talk_flags, s32 msg) {
