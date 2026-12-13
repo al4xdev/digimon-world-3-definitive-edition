@@ -354,82 +354,497 @@ Q150 DMG900:5 3@1: Gracious: real fight | <7><9><7>Thank you.<1>That was a real 
 Q150 DMG900:5 3@2: Moved: for all of it | <7><9><7>Thank you...<1>For all of it.<2,2>
 Q150 DMG900:5 3@3: Dry: you went easy | <7><9><7>Thank you. You went<1>easy on me, no?<2,2>
 
-# NPC mini-arcs (Q200..Q232)
+# NPC mini-arcs (Q200..Q395)
+
+# ---- Cluster: asuka-praca ----
+# Asuka Plaza & Lab (Asuka City — maps 0x200, 0x203, 0x206)
+
+# ---- Mika & Patamon (0x200, TALK00) ----
 Q200 TALK00 19@1: Suggest the Gym | <7>Mika<7>Come on, Patamon!<1>When do you digivolve<1>into Angemon?!<2,2><3><7><9><7>He needs real fights<1>and the Gym to evolve!<2,2><3><7>Mika<7>Really?! Then let's<1>hit the Gym, Patamon!<1>Thanks for the tip!<2,2>
 Q200 TALK00 19@2: Roast Patamon | <7>Mika<7>Come on, Patamon!<1>When do you digivolve<1>into Angemon?!<2,2><3><7><9><7>That flying potato?<1>An Angemon? No way!<2,2><3><7>Mika<7>Hey! Don't call my<1>Patamon that! We'll<1>prove you wrong yet!<2,2>
 Q200 TALK00 19@3: Urge patience | <7>Mika<7>Come on, Patamon!<1>When do you digivolve<1>into Angemon?!<2,2><3><7><9><7>Give the little guy<1>time! He'll shine!<2,2><3><7>Mika<7>You're right... sorry,<1>Patamon! We'll go at<1>your pace, buddy!<2,2>
+
+Q240 TALK00 20@1: You've got this, pal! | <7>Patamon<7>I only digivolve in<1>battle, okay... Sorry,<1>Mika.<2,2><3><7><9><7>Relax! When it counts,<1>you'll wow everyone!<2,2><3><7>Patamon<7>Really?! Haha, now I'm<1>fired up! Thanks for<1>believing in me!<2,2>
+Q240 TALK00 20@2: Hang in there with Mika | <7>Patamon<7>I only digivolve in<1>battle, okay... Sorry,<1>Mika.<2,2><3><7><9><7>Hang tough, buddy. An<1>impatient Tamer is a<1>handful.<2,2><3><7>Patamon<7>Tell me about it...<1>she talks nonstop, but<1>she's got a good heart!<2,2>
+Q240 TALK00 20@3: Quit whining and fly | <7>Patamon<7>I only digivolve in<1>battle, okay... Sorry,<1>Mika.<2,2><3><7><9><7>Less whining, more<1>flapping, puffball!<2,2><3><7>Patamon<7>Who you callin' a<1>puffball?! Just wait<1>till I grow up!<2,2>
+
+Q241 TALK00 627@1: Already your Angemon! | <7>Mika<7>I wasn't scared of the<1>A.o.A! Patamon kept me<1>safe!<2,2><3><7><9><7>Didn't need to evolve:<1>he's your Angemon now!<2,2><3><7>Mika<7>Aww, stop, I'll cry!<1>Hear that, Patamon?!<1>You're the best ever!<2,2>
+Q241 TALK00 627@2: Training paid off! | <7>Mika<7>I wasn't scared of the<1>A.o.A! Patamon kept me<1>safe!<2,2><3><7><9><7>See? All that sweat<1>paid off big time!<2,2><3><7>Mika<7>You crushed it,<1>Patamon! Not even bad<1>guys could handle us!<2,2>
+Q241 TALK00 627@3: Pure luck, honestly | <7>Mika<7>I wasn't scared of the<1>A.o.A! Patamon kept me<1>safe!<2,2><3><7><9><7>Pure luck they didn't<1>strike back, honestly.<2,2><3><7>Mika<7>Jealous much?! My<1>Patamon stood tall.<1>Deal with it!<2,2>
+
+# ---- Masato (0x200, TALK00) ----
 Q201 TALK00 15@1: Thanks, master! | <7>Masato<7>Listen up: your first<1>target is Seiryu<1>Leader, straight east.<2,2><3><7><9><7>Thanks for the tip!<1>I'm heading out now!<2,2><3><7>Masato<7>Good luck out there!<1>Come back and show me<1>that badge later!<2,2>
 Q201 TALK00 15@2: Won it yourself? | <7>Masato<7>Listen up: your first<1>target is Seiryu<1>Leader, straight east.<2,2><3><7><9><7>If you're such a pro,<1>why stand around here?<2,2><3><7>Masato<7>Ahem! I'm... studying<1>tactics! Go see if<1>it's really that easy!<2,2>
 Q201 TALK00 15@3: Back before lunch! | <7>Masato<7>Listen up: your first<1>target is Seiryu<1>Leader, straight east.<2,2><3><7><9><7>Piece of cake! I'll<1>win before lunch!<2,2><3><7>Masato<7>Haha, bold talk! Let's<1>see if you still brag<1>when you get back!<2,2>
+
+Q242 TALK00 667@1: Be honest with her | <7>Masato<7>When can we log out?!<1>Tomomi's gonna dump me<1>if I'm any later!<2,2><3><7><9><7>Tell her the truth! If<1>she cares, she'll get<1>it!<2,2><3><7>Masato<7>Yeah... honesty's the<1>best shot, huh? Hope<1>she doesn't kill me!<2,2>
+Q242 TALK00 667@2: Say you fought villains | <7>Masato<7>When can we log out?!<1>Tomomi's gonna dump me<1>if I'm any later!<2,2><3><7><9><7>Tell her you stayed to<1>fight digital villains!<2,2><3><7>Masato<7>Genius! I'll say I<1>held the line here!<1>She'll totally swoon!<2,2>
+Q242 TALK00 667@3: Too late, she moved on | <7>Masato<7>When can we log out?!<1>Tomomi's gonna dump me<1>if I'm any later!<2,2><3><7><9><7>Forget it, pal. She's<1>probably moved on by<1>now.<2,2><3><7>Masato<7>Nooo! Don't jinx it!<1>What kind of cruel<1>friend are you?!<2,2>
+
+# ---- Agumon Coach (0x200, TALK00) ----
 Q202 TALK00 21@1: Hit the Gym! | <7>Agumon<7>Fighting isn't enough!<1>You gotta pump iron<1>at the Gym too!<2,2><3><7><9><7>Got it! I'll swing by<1>the Gym real soon!<2,2><3><7>Agumon<7>That's the spirit!<1>Train hard and nobody<1>can stop your team!<2,2>
 Q202 TALK00 21@2: Real fights only | <7>Agumon<7>Fighting isn't enough!<1>You gotta pump iron<1>at the Gym too!<2,2><3><7><9><7>No Gym for me! I<1>learn in real battles!<2,2><3><7>Agumon<7>Grrr! Wait till you<1>hit a wall out there,<1>you'll remember me!<2,2>
-Q202 TALK00 21@3: Need a snack first | <7>Agumon<7>Fighting isn't enough!<1>You gotta pump iron<1>at the Gym too!<2,2><3><7><9><7>On an empty stomach?<1>No way! Food first!<2,2><3><7>Agumon<7>Hmm... fair point!<1>Meat first, lifting<1>weights right after!<2,2>
-Q203 TALK00 22@1: Which one, Gramps? | <7>Jake<7>I'd love to become a<1>Digimon just once!<1>Hyo hyo hyo!<2,2><3><7><9><7>Haha, nice, Gramps!<1>Which Digimon would<1>you pick?<2,2><3><7>Jake<7>A big one that flies<1>high! Hyo hyo! Never<1>too old to dream!<2,2>
-Q203 TALK00 22@2: Careful what you wish | <7>Jake<7>I'd love to become a<1>Digimon just once!<1>Hyo hyo hyo!<2,2><3><7><9><7>Careful what you wish<1>for here, Gramps...<2,2><3><7>Jake<7>Hyo hyo! Nonsense!<1>What could go wrong<1>in a game like this?<2,2>
-Q203 TALK00 22@3: Real character here | <7>Jake<7>I'd love to become a<1>Digimon just once!<1>Hyo hyo hyo!<2,2><3><7><9><7>Man, the characters<1>you meet in this<1>city...<2,2><3><7>Jake<7>Hmph! Kids these days<1>have no imagination!<1>Hyo hyo!<2,2>
-Q204 TALK00 11@1: Great tip, thanks! | <7>Maniac Jack<7>Equip a weapon to<1>boost attack! Guilmon<1>never drops his!<2,2><3><7><9><7>Solid advice! I'll<1>gear up my whole team!<2,2><3><7>Maniac Jack<7>Yeah! Good gear in<1>hand and foes won't<1>know what hit 'em!<2,2>
-Q204 TALK00 11@2: Bare fists are best | <7>Maniac Jack<7>Equip a weapon to<1>boost attack! Guilmon<1>never drops his!<2,2><3><7><9><7>Weapons are for tamers<1>who doubt their punch!<2,2><3><7>Maniac Jack<7>Haha, old-school!<1>If you win bare-handed,<1>I'll tip my hat!<2,2>
-Q204 TALK00 11@3: Where's Guilmon? | <7>Maniac Jack<7>Equip a weapon to<1>boost attack! Guilmon<1>never drops his!<2,2><3><7><9><7>Speaking of which...<1>where's your Guilmon?<2,2><3><7>Maniac Jack<7>Huh? Right here... oh!<1>He chased after bread<1>again! Be right back!<2,2>
-Q205 TALK00 17@1: Pinch yourself! | <7>Newbie Shiro<7>This Matrix Chamber is<1>wild! I can't believe<1>we're inside the net!<2,2><3><7><9><7>Pinch your cheek to<1>make sure it's real!<2,2><3><7>Newbie Shiro<7>Ow! That really hurt!<1>Haha, we're actually<1>inside the game!<2,2>
-Q205 TALK00 17@2: Too weird for me | <7>Newbie Shiro<7>This Matrix Chamber is<1>wild! I can't believe<1>we're inside the net!<2,2><3><7><9><7>Too much machine, too<1>few answers. Shady.<2,2><3><7>Newbie Shiro<7>Whoa, now you've got<1>me spooked... Surely<1>it's safe, right?<2,2>
-Q205 TALK00 17@3: Enjoy the ride! | <7>Newbie Shiro<7>This Matrix Chamber is<1>wild! I can't believe<1>we're inside the net!<2,2><3><7><9><7>Pretty sweet, right?<1>Enjoy it while it's<1>chill!<2,2><3><7>Newbie Shiro<7>You bet! I'm gonna<1>explore every corner<1>of this server!<2,2>
-Q206 TALK00 13@1: Explain it right | <7>Lazy Alan<7>That thing above you<1>is a satellite. Tracks<1>your data... yawn.<2,2><3><7><9><7>Hey, wake up! Explain<1>how that works!<2,2><3><7>Lazy Alan<7>Fine, fine... it reads<1>your data and projects<1>you here... yawn.<2,2>
-Q206 TALK00 13@2: Grab a coffee, pal! | <7>Lazy Alan<7>That thing above you<1>is a satellite. Tracks<1>your data... yawn.<2,2><3><7><9><7>Rough morning? Go<1>grab a strong coffee!<2,2><3><7>Lazy Alan<7>Coffee? Sounds nice,<1>but walking over there<1>is too much work...<2,2>
-Q206 TALK00 13@3: Already got it | <7>Lazy Alan<7>That thing above you<1>is a satellite. Tracks<1>your data... yawn.<2,2><3><7><9><7>Relax, I already got<1>it! Save your breath!<2,2><3><7>Lazy Alan<7>Phew... good. Saved my<1>energy for the rest<1>of the day... yawn.<2,2>
-Q207 TALK00 239@1: Gallantmon rocks! | <7>Digimon Fan Mary<7>My dream is to evolve<1>my Digimon into a<1>Gallantmon...<2,2><3><7><9><7>Nice! Gallantmon is<1>pure class. Go for it!<2,2><3><7>Digimon Fan Mary<7>Right?! With support<1>like that, I'll train<1>twice as hard!<2,2>
-Q207 TALK00 239@2: What about Beelzemon? | <7>Digimon Fan Mary<7>My dream is to evolve<1>my Digimon into a<1>Gallantmon...<2,2><3><7><9><7>Why not Beelzemon?<1>Now THAT brings heat!<2,2><3><7>Digimon Fan Mary<7>Beelzemon?! Whoa, now<1>that's stylish! I'll<1>look into that too!<2,2>
-Q207 TALK00 239@3: Start with basics | <7>Digimon Fan Mary<7>My dream is to evolve<1>my Digimon into a<1>Gallantmon...<2,2><3><7><9><7>Easy! Level up first,<1>aim for Mega later!<2,2><3><7>Digimon Fan Mary<7>Fair enough... one<1>step at a time! Basics<1>first, Mega later!<2,2>
-Q208 TALK01 10@1: Check the shop tower | <7>Crybaby Maria<7>Waaah! I lost Elle!<1>What do I do now?!<2,2><3><7><9><7>Calm down! Try looking<1>at the shop tower!<2,2><3><7>Crybaby Maria<7>At the shop tower?!<1>Sniff... thank you!<1>I'll go check right now!<2,2>
-Q208 TALK01 10@2: Stop crying first | <7>Crybaby Maria<7>Waaah! I lost Elle!<1>What do I do now?!<2,2><3><7><9><7>Crying here won't<1>bring her back!<2,2><3><7>Crybaby Maria<7>Sniff... okay, I'll<1>take a deep breath and<1>go find her myself!<2,2>
-Q208 TALK01 10@3: Grab a bite first | <7>Crybaby Maria<7>Waaah! I lost Elle!<1>What do I do now?!<2,2><3><7><9><7>Grab a snack over<1>there and cool off.<2,2><3><7>Crybaby Maria<7>Sniff... a snack does<1>sound nice! Then I'll<1>look for Elle!<2,2>
-Q209 TALK01 65@1: She's crying nearby! | <7>Charming Elle<7>Where's Maria? She<1>cries over every<1>little thing...<2,2><3><7><9><7>Hurry! She's already<1>bawling her eyes out!<2,2><3><7>Charming Elle<7>Oh no, again?! Thanks<1>for telling me, I'll<1>go fetch her now!<2,2>
-Q209 TALK01 65@2: Let her handle it | <7>Charming Elle<7>Where's Maria? She<1>cries over every<1>little thing...<2,2><3><7><9><7>Relax, a little solo<1>time is good for her.<2,2><3><7>Charming Elle<7>Haha, you're probably<1>right! I'll let her<1>figure it out a bit.<2,2>
-Q209 TALK01 65@3: Two peas in a pod | <7>Charming Elle<7>Where's Maria? She<1>cries over every<1>little thing...<2,2><3><7><9><7>One lost there, one<1>here... perfect pair.<2,2><3><7>Charming Elle<7>Hey! I'm not lost, I'm<1>just waiting for her<1>to show up! Hmph!<2,2>
-Q210 TALK01 11@1: I'll beat him soon | <7>Sarah<7>Seiryu Leader is so<1>dreamy and stylish!<2,2><3><7><9><7>Enjoy the view now.<1>I'm beating him next!<2,2><3><7>Sarah<7>Whoa, big confidence!<1>Nobody beats Seiryu<1>Leader that easily!<2,2>
-Q210 TALK01 11@2: Puppy-dog eyes? | <7>Sarah<7>Seiryu Leader is so<1>dreamy and stylish!<2,2><3><7><9><7>With those puppy-dog<1>eyes of his, right?<2,2><3><7>Sarah<7>Hey! That's literally<1>his best charm! You<1>just don't get it!<2,2>
-Q210 TALK01 11@3: Focus on training | <7>Sarah<7>Seiryu Leader is so<1>dreamy and stylish!<2,2><3><7><9><7>Go train! Looks won't<1>win you a badge!<2,2><3><7>Sarah<7>Okay, okay... I'll<1>train! Still gonna<1>admire from afar!<2,2>
-Q211 TALK01 77@1: Worst spy ever! | <7>Manager Sasaki<7>We're MAGAMI's rivals!<1>Secret: I'm here to<1>spy on the game!<2,2><3><7><9><7>Telling a total<1>stranger? Great spy!<2,2><3><7>Manager Sasaki<7>Oops! Slipped out!<1>Pretend you heard<1>nothing, deal?!<2,2>
-Q211 TALK01 77@2: Hire me then! | <7>Manager Sasaki<7>We're MAGAMI's rivals!<1>Secret: I'm here to<1>spy on the game!<2,2><3><7><9><7>Hiring? For a few<1>Bits, I'll play spy!<2,2><3><7>Manager Sasaki<7>Haha, sharp business<1>sense! Find anything<1>good, come find me!<2,2>
-Q211 TALK01 77@3: I'm telling MAGAMI | <7>Manager Sasaki<7>We're MAGAMI's rivals!<1>Secret: I'm here to<1>spy on the game!<2,2><3><7><9><7>Espionage?! I'm going<1>to tell MAGAMI!<2,2><3><7>Manager Sasaki<7>Whoa, relax! Just a<1>joke! I'm a regular<1>player, I swear!<2,2>
-Q212 TALK01 78@1: Just enjoy it! | <7>Ms. Olivia<7>Ugh, why is this game<1>so fun?! It makes me<1>furious!<2,2><3><7><9><7>If it's fun, just<1>enjoy it guilt-free!<2,2><3><7>Ms. Olivia<7>You're right... one<1>more battle couldn't<1>possibly hurt!<2,2>
-Q212 TALK01 78@2: Study the secret | <7>Ms. Olivia<7>Ugh, why is this game<1>so fun?! It makes me<1>furious!<2,2><3><7><9><7>When a game hooks<1>you, study why!<2,2><3><7>Ms. Olivia<7>True! I'll take notes<1>for my report... while<1>I keep playing!<2,2>
-Q212 TALK01 78@3: That competitive? | <7>Ms. Olivia<7>Ugh, why is this game<1>so fun?! It makes me<1>furious!<2,2><3><7><9><7>Whoa! Sounds like<1>you wanna lose, huh?!<2,2><3><7>Ms. Olivia<7>I can't help it! Still,<1>I can't put this<1>server down!<2,2>
-Q213 TALK01 12@1: Take a breather! | <7>Agumon<7>Phew... done with<1>today's training.<1>I'm wiped.<2,2><3><7><9><7>You earned a break!<1>Go grab some water!<2,2><3><7>Agumon<7>Thanks! I'll catch my<1>breath and come back<1>stronger tomorrow!<2,2>
-Q213 TALK01 12@2: Barely warmed up! | <7>Agumon<7>Phew... done with<1>today's training.<1>I'm wiped.<2,2><3><7><9><7>Tired already? You'd<1>never last two rounds!<2,2><3><7>Agumon<7>Grrr! Harsh! Fine, I'm<1>doing a hundred more<1>sit-ups right now!<2,2>
-Q213 TALK01 12@3: Where's the Leader? | <7>Agumon<7>Phew... done with<1>today's training.<1>I'm wiped.<2,2><3><7><9><7>Cool, but where's the<1>Seiryu Leader?!<2,2><3><7>Agumon<7>He's usually at Seiryu<1>Tower, but nobody's<1>seen him today!<2,2>
-Q214 TALK01 112@1: Is he a hero? | <7>Lena<7>Did you hear?! The<1>famous Lucky Mouse<1>is back!<2,2><3><7><9><7>Lucky Mouse? Is he<1>some kind of hero?<2,2><3><7>Lena<7>Some say hero, others<1>say trouble. Better<1>keep your eyes open!<2,2>
-Q214 TALK01 112@2: Smells like trouble | <7>Lena<7>Did you hear?! The<1>famous Lucky Mouse<1>is back!<2,2><3><7><9><7>A vanished hacker<1>returns? Bad sign.<2,2><3><7>Lena<7>Right?! Feels like a<1>storm is brewing...<1>please be careful!<2,2>
-Q214 TALK01 112@3: Never heard of him | <7>Lena<7>Did you hear?! The<1>famous Lucky Mouse<1>is back!<2,2><3><7><9><7>Who?! Never even heard<1>of this mouse!<2,2><3><7>Lena<7>Wait, seriously?! He's<1>the most famous hacker<1>on the net!<2,2>
-Q215 TALK01 113@1: Didn't break a sweat! | <7>Strongman Kyle<7>You made it here, so<1>you beat Zanbamon!<1>Not bad!<2,2><3><7><9><7>That swordsman?<1>Didn't break a sweat!<2,2><3><7>Strongman Kyle<7>Haha, what a beast!<1>With power like that,<1>Suzaku won't phase you!<2,2>
-Q215 TALK01 113@2: Barely survived it! | <7>Strongman Kyle<7>You made it here, so<1>you beat Zanbamon!<1>Not bad!<2,2><3><7><9><7>No joke, I nearly<1>got sliced back there!<2,2><3><7>Strongman Kyle<7>Haha, I feel you! You<1>made it in one piece,<1>and that's what counts!<2,2>
-Q215 TALK01 113@3: Who's the strongest? | <7>Strongman Kyle<7>You made it here, so<1>you beat Zanbamon!<1>Not bad!<2,2><3><7><9><7>Thanks! Which Digimon<1>is strongest here?<2,2><3><7>Strongman Kyle<7>Suzaku Leader's fire<1>Digimon are fierce!<1>Stay on your toes!<2,2>
-Q216 TALK01 147@1: Here for the badge! | <7>Renamon<7>Only strong Tamers<1>may pass here.<2,2><3><7><9><7>I'm not sightseeing.<1>I want that badge!<2,2><3><7>Renamon<7>Good. I like that<1>resolve. Prove your<1>worth in the arena!<2,2>
-Q216 TALK01 147@2: How's the Leader? | <7>Renamon<7>Only strong Tamers<1>may pass here.<2,2><3><7><9><7>Is Suzaku Leader as<1>tough as they say?<2,2><3><7>Renamon<7>Swift and relentless.<1>Blink once and the<1>match is already over.<2,2>
-Q216 TALK01 147@3: Step aside already | <7>Renamon<7>Only strong Tamers<1>may pass here.<2,2><3><7><9><7>Less lecturing, more<1>moving aside, please!<2,2><3><7>Renamon<7>Hmph... bold words.<1>Let's see if you back<1>them up inside!<2,2>
-Q217 TALK01 151@1: Sign me up too! | <7>Patamon<7>Isn't the Leader cute?<1>I joined her fan club!<2,2><3><7><9><7>Haha, got room for<1>one more? Sign me up!<2,2><3><7>Patamon<7>Yay!! Welcome to the<1>club! Now we gotta<1>cheer for her together!<2,2>
-Q217 TALK01 151@2: Looks dangerous... | <7>Patamon<7>Isn't the Leader cute?<1>I joined her fan club!<2,2><3><7><9><7>Cute? She looks like<1>she bites in the ring!<2,2><3><7>Patamon<7>Cute AND strong! That<1>is why the fan club is<1>so huge!<2,2>
-Q217 TALK01 151@3: Needs a fan dance! | <7>Patamon<7>Isn't the Leader cute?<1>I joined her fan club!<2,2><3><7><9><7>Every real fan club<1>needs a cheer dance!<2,2><3><7>Patamon<7>Genius!! I'll practice<1>a flying cheer dance<1>right this second!<2,2>
-Q218 TALK01 327@1: The worst is over! | <7>Maya<7>Byakko is back! No<1>more desert running!<2,2><3><7><9><7>Relax, the worst is<1>behind us now!<2,2><3><7>Maya<7>What a relief to hear!<1>Now we can enjoy the<1>city in peace!<2,2>
-Q218 TALK01 327@2: Sand in my shoes! | <7>Maya<7>Byakko is back! No<1>more desert running!<2,2><3><7><9><7>Tell me about it! I've<1>got sand in my socks!<2,2><3><7>Maya<7>Haha, same here! I<1>never want to see a<1>sand dune again!<2,2>
-Q218 TALK01 327@3: Stay sharp anyway | <7>Maya<7>Byakko is back! No<1>more desert running!<2,2><3><7><9><7>Enjoy it, but keep an<1>eye out for the A.o.A.<2,2><3><7>Maya<7>Got it! If they show<1>their faces here, I'll<1>sound the alarm!<2,2>
-Q219 TALK01 332@1: We'll fix this! | <7>Grandma Plum<7>When will we ever<1>have true peace here?<2,2><3><7><9><7>Don't worry, Grandma!<1>I'll sort this out!<2,2><3><7>Grandma Plum<7>What a kind heart!<1>I'll be cheering for<1>you from here, dear!<2,2>
-Q219 TALK01 332@2: It's rough, yeah | <7>Grandma Plum<7>When will we ever<1>have true peace here?<2,2><3><7><9><7>It's rough, I won't<1>lie. But we'll hold!<2,2><3><7>Grandma Plum<7>I appreciate honesty.<1>As long as folks stand<1>firm, there is hope.<2,2>
-Q219 TALK01 332@3: Have some tea | <7>Grandma Plum<7>When will we ever<1>have true peace here?<2,2><3><7><9><7>Have some tea and<1>rest. Leave it to me!<2,2><3><7>Grandma Plum<7>Oh, how sweet! A warm<1>cup of tea really does<1>calm the soul!<2,2>
-Q226 TALK01 189@1: That was close! | <7>Student Tony<7>I nearly helped the<1>A.o.A! They kidnap<1>Tamers for weapons!<2,2><3><7><9><7>Phew! Good thing you<1>woke up just in time!<2,2><3><7>Student Tony<7>No kidding! I'm wise<1>now, never falling for<1>their lies again!<2,2>
-Q226 TALK01 189@2: Never trust strangers | <7>Student Tony<7>I nearly helped the<1>A.o.A! They kidnap<1>Tamers for weapons!<2,2><3><7><9><7>Never trust shady<1>strangers on the net!<2,2><3><7>Student Tony<7>Lesson learned! I'll<1>warn the other kids so<1>they don't fall too.<2,2>
-Q226 TALK01 189@3: I'll scrap 'em all! | <7>Student Tony<7>I nearly helped the<1>A.o.A! They kidnap<1>Tamers for weapons!<2,2><3><7><9><7>That army of theirs<1>is turning to scrap!<2,2><3><7>Student Tony<7>Yeah! Take 'em down<1>for me too! I'm<1>rooting for you!<2,2>
-Q227 TALK01 190@1: He held the line! | <7>Class Pres Aiko<7>Byakko Leader rocks!<1>We took the city back!<2,2><3><7><9><7>He really held the<1>line when it counted!<2,2><3><7>Class Pres Aiko<7>Totally! With leaders<1>like him, the city<1>will bounce right back!<2,2>
-Q227 TALK01 190@2: What's their real plan? | <7>Class Pres Aiko<7>Byakko Leader rocks!<1>We took the city back!<2,2><3><7><9><7>We still need to learn<1>the A.o.A's real plan.<2,2><3><7>Class Pres Aiko<7>Good point... we can't<1>let our guard down<1>until we know!<2,2>
-Q227 TALK01 190@3: Hey, I helped too! | <7>Class Pres Aiko<7>Byakko Leader rocks!<1>We took the city back!<2,2><3><7><9><7>Hey, I busted my tail<1>cleaning up here too!<2,2><3><7>Class Pres Aiko<7>Haha, sorry! You were<1>amazing out there too!<1>Thank you so much!<2,2>
-Q229 TALK01 247@1: Thank goodness! | <7>DO Guard<7>Fortress Genbu! The<1>A.o.A will never get<1>in here!<2,2><3><7><9><7>Phew! Finally a place<1>where we can breathe!<2,2><3><7>DO Guard<7>Rest easy! Our walls<1>can withstand anything<1>they throw at us!<2,2>
-Q229 TALK01 247@2: Don't get cocky | <7>DO Guard<7>Fortress Genbu! The<1>A.o.A will never get<1>in here!<2,2><3><7><9><7>Byakko thought so too.<1>Double the watch.<2,2><3><7>DO Guard<7>Hmm... fair point.<1>I'll tell the patrol<1>to stay extra sharp!<2,2>
-Q229 TALK01 247@3: I'll take 'em on | <7>DO Guard<7>Fortress Genbu! The<1>A.o.A will never get<1>in here!<2,2><3><7><9><7>If they show up here,<1>call me and I'll<1>handle it!<2,2><3><7>DO Guard<7>Haha, love the fire!<1>With backup like you,<1>nobody's getting past!<2,2>
-Q230 TALK01 261@1: We'll turn it around! | <7>DO Guard<7>They took Juggernaut!<1>There's nothing left<1>to do, is there?<2,2><3><7><9><7>It's not over yet!<1>I'm gonna stop them!<2,2><3><7>DO Guard<7>Really?! Then I won't<1>give up either! Go<1>get 'em, Tamer!<2,2>
-Q230 TALK01 261@2: Chin up, guard! | <7>DO Guard<7>They took Juggernaut!<1>There's nothing left<1>to do, is there?<2,2><3><7><9><7>Chin up! Giving up now<1>only helps the A.o.A!<2,2><3><7>DO Guard<7>You're right... sorry<1>for losing heart! I'll<1>hold my post firm!<2,2>
-Q230 TALK01 261@3: What'd Genbu say? | <7>DO Guard<7>They took Juggernaut!<1>There's nothing left<1>to do, is there?<2,2><3><7><9><7>Focus! What did the<1>Genbu Leader say?<2,2><3><7>DO Guard<7>He ordered us to guard<1>the city and prepare<1>the counterattack!<2,2>
-Q231 TALK03 194@1: Nearly gave me a heart! | <7>Liar Jim<7>Look out, the A.o.A!!<2,2><3>...Just kidding!<1>Gotcha!<2,2><3><7><9><7>Come on, Jim! After<1>all that, you wanna<1>stop my heart?!<2,2><3><7>Liar Jim<7>Hahahaha! My bad!<1>The look on your face<1>was priceless though!<2,2>
-Q231 TALK03 194@2: Too soon for that joke | <7>Liar Jim<7>Look out, the A.o.A!!<2,2><3>...Just kidding!<1>Gotcha!<2,2><3><7><9><7>Way too soon for that<1>joke, wiseguy.<2,2><3><7>Liar Jim<7>Ooh, went too far...<1>Sorry! I promise that<1>was the last one!<2,2>
-Q231 TALK03 194@3: Let 'em come, I'm ready | <7>Liar Jim<7>Look out, the A.o.A!!<2,2><3>...Just kidding!<1>Gotcha!<2,2><3><7><9><7>If they show up, I'll<1>flatten 'em again!<2,2><3><7>Liar Jim<7>Whoa, didn't even<1>flinch! Can't scare<1>anybody with you here!<2,2>
-Q232 TALK03 216@1: You'll bounce back! | <7>Big Eater<7>What a nightmare!<2,2><3>I can't even look at<1>bacon anymore!<2,2><3><7><9><7>Relax! In a month you<1>will be back at it!<2,2><3><7>Big Eater<7>I hope so! I miss<1>crispy bacon, even if<1>it still gives chills!<2,2>
-Q232 TALK03 216@2: Try salad instead | <7>Big Eater<7>What a nightmare!<2,2><3>I can't even look at<1>bacon anymore!<2,2><3><7><9><7>Use the trauma and<1>become a salad fan!<2,2><3><7>Big Eater<7>Salad?! Ugh... though<1>my doctor would sure<1>love that idea!<2,2>
-Q232 TALK03 216@3: At least we're saved | <7>Big Eater<7>What a nightmare!<2,2><3>I can't even look at<1>bacon anymore!<2,2><3><7><9><7>Better no bacon than<1>Oinkmon forever!<2,2><3><7>Big Eater<7>True! Better alive on<1>a diet than turning<1>into a pig again!<2,2>
+Q202 TALK00 21@3: Need a snack first | <7>Agumon<7>Fighting isn't enough!<1>You gotta pump iron<1>at the Gym too!<2,2><3><7><9><7>On an empty stomach?<1>No way! Food first!<2,2><3><7>Agumon<7>Hmm... meat first,<1>bench press after!<1>Hey, stay focused!<2,2>
+
+Q243 TALK00 604@1: I train the whole team! | <7>Agumon<7>Off to the Gym? Skip<1>training and you'll<1>get flattened!<2,2><3><7><9><7>I train my whole team!<1>Nobody rides the bench!<2,2><3><7>Agumon<7>Now THAT'S discipline!<1>Brings a tear to my<1>eye, champ!<2,2>
+Q243 TALK00 604@2: Only my ace matters | <7>Agumon<7>Off to the Gym? Skip<1>training and you'll<1>get flattened!<2,2><3><7><9><7>I only train my ace.<1>The rest just watch.<2,2><3><7>Agumon<7>Careful! If your ace<1>drops, your bench<1>won't save you!<2,2>
+Q243 TALK00 604@3: Gyms are a waste | <7>Agumon<7>Off to the Gym? Skip<1>training and you'll<1>get flattened!<2,2><3><7><9><7>Gyms are a waste of<1>time. Only for slow<1>folks.<2,2><3><7>Agumon<7>Grrr! Say that again<1>and I'm making you do<1>a thousand push-ups!<2,2>
+
+# ---- Lazy Yuka (0x206 Digimon Lab, TALK05) ----
+Q244 TALK05 1@1: Balance every stat | <7>Lazy Yuka<7>Hmm... each workout<1>shapes your stats.<1>Which way to go?<2,2><3><7><9><7>Balance attack and<1>defense. A solid team<1>never panics!<2,2><3><7>Lazy Yuka<7>Huh... makes sense.<1>Thinking is tiring,<1>but I'll jot it down.<2,2>
+Q244 TALK05 1@2: Pick the easiest way | <7>Lazy Yuka<7>Hmm... each workout<1>shapes your stats.<1>Which way to go?<2,2><3><7><9><7>Just go with whatever<1>takes the least sweat.<2,2><3><7>Lazy Yuka<7>Haha, love your style.<1>Maximum results for<1>minimum effort...<2,2>
+Q244 TALK05 1@3: Dump it all in attack! | <7>Lazy Yuka<7>Hmm... each workout<1>shapes your stats.<1>Which way to go?<2,2><3><7><9><7>All-in on attack!<1>Defense is for wimps!<2,2><3><7>Lazy Yuka<7>So loud... miss once<1>and you eat dirt. Too<1>much hassle for me.<2,2>
+
+Q245 TALK05 401@1: Wait for real proof | <7>Lazy Yuka<7>They say Lucky Mouse<1>did all this. Sounds<1>like cheap gossip...<2,2><3><7><9><7>Agreed! Blaming folks<1>without proof is a<1>trap.<2,2><3><7>Lazy Yuka<7>Whoa, someone with a<1>brain around here.<1>Keep those eyes sharp.<2,2>
+Q245 TALK05 401@2: Where there's smoke... | <7>Lazy Yuka<7>They say Lucky Mouse<1>did all this. Sounds<1>like cheap gossip...<2,2><3><7><9><7>Dunno... where there's<1>smoke, there's usually<1>fire.<2,2><3><7>Lazy Yuka<7>Or someone lit a fire<1>to distract us. Think<1>about it... yawn.<2,2>
+Q245 TALK05 401@3: Totally the mouse! | <7>Lazy Yuka<7>They say Lucky Mouse<1>did all this. Sounds<1>like cheap gossip...<2,2><3><7><9><7>Obviously the mouse!<1>Case closed!<2,2><3><7>Lazy Yuka<7>So quick to judge.<1>When the truth drops,<1>don't say I didn't!<2,2>
+
+# ---- Gamer Takashi (0x203 Lobby/Lab Entrance, TALK00) ----
+Q246 TALK00 16@1: Cool, I'll go study! | <7>Gamer Takashi<7>Up ahead is Digimon<1>Lab! Best place to<1>study Digimon!<2,2><3><7><9><7>Sweet! I'll go study<1>every digivolution!<2,2><3><7>Gamer Takashi<7>Nice! And... ahem...<1>tell the lab girls I<1>said hi, champ!<2,2>
+Q246 TALK00 16@2: Just there for the girls? | <7>Gamer Takashi<7>Up ahead is Digimon<1>Lab! Best place to<1>study Digimon!<2,2><3><7><9><7>Come on! You only hang<1>out for the lab girls!<2,2><3><7>Gamer Takashi<7>Huh?! Busted! Hey, it's<1>education AND eye<1>candy in one stop!<2,2>
+Q246 TALK00 16@3: Studying? Boring! | <7>Gamer Takashi<7>Up ahead is Digimon<1>Lab! Best place to<1>study Digimon!<2,2><3><7><9><7>Studying in a game?<1>No thanks! Boring!<2,2><3><7>Gamer Takashi<7>Your loss! Skip the<1>Lab and you'll get<1>wrecked out there!<2,2>
+
+# ---- Miss Misha (0x203 Lobby, TALK00) ----
+Q247 TALK00 467@1: Don't trust fancy smiles | <7>Miss Misha<7>The Game Master is so<1>classy! I'm her number<1>one fan!<2,2><3><7><9><7>Careful, lady. Fancy<1>smiles can hide a<1>knife behind the back.<2,2><3><7>Miss Misha<7>Oh, how dramatic! An<1>executive like her?<1>Don't be silly!<2,2>
+Q247 TALK00 467@2: She does have presence | <7>Miss Misha<7>The Game Master is so<1>classy! I'm her number<1>one fan!<2,2><3><7><9><7>Sure, she's got style.<1>Still feels kinda off.<2,2><3><7>Miss Misha<7>See?! One day I'll get<1>her autograph right<1>here in the lobby!<2,2>
+Q247 TALK00 467@3: Corporate bootlicker! | <7>Miss Misha<7>The Game Master is so<1>classy! I'm her number<1>one fan!<2,2><3><7><9><7>Sucking up to the boss<1>even inside a game?!<2,2><3><7>Miss Misha<7>Hmph! How rude! It's<1>called having taste<1>and class, thank you!<2,2>
+
+Q248 TALK00 468@1: Keep your day job! | <7>Miss Misha<7>I'm quitting my job to<1>work at MAGAMI! Full<1>fan-club mode!<2,2><3><7><9><7>Whoa! Don't quit till<1>you know what goes on<1>behind closed doors!<2,2><3><7>Miss Misha<7>Ugh, you sound like my<1>mom... Fine, I'll hold<1>the resignation note!<2,2>
+Q248 TALK00 468@2: Go for it, send the CV | <7>Miss Misha<7>I'm quitting my job to<1>work at MAGAMI! Full<1>fan-club mode!<2,2><3><7><9><7>If it's your dream,<1>send your resume and<1>see what happens!<2,2><3><7>Miss Misha<7>Love the support! I'll<1>polish my headshot for<1>MAGAMI HR right now!<2,2>
+Q248 TALK00 468@3: She doesn't know you | <7>Miss Misha<7>I'm quitting my job to<1>work at MAGAMI! Full<1>fan-club mode!<2,2><3><7><9><7>Get real! Game Master<1>doesn't even know your<1>name!<2,2><3><7>Miss Misha<7>How harsh! Now I'm<1>applying just to prove<1>you wrong!<2,2>
+
+# ---- Lone Renamon (0x203 Lobby, TALK00) ----
+Q249 TALK00 58@1: More than just fighting | <7>Renamon<7>Digimon live to fight.<1>I want a strong Tamer<1>to battle beside.<2,2><3><7><9><7>Strength matters, sure,<1>but true partners stay<1>close in peace too.<2,2><3><7>Renamon<7>...Curious words. Few<1>humans speak like<1>that. I'll remember.<2,2>
+Q249 TALK00 58@2: Show me your strength | <7>Renamon<7>Digimon live to fight.<1>I want a strong Tamer<1>to battle beside.<2,2><3><7><9><7>Love that focus! One<1>day let's test our<1>might in the arena!<2,2><3><7>Renamon<7>Heh. Sharp eyes. Grow<1>strong, human. I'll<1>hold you to that bout.<2,2>
+Q249 TALK00 58@3: Stay alone then, pal | <7>Renamon<7>Digimon live to fight.<1>I want a strong Tamer<1>to battle beside.<2,2><3><7><9><7>With that icy attitude,<1>you'll stay solo<1>forever.<2,2><3><7>Renamon<7>Better alone than tied<1>to a loudmouth Tamer.<1>Out of my way.<2,2>
+
+# ---- Cluster: asuka-inn ----
+# Asuka Inn & Lobby (Asuka City — maps 0x201, 0x203, 0x20A)
+
+# ---- Grandpa Jake (0x201, actor 57, TALK00) ----
+Q203 TALK00 22@1: Which one, Gramps? | <7>Jake<7>I'd love to become a<1>Digimon just once!<1>Hyo hyo hyo!<2,2><3><7><9><7>Haha, nice, Gramps!<1>Which Digimon would<1>you pick?<2,2><3><7>Jake<7>A big one that flies<1>above the clouds!<1>Dreaming is free!<2,2>
+Q203 TALK00 22@2: Careful what you wish | <7>Jake<7>I'd love to become a<1>Digimon just once!<1>Hyo hyo hyo!<2,2><3><7><9><7>Careful what you wish<1>for here, Gramps...<1>It might come true!<2,2><3><7>Jake<7>Hyo hyo! Nonsense!<1>What could go wrong<1>in a little game?<2,2>
+Q203 TALK00 22@3: Wake up, old-timer... | <7>Jake<7>I'd love to become a<1>Digimon just once!<1>Hyo hyo hyo!<2,2><3><7><9><7>Wake up, old-timer.<1>Man, the characters<1>in this city...<2,2><3><7>Jake<7>Hmph! Kids these days<1>have no imagination!<1>Hyo hyo!<2,2>
+
+Q260 TALK00 644@1: I'll catch the thief! | <7>Jake<7>Someone swiped my<1>Agumon Suit! What a<1>rotten trick!<2,2><3><7><9><7>Leave it to me, Gramps!<1>If I spot that crook,<1>I'll rough 'em up!<2,2><3><7>Jake<7>Hyo hyo! Attaboy!<1>Tell 'em Beth is<1>fuming mad too!<2,2>
+Q260 TALK00 644@2: Try a new disguise | <7>Jake<7>Someone swiped my<1>Agumon Suit! What a<1>rotten trick!<2,2><3><7><9><7>Relax, Gramps! Ask<1>Etemon for a Patamon<1>Suit next time!<2,2><3><7>Jake<7>Hyo hyo! An elderly<1>Patamon might actually<1>be a total hit!<2,2>
+Q260 TALK00 644@3: Serves you right | <7>Jake<7>Someone swiped my<1>Agumon Suit! What a<1>rotten trick!<2,2><3><7><9><7>That's what you get<1>for strutting around<1>in a costume!<2,2><3><7>Jake<7>Why, you heartless<1>little punk! Wait till<1>it happens to you!<2,2>
+
+# ---- Grandma Beth (0x201, actor 58, TALK00) ----
+Q264 TALK00 23@1: Sweet dream, Grandma! | <7>Grandma Beth<7>We came here to become<1>Digimon! There's a way<1>to do it, you know!<2,2><3><7><9><7>What a cool couple!<1>Hope you two make that<1>dream come true!<2,2><3><7>Grandma Beth<7>Aw, how sweet! Jake<1>gets all misty when<1>folks cheer him on!<2,2>
+Q264 TALK00 23@2: Go ask Etemon | <7>Grandma Beth<7>We came here to become<1>Digimon! There's a way<1>to do it, you know!<2,2><3><7><9><7>Heard some guy named<1>Etemon hooks folks up<1>with stuff like that.<2,2><3><7>Grandma Beth<7>Etemon, eh?! I'll drag<1>Jake by the ear to go<1>check right now!<2,2>
+Q264 TALK00 23@3: Sounds like a scam | <7>Grandma Beth<7>We came here to become<1>Digimon! There's a way<1>to do it, you know!<2,2><3><7><9><7>Total scam, Grandma.<1>Humans stay humans,<1>don't fall for it.<2,2><3><7>Grandma Beth<7>Hmph! Cynical kids are<1>such a bore! Jake has<1>more spark than you!<2,2>
+
+# ---- Maniac Jack (0x201, actor 51, TALK00) ----
+Q204 TALK00 11@1: Where's your Guilmon? | <7>Maniac Jack<7>Equip a weapon to<1>boost attack! Guilmon<1>never drops his!<2,2><3><7><9><7>Great tip, but...<1>where's your Guilmon<1>right now, pal?<2,2><3><7>Maniac Jack<7>Huh? Right here... oh!<1>Chased after bread<1>again! Hold on!<2,2>
+Q204 TALK00 11@2: Great tip, thanks! | <7>Maniac Jack<7>Equip a weapon to<1>boost attack! Guilmon<1>never drops his!<2,2><3><7><9><7>Solid advice, champ!<1>I'll gear my whole<1>team to the teeth!<2,2><3><7>Maniac Jack<7>Now you're talking!<1>Good steel in hand and<1>foes drop fast!<2,2>
+Q204 TALK00 11@3: Weapons are for wimps | <7>Maniac Jack<7>Equip a weapon to<1>boost attack! Guilmon<1>never drops his!<2,2><3><7><9><7>Weapons are a crutch!<1>I handle business with<1>bare fists!<2,2><3><7>Maniac Jack<7>Whoa, tough talk! Let's<1>see that swagger hold<1>up against a boss!<2,2>
+
+Q261 TALK00 715@1: He's fine, relax! | <7>Maniac Jack<7>The A.o.A attacked?!<1>No way! What if they<1>grabbed my Guilmon?!<2,2><3><7><9><7>Chill, Jack! He's fine<1>right over there<1>waiting for you!<2,2><3><7>Maniac Jack<7>Really?! Phew, nearly<1>had a heart attack!<1>I'll grab him soon!<2,2>
+Q261 TALK00 715@2: Check the bakery | <7>Maniac Jack<7>The A.o.A attacked?!<1>No way! What if they<1>grabbed my Guilmon?!<2,2><3><7><9><7>Relax! Wherever fresh<1>bread smells good,<1>your Guilmon's there!<2,2><3><7>Maniac Jack<7>Hahaha, fair point!<1>Not even the A.o.A can<1>keep him from bread!<2,2>
+Q261 TALK00 715@3: Probably too late | <7>Maniac Jack<7>The A.o.A attacked?!<1>No way! What if they<1>grabbed my Guilmon?!<2,2><3><7><9><7>Way you leave him<1>wandering off, he's<1>probably toast.<2,2><3><7>Maniac Jack<7>Hey! Watch your mouth,<1>buzzard! My partner's<1>plenty street-smart!<2,2>
+
+# ---- Jack's Guilmon (0x201, actor 369, TALK00) ----
+Q265 TALK00 24@1: Thanks! Here's bread! | <7>Guilmon<7>Battle damage stays<1>after fights! Use a<1>capsule or the Inn!<2,2><3><7><9><7>Thanks for the tip!<1>Find bread at the Inn,<1>and I'll share!<2,2><3><7>Guilmon<7>Bread?! Yay!! Guilmon<1>likes you already!<1>Don't forget, okay?!<2,2>
+Q265 TALK00 24@2: Good tip, little guy | <7>Guilmon<7>Battle damage stays<1>after fights! Use a<1>capsule or the Inn!<2,2><3><7><9><7>Nice tip, little guy!<1>I'll keep my whole<1>team patched up!<2,2><3><7>Guilmon<7>Hehe! Jack taught me!<1>Smart Tamers always<1>care for partners!<2,2>
+Q265 TALK00 24@3: Don't beg for snacks | <7>Guilmon<7>Battle damage stays<1>after fights! Use a<1>capsule or the Inn!<2,2><3><7><9><7>Yeah, yeah, I know.<1>Just don't beg for<1>bread, I'm broke.<2,2><3><7>Guilmon<7>Grrr... Guilmon didn't<1>even ask! What a<1>cheapskate Tamer!<2,2>
+
+# ---- Newbie Shiro (0x203, actor 45, TALK00) ----
+Q205 TALK00 17@1: Enjoy the ride, kid! | <7>Newbie Shiro<7>This Matrix Chamber is<1>wild! I can't believe<1>we're inside the net!<2,2><3><7><9><7>Pretty sweet, right?<1>Enjoy it and explore<1>while it's chill!<2,2><3><7>Newbie Shiro<7>You bet! I'm gonna<1>explore every corner<1>of this server! Thanks!<2,2>
+Q205 TALK00 17@2: Pinch yourself! | <7>Newbie Shiro<7>This Matrix Chamber is<1>wild! I can't believe<1>we're inside the net!<2,2><3><7><9><7>Pinch your cheek to<1>make sure it's not a<1>dream!<2,2><3><7>Newbie Shiro<7>Ow! That really stung!<1>Haha, we're actually<1>in the game! Awesome!<2,2>
+Q205 TALK00 17@3: Shady machine... | <7>Newbie Shiro<7>This Matrix Chamber is<1>wild! I can't believe<1>we're inside the net!<2,2><3><7><9><7>Too much machine, too<1>few answers. I don't<1>trust it one bit.<2,2><3><7>Newbie Shiro<7>Whoa, gave me chills<1>there... Did you have<1>to kill my buzz?<2,2>
+
+Q262 TALK00 423@1: Tell her the truth | <7>Newbie Shiro<7>When can we go home?!<1>My mom's gonna ground<1>me for life!<2,2><3><7><9><7>Breathe! Just tell her<1>the truth back home.<1>Lying makes it worse!<2,2><3><7>Newbie Shiro<7>Ugh... hate that you're<1>right! I'll face the<1>music head-on!<2,2>
+Q262 TALK00 423@2: Blame the server crash! | <7>Newbie Shiro<7>When can we go home?!<1>My mom's gonna ground<1>me for life!<2,2><3><7><9><7>Say the server locked<1>up! At least it's not<1>a lie!<2,2><3><7>Newbie Shiro<7>Genius! I'll ask<1>MAGAMI for a note!<1>Haha, saved my skin!<2,2>
+Q262 TALK00 423@3: You're toast, kid | <7>Newbie Shiro<7>When can we go home?!<1>My mom's gonna ground<1>me for life!<2,2><3><7><9><7>Oof, you're toast! She<1>won't let you out till<1>next year!<2,2><3><7>Newbie Shiro<7>Dude, don't say that!<1>My knees are shaking<1>already, man!<2,2>
+
+# ---- Lazy Alan (0x203, actor 49, TALK00) ----
+Q206 TALK00 13@1: Grab a coffee, pal! | <7>Lazy Alan<7>That thing above you<1>is a satellite. Tracks<1>your data... yawn.<2,2><3><7><9><7>Thanks, pal! Grab a<1>strong coffee before<1>you nap standing up!<2,2><3><7>Lazy Alan<7>Coffee? Sounds nice,<1>but walking to the<1>pot is too much work.<2,2>
+Q206 TALK00 13@2: Thanks, got it | <7>Lazy Alan<7>That thing above you<1>is a satellite. Tracks<1>your data... yawn.<2,2><3><7><9><7>Relax, I already got<1>it! Save your breath.<2,2><3><7>Lazy Alan<7>Phew... good. Hit my<1>talking quota for the<1>day anyway... yawn.<2,2>
+Q206 TALK00 13@3: Wake up, sleepyhead! | <7>Lazy Alan<7>That thing above you<1>is a satellite. Tracks<1>your data... yawn.<2,2><3><7><9><7>Man, wake up! Talking<1>to you puts me to<1>sleep!<2,2><3><7>Lazy Alan<7>Whoa, how rude... Too<1>tired to even clap<1>back... yawn.<2,2>
+
+Q263 TALK00 445@1: Help investigate! | <7>Lazy Alan<7>This maintenance never<1>ends... Even I'm<1>getting tense... yawn.<2,2><3><7><9><7>You know systems, Alan!<1>Keep an eye on the<1>Center and tip me off!<2,2><3><7>Lazy Alan<7>Huh? Fieldwork? ...All<1>right, I'll keep watch<1>from right here.<2,2>
+Q263 TALK00 445@2: Go take a nap | <7>Lazy Alan<7>This maintenance never<1>ends... Even I'm<1>getting tense... yawn.<2,2><3><7><9><7>Chill and take a nap!<1>I'll handle the mess<1>out here.<2,2><3><7>Lazy Alan<7>Now you're speaking my<1>language! Wake me when<1>it reopens... yawn.<2,2>
+Q263 TALK00 445@3: Getting nervous, huh? | <7>Lazy Alan<7>This maintenance never<1>ends... Even I'm<1>getting tense... yawn.<2,2><3><7><9><7>Look at that! The<1>human sloth finally<1>found adrenaline!<2,2><3><7>Lazy Alan<7>Haha, comedian... Wait<1>till it hits the fan,<1>then try laughing.<2,2>
+
+# ---- Digimon Fan Mary (0x203, actor 52, TALK00) ----
+Q207 TALK00 239@1: Start with the basics | <7>Digimon Fan Mary<7>My dream is to evolve<1>my Digimon into a<1>Gallantmon!<2,2><3><7><9><7>Awesome goal! Nail the<1>basics first, and Mega<1>will look even better!<2,2><3><7>Digimon Fan Mary<7>True! One step at a<1>time! I'll train it up<1>properly, thanks!<2,2>
+Q207 TALK00 239@2: Gallantmon rocks! | <7>Digimon Fan Mary<7>My dream is to evolve<1>my Digimon into a<1>Gallantmon!<2,2><3><7><9><7>Nice! Gallantmon is<1>pure class, go all-in<1>on that dream!<2,2><3><7>Digimon Fan Mary<7>Right?! With support<1>like that, I'll double<1>my training! Thanks!<2,2>
+Q207 TALK00 239@3: Beelzemon beats him | <7>Digimon Fan Mary<7>My dream is to evolve<1>my Digimon into a<1>Gallantmon!<2,2><3><7><9><7>Gallantmon's old news.<1>Beelzemon wipes the<1>floor with him!<2,2><3><7>Digimon Fan Mary<7>Hey! Don't diss my<1>Gallantmon! ...Wait,<1>Beelzemon IS cool, huh?<2,2>
+
+# ---- Programmer Tony (0x203, actor 55, TALK00) ----
+Q266 TALK00 476@1: Find a backdoor! | <7>Programmer Tony<7>I wanna get inside the<1>Center too! Dying to<1>see the system code!<2,2><3><7><9><7>If you know IT, find a<1>clean backdoor and<1>give me a heads-up!<2,2><3><7>Programmer Tony<7>Ooh, white-hat hacker<1>mission! Checking the<1>logs right now!<2,2>
+Q266 TALK00 476@2: Just don't crash it | <7>Programmer Tony<7>I wanna get inside the<1>Center too! Dying to<1>see the system code!<2,2><3><7><9><7>Curiosity's cool, just<1>don't crash the entire<1>server on us!<2,2><3><7>Programmer Tony<7>Hahaha, relax! I only<1>touch stuff where<1>Ctrl+Z still works!<2,2>
+Q266 TALK00 476@3: Quit snooping, nerd | <7>Programmer Tony<7>I wanna get inside the<1>Center too! Dying to<1>see the system code!<2,2><3><7><9><7>Quit snooping, nerd.<1>Play the game instead<1>of poking servers!<2,2><3><7>Programmer Tony<7>Hey! Without nerds<1>poking code, you'd<1>have no game! Hmph!<2,2>
+
+Q267 TALK00 479@1: Less UFOs, more facts! | <7>Programmer Tony<7>I knew it! Something's<1>fishy here! Bet it's<1>flying saucers!<2,2><3><7><9><7>Less aliens, more<1>facts! If it's shady,<1>it's an inside job!<2,2><3><7>Programmer Tony<7>Hm... makes sense! An<1>inside conspiracy is<1>way creepier!<2,2>
+Q267 TALK00 479@2: Might really be aliens | <7>Programmer Tony<7>I knew it! Something's<1>fishy here! Bet it's<1>flying saucers!<2,2><3><7><9><7>Wild as this game is,<1>I wouldn't even rule<1>out aliens anymore!<2,2><3><7>Programmer Tony<7>I knew it!! Finally<1>someone open-minded on<1>this server!<2,2>
+Q267 TALK00 479@3: Need a tinfoil hat? | <7>Programmer Tony<7>I knew it! Something's<1>fishy here! Bet it's<1>flying saucers!<2,2><3><7><9><7>Want a shiny tinfoil<1>hat to go with that,<1>space cadet?<2,2><3><7>Programmer Tony<7>Laugh now! When the<1>mothership lands, don't<1>beg me for shelter!<2,2>
+
+# ---- Fussy Freda (0x20A, actor 56, TALK05) ----
+Q268 TALK05 30@1: Spotless work, ma'am! | <7>Fussy Freda<7>Rag, broom, duster...<1>Blink and I clean it!<1>That's my law!<2,2><3><7><9><7>Could eat off the<1>floor! This Inn is<1>spotless, Ms. Freda!<2,2><3><7>Fussy Freda<7>Finally, someone who<1>appreciates polish!<1>Walk right on through!<2,2>
+Q268 TALK05 30@2: Clean my room next? | <7>Fussy Freda<7>Rag, broom, duster...<1>Blink and I clean it!<1>That's my law!<2,2><3><7><9><7>With energy like that,<1>wanna come shine up<1>my room next?<2,2><3><7>Fussy Freda<7>Haha, cheeky kid! Pay<1>me in Bits and I'll<1>make it sparkle!<2,2>
+Q268 TALK05 30@3: What a nagging habit... | <7>Fussy Freda<7>Rag, broom, duster...<1>Blink and I clean it!<1>That's my law!<2,2><3><7><9><7>Man, what a fussy<1>habit. Can't walk an<1>inch without a broom!<2,2><3><7>Fussy Freda<7>Fussy?! Wipe those<1>soles before you step<1>on my clean floor!<2,2>
+
+# ---- Cluster: seiryu ----
+# Seiryu City NPC mini-arcs (TALK01, maps 0x22E / 0x22F / 0x230)
+
+# --- Q208: Crybaby Maria (0x22E, actor 46, prog 4) ---
+Q208 TALK01 10@1: Check Zephyr Tower | <7>Crybaby Maria<7>Waaah! I lost Elle!<1>I'm totally doomed!<1>What do I do now?!<2,2><3><7><9><7>Breathe, girl! Go<1>check over at Zephyr<1>Tower by the shops!<2,2><3><7>Crybaby Maria<7>At Zephyr Tower?!<1>Sniff... you're an<1>angel! Running now!<2,2>
+Q208 TALK01 10@2: Grab a snack and chill | <7>Crybaby Maria<7>Waaah! I lost Elle!<1>I'm totally doomed!<1>What do I do now?!<2,2><3><7><9><7>Before you flood the<1>plaza, grab a snack<1>and cool off!<2,2><3><7>Crybaby Maria<7>Sniff... a snack does<1>sound nice! Then I'll<1>go hunt down Elle!<2,2>
+Q208 TALK01 10@3: Quit bawling already! | <7>Crybaby Maria<7>Waaah! I lost Elle!<1>I'm totally doomed!<1>What do I do now?!<2,2><3><7><9><7>Come on, dry those<1>tears! Screaming won't<1>teleport her here!<2,2><3><7>Crybaby Maria<7>Waah! How rude!!<1>Sniff... fine, I'll<1>find her myself, jerk!<2,2>
+
+# --- Q209: Charming Elle (0x22F, actor 46, prog 4) ---
+Q209 TALK01 65@1: Hurry, she's bawling! | <7>Charming Elle<7>Where's Maria, for<1>crying out loud? She<1>bawls at every breeze!<2,2><3><7><9><7>Run to the plaza!<1>She's nearly flooding<1>all of Seiryu for you!<2,2><3><7>Charming Elle<7>Ugh, again?! Thanks<1>for the heads-up, I'll<1>go fish her out!<2,2>
+Q209 TALK01 65@2: You two deserve it... | <7>Charming Elle<7>Where's Maria, for<1>crying out loud? She<1>bawls at every breeze!<2,2><3><7><9><7>One lost in the plaza,<1>one planted here...<1>what a pair you make.<2,2><3><7>Charming Elle<7>Hey! I'm not lost, I'm<1>holding my poise here!<1>Hmph! The nerve!<2,2>
+Q209 TALK01 65@3: Just ditch the crybaby | <7>Charming Elle<7>Where's Maria, for<1>crying out loud? She<1>bawls at every breeze!<2,2><3><7><9><7>Just ditch that<1>crybaby! Folks like<1>that kill the vibe.<2,2><3><7>Charming Elle<7>Whoa, hold it! Only I<1>get to roast her!<1>Beat it, heartless!<2,2>
+
+# --- Q210: Sarah (0x22E, actor 50, prog 4) ---
+Q210 TALK01 11@1: I'll flatten your crush! | <7>Sarah<7>Oh, Seiryu Leader is<1>so dreamy and classy!<1>Makes me wanna swoon!<2,2><3><7><9><7>Enjoy the view now,<1>I'm about to steamroll<1>your dreamboat!<2,2><3><7>Sarah<7>What?! Big talk!<1>Nobody puts Seiryu<1>Leader down easily!<2,2>
+Q210 TALK01 11@2: Golden retriever face? | <7>Sarah<7>Oh, Seiryu Leader is<1>so dreamy and classy!<1>Makes me wanna swoon!<2,2><3><7><9><7>Classy? He looks like<1>a begging golden<1>retriever, come on!<2,2><3><7>Sarah<7>Hey! Wait... a noble<1>retriever?! Aww, now<1>I'm melting even more!<2,2>
+Q210 TALK01 11@3: Train hard, don't fangirl! | <7>Sarah<7>Oh, Seiryu Leader is<1>so dreamy and classy!<1>Makes me wanna swoon!<2,2><3><7><9><7>Admiring's fine, girl,<1>but hard training is<1>how you reach his tier!<2,2><3><7>Sarah<7>You know, you're right!<1>I'll train hard so he<1>notices my skills!<2,2>
+
+# --- Q211: Manager Sasaki (0x230, actor 53, prog 4) ---
+Q211 TALK01 77@1: Blabbermouth spy, huh! | <7>Manager Sasaki<7>Psst! Keep it down!<1>We're MAGAMI's rivals!<1>I'm here spying!<2,2><3><7><9><7>Spilling secrets to a<1>total stranger? Zero<1>out of ten spy work!<2,2><3><7>Manager Sasaki<7>Gulp! Slipped out!<1>Pretend you got<1>amnesia, for my job!<2,2>
+Q211 TALK01 77@2: Win on merit instead | <7>Manager Sasaki<7>Psst! Keep it down!<1>We're MAGAMI's rivals!<1>I'm here spying!<2,2><3><7><9><7>Quit copying and build<1>a game with soul, man!<1>Win on pure merit!<2,2><3><7>Manager Sasaki<7>Whoa... class act!<1>I'll try pitching that<1>to Ms. Olivia!<2,2>
+Q211 TALK01 77@3: I'm snitching to MAGAMI! | <7>Manager Sasaki<7>Psst! Keep it down!<1>We're MAGAMI's rivals!<1>I'm here spying!<2,2><3><7><9><7>Corporate espionage?!<1>I'm calling MAGAMI<1>security right now!<2,2><3><7>Manager Sasaki<7>N-no!! Just a joke!<1>I'm a goofy tourist!<1>Don't toss me in jail!<2,2>
+
+# --- Q212: Ms. Olivia (0x230, actor 54, prog 4) ---
+Q212 TALK01 78@1: Admit it: you're hooked! | <7>Ms. Olivia<7>The nerve! Why is this<1>game so addicting?!<1>It makes me furious!<2,2><3><7><9><7>Relax and admit it:<1>you're more hooked<1>than the kids are!<2,2><3><7>Ms. Olivia<7>H-hooked, me?! Never!<1>...Just one more match<1>for audit purposes!<2,2>
+Q212 TALK01 78@2: Study what makes it click | <7>Ms. Olivia<7>The nerve! Why is this<1>game so addicting?!<1>It makes me furious!<2,2><3><7><9><7>If it hooks you, study<1>the bond with Digimon.<1>That's the secret.<2,2><3><7>Ms. Olivia<7>Hm... sharp insight!<1>Noted in my dossier!<1>You think like a boss!<2,2>
+Q212 TALK01 78@3: Face it, you guys lost | <7>Ms. Olivia<7>The nerve! Why is this<1>game so addicting?!<1>It makes me furious!<2,2><3><7><9><7>Face facts! Your<1>company will never<1>top this game!<2,2><3><7>Ms. Olivia<7>How dare you?! You'll<1>eat those words once<1>our game launches!<2,2>
+
+# --- Q213: Seiryu Agumon (0x22E, actor 365, prog 4) ---
+Q213 TALK01 12@1: Rest is training too! | <7>Agumon<7>Phew... a thousand<1>push-ups! Training's<1>done and I'm wiped!<2,2><3><7><9><7>Osu! Muscles grow when<1>you rest, champ! Grab<1>water and breathe!<2,2><3><7>Agumon<7>Wise words, pal! I'll<1>hydrate and come back<1>fiercer tomorrow!<2,2>
+Q213 TALK01 12@2: Where's Seiryu Leader? | <7>Agumon<7>Phew... a thousand<1>push-ups! Training's<1>done and I'm wiped!<2,2><3><7><9><7>Cool, but know where<1>Seiryu Leader went off<1>to today?<2,2><3><7>Agumon<7>Usually at the Tower,<1>but he vanished today!<1>Try asking over there!<2,2>
+Q213 TALK01 12@3: Done already?! Weak! | <7>Agumon<7>Phew... a thousand<1>push-ups! Training's<1>done and I'm wiped!<2,2><3><7><9><7>Tapping out already?!<1>You wouldn't last two<1>rounds like that!<2,2><3><7>Agumon<7>Grrr!! Wrong dino to<1>mock! Doing two<1>hundred more right now!<2,2>
+
+# --- Q280: Repeating Tom (0x230, actor 45, prog 4) ---
+Q280 TALK01 79@1: Thanks! Off to the Ruins! | <7>Repeating Tom<7>Listen up, listen up!<1>The Leader trains at<1>Protocol Ruins!<2,2><3><7><9><7>Hot tip! Thanks, Tom!<1>Heading northwest<1>right this second!<2,2><3><7>Repeating Tom<7>That's it, that's it!<1>Go get 'em, and watch<1>everything here!<2,2>
+Q280 TALK01 79@2: What about those two? | <7>Repeating Tom<7>Listen up, listen up!<1>The Leader trains at<1>Protocol Ruins!<2,2><3><7><9><7>Cool, but see those<1>two whispering back<1>there? Kinda shady?<2,2><3><7>Repeating Tom<7>Ooh!! Good catch, good<1>catch! I'll keep both<1>eyes on those two!<2,2>
+Q280 TALK01 79@3: Spit it out already! | <7>Repeating Tom<7>Listen up, listen up!<1>The Leader trains at<1>Protocol Ruins!<2,2><3><7><9><7>Drop the broken record<1>act and spit it out!<1>What a headache!<2,2><3><7>Repeating Tom<7>Hmph! So rude, so<1>rude! Find the way<1>yourself then!<2,2>
+
+# --- Q281: Pizza Guilmon (0x22E, actor 369, prog 4) ---
+Q281 TALK01 13@1: Share a slice, come on! | <7>Guilmon<7>Mmmm... smells so good!<1>Dinner tonight is<1>four-cheese pizza!<2,2><3><7><9><7>Whoa, now you speak my<1>language! Save me a<1>loaded slice!<2,2><3><7>Guilmon<7>Haha, I like you!<1>Folks who respect<1>pizza are pals for life!<2,2>
+Q281 TALK01 13@2: Training with Agumon? | <7>Guilmon<7>Mmmm... smells so good!<1>Dinner tonight is<1>four-cheese pizza!<2,2><3><7><9><7>While Agumon sweats<1>buckets over there,<1>you're at a buffet?<2,2><3><7>Guilmon<7>Hey! Chewing builds<1>jaw strength, okay?!<1>To each his own!<2,2>
+Q281 TALK01 13@3: All you do is pig out | <7>Guilmon<7>Mmmm... smells so good!<1>Dinner tonight is<1>four-cheese pizza!<2,2><3><7><9><7>At this rate you'll<1>roll into battle! Shut<1>your trap and train!<2,2><3><7>Guilmon<7>Grrr! Annoying food<1>cop! Nobody messes<1>with my pizza!<2,2>
+
+# --- Q282: Tamer Chris (0x22E, actor 47, prog 4..23) ---
+Q282 TALK01 213@1: Enjoy the journey too! | <7>Tamer Chris<7>Finally got into<1>Digimon Online! Not<1>here to stroll: fights!<2,2><3><7><9><7>Easy, champ! Battling<1>rocks, but enjoy the<1>town and your partner!<2,2><3><7>Tamer Chris<7>Hm... good point!<1>I'll sightsee between<1>brawls!<2,2>
+Q282 TALK01 213@2: Let's test our strength! | <7>Tamer Chris<7>Finally got into<1>Digimon Online! Not<1>here to stroll: fights!<2,2><3><7><9><7>Now you're talking!<1>Whenever you wanna<1>throw down, I'm game!<2,2><3><7>Tamer Chris<7>Yeah!! Fire in your<1>eyes! Ready your team,<1>I'm going all out!<2,2>
+Q282 TALK01 213@3: Cocky rookies drop fast | <7>Tamer Chris<7>Finally got into<1>Digimon Online! Not<1>here to stroll: fights!<2,2><3><7><9><7>Dial it back, rookie!<1>Hotshots like you drop<1>in round one!<2,2><3><7>Tamer Chris<7>Oh yeah?! Remember<1>your face! Wait till I<1>level up and shut you!<2,2>
+
+# --- Q283: Crybaby Maria - Act 2 (0x22E, actor 46, prog 14) ---
+Q283 TALK01 26@1: True friends don't bail | <7>Crybaby Maria<7>Did Elle get sick of<1>me and leave? I'm so<1>slow and whiny!<2,2><3><7><9><7>Stop that! Elle's<1>tearing up town for<1>you. Friends don't bail!<2,2><3><7>Crybaby Maria<7>Really?! Sniff... then<1>I'll chin up and go<1>find her!<2,2>
+Q283 TALK01 26@2: Check Zephyr Tower! | <7>Crybaby Maria<7>Did Elle get sick of<1>me and leave? I'm so<1>slow and whiny!<2,2><3><7><9><7>Not ditching, just<1>tower mix-up! She's<1>at Zephyr Tower!<2,2><3><7>Crybaby Maria<7>Zephyr, not Gale?!<1>Oh gosh, what a<1>scatterbrain! Thanks!<2,2>
+Q283 TALK01 26@3: With that crying, I'd run | <7>Crybaby Maria<7>Did Elle get sick of<1>me and leave? I'm so<1>slow and whiny!<2,2><3><7><9><7>Honestly? With all<1>that wailing, even I'd<1>have bolted!<2,2><3><7>Crybaby Maria<7>Waaaah!! You have no<1>heart!! Never talking<1>to you again, ogre!<2,2>
+
+# --- Q284: Manager Sasaki - Act 2 (0x230, actor 53, prog 15..18) ---
+Q284 TALK01 90@1: Be straight with Olivia! | <7>Manager Sasaki<7>Ms. Olivia's on the<1>warpath with me! I'm<1>about to vanish!<2,2><3><7><9><7>Grow a spine, Sasaki!<1>Look her in the eye<1>and tell her straight!<2,2><3><7>Manager Sasaki<7>Face the beast?! Gulp<1>...you're right! Done<1>staying quiet!<2,2>
+Q284 TALK01 90@2: That guy's watching you | <7>Manager Sasaki<7>Ms. Olivia's on the<1>warpath with me! I'm<1>about to vanish!<2,2><3><7><9><7>Psst! Bigger problem:<1>that guy over there's<1>been eyeing you!<2,2><3><7>Manager Sasaki<7>What?! Blown cover?!<1>Act cool! Pretend<1>you're sightseeing!<2,2>
+Q284 TALK01 90@3: Just resign already | <7>Manager Sasaki<7>Ms. Olivia's on the<1>warpath with me! I'm<1>about to vanish!<2,2><3><7><9><7>Just quit already!<1>You're no spy and no<1>manager either!<2,2><3><7>Manager Sasaki<7>Ow, right for the<1>jugular!! I've got<1>bills to pay! Cruel!<2,2>
+
+# ---- Cluster: suzaku ----
+# Suzaku City NPC mini-arcs (TALK01, maps 0x23E / 0x23F / 0x240)
+
+# ---- Lena (0x23E, actor 50) — Stage 0 (prog 10: TALK01 112) ----
+Q214 TALK01 112@1: Fact or gossip, Lena? | <7>Lena<7>Hey! Hot scoop: the<1>legendary Lucky Mouse<1>just showed up again!<2,2><3><7><9><7>Hold on! Is that real<1>news or just rumor<1>mill gossip?<2,2><3><7>Lena<7>Haha, sharp instincts!<1>I check my sources,<1>just stay alert!<2,2>
+Q214 TALK01 112@2: Never heard of him! | <7>Lena<7>Hey! Hot scoop: the<1>legendary Lucky Mouse<1>just showed up again!<2,2><3><7><9><7>Lucky who?! Never even<1>heard of this mouse!<2,2><3><7>Lena<7>Seriously, did you<1>just log on yesterday?!<1>You'll find out soon!<2,2>
+Q214 TALK01 112@3: Call pest control! | <7>Lena<7>Hey! Hot scoop: the<1>legendary Lucky Mouse<1>just showed up again!<2,2><3><7><9><7>Loose mouse? Better<1>call pest control,<1>right?!<2,2><3><7>Lena<7>Ugh, what a clown! I'm<1>handing you pure gold<1>intel and you joke?!<2,2>
+
+# ---- Lena (0x23E, actor 50) — Stage 3 (prog 24: TALK01 122) ----
+Q300 TALK01 122@1: Let him have the glory | <7>Lena<7>See?! Whoever beat the<1>Game Master HAS to be<1>Lucky Mouse!<2,2><3><7><9><7>Yeah... let the guy<1>shine from the<1>shadows, right?<2,2><3><7>Lena<7>That's it! True fans<1>never blow a hero's<1>cover! Front-page gold!<2,2>
+Q300 TALK01 122@2: Actually, I beat her! | <7>Lena<7>See?! Whoever beat the<1>Game Master HAS to be<1>Lucky Mouse!<2,2><3><7><9><7>Oh come on, Lena! I'm<1>the one who beat her<1>in there!<2,2><3><7>Lena<7>Suuure... and I'm the<1>Suzaku Leader! Nice<1>try, show-off!<2,2>
+Q300 TALK01 122@3: Your hero didn't show! | <7>Lena<7>See?! Whoever beat the<1>Game Master HAS to be<1>Lucky Mouse!<2,2><3><7><9><7>Wake up! Your mouse<1>hero didn't even show<1>his face there!<2,2><3><7>Lena<7>Hey, watch your mouth<1>about Lucky Mouse!<1>Jealous much?!<2,2>
+
+# ---- Strongman Kyle (0x23E, actor 45) — Stage 0 (prog 10: TALK01 113) ----
+Q215 TALK01 113@1: Brains, not just brawn! | <7>Strongman Kyle<7>Awesome! Making it<1>here means you beat<1>Zanbamon!<2,2><3><7><9><7>Brawn helps, sure, but<1>without a cool head,<1>I'd be toast!<2,2><3><7>Strongman Kyle<7>Hoho! Master talk! You<1>got real grit, not<1>just loud boasts!<2,2>
+Q215 TALK01 113@2: Didn't break a sweat! | <7>Strongman Kyle<7>Awesome! Making it<1>here means you beat<1>Zanbamon!<2,2><3><7><9><7>That swordsman?! Barely<1>a warm-up for my<1>squad!<2,2><3><7>Strongman Kyle<7>Hahaha! Love the fire!<1>Here in Suzaku we dig<1>that heat!<2,2>
+Q215 TALK01 113@3: Did YOU beat him? | <7>Strongman Kyle<7>Awesome! Making it<1>here means you beat<1>Zanbamon!<2,2><3><7><9><7>Big talk... did you<1>ever fight him, or<1>just flex all day?<2,2><3><7>Strongman Kyle<7>Ahem! Hey, I was<1>saving energy for the<1>tournament, okay?!<2,2>
+
+# ---- Strongman Kyle (0x23E, actor 45) — Stage 4 (prog 25..26: TALK01 125) ----
+Q301 TALK01 125@1: Even tough guys shake! | <7>Strongman Kyle<7>Whoa, what a quake!!<1>Thought I was a goner<1>for a second there!<2,2><3><7><9><7>Relax, big guy! When<1>the ground splits, even<1>tough guys shake!<2,2><3><7>Strongman Kyle<7>Phew... thanks, pal!<1>Just don't tell Lena<1>I squeaked!<2,2>
+Q301 TALK01 125@2: Leader went to check | <7>Strongman Kyle<7>Whoa, what a quake!!<1>Thought I was a goner<1>for a second there!<2,2><3><7><9><7>Stay cool. Suzaku<1>Leader already went to<1>check the damage.<2,2><3><7>Strongman Kyle<7>Thank goodness! With<1>the Leader on it,<1>South Sector holds!<2,2>
+Q301 TALK01 125@3: Where's tough guy now?! | <7>Strongman Kyle<7>Whoa, what a quake!!<1>Thought I was a goner<1>for a second there!<2,2><3><7><9><7>Where's the muscleman<1>now?! Your knees are<1>knocking together!<2,2><3><7>Strongman Kyle<7>Hey!! That's not fear,<1>it's... isometric leg<1>training! Hmph!<2,2>
+
+# ---- Suzaku Renamon (0x240, actor 65) — Stage 0 (prog 12: TALK01 147) ----
+Q216 TALK01 147@1: Here to honor the trial | <7>Renamon<7>Only Tamers of resolve<1>cross this hall. Show<1>me your worth.<2,2><3><7><9><7>I come with respect<1>and head held high.<1>Trust my stride.<2,2><3><7>Renamon<7>Clear words, steady<1>gaze. You deserve to<1>step into this arena.<2,2>
+Q216 TALK01 147@2: How's Suzaku Leader? | <7>Renamon<7>Only Tamers of resolve<1>cross this hall. Show<1>me your worth.<2,2><3><7><9><7>Give me the scoop: is<1>Suzaku Leader as fierce<1>as they say?<2,2><3><7>Renamon<7>Swift as wildfire.<1>Blink once, and you<1>are already ash.<2,2>
+Q216 TALK01 147@3: Step aside, fox! | <7>Renamon<7>Only Tamers of resolve<1>cross this hall. Show<1>me your worth.<2,2><3><7><9><7>Less philosophy, more<1>stepping aside, fox!<2,2><3><7>Renamon<7>Hmph... sharp tongues<1>don't beat fire. Let's<1>see you back it up.<2,2>
+
+# ---- Suzaku Renamon (0x240, actor 65) — Stage 4 (prog 27..37: TALK01 165) ----
+Q302 TALK01 165@1: Learned from the guard | <7>Renamon<7>You've grown immense.<1>I have nothing left to<1>test. Pass freely.<2,2><3><7><9><7>Thanks, Renamon. Every<1>warning you gave kept<1>me standing till now.<2,2><3><7>Renamon<7>...Humility in power.<1>The Leader chose well<1>who to trust.<2,2>
+Q302 TALK01 165@2: Still owe me a duel! | <7>Renamon<7>You've grown immense.<1>I have nothing left to<1>test. Pass freely.<2,2><3><7><9><7>Not so fast! When this<1>ends, I still want a<1>real duel with you!<2,2><3><7>Renamon<7>Heh... deal. Don't<1>expect me to go easy<1>like today.<2,2>
+Q302 TALK01 165@3: Took you long enough! | <7>Renamon<7>You've grown immense.<1>I have nothing left to<1>test. Pass freely.<2,2><3><7><9><7>Finally dropped the<1>lectures, huh!<2,2><3><7>Renamon<7>The wind bends those<1>who stand too proud.<1>Don't trip at the end.<2,2>
+
+# ---- Fan Club Patamon (0x240, actor 66) — Stage 0 (prog 14: TALK01 151) ----
+Q217 TALK01 151@1: Hand me a member card! | <7>Patamon<7>Suzaku Leader is the<1>best! I joined her<1>official fan club!<2,2><3><7><9><7>Whoa, room for one<1>more?! Hand me a card,<1>I'm signing up now!<2,2><3><7>Patamon<7>Yay!! VIP member!!<1>Now we cheer twice as<1>loud together!<2,2>
+Q217 TALK01 151@2: Make up a cheer dance! | <7>Patamon<7>Suzaku Leader is the<1>best! I joined her<1>official fan club!<2,2><3><7><9><7>Any real fan club<1>needs a cheer dance<1>and battle chant!<2,2><3><7>Patamon<7>Genius!! I'm flying<1>over to get dance tips<1>from the Floramon!<2,2>
+Q217 TALK01 151@3: Fan clubs? So lame! | <7>Patamon<7>Suzaku Leader is the<1>best! I joined her<1>official fan club!<2,2><3><7><9><7>A fan club?! That's so<1>lame, go train instead!<2,2><3><7>Patamon<7>Waaah! Heart of stone!<1>The Leader is cute AND<1>strong, okay?!<2,2>
+
+# ---- Fan Club Patamon (0x240, actor 66) — Stage 4 (prog 25..26: TALK01 163) ----
+Q303 TALK01 163@1: She's tough, stay cool! | <7>Patamon<7>Oh no! The Leader<1>vanished after the<1>quake! Club's panicking!<2,2><3><7><9><7>Breathe, little guy!<1>Suzaku Leader won't<1>drop that easily!<2,2><3><7>Patamon<7>Sniff... right! She's<1>unstoppable! I'll keep<1>the club steady!<2,2>
+Q303 TALK01 163@2: Renamon's on watch | <7>Patamon<7>Oh no! The Leader<1>vanished after the<1>quake! Club's panicking!<2,2><3><7><9><7>Chill, Renamon said<1>she just went out to<1>check the damage.<2,2><3><7>Patamon<7>Phew... if Renamon's<1>calm, I'll stop<1>chewing my ears!<2,2>
+Q303 TALK01 163@3: Club's over without her | <7>Patamon<7>Oh no! The Leader<1>vanished after the<1>quake! Club's panicking!<2,2><3><7><9><7>No leader, no club!<1>Party's over, fuzzball!<2,2><3><7>Patamon<7>Hey!! Take back<1>"fuzzball"! This fan<1>club never closes!<2,2>
+
+# ---- Teacher Ayumi (0x23F, actor 54) — Stage 0 (prog 10: TALK01 111) ----
+Q304 TALK01 111@1: Balance is key, teach! | <7>Teacher Ayumi<7>Kids shouldn't live in<1>this game... Kidding!<1>Just don't overdo it!<2,2><3><7><9><7>Got it, teach! Gaming<1>is great, as long as<1>you keep your head!<2,2><3><7>Teacher Ayumi<7>A-plus in common<1>sense! Wish Kyle would<1>listen like that!<2,2>
+Q304 TALK01 111@2: Just one more level! | <7>Teacher Ayumi<7>Kids shouldn't live in<1>this game... Kidding!<1>Just don't overdo it!<2,2><3><7><9><7>Haha, one more level<1>and I'll do my<1>homework, promise!<2,2><3><7>Teacher Ayumi<7>I know that "one more<1>level" line! I'm<1>watching your grades!<2,2>
+Q304 TALK01 111@3: I'm on break, relax! | <7>Teacher Ayumi<7>Kids shouldn't live in<1>this game... Kidding!<1>Just don't overdo it!<2,2><3><7><9><7>Hey teach, we're on<1>vacation! Give the<1>lecture a rest!<2,2><3><7>Teacher Ayumi<7>Watch that tone with<1>your elders! No<1>digital recess for you!<2,2>
+
+# ---- Teacher Ayumi (0x23F, actor 54) — Stage 2 (prog 14: TALK01 135) ----
+Q305 TALK01 135@1: Play alongside them! | <7>Teacher Ayumi<7>I run the school's<1>gaming club, yet I<1>don't get any of this!<2,2><3><7><9><7>Sit beside them and<1>play! Kids love<1>teaching the teacher!<2,2><3><7>Teacher Ayumi<7>Oh, what a great idea!<1>I'll be their student<1>in club! Thank you!<2,2>
+Q305 TALK01 135@2: Raise a partner first | <7>Teacher Ayumi<7>I run the school's<1>gaming club, yet I<1>don't get any of this!<2,2><3><7><9><7>Start by adopting a<1>Digimon! The rest<1>comes naturally!<2,2><3><7>Teacher Ayumi<7>A Digimon for me?!<1>Haha, maybe a really<1>well-behaved one!<2,2>
+Q305 TALK01 135@3: Stick to the chalkboard! | <7>Teacher Ayumi<7>I run the school's<1>gaming club, yet I<1>don't get any of this!<2,2><3><7><9><7>No clue? Drop the<1>controller and stick<1>to chalk and boards!<2,2><3><7>Teacher Ayumi<7>Well, how rude! Now<1>I'm learning this game<1>out of pure spite!<2,2>
+
+# ---- Suzaku Leader (0x240, actor 141) — Stage 0 (prog 12: TALK01 149) ----
+Q306 TALK01 149@1: I'll find the right gap | <7>Suzaku Leader<7>Enter Admin Center?<1>That's impossible.<1>There is no way in.<2,2><3><7><9><7>Every system has a<1>gap. I'll find it<1>without risking folks.<2,2><3><7>Suzaku Leader<7>Heh... cool head and<1>guts. That's why you<1>earned my badge.<2,2>
+Q306 TALK01 149@2: Impossible's just fun! | <7>Suzaku Leader<7>Enter Admin Center?<1>That's impossible.<1>There is no way in.<2,2><3><7><9><7>Easy's boring anyway!<1>Impossible is just<1>another challenge!<2,2><3><7>Suzaku Leader<7>Haha, fire in those<1>eyes! Just don't get<1>burned out there!<2,2>
+Q306 TALK01 149@3: Some help you are... | <7>Suzaku Leader<7>Enter Admin Center?<1>That's impossible.<1>There is no way in.<2,2><3><7><9><7>Leader of South Sector<1>and you know nothing?<1>Big help...<2,2><3><7>Suzaku Leader<7>Watch your tone. One<1>win doesn't give you<1>room to get cocky.<2,2>
+
+# ---- Tamer Alice (0x23E, actor 46) — Stage 0 (prog 10..22: TALK01 231) ----
+Q307 TALK01 231@1: No pressure, just chat! | <7>Tamer Alice<7>...sorry... I...<1>...don't wanna battle<1>you right now...<2,2><3><7><9><7>Relax, Alice! Not<1>forcing a fight, just<1>came to chat.<2,2><3><7>Tamer Alice<7>...really...? Kyle<1>just yells all day...<1>nice to meet a chill...<2,2>
+Q307 TALK01 231@2: Keeping watch here? | <7>Tamer Alice<7>...sorry... I...<1>...don't wanna battle<1>you right now...<2,2><3><7><9><7>No worries. From this<1>corner you see all the<1>plaza drama, huh?<2,2><3><7>Tamer Alice<7>...yeah... Lena gossips<1>and Kyle flexes...<1>nobody notices me...<2,2>
+Q307 TALK01 231@3: Scared to lose? | <7>Tamer Alice<7>...sorry... I...<1>...don't wanna battle<1>you right now...<2,2><3><7><9><7>Chickening out? Scared<1>of getting wrecked in<1>front of everyone?<2,2><3><7>Tamer Alice<7>...ugh... you sound<1>just like Kyle... go<1>away, please...<2,2>
+
+# ---- Cluster: byakko ----
+# Byakko City NPC mini-arcs (TALK01, maps 0x25D / 0x25E)
+
+# Q218 — Maya (0x25D, actor 54, prog 24..26, TALK01 327)
+Q218 TALK01 327@1: Rest up, you're safe! | <7>Maya<7>Oh, what a relief!<1>Byakko's back! Don't<1>mention desert running!<2,2><3><7><9><7>You made it back in<1>one piece! Take a deep<1>breath and rest up.<2,2><3><7>Maya<7>Thank you, truly! Just<1>seeing Grandma Plum<1>safe calms me down!<2,2>
+Q218 TALK01 327@2: Sand even in my socks! | <7>Maya<7>Oh, what a relief!<1>Byakko's back! Don't<1>mention desert running!<2,2><3><7><9><7>Tell me about it! I'm<1>still shaking sand out<1>of my sneakers!<2,2><3><7>Maya<7>Hahaha, no kidding!<1>Swore I'm never looking<1>at a sand dune again!<2,2>
+Q218 TALK01 327@3: Quit whining already! | <7>Maya<7>Oh, what a relief!<1>Byakko's back! Don't<1>mention desert running!<2,2><3><7><9><7>Come on, toughen up!<1>If the A.o.A comes<1>back, you'll run again!<2,2><3><7>Maya<7>Eek, don't jinx it!<1>Knock on wood three<1>times right now!<2,2>
+
+# Q219 — Grandma Plum (0x25D, actor 58, prog 24..26, TALK01 332)
+Q219 TALK01 332@1: Sleep easy, Grandma! | <7>Grandma Plum<7>Oh, my dear... when<1>will we ever have true<1>peace around here?<2,2><3><7><9><7>Sleep easy, Grandma!<1>I won't let the A.o.A<1>come back ever again!<2,2><3><7>Grandma Plum<7>What steady resolve!<1>I'll be praying for<1>your luck from here!<2,2>
+Q219 TALK01 332@2: Brew some tea, Grandma | <7>Grandma Plum<7>Oh, my dear... when<1>will we ever have true<1>peace around here?<2,2><3><7><9><7>Brew a warm cup of<1>chamomile tea and<1>leave the rest to me!<2,2><3><7>Grandma Plum<7>Oh, how sweet! Tea<1>calms the nerves, yet<1>I'll keep my eyes open!<2,2>
+Q219 TALK01 332@3: Peace comes by force! | <7>Grandma Plum<7>Oh, my dear... when<1>will we ever have true<1>peace around here?<2,2><3><7><9><7>Peace? Only by force!<1>The whole server is<1>up in flames!<2,2><3><7>Grandma Plum<7>Good heavens, no tact!<1>If they step in here,<1>they'll meet my broom!<2,2>
+
+# Q226 — Student Tony (0x25E, actor 47, prog 24..26, TALK01 189)
+Q226 TALK01 189@1: Warn the whole class! | <7>Student Tony<7>Man, I nearly helped<1>the A.o.A! They kidnap<1>Tamers for war!<2,2><3><7><9><7>Good thing you caught<1>on in time! Go warn<1>the rest of your class!<2,2><3><7>Student Tony<7>You bet! I'll tell the<1>whole class straight,<1>even Aiko!<2,2>
+Q226 TALK01 189@2: Stick close to Aiko | <7>Student Tony<7>Man, I nearly helped<1>the A.o.A! They kidnap<1>Tamers for war!<2,2><3><7><9><7>Close call! Stick with<1>Aiko so she keeps you<1>out of trouble.<2,2><3><7>Student Tony<7>Yikes... she's already<1>glaring lasers at me!<1>Guess you're right!<2,2>
+Q226 TALK01 189@3: What a total sucker! | <7>Student Tony<7>Man, I nearly helped<1>the A.o.A! They kidnap<1>Tamers for war!<2,2><3><7><9><7>What a total sucker!<1>Nearly became a bad<1>guy minion for free!<2,2><3><7>Student Tony<7>Hey, go easy! They<1>even used a fake<1>Leader! Dirty trick!<2,2>
+
+# Q227 — Class Pres Aiko (0x25E, actor 48, prog 24..26, TALK01 190)
+Q227 TALK01 190@1: Still need their plan | <7>Class Pres Aiko<7>Byakko Leader rocked!<1>Thanks to him, we took<1>the city back!<2,2><3><7><9><7>Great work, but stay<1>sharp: we still don't<1>know A.o.A's real plan.<2,2><3><7>Class Pres Aiko<7>Spoken like a thinker!<1>I'll take notes and<1>watch this whole hall!<2,2>
+Q227 TALK01 190@2: Go easy on Tony | <7>Class Pres Aiko<7>Byakko Leader rocked!<1>Thanks to him, we took<1>the city back!<2,2><3><7><9><7>He held the line! Go<1>easy on Tony though,<1>he learned his lesson!<2,2><3><7>Class Pres Aiko<7>Hmph... only 'cause<1>you asked! If he falls<1>again, he's mine!<2,2>
+Q227 TALK01 190@3: Hey, I carried it all! | <7>Class Pres Aiko<7>Byakko Leader rocked!<1>Thanks to him, we took<1>the city back!<2,2><3><7><9><7>Hey, what about me?! I<1>put this whole city on<1>my back and cleaned up!<2,2><3><7>Class Pres Aiko<7>Ugh, dial back the<1>ego! You helped, sure,<1>but Leader made plans!<2,2>
+
+# Q320 — Energetic Ryan (0x25D, actor 45, prog 24..26, TALK01 341)
+Q320 TALK01 341@1: Guard them smart! | <7>Energetic Ryan<7>If the A.o.A returns,<1>I'm charging in! Gonna<1>train to the max!<2,2><3><7><9><7>Hype is great, just<1>protect Grandma Plum<1>and Maya smartly!<2,2><3><7>Energetic Ryan<7>Whoa, real talk! Hard<1>training AND a cool<1>head! Noted, buddy!<2,2>
+Q320 TALK01 341@2: Send 'em running! | <7>Energetic Ryan<7>If the A.o.A returns,<1>I'm charging in! Gonna<1>train to the max!<2,2><3><7><9><7>Yeah, buddy! If they<1>show up, send 'em<1>running on pure grit!<2,2><3><7>Energetic Ryan<7>HAHAHA! Now you're<1>talking! My Digimon's<1>fired up already!<2,2>
+Q320 TALK01 341@3: Simmer down, kid | <7>Energetic Ryan<7>If the A.o.A returns,<1>I'm charging in! Gonna<1>train to the max!<2,2><3><7><9><7>Simmer down, kid! One<1>sneeze from the A.o.A<1>and you'll fly away!<2,2><3><7>Energetic Ryan<7>Hey!! Easy there! Wait<1>till I level up, then<1>you'll see!<2,2>
+
+# Q321 — Operator Remy (0x25E, actor 32, prog 24..26, TALK01 187)
+Q321 TALK01 187@1: Pure teamwork! | <7>Operator Remy<7>You beat Asuka's Game<1>Master! The Leader's<1>plan really worked!<2,2><3><7><9><7>Pure teamwork! You<1>folks held it down<1>great in here!<2,2><3><7>Operator Remy<7>Hehe, humble AND tough!<1>Even Max cracked a<1>little smile, see?<2,2>
+Q321 TALK01 187@2: Got eyes for Max, huh? | <7>Operator Remy<7>You beat Asuka's Game<1>Master! The Leader's<1>plan really worked!<2,2><3><7><9><7>Thanks! And Guardsman<1>Max over there? You're<1>totally smitten, huh?<2,2><3><7>Operator Remy<7>Sh-shh!! Keep it down!<1>We're on duty here!<1>...He IS dreamy though!<2,2>
+Q321 TALK01 187@3: I soloed the whole thing! | <7>Operator Remy<7>You beat Asuka's Game<1>Master! The Leader's<1>plan really worked!<2,2><3><7><9><7>Leader's plan? Come<1>on, I carried that<1>whole thing solo!<2,2><3><7>Operator Remy<7>Ooh, cocky much?! If<1>Max hears you talking<1>like that, watch out!<2,2>
+
+# Q322 — Guardsman Max (0x25E, actor 37, prog 24..26, TALK01 188)
+Q322 TALK01 188@1: Hold the gate, Max! | <7>Guardsman Max<7>Game Master fell and<1>the raiders folded!<1>We retook the city!<2,2><3><7><9><7>Solid work, Max! Hold<1>the gate and take care<1>of Remy too, deal?<2,2><3><7>Guardsman Max<7>Ahem! Y-you got it!<1>Guarding the city and<1>Remy is my duty!<2,2>
+Q322 TALK01 188@2: Alert Genbu's patrol | <7>Guardsman Max<7>Game Master fell and<1>the raiders folded!<1>We retook the city!<2,2><3><7><9><7>Too easy... Send word<1>to Genbu to double<1>their patrols!<2,2><3><7>Guardsman Max<7>Roger that! Already<1>tipped off Genbu.<1>Nobody slips in again!<2,2>
+Q322 TALK01 188@3: You fell asleep on duty! | <7>Guardsman Max<7>Game Master fell and<1>the raiders folded!<1>We retook the city!<2,2><3><7><9><7>Slept through a fake<1>Leader and now you're<1>acting like a hero?<2,2><3><7>Guardsman Max<7>Tch... low blow! We<1>fell for a trap once,<1>never twice!<2,2>
+
+# Q323 — Byakko Citizen (0x25E, actor 70, prog 15, TALK01 344)
+Q323 TALK01 344@1: Smells like a trap! | <7>Byakko Citizen<7>Hey, facing the Leader?<1>I'm betting 100 BIT<1>you pull it off!<2,2><3><7><9><7>Betting 100 BIT out of<1>nowhere? Your pitch<1>reeks of a trap!<2,2><3><7>Byakko Citizen<7>Wh-what?! So paranoid!<1>Just go see the Leader<1>already, come on!<2,2>
+Q323 TALK01 344@2: Double that bet! | <7>Byakko Citizen<7>Hey, facing the Leader?<1>I'm betting 100 BIT<1>you pull it off!<2,2><3><7><9><7>Just 100? Double it,<1>I'll drop this Leader<1>in a blink!<2,2><3><7>Byakko Citizen<7>Heh heh... love the<1>guts! Step right in,<1>champ! Let's see it!<2,2>
+Q323 TALK01 344@3: I want my 100 BIT! | <7>Byakko Citizen<7>Hey, facing the Leader?<1>I'm betting 100 BIT<1>you pull it off!<2,2><3><7><9><7>Deal! Once I win, I<1>want that 100 BIT<1>right in my hand!<2,2><3><7>Byakko Citizen<7>Heh, sure, sure... If<1>you walk out in one<1>piece, we'll talk!<2,2>
+
+# ---- Cluster: genbu-amaterasu ----
+# Genbu & Amaterasu City NPC mini-arcs
+
+# ---- GENBU CITY (TALK01, map 0x26F) ----
+
+# DO Guard Gate (actor 37, prog 30: TALK01 247) — Q229
+Q229 TALK01 247@1: Don't celebrate yet | <7>DO Guard<7>Fortress Genbu! The<1>A.o.A won't set a<1>single toe in here!<2,2><3><7><9><7>Byakko thought so too<1>and fell for a trap.<1>Stay sharp on watch!<2,2><3><7>DO Guard<7>Gulp... harsh, yet<1>fair! I'll double the<1>patrol right away!<2,2>
+Q229 TALK01 247@2: If they show, I'm in | <7>DO Guard<7>Fortress Genbu! The<1>A.o.A won't set a<1>single toe in here!<2,2><3><7><9><7>If those creeps show<1>up here, call me and<1>I'll mop the floor!<2,2><3><7>DO Guard<7>Haha, love that fire!<1>With backup like you,<1>nobody's getting past!<2,2>
+Q229 TALK01 247@3: Walls stop nobody | <7>DO Guard<7>Fortress Genbu! The<1>A.o.A won't set a<1>single toe in here!<2,2><3><7><9><7>Yeah right! Stone<1>walls don't stop real<1>hackers, pal!<2,2><3><7>DO Guard<7>Hey! Respect the<1>badge! Cheeky kid...<1>go talk to the Boss!<2,2>
+
+# DO Guard Patrol (actor 38, prog 30: TALK01 253) — Q340
+Q340 TALK01 253@1: Check every ID badge! | <7>DO Guard<7>Psst! My buddy acts<1>tough, yet after<1>Byakko I'm on edge!<2,2><3><7><9><7>Good! Byakko even had<1>a fake Leader. Check<1>every single ID badge!<2,2><3><7>DO Guard<7>Fake Leader?! Yikes!<1>I'm frisking even the<1>Divermon on the block!<2,2>
+Q340 TALK01 253@2: Chill, I'll keep watch | <7>DO Guard<7>Psst! My buddy acts<1>tough, yet after<1>Byakko I'm on edge!<2,2><3><7><9><7>Easy, chief! Spot any<1>black capes around,<1>I'll tip you off!<2,2><3><7>DO Guard<7>Deal! Stay sharp, spies<1>crawl out of the<1>sewers these days!<2,2>
+Q340 TALK01 253@3: You're seeing ghosts! | <7>DO Guard<7>Psst! My buddy acts<1>tough, yet after<1>Byakko I'm on edge!<2,2><3><7><9><7>Quit the paranoia!<1>Seeing A.o.A agents in<1>your own shadow now!<2,2><3><7>DO Guard<7>Paranoia, huh?! When<1>trouble hits, don't<1>come crying to me!<2,2>
+
+# DO Guard Veteran (actor 39, prog 33..37: TALK01 261) — Q230
+Q230 TALK01 261@1: Keep your chin up! | <7>DO Guard<7>They took Juggernaut!<1>It's all over... we<1>can't turn this around!<2,2><3><7><9><7>Leader didn't raise<1>you to hang your head!<1>I'll stop that tin can!<2,2><3><7>DO Guard<7>...You're right! How<1>shameful of me! Go<1>get 'em, Tamer!<2,2>
+Q230 TALK01 261@2: What was the plan? | <7>DO Guard<7>They took Juggernaut!<1>It's all over... we<1>can't turn this around!<2,2><3><7><9><7>Breathe, vet! What<1>did Genbu Leader order<1>you to do next?<2,2><3><7>DO Guard<7>Hold the city firm and<1>trust the ones on the<1>front lines!<2,2>
+Q230 TALK01 261@3: Then get out of my way! | <7>DO Guard<7>They took Juggernaut!<1>It's all over... we<1>can't turn this around!<2,2><3><7><9><7>If you're just gonna<1>mope, step aside and<1>I'll handle it solo!<2,2><3><7>DO Guard<7>Tch... harsh jab! If<1>you've got guts to<1>back it up, go on!<2,2>
+
+# Grandpa Tor (actor 57, prog 30: TALK01 265) — Q341
+Q341 TALK01 265@1: Here to save friends | <7>Grandpa Tor<7>Digi-Egg of Knowledge?<1>Came far, kid! What<1>are you chasing here?<2,2><3><7><9><7>Not chasing fame,<1>Gramps! Clearing a<1>way to save everyone!<2,2><3><7>Grandpa Tor<7>Heh! Love a kid who<1>fights for others.<1>Makes a killer novel!<2,2>
+Q341 TALK01 265@2: Here to test my might | <7>Grandpa Tor<7>Digi-Egg of Knowledge?<1>Came far, kid! What<1>are you chasing here?<2,2><3><7><9><7>Here to challenge<1>Genbu Leader and show<1>A.o.A who's boss!<2,2><3><7>Grandpa Tor<7>Hahaha! Hot-blooded<1>just like me at your<1>age! Let's see it!<2,2>
+Q341 TALK01 265@3: None of your business | <7>Grandpa Tor<7>Digi-Egg of Knowledge?<1>Came far, kid! What<1>are you chasing here?<2,2><3><7><9><7>Oh great, the hall<1>monitor! Excuse me,<1>Gramps, I'm busy!<2,2><3><7>Grandpa Tor<7>Why, you rude brat!<1>Back in my day that<1>earned a knuckle rap!<2,2>
+
+# Grandpa Tor (actor 57, prog 38: TALK01 268) — Q342
+Q342 TALK01 268@1: Feature the whole team | <7>Grandpa Tor<7>Secret: I'm a famous<1>author! Writing your<1>saga! What's the hook?<2,2><3><7><9><7>Put my friends and<1>Digimon on the cover!<1>Nobody won solo!<2,2><3><7>Grandpa Tor<7>True hero humility!<1>It'll fly off shelves<1>back home! Noted!<2,2>
+Q342 TALK01 268@2: Pure action and booms! | <7>Grandpa Tor<7>Secret: I'm a famous<1>author! Writing your<1>saga! What's the hook?<2,2><3><7><9><7>Pure action, epic<1>brawls, and bosses<1>falling last second!<2,2><3><7>Grandpa Tor<7>Hahaha! Love a book<1>packed with brawls!<1>Movie deal incoming!<2,2>
+Q342 TALK01 268@3: I want half the profits! | <7>Grandpa Tor<7>Secret: I'm a famous<1>author! Writing your<1>saga! What's the hook?<2,2><3><7><9><7>Only signing if we<1>split the royalties!<1>Fifty-fifty!<2,2><3><7>Grandpa Tor<7>What a little shark!<1>I'm writing you as the<1>villain in paperback!<2,2>
+
+# ---- AMATERASU CITY (TALK03, maps 0x270 / 0x271 / 0x275) ----
+
+# Liar Jim (0x270, actor 45, prog 38: TALK03 194) — Q231
+Q231 TALK03 194@1: Way too soon, wiseguy | <7>Liar Jim<7>Look out, the A.o.A!!<2,2><3>...Just kidding!<1>Gotcha!<2,2><3><7><9><7>Not cool! Folks barely<1>got over turning into<1>Oinkmon, dude!<2,2><3><7>Liar Jim<7>Oof, went too far...<1>my bad! Promise that<1>was the last prank!<2,2>
+Q231 TALK03 194@2: Nearly stopped my heart! | <7>Liar Jim<7>Look out, the A.o.A!!<2,2><3>...Just kidding!<1>Gotcha!<2,2><3><7><9><7>Come on, Jim! My heart<1>nearly leaped out of<1>my chest there!<2,2><3><7>Liar Jim<7>Hahahaha! That spooked<1>look was worth a<1>million BITS, pal!<2,2>
+Q231 TALK03 194@3: I'll deck you, clown | <7>Liar Jim<7>Look out, the A.o.A!!<2,2><3>...Just kidding!<1>Gotcha!<2,2><3><7><9><7>Pull one more stunt<1>and I'll punch you<1>back to the pigsty!<2,2><3><7>Liar Jim<7>Whoa, easy, champ!<1>Can't crack a joke<1>without catching fists?!<2,2>
+
+# Big Eater (0x271, actor 51, prog 38: TALK03 216) — Q232
+Q232 TALK03 216@1: Better alive and whole! | <7>Big Eater<7>What a nightmare!<2,2><3>Looked at crispy bacon<1>and felt guilty! Help!<2,2><3><7><9><7>Skip the bacon for<1>now! Better whole than<1>an Oinkmon again!<2,2><3><7>Big Eater<7>Spot on, buddy! Alive<1>and kicking, we'll<1>sort the rest later!<2,2>
+Q232 TALK03 216@2: Try salad instead | <7>Big Eater<7>What a nightmare!<2,2><3>Looked at crispy bacon<1>and felt guilty! Help!<2,2><3><7><9><7>Use the trauma and<1>become a lettuce fan!<1>Your doc'll thank you!<2,2><3><7>Big Eater<7>Lettuce?! Gross... yet<1>my blood pressure<1>would applaud!<2,2>
+Q232 TALK03 216@3: Quit whining, pass it! | <7>Big Eater<7>What a nightmare!<2,2><3>Looked at crispy bacon<1>and felt guilty! Help!<2,2><3><7><9><7>Quit the drama! Slide<1>that plate over here,<1>I'll polish it off!<2,2><3><7>Big Eater<7>Hey! Heartless! Try<1>oinking all day and<1>then eating pork!<2,2>
+
+# Mail Lover Saki (0x270, actor 48, prog 38: TALK03 198) — Q343
+Q343 TALK03 198@1: Shout out the whole crew! | <7>Mail Lover Saki<7>Scoop of the century!<1>Emailing both servers!<1>What should I write?<2,2><3><7><9><7>Praise the Resistance<1>and every Tamer who<1>never backed down!<2,2><3><7>Mail Lover Saki<7>Love it!! Award-worthy<1>headline! Blasting it<1>across the net now!<2,2>
+Q343 TALK03 198@2: Say everyone's safe | <7>Mail Lover Saki<7>Scoop of the century!<1>Emailing both servers!<1>What should I write?<2,2><3><7><9><7>Just tell 'em everyone<1>is back to normal and<1>safe at last!<2,2><3><7>Mail Lover Saki<7>Short and reassuring!<1>Families everywhere<1>will breathe easy!<2,2>
+Q343 TALK03 198@3: Put my name in huge font! | <7>Mail Lover Saki<7>Scoop of the century!<1>Emailing both servers!<1>What should I write?<2,2><3><7><9><7>Put in giant letters<1>that I saved it all<1>solo! Attach a pic!<2,2><3><7>Mail Lover Saki<7>Whoa, what an ego!<1>I'll attach your pic<1>...super tiny though!<2,2>
+
+# Dr. Osomatsu (0x275 Amaterasu Lab, actor 254, prog 37..38: TALK03 79) — Q344
+Q344 TALK03 79@1: The A.o.A attacked! | <7>Dr. Osomatsu<7>I'm Dr. Osomatsu!<1>Stepped into the john<1>and all chaos broke!<2,2><3><7><9><7>A.o.A turned everyone<1>into Oinkmon! Lucky<1>you dodged it!<2,2><3><7>Dr. Osomatsu<7>Good heavens! So that<1>stale sandwich saved<1>science itself!<2,2>
+Q344 TALK03 79@2: Tactical break, Doc? | <7>Dr. Osomatsu<7>I'm Dr. Osomatsu!<1>Stepped into the john<1>and all chaos broke!<2,2><3><7><9><7>What timing, Doc! Most<1>tactical bathroom trip<1>on the whole net!<2,2><3><7>Dr. Osomatsu<7>Precisely! Planned<1>strategic retreat!<1>...Don't tell Kadomatsu!<2,2>
+Q344 TALK03 79@3: Some fearless leader! | <7>Dr. Osomatsu<7>I'm Dr. Osomatsu!<1>Stepped into the john<1>and all chaos broke!<2,2><3><7><9><7>World's on fire and<1>the boss is locked in<1>the restroom?! Sad!<2,2><3><7>Dr. Osomatsu<7>Hey! When nature<1>calls, not even the<1>A.o.A can hold it!<2,2>
+
+# ---- Cluster: el-dorado ----
+# El Dorado (Asuka 0x213 TALK00 + Amaterasu 0x282 TALK03)
+
+# ---- Item Freak Ken (0x213, actor 45) — Stage 0 (prog 4..38: TALK00 138) ----
+Q360 TALK00 138@1: VIP club? Count me in! | <7>Item Freak Ken<7>Secret club for true<1>item freaks only!<1>Think you make the cut?<2,2><3><7><9><7>VIP rare-item club?<1>Count me in! Put me on<1>the honor roll!<2,2><3><7>Item Freak Ken<7>Now we're talking!<1>Folks with style make<1>El Dorado shine!<2,2>
+Q360 TALK00 138@2: Where's the hidden gold? | <7>Item Freak Ken<7>Secret club for true<1>item freaks only!<1>Think you make the cut?<2,2><3><7><9><7>El Dorado needs gold!<1>Where's the hidden<1>stash in this joint?<2,2><3><7>Item Freak Ken<7>Haha, greedy eyes! The<1>gold here is rare<1>gear, impatient kid!<2,2>
+Q360 TALK00 138@3: Sounds like a snob club | <7>Item Freak Ken<7>Secret club for true<1>item freaks only!<1>Think you make the cut?<2,2><3><7><9><7>Secret item club?<1>Sounds like a bunch of<1>snobs to me.<2,2><3><7>Item Freak Ken<7>Whoa, harsh! Just wait<1>till you see our rare<1>stash, you'll drool!<2,2>
+
+# ---- Good Girl Kimmy (0x213, actor 46) — Stage 0 (prog 4: TALK00 1129) ----
+Q361 TALK00 1129@1: High-class club, huh! | <7>Good Girl Kimmy<7>You've got an El<1>Dorado ID too? Guess<1>we're alike then!<2,2><3><7><9><7>You bet! Folks with<1>good taste always end<1>up in high-class clubs!<2,2><3><7>Good Girl Kimmy<7>Heehee, love the charm!<1>Classy folks spot each<1>other from afar!<2,2>
+Q361 TALK00 1129@2: Is the auction any good? | <7>Good Girl Kimmy<7>You've got an El<1>Dorado ID too? Guess<1>we're alike then!<2,2><3><7><9><7>Cool, but tell me: is<1>the auction here worth<1>it or all hype?<2,2><3><7>Good Girl Kimmy<7>Totally addicting!<1>Ready your wallet, the<1>gavel shows no mercy!<2,2>
+Q361 TALK00 1129@3: Just here for items... | <7>Good Girl Kimmy<7>You've got an El<1>Dorado ID too? Guess<1>we're alike then!<2,2><3><7><9><7>No secret club stuff:<1>I'm just grabbing good<1>gear and bouncing.<2,2><3><7>Good Girl Kimmy<7>Whoa, icy! Not even a<1>smile for a fellow<1>member? So sour!<2,2>
+
+# ---- Good Girl Kimmy (0x213, actor 46) — Stage 3 (prog 14: TALK00 1132) ----
+Q362 TALK00 1132@1: Bid smart, don't panic | <7>Good Girl Kimmy<7>Auction items can't be<1>found anywhere else!<1>Gotta bid right away!<2,2><3><7><9><7>Easy, Kimmy! Use your<1>head and don't burn<1>all your BITS fast!<2,2><3><7>Good Girl Kimmy<7>Ooh, Mr. Responsible!<1>Fine, I'll breathe<1>before raising a hand!<2,2>
+Q362 TALK00 1132@2: Go all-in or nothing! | <7>Good Girl Kimmy<7>Auction items can't be<1>found anywhere else!<1>Gotta bid right away!<2,2><3><7><9><7>That's it! Rare gear<1>shows up once: put it<1>all on the table!<2,2><3><7>Good Girl Kimmy<7>Love the guts! If I<1>go broke, I'm blaming<1>you, okay?!<2,2>
+Q362 TALK00 1132@3: Auctions are a total rip | <7>Good Girl Kimmy<7>Auction items can't be<1>found anywhere else!<1>Gotta bid right away!<2,2><3><7><9><7>Auctions are a total<1>ripoff. Just a trap to<1>drain suckers' wallets!<2,2><3><7>Good Girl Kimmy<7>Ugh, buzzkill! Let's<1>see you talk when I<1>nab a rare item!<2,2>
+
+# ---- Gamer Hiroshi (0x213, actor 51) — Stage 0 (prog 4: TALK00 1140) ----
+Q363 TALK00 1140@1: Amazing game, right?! | <7>Gamer Hiroshi<7>MAGAMI's old games<1>were junk, yet Digimon<1>Online blew me away!<2,2><3><7><9><7>No kidding! This world<1>is awesome! They hit<1>a total home run!<2,2><3><7>Gamer Hiroshi<7>Right?! How does a<1>weak studio pull a<1>180 overnight like that?<2,2>
+Q363 TALK00 1140@2: Great, yet kinda shady | <7>Gamer Hiroshi<7>MAGAMI's old games<1>were junk, yet Digimon<1>Online blew me away!<2,2><3><7><9><7>Too big a leap all at<1>once... gotta admit,<1>feels kinda shady.<2,2><3><7>Gamer Hiroshi<7>Aha! Gamer instincts!<1>I've been eyeing MAGAMI<1>since beta, buddy!<2,2>
+Q363 TALK00 1140@3: Just here for battles | <7>Gamer Hiroshi<7>MAGAMI's old games<1>were junk, yet Digimon<1>Online blew me away!<2,2><3><7><9><7>Don't care who made it.<1>Good fights mean I<1>play, simple as that.<2,2><3><7>Gamer Hiroshi<7>Old-school and blunt!<1>Still, keep an eye on<1>what's behind the veil!<2,2>
+
+# ---- Gamer Hiroshi (0x213, actor 51) — Stage 5 (prog 22: TALK00 1145) ----
+Q364 TALK00 1145@1: Something smells fishy | <7>Gamer Hiroshi<7>MAGAMI burned a<1>fortune on this game!<1>Where'd the cash come?<2,2><3><7><9><7>Way too much money<1>with no source...<1>something's fishy here.<2,2><3><7>Gamer Hiroshi<7>Knew you'd catch on!<1>Some big shark is<1>funding this in secret!<2,2>
+Q364 TALK00 1145@2: Probably fan money | <7>Gamer Hiroshi<7>MAGAMI burned a<1>fortune on this game!<1>Where'd the cash come?<2,2><3><7><9><7>Dunno, maybe the game<1>blew up so huge fans<1>paid for it all!<2,2><3><7>Gamer Hiroshi<7>Naive, huh? Servers<1>this huge cost gold<1>before launch day!<2,2>
+Q364 TALK00 1145@3: Quit being paranoid | <7>Gamer Hiroshi<7>MAGAMI burned a<1>fortune on this game!<1>Where'd the cash come?<2,2><3><7><9><7>Less crazy theories,<1>Hiroshi! Play the game<1>and drop the paranoia!<2,2><3><7>Gamer Hiroshi<7>Laugh now, when the<1>bomb drops don't say I<1>didn't warn you!<2,2>
+
+# ---- Programmer Eddy (0x213, actor 55) — Stage 0 (prog 4: TALK00 1118) ----
+Q365 TALK00 1118@1: I study every detail! | <7>Programmer Eddy<7>Every Digimon uses<1>different weapons. You<1>gotta know their stats!<2,2><3><7><9><7>For sure! I check<1>every single stat<1>before building a team!<2,2><3><7>Programmer Eddy<7>Oh!! Music to my ears!<1>Finally a Tamer who<1>actually reads data!<2,2>
+Q365 TALK00 1118@2: I equip what hits hard! | <7>Programmer Eddy<7>Every Digimon uses<1>different weapons. You<1>gotta know their stats!<2,2><3><7><9><7>My rule is simple: if<1>it hits harder, strap<1>it on and swing!<2,2><3><7>Programmer Eddy<7>Haha, pure brute force!<1>Works early on, yet<1>watch those gear sets!<2,2>
+Q365 TALK00 1118@3: Builds? I wing it! | <7>Programmer Eddy<7>Every Digimon uses<1>different weapons. You<1>gotta know their stats!<2,2><3><7><9><7>Gear spreadsheets? No<1>thanks! I just wing it<1>on pure grit!<2,2><3><7>Programmer Eddy<7>Ow, my code... hearing<1>that hurts a coder's<1>soul, you know!<2,2>
+
+# ---- Ponchomon (0x213, actor 267) — Stage 0 (prog 4..38: TALK00 50) ----
+Q366 TALK00 50@1: Hola, amigo! Hit me! | <7>Ponchomon<7>Hola, amigo! Welcome<1>to El Dorado, paradise<1>for item maniacs!<2,2><3><7><9><7>Hola, amigo! Love the<1>vibe here! Hit me with<1>all your hot tips!<2,2><3><7>Ponchomon<7>Arriba!! That's the<1>spirit! You've got<1>true El Dorado flair!<2,2>
+Q366 TALK00 50@2: Sweet sombrero, chief! | <7>Ponchomon<7>Hola, amigo! Welcome<1>to El Dorado, paradise<1>for item maniacs!<2,2><3><7><9><7>Sweet sombrero, chief!<1>Does that poncho give<1>a style bonus too?<2,2><3><7>Ponchomon<7>Jajaja! Max bonus!<1>Folks who notice style<1>are already winners!<2,2>
+Q366 TALK00 50@3: Just give me my VIP pass | <7>Ponchomon<7>Hola, amigo! Welcome<1>to El Dorado, paradise<1>for item maniacs!<2,2><3><7><9><7>Less fiesta, more<1>business: how do I<1>grab that pass fast?<2,2><3><7>Ponchomon<7>Easy, muchacho! Zero<1>charisma, zero pass!<1>Drop that scowl first!<2,2>
+
+# ---- Rapper Mike (0x213, actor 280) — Stage 0 (prog 4..38: TALK00 163) ----
+Q367 TALK00 163@1: Chill, I'll be back VIP! | <7>Rapper Mike<7>Yo, dawg! Legit VIPs<1>only! Ugly Digimon get<1>bounced at the door!<2,2><3><7><9><7>Chill, Mike! I'll grab<1>my ID and come back in<1>full VIP style!<2,2><3><7>Rapper Mike<7>Respect the beat, yo!<1>Bring that ID and I<1>roll out the carpet!<2,2>
+Q367 TALK00 163@2: Drop a freestyle, man! | <7>Rapper Mike<7>Yo, dawg! Legit VIPs<1>only! Ugly Digimon get<1>bounced at the door!<2,2><3><7><9><7>Before you bounce me,<1>drop a sick freestyle<1>right here, come on!<2,2><3><7>Rapper Mike<7>No ID, no entry, keep<1>it clean, no sentry!<1>...Dig your vibe though!<2,2>
+Q367 TALK00 163@3: Your flow is what's ugly! | <7>Rapper Mike<7>Yo, dawg! Legit VIPs<1>only! Ugly Digimon get<1>bounced at the door!<2,2><3><7><9><7>Hands off my squad!<1>Only ugly thing here<1>is your weak flow!<2,2><3><7>Rapper Mike<7>What?! Dissed my flow?!<1>Now you need a solid<1>gold ID to pass!<2,2>
+
+# ---- Ring Lover Diana (0x282 Amaterasu, actor 56) — Stage 0 (prog 38: TALK03 151) ----
+Q368 TALK03 151@1: Flex twice as hard now! | <7>Ring Lover Diana<7>Never wanna be Oinkmon<1>again! None of my<1>rings fit those hooves!<2,2><3><7><9><7>Total fashion crime!<1>Now that you're back,<1>rock rings on all ten!<2,2><3><7>Ring Lover Diana<7>Haha, love it! I'll<1>sparkle so bright the<1>A.o.A goes blind!<2,2>
+Q368 TALK03 151@2: Pig hooves don't work! | <7>Ring Lover Diana<7>Never wanna be Oinkmon<1>again! None of my<1>rings fit those hooves!<2,2><3><7><9><7>Haha, yeah, rings on<1>little pig hooves<1>would slide right off!<2,2><3><7>Ring Lover Diana<7>Right?! Everything<1>slipped! Thank heaven<1>that nightmare ended!<2,2>
+Q368 TALK03 151@3: Jewelry during a crisis? | <7>Ring Lover Diana<7>Never wanna be Oinkmon<1>again! None of my<1>rings fit those hooves!<2,2><3><7><9><7>The server almost blew<1>up and you're sweating<1>over trinkets?!<2,2><3><7>Ring Lover Diana<7>Trinkets?! These are<1>rare El Dorado rings!<1>We all cope our way!<2,2>
+
+# ---- Honest Maria (0x282 Amaterasu, actor 46) — Stage 0 (prog 38: TALK03 143) ----
+Q369 TALK03 143@1: Still time, let's go! | <7>Honest Maria<7>Get any Armor Digimon<1>weapons? I missed 'em<1>all as an Oinkmon...<2,2><3><7><9><7>Relax, worst is over!<1>Still plenty of time<1>to hunt 'em all down!<2,2><3><7>Honest Maria<7>You're right! I'll<1>rally my squad and<1>hunt Armors today!<2,2>
+Q369 TALK03 143@2: Oinkmon can't hold steel | <7>Honest Maria<7>Get any Armor Digimon<1>weapons? I missed 'em<1>all as an Oinkmon...<2,2><3><7><9><7>Let's be real: Oinkmon<1>couldn't grip a sword<1>to save its life, huh?<2,2><3><7>Honest Maria<7>Heehee, true! All I<1>could do was oink at<1>the wind! Huge relief!<2,2>
+Q369 TALK03 143@3: Snooze, you lose, lady | <7>Honest Maria<7>Get any Armor Digimon<1>weapons? I missed 'em<1>all as an Oinkmon...<2,2><3><7><9><7>While you were in the<1>pigpen, I cashed in!<1>Snooze, you lose!<2,2><3><7>Honest Maria<7>Hey! I didn't choose<1>to become a pig, okay?!<1>Zero empathy!<2,2>
+
+# ---- Cluster: divermon-mirage ----
+# Divermon's Lake, Duel Island & Mirage Tower (Asuka & Amaterasu)
+
+# ---- DIVERMON'S LAKE & DUEL ISLAND ----
+
+# Lake Divermon (0x227, actor 75, post-Red Snapper: TALK06 698) — Q373
+Q373 TALK06 698@1: Deal, bring on the cards! | <7>Divermon<7>Thanks for pulling out<1>that fish! Swing by<1>Duel Island for cards!<2,2><3><7><9><7>You got it, pal! I'll<1>drop by soon for a<1>card duel!<2,2><3><7>Divermon<7>Awesome!! Folks there<1>are tough, yet with<1>you it'll be a blast!<2,2>
+Q373 TALK06 698@2: Chew your food next time! | <7>Divermon<7>Thanks for pulling out<1>that fish! Swing by<1>Duel Island for cards!<2,2><3><7><9><7>Sure, just promise to<1>chew your lunch well<1>next time, okay?!<2,2><3><7>Divermon<7>Haha, busted! Swear I<1>will never swallow a<1>whole fish again!<2,2>
+Q373 TALK06 698@3: What a fail, greedy fish! | <7>Divermon<7>Thanks for pulling out<1>that fish! Swing by<1>Duel Island for cards!<2,2><3><7><9><7>Choking on a fish when<1>you ARE a fish?! Epic<1>fail, dude!<2,2><3><7>Divermon<7>Hey!! Don't blab on<1>the island! If King<1>hears, I'm doomed!<2,2>
+
+# Receptionist Divermon (0x228, actor 96: TALK06 568) — Q374
+Q374 TALK06 568@1: Here to learn from pros! | <7>Divermon<7>Welcome to Duel Island!<1>Paradise where only<1>card aces tread!<2,2><3><7><9><7>Sweet! Came to pick up<1>a few tricks from the<1>masters here!<2,2><3><7>Divermon<7>Love the humility! Go<1>for it, just watch out<1>for the Etemon!<2,2>
+Q374 TALK06 568@2: Just catching the breeze | <7>Divermon<7>Welcome to Duel Island!<1>Paradise where only<1>card aces tread!<2,2><3><7><9><7>Easy, just taking a<1>lake stroll to see<1>what the hype's about!<2,2><3><7>Divermon<7>Hehe, every tourist<1>says that! Soon you'll<1>be hooked on duels!<2,2>
+Q374 TALK06 568@3: I'm sweeping this island! | <7>Divermon<7>Welcome to Duel Island!<1>Paradise where only<1>card aces tread!<2,2><3><7><9><7>Paradise? I'm about to<1>sweep this whole<1>island clean today!<2,2><3><7>Divermon<7>Whoa, big talk!! Beat<1>KingDivermon and juice<1>is on me!<2,2>
+
+# God-Folder Etemon (0x228, actor 97: TALK06 477) — Q375
+Q375 TALK06 477@1: Respect the locals, pal! | <7>Etemon<7>Built the Folder of<1>gods, baby! These fish<1>are turning to sushi!<2,2><3><7><9><7>Dial it back, singer!<1>Divermon know their<1>stuff, respect 'em!<2,2><3><7>Etemon<7>Pfff! Defending the<1>sardines?! When a star<1>shines, it's curtains!<2,2>
+Q375 TALK06 477@2: Prove it on the table! | <7>Etemon<7>Built the Folder of<1>gods, baby! These fish<1>are turning to sushi!<2,2><3><7><9><7>Talk is cheap! Let's<1>see you prove it on<1>the duel table, pal!<2,2><3><7>Etemon<7>Hohoho! Now that's<1>attitude! Get ready<1>for my autograph!<2,2>
+Q375 TALK06 477@3: Fish sashimi? I'm in! | <7>Etemon<7>Built the Folder of<1>gods, baby! These fish<1>are turning to sushi!<2,2><3><7><9><7>Haha, nice! Knock<1>those fish off the<1>throne, showtime!<2,2><3><7>Etemon<7>Yeah, VIP fan club!<1>Grab a front-row seat,<1>the show's starting!<2,2>
+
+# KingDivermon (0x228, actor 99, post-duel: TALK06 794) — Q376
+Q376 TALK06 794@1: Trust heart of the deck | <7>KingDivermon<7>Fofofo... Hmmm...<1>I need a much stronger<1>folder.<2,2><3><7><9><7>Not just rare cards,<1>King! Trust the flow<1>and heart of the deck!<2,2><3><7>KingDivermon<7>Fofofo... Master's<1>wisdom in a young soul!<1>I shall ponder that!<2,2>
+Q376 TALK06 794@2: Bet on a water combo! | <7>KingDivermon<7>Fofofo... Hmmm...<1>I need a much stronger<1>folder.<2,2><3><7><9><7>Play your home turf!<1>Drop a water combo<1>nobody can stop!<2,2><3><7>KingDivermon<7>Hm! Sharp, pure<1>strategy! My next<1>folder will make waves!<2,2>
+Q376 TALK06 794@3: Hand over the crown, King! | <7>KingDivermon<7>Fofofo... Hmmm...<1>I need a much stronger<1>folder.<2,2><3><7><9><7>Forget folders, King!<1>Retire and hand that<1>crown right over!<2,2><3><7>KingDivermon<7>Bold! A King may fall,<1>yet never yields his<1>crown without rematch!<2,2>
+
+# Last Amaterasu Divermon (0x297, actor 91: TALK04 843) — Q377
+Q377 TALK04 843@1: I'll honor the Divermon! | <7>Divermon<7>Only I am left here...<1>Etemon took it all!<1>I stand no chance...<2,2><3><7><9><7>Chin up! I'll take<1>those Etemon down in<1>the Divermon's name!<2,2><3><7>Divermon<7>Really?! Heart of a<1>champ! Make KingEtemon<1>eat his huge ego!<2,2>
+Q377 TALK04 843@2: Let's plot a comeback! | <7>Divermon<7>Only I am left here...<1>Etemon took it all!<1>I stand no chance...<2,2><3><7><9><7>No moping! Train your<1>deck in secret and<1>flip the script!<2,2><3><7>Divermon<7>True! If I just sit<1>here whining, they'll<1>only laugh louder!<2,2>
+Q377 TALK04 843@3: Too late, they own it | <7>Divermon<7>Only I am left here...<1>Etemon took it all!<1>I stand no chance...<2,2><3><7><9><7>Gotta say, they really<1>do run the place...<1>just accept it!<2,2><3><7>Divermon<7>Ow, cold blow... even<1>you threw in the<1>towel?! I'm sinking...<2,2>
+
+# KingEtemon (0x297, actor 192, post-duel: TALK04 825) — Q378
+Q378 TALK04 825@1: I'll wait, Show King! | <7>KingEtemon<7>One second, peasant!<1>Just crafted the best<1>deck ever! Hold on!<2,2><3><7><9><7>Take your time, Your<1>Majesty! I want your<1>best show at the table!<2,2><3><7>KingEtemon<7>Hohoho! Finally someone<1>with class to admire<1>my pure genius!<2,2>
+Q378 TALK04 825@2: Quit stalling, let's play! | <7>KingEtemon<7>One second, peasant!<1>Just crafted the best<1>deck ever! Hold on!<2,2><3><7><9><7>Uh-huh, "building a<1>deck"! Quit stalling<1>and deal the cards!<2,2><3><7>KingEtemon<7>Hey! Art takes time,<1>impatient! Soon I'll<1>dim your star!<2,2>
+Q378 TALK04 825@3: Fake King, you're toast! | <7>KingEtemon<7>One second, peasant!<1>Just crafted the best<1>deck ever! Hold on!<2,2><3><7><9><7>Build ten decks! A<1>fake King stays an<1>easy win for my hand!<2,2><3><7>KingEtemon<7>Insolent!! Easy win,<1>my tail! Wait till I<1>draw my secret card!<2,2>
+
+# Mic Etemon (0x297, actor 297, no mic: TALK04 818) — Q379
+Q379 TALK04 818@1: I'll get your mic back! | <7>Etemon<7>BlackAgumon swiped my<1>mic! Without it, the<1>star loses his groove!<2,2><3><7><9><7>Leave it to me, rock<1>star! I'll grab that<1>mic for your tour!<2,2><3><7>Etemon<7>Yeah, roadie! Bring my<1>baby back and I'll<1>grant you a duel!<2,2>
+Q379 TALK04 818@2: Sing unplugged instead! | <7>Etemon<7>BlackAgumon swiped my<1>mic! Without it, the<1>star loses his groove!<2,2><3><7><9><7>Real stars belt it raw!<1>Go unplugged and the<1>crowd will go wild!<2,2><3><7>Etemon<7>Acoustic?! Are you<1>nuts?! No reverb, no<1>rock earthquake!<2,2>
+Q379 TALK04 818@3: Island loves the quiet | <7>Etemon<7>BlackAgumon swiped my<1>mic! Without it, the<1>star loses his groove!<2,2><3><7><9><7>BlackAgumon did the<1>whole island a favor!<1>Peace and quiet at last!<2,2><3><7>Etemon<7>Heresy!! You know<1>nothing about art!<1>Out of my green room!<2,2>
+
+# ---- MIRAGE TOWER / HALL / ROOM — ASUKA (TALK02, maps 0x25B / 0x25C) ----
+
+# Operator Remy (0x25B Mirage Hall, actor 32, prog 15: TALK02 39) — Q386
+Q386 TALK02 39@1: I'll help and find Max! | <7>Operator Remy<7>Who are you?! One of<1>them?! Answer me:<1>where is Guardsman Max?!<2,2><3><7><9><7>Easy, Remy! Not A.o.A!<1>Here to help and I'll<1>find Max in one piece!<2,2><3><7>Operator Remy<7>Phew... your eyes feel<1>honest! Please bring<1>that blockhead back!<2,2>
+Q386 TALK02 39@2: Max can handle it, relax | <7>Operator Remy<7>Who are you?! One of<1>them?! Answer me:<1>where is Guardsman Max?!<2,2><3><7><9><7>Chill! Max is tough as<1>nails, he won't drop<1>easy! And I'm on it!<2,2><3><7>Operator Remy<7>Hmph... tough, sure,<1>yet so scatterbrained!<1>Give him a hand!<2,2>
+Q386 TALK02 39@3: Pointing fingers already? | <7>Operator Remy<7>Who are you?! One of<1>them?! Answer me:<1>where is Guardsman Max?!<2,2><3><7><9><7>Hey, back off! I just<1>walked in to help and<1>you're accusing me?!<2,2><3><7>Operator Remy<7>Tch! See how calm you<1>stay with Byakko down<1>and Max missing, jerk!<2,2>
+
+# Class Pres Aiko (0x25B Mirage Hall, actor 48, prog 15: TALK02 40) — Q387
+Q387 TALK02 40@1: The A.o.A raided it all | <7>Class Pres Aiko<7>What's going on in<1>this server?! Tell me<1>everything you know!<2,2><3><7><9><7>A.o.A pulled a coup in<1>Byakko and locked it<1>down. We'll turn it!<2,2><3><7>Class Pres Aiko<7>Noted! Thanks for<1>being straight! I'll<1>organize everyone here!<2,2>
+Q387 TALK02 40@2: Still piecing it together | <7>Class Pres Aiko<7>What's going on in<1>this server?! Tell me<1>everything you know!<2,2><3><7><9><7>Still fitting puzzle<1>pieces together, yet<1>I won't let you down!<2,2><3><7>Class Pres Aiko<7>Fair! Least you don't<1>make up nonsense like<1>Tony! Good luck!<2,2>
+Q387 TALK02 40@3: Better you don't know... | <7>Class Pres Aiko<7>What's going on in<1>this server?! Tell me<1>everything you know!<2,2><3><7><9><7>Relax, class pres! If<1>I spill it all now,<1>you'll short-circuit!<2,2><3><7>Class Pres Aiko<7>Hey! Don't treat me<1>like a kid! I handle<1>heat better than you!<2,2>
+
+# Tamer Nakano (0x25B Mirage Hall, actor 51, prog 4..23: TALK02 205) — Q388
+Q388 TALK02 205@1: Strategy wins duels! | <7>Tamer Nakano<7>Hmm, got it! Killer<1>combo! I log card data<1>and analyze it all!<2,2><3><7><9><7>Yes! Study the deck<1>and you win before<1>even drawing card one!<2,2><3><7>Tamer Nakano<7>Bingo!! Finally<1>someone with brains<1>here! Noted your name!<2,2>
+Q388 TALK02 205@2: Crunch time is all heart | <7>Tamer Nakano<7>Hmm, got it! Killer<1>combo! I log card data<1>and analyze it all!<2,2><3><7><9><7>Charts help, yet in<1>crunch time it's gut<1>and heart of the deck!<2,2><3><7>Tamer Nakano<7>Guts don't fit on a<1>graph... still makes<1>for a thrilling duel!<2,2>
+Q388 TALK02 205@3: Drop the notepad, nerd! | <7>Tamer Nakano<7>Hmm, got it! Killer<1>combo! I log card data<1>and analyze it all!<2,2><3><7><9><7>Quit scribbling notes<1>and play for real, you<1>walking spreadsheet!<2,2><3><7>Tamer Nakano<7>Walking spreadsheet?!<1>When my guide drops,<1>you'll beg for a copy!<2,2>
+
+# Byakko Leader (0x25C Mirage Room, actor 122, prog 17..18: TALK02 354) — Q389
+Q389 TALK02 354@1: Count on me, I'll find him | <7>Byakko Leader<7>So it's you. Found<1>Numemon? He should be<1>at Dum Dum Factory.<2,2><3><7><9><7>Heading out now! I'll<1>bring Numemon back and<1>win Byakko for you!<2,2><3><7>Byakko Leader<7>Heh... fire in your<1>eyes and solid word.<1>West Sector trusts you!<2,2>
+Q389 TALK02 354@2: A hero Numemon, huh? | <7>Byakko Leader<7>So it's you. Found<1>Numemon? He should be<1>at Dum Dum Factory.<2,2><3><7><9><7>Who'd have guessed? A<1>Numemon saving the<1>day! Never judging!<2,2><3><7>Byakko Leader<7>Looks deceive in this<1>world. That little guy<1>has more grit than<2,2><3>most folks out here!<2,2>
+Q389 TALK02 354@3: Leader just hiding out? | <7>Byakko Leader<7>So it's you. Found<1>Numemon? He should be<1>at Dum Dum Factory.<2,2><3><7><9><7>So you hide in this<1>tower while I do all<1>the dirty work out?<2,2><3><7>Byakko Leader<7>Simmer down, kid. If<1>I step out blind,<1>Byakko falls for good!<2,2>
+
+# ---- MIRAGE TOWER / HALL / ROOM — AMATERASU (TALK07, maps 0x2C3 / 0x2C4 / 0x2C5) ----
+
+# Tamer Heinrich (0x2C3 Mirage Tower Exterior, actor 49, prog 27..37: TALK07 478) — Q390
+Q390 TALK07 478@1: Good lookout saves HQ! | <7>Tamer Heinrich<7>Standing guard out<1>here sucks! I wanna<1>charge the A.o.A now!<2,2><3><7><9><7>Don't sell your post<1>short! If lookout<1>slips, whole HQ falls!<2,2><3><7>Tamer Heinrich<7>...Whoa, good point.<1>If I'm holding this<1>door, nobody gets in!<2,2>
+Q390 TALK07 478@2: Crunch time, we wreck 'em! | <7>Tamer Heinrich<7>Standing guard out<1>here sucks! I wanna<1>charge the A.o.A now!<2,2><3><7><9><7>Save that fire! Once<1>Chuck gives the call,<1>we're wrecking 'em!<2,2><3><7>Tamer Heinrich<7>Haha, love that talk!<1>Counting down seconds<1>to unleash my squad!<2,2>
+Q390 TALK07 478@3: Stuck as a doorman, huh? | <7>Tamer Heinrich<7>Standing guard out<1>here sucks! I wanna<1>charge the A.o.A now!<2,2><3><7><9><7>If the Boss made you<1>doorman, must know you<1>rush in too reckless!<2,2><3><7>Tamer Heinrich<7>What?! Doorman, my<1>foot! Wait till I'm<1>off shift, you'll see!<2,2>
+
+# Guard Banch (0x2C4 Mirage Hall, actor 37, prog 27..37: TALK07 328) — Q391
+Q391 TALK07 328@1: Spies don't knock first | <7>Guard Banch<7>Came from Asuka?! Not<1>buying it! Spit it:<1>you're an A.o.A spy!<2,2><3><7><9><7>Respect the caution,<1>chief. Yet spies don't<1>walk in knocking!<2,2><3><7>Guard Banch<7>Hmm... cool, clean<1>answer. Watching you<1>close, yet go on in.<2,2>
+Q391 TALK07 328@2: Test my squad then! | <7>Guard Banch<7>Came from Asuka?! Not<1>buying it! Spit it:<1>you're an A.o.A spy!<2,2><3><7><9><7>Don't trust me? Put<1>your team up and let's<1>settle it in battle!<2,2><3><7>Guard Banch<7>Whoa! Love the guts!<1>A.o.A spies always run<1>from a fair fight!<2,2>
+Q391 TALK07 328@3: See spies in your soup? | <7>Guard Banch<7>Came from Asuka?! Not<1>buying it! Spit it:<1>you're an A.o.A spy!<2,2><3><7><9><7>What annoying paranoia!<1>Bet you frisk your<1>bowl of soup too!<2,2><3><7>Guard Banch<7>Comedian... out here,<1>suspicion keeps us<1>breathing, tourist!<2,2>
+
+# Resistance's Tina (0x2C4 Mirage Hall, actor 46, prog 27..36: TALK07 323) — Q392
+Q392 TALK07 323@1: Mad respect for your grit | <7>Resistance's Tina<7>This is Resistance HQ.<1>From right here, we<1>strike back at A.o.A!<2,2><3><7><9><7>You never folded even<1>in total chaos. Hats<1>off to all of you!<2,2><3><7>Resistance's Tina<7>Thanks! Hearing that<1>from a server-crosser<1>lifts our spirits!<2,2>
+Q392 TALK07 323@2: Asuka backup has arrived! | <7>Resistance's Tina<7>This is Resistance HQ.<1>From right here, we<1>strike back at A.o.A!<2,2><3><7><9><7>What's the plan? Asuka<1>backup is here to flip<1>this score around!<2,2><3><7>Resistance's Tina<7>Yes! Talk to Chuck in<1>the back! With backup<1>like you, A.o.A shakes!<2,2>
+Q392 TALK07 323@3: Hiding won't win fights | <7>Resistance's Tina<7>This is Resistance HQ.<1>From right here, we<1>strike back at A.o.A!<2,2><3><7><9><7>Hiding in a mirage<1>tower won't ever take<1>down the A.o.A!<2,2><3><7>Resistance's Tina<7>Easy to talk! Without<1>this base, we'd all be<1>Oinkmon right now!<2,2>
+
+# Tamer Takuya (0x2C4 Mirage Hall, actor 47, prog 27..37: TALK07 298) — Q393
+Q393 TALK07 298@1: Don't judge by looks! | <7>Tamer Takuya<7>...Made it here all<1>alone? Man, you don't<1>look all that tough.<2,2><3><7><9><7>Never judge a Tamer by<1>looks. I crossed two<1>servers just to help!<2,2><3><7>Tamer Takuya<7>Heh... grown-up answer.<1>My bad, I'll quit<1>sizing you up wrong.<2,2>
+Q393 TALK07 298@2: Size doesn't win fights! | <7>Tamer Takuya<7>...Made it here all<1>alone? Man, you don't<1>look all that tough.<2,2><3><7><9><7>Size means nothing,<1>pal! My squad eats<1>giants for breakfast!<2,2><3><7>Tamer Takuya<7>Hahaha! Big swagger!<1>Let's see if you back<1>it up when it's live!<2,2>
+Q393 TALK07 298@3: Says the guy hiding here! | <7>Tamer Takuya<7>...Made it here all<1>alone? Man, you don't<1>look all that tough.<2,2><3><7><9><7>Big words from a guy<1>hiding in a hall while<1>I'm out fighting!<2,2><3><7>Tamer Takuya<7>Hey!! Watch your lip!<1>We're planning our<1>moves here, hotshot!<2,2>
+
+# Tamer Murdock (0x2C4 Mirage Hall, actor 55, prog 27..37: TALK07 309) — Q394
+Q394 TALK07 309@1: Still standing, still in! | <7>Tamer Murdock<7>Only we escaped the<1>A.o.A... everything<1>spiraled out of hand.<2,2><3><7><9><7>Chin up! As long as<1>we're standing, this<1>fight isn't over!<2,2><3><7>Tamer Murdock<7>...True. Let despair<1>get me way too early.<1>Thanks for the wake-up!<2,2>
+Q394 TALK07 309@2: Focus on the counter! | <7>Tamer Murdock<7>Only we escaped the<1>A.o.A... everything<1>spiraled out of hand.<2,2><3><7><9><7>Moping won't beat the<1>A.o.A! Let's rally and<1>hit 'em right back!<2,2><3><7>Tamer Murdock<7>Straight to the point,<1>nice. Done whining,<1>time to prep my team!<2,2>
+Q394 TALK07 309@3: That gloom loses fast | <7>Tamer Murdock<7>Only we escaped the<1>A.o.A... everything<1>spiraled out of hand.<2,2><3><7><9><7>Keep moping like that<1>and A.o.A wins without<1>lifting a finger!<2,2><3><7>Tamer Murdock<7>Tch... ice cold, huh?<1>Worst part is, I can't<1>even say you're wrong.<2,2>
+
+# Courageous Kenny (0x2C5 Mirage Room, actor 45, prog 27..36: TALK07 339) — Q395
+Q395 TALK07 339@1: True leaders inspire! | <7>Courageous Kenny<7>Chuck's our leader!<1>Tons of guts, and<1>everyone respects him!<2,2><3><7><9><7>A leader who steps up<1>to the front earns<1>every bit of respect!<2,2><3><7>Courageous Kenny<7>Right on! Chuck talks<1>little, yet when he<1>acts we all follow!<2,2>
+Q395 TALK07 339@2: Really all that tough? | <7>Courageous Kenny<7>Chuck's our leader!<1>Tons of guts, and<1>everyone respects him!<2,2><3><7><9><7>Big rep! Is he really<1>that fierce in action<1>or just HQ legend?<2,2><3><7>Courageous Kenny<7>Haha, wait till you<1>see him move! Instant<1>fan in one minute!<2,2>
+Q395 TALK07 339@3: Still turned to Oinkmon? | <7>Courageous Kenny<7>Chuck's our leader!<1>Tons of guts, and<1>everyone respects him!<2,2><3><7><9><7>Such a great leader<1>and the whole server<1>still went Oinkmon?!<2,2><3><7>Courageous Kenny<7>Hey!! Take that back!<1>Without Chuck we'd<1>have zero Resistance!<2,2>
