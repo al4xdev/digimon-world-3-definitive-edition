@@ -597,209 +597,1141 @@ Q11=1 TALK09 83: <7>Keith<7>Viu? Bem que eu disse.<1>A gente não ia ver<1>quem 
 Q30=1 TALK09 145: <7>Líder Xuan Wu<7>Quem é você para me<1>vencer? Duas vezes.<1>Perdoou meu teste.<2,2><3>Como conseguiu tanta<1>força?<2,2><3>Se houver um programa<1>de treino secreto, eu<1>quero.<2,2>
 
 
-# ---- Mini-arcos PT-BR (<=22/linha) ----
-# Mika (Q200) — Etapa 1 (TALK00 623) & Etapa 2 (TALK00 624)
+# ---- Mini-arcos PT-BR — Fase 2B (6 clusters, 172 grupos / 688 linhas) ----
+
+# ---- Cluster: asuka-praca ----
+# Cluster ASUKA PRAÇA & LAB — Ecos PT-BR (TODOS com ramo =0)
+# Pontes cruzadas com @asuka-inn: Q205 (Shiro), Q206 (Alan Preguiçoso), Q268 (Freda Chata)
+
+# ---- Mika (0x200 a46, TALK00) ----
+# Etapa 1 (prog 12: TALK00 623) <- Q200
 Q200=1 TALK00 623: <7>Mika<7>O Ginásio fez milagre!<1>O Patamon tá voando<1>baixo agora!<2,2><3>Nem ligo de ficar aqui<1>treinando com ele!<2,2>
-Q200=2 TALK00 623: <7>Mika<7>Pão de queijo voador,<1>é?! Espera só ele<1>virar Angemon!<2,2><3>Você vai ver o tamanho<1>do sacode!<2,2>
+Q200=2 TALK00 623: <7>Mika<7>Pão de queijo voador,<1>é?! Espera só ele<1>virar Angemon!<2,2><3>Tu vai levar o maior<1>sacode da tua vida!<2,2>
 Q200=3 TALK00 623: <7>Mika<7>Parei de apressar o<1>Patamon e deu paz.<2,2><3>Mesmo presos aqui, tá<1>ótimo ao lado dele!<2,2>
 Q200=0 TALK00 623: <7>Mika<7>Botei o Patamon pra<1>correr na fonte...<1>Não evoluiu nada!<2,2><3>Mas a gente riu tanto<1>que nem ligo!<2,2>
-Q200=1 TALK00 624: <7>Mika<7>Treinamos tanto que o<1>Patamon deu birra!<2,2><3>Falou que não quer<1>mais brincar comigo!<2,2>
-Q200=2 TALK00 624: <7>Mika<7>Depois daquele apelido<1>ele ficou bem sério!<2,2><3>Nem quer brincar mais!<2,2>
+
+# Etapa 2 (prog 14: TALK00 624) <- Q200
+Q200=1 TALK00 624: <7>Mika<7>Puxei tanto o treino<1>que o Patamon deu birra!<2,2><3>Falou que não quer<1>mais brincar comigo!<2,2>
+Q200=2 TALK00 624: <7>Mika<7>Depois daquele apelido<1>ele ficou todo sério!<2,2><3>Nem quer brincar mais!<2,2>
 Q200=3 TALK00 624: <7>Mika<7>Dei espaço pra ele e<1>agora ele não quer<1>mais brincar?!<2,2>
-Q200=0 TALK00 624: <7>Mika<7>Buá! O Patamon disse<1>que não quer brincar<1>comigo!<2,2>
-# Patamon da Mika (Q200) — Etapa 1 (TALK00 613) & Etapa 2 (TALK00 614)
+Q200=0 TALK00 624: <7>Mika<7>Buáá! O Patamon disse<1>que não quer brincar<1>comigo!<2,2>
+
+# Etapa 3 (prog 22: TALK00 626) <- Q240 (ponte interna Patamon -> Mika)
+Q240=1 TALK00 626: <7>Mika<7>Tem gente sinistra no<1>Centro... Mas o Patamon<1>tá todo corajoso!<2,2><3>Disse que um Tamer<1>botou fé nele!<2,2>
+Q240=2 TALK00 626: <7>Mika<7>Tem gente estranha no<1>Centro... Ei! O Patamon<1>te chamou de maritaca?!<2,2><3>Pera, foi a mim?!<1>Depois acerto com ele!<2,2>
+Q240=3 TALK00 626: <7>Mika<7>Gente estranha no<1>Centro e o Patamon tá<1>bufando de raiva!<2,2><3>Quem chamou meu fofo<1>de bolinha, hein?!<2,2>
+Q240=0 TALK00 626: <7>Mika<7>Tem gente estranha no<1>Centro.<2,2><3>Será que eles são<1>perigosos?<2,2>
+
+# Etapa 4 Finale (prog 38: TALK00 629) <- Q241
+Q241=1 TALK00 629: <7>Mika<7>Logo a gente volta!<1>E o Patamon tá se<1>achando o Angemon!<2,2><3>Agora quero um rango,<1>tô morrendo de fome!<2,2>
+Q241=2 TALK00 629: <7>Mika<7>Vamos voltar pra casa!<1>Quando o jogo abrir,<1>bora pro Ginásio!<2,2><3>Primeiro vou bater um<1>pratão de comida!<2,2>
+Q241=3 TALK00 629: <7>Mika<7>Enfim vamos embora!<1>E olha que não foi<1>sorte não, viu?!<2,2><3>Agora licença que tô<1>com uma fome danada!<2,2>
+Q241=0 TALK00 629: <7>Mika<7>Soube? Logo a gente<1>pode voltar pra casa.<2,2><3>Ainda bem, já tava<1>ficando com fome!<2,2>
+
+# ---- Patamon da Mika (0x200 a371, TALK00) ----
+# Etapa 1 (prog 12: TALK00 613) <- Q200 (ponte interna Mika -> Patamon)
 Q200=1 TALK00 613: <7>Patamon<7>Hehe, fiquei tímido!<1>Com esse treino novo<1>eu chego lá!<2,2>
 Q200=2 TALK00 613: <7>Patamon<7>Pão de queijo, eu?!<1>Tô treinando na força<1>do ódio, viu!<2,2>
-Q200=3 TALK00 613: <7>Patamon<7>A Mika parou de pegar<1>no pé! Que alívio!<2,2>
-Q200=0 TALK00 613: <7>Patamon<7>Ufa... rodar a fonte<1>me deixou tonto, mas<1>valeu!<2,2>
+Q200=3 TALK00 613: <7>Patamon<7>A Mika parou de pegar<1>no meu pé! Que alívio!<2,2>
+Q200=0 TALK00 613: <7>Patamon<7>Ufa... rodar a fonte<1>me deixou tonto, mas<1>até que valeu!<2,2>
+
+# Etapa 2 (prog 14: TALK00 614) <- Q200
 Q200=1 TALK00 614: <7>Patamon<7>Não é birra! Só quis<1>saber se ela quer<1>ir pra casa...<2,2>
 Q200=2 TALK00 614: <7>Patamon<7>Não tô emburrado! Só<1>foquei no treino pra<1>calar o "pãozinho"!<2,2><3>E perguntei se ela<1>quer ir pra casa, ué.<2,2>
 Q200=3 TALK00 614: <7>Patamon<7>Nada disso... só quis<1>saber se bateu saudade<1>de casa.<2,2>
-Q200=0 TALK00 614: <7>Patamon<7>Não... só perguntei se<1>você queria voltar pra<1>casa.<2,2>
-# Masato (Q201) — Etapa 1 (TALK00 665) & Etapa 2 (TALK00 666)
-Q201=1 TALK00 665: <7>Masato<7>Manutenção?! Logo hoje<1>que eu tinha encontro!<2,2><3>Olha o papo: a Matrix<1>travou feio lá dentro!<2,2>
+Q200=0 TALK00 614: <7>Patamon<7>Não... só perguntei se<1>ela queria voltar pra<1>casa.<2,2>
+
+# Etapa 3 (prog 24..26: TALK00 617) <- Q240
+Q240=1 TALK00 617: <7>Patamon<7>Lembra que você botou<1>fé em mim? Pois é!<2,2><3>Fiz só o que um<1>parceiro deve fazer!<2,2>
+Q240=2 TALK00 617: <7>Patamon<7>A Mika pode ser meio<1>barulhenta, mas ninguém<1>encosta nela não!<2,2>
+Q240=3 TALK00 617: <7>Patamon<7>Viu o que a "bolinha"<1>fez contra a A.o.A?!<2,2><3>Fiz o que um parceiro<1>de verdade faz!<2,2>
+Q240=0 TALK00 617: <7>Patamon<7>Fiz só o que um<1>parceiro deve fazer.<2,2>
+
+# Etapa 4 Finale (prog 38: TALK00 619) <- Q241 (ponte interna Mika -> Patamon)
+Q241=1 TALK00 619: <7>Patamon<7>Derrubou a A.o.A!<1>Você me chamou de<1>Angemon e eu adorei!<2,2><3>Tô até com vergonha!<2,2>
+Q241=2 TALK00 619: <7>Patamon<7>Soube que venceu a<1>A.o.A! Agora vou treinar<1>pra ficar igual a ti!<2,2>
+Q241=3 TALK00 619: <7>Patamon<7>Mandou bem contra a<1>A.o.A! Mas ó: o meu<1>não foi sorte não, viu!<2,2>
+Q241=0 TALK00 619: <7>Patamon<7>Soube que derrotou a<1>A.o.A. Tô de queixo<1>caído!<2,2>
+
+# ---- Masato (0x200 a47, TALK00) ----
+# Etapa 1 (prog 5..10: TALK00 665) <- Q201
+Q201=1 TALK00 665: <7>Masato<7>Manutenção?! Logo hoje<1>que eu tinha encontro!<2,2><3>Dizem que a Matrix<1>travou feio lá dentro!<2,2>
 Q201=2 TALK00 665: <7>Masato<7>Não enche! Só não fui<1>pra Seiryu por causa<1>do meu encontro!<2,2><3>E agora essa pane me<1>ferrou de vez!<2,2>
 Q201=3 TALK00 665: <7>Masato<7>Peraí, venceu Seiryu<1>mesmo?! Ô prodígio,<1>conserta logo isso!<2,2><3>Meu encontro tá indo<1>pro espaço!<2,2>
 Q201=0 TALK00 665: <7>Masato<7>Manutenção?! Ninguém<1>ouve os veteranos e<1>perdi meu encontro!<2,2>
+
+# Etapa 2 (prog 12: TALK00 666) <- Q201
 Q201=1 TALK00 666: <7>Masato<7>Já era meu encontro!<1>Ninguém liga que tamos<1>presos aqui!<2,2>
-Q201=2 TALK00 666: <7>Masato<7>Tô lascado! Perdi o<1>encontro e ainda tô<1>preso neste servidor!<2,2><3>Vai rindo... levei<1>o maior fora digital!<2,2>
+Q201=2 TALK00 666: <7>Masato<7>Tô lascado! Perdi o<1>encontro e ainda tô<1>preso neste servidor!<2,2><3>Vai rindo... levei o<1>maior fora digital!<2,2>
 Q201=3 TALK00 666: <7>Masato<7>Cadê a magia de Seiryu<1>agora?! Estamos presos<1>neste servidor!<2,2>
 Q201=0 TALK00 666: <7>Masato<7>Ninguém se importa!<1>Estamos presos neste<1>mundo!<2,2>
-# Agumon Coach (Q202) — Etapa 1 (TALK00 602) & Etapa 2 (TALK00 603)
+
+# Etapa 3 (prog 24..26: TALK00 670) <- Q242
+Q242=1 TALK00 670: <7>Masato<7>É tudo culpa da A.o.A!<1>Vou seguir teu papo<1>reto com a Tomomi...<2,2><3>Ela vai entender. Eu<1>acho. Tomara!<2,2>
+Q242=2 TALK00 670: <7>Masato<7>Já bolei o roteiro:<1>A.o.A invadiu e eu<1>segurei a praça!<2,2><3>A Tomomi vai cair<1>durinha de amor!<2,2>
+Q242=3 TALK00 670: <7>Masato<7>Culpa dessa A.o.A!<1>E para de secar meu<1>namoro! A fila não<2,2><3>andou coisa nenhuma!<2,2>
+Q242=0 TALK00 670: <7>Masato<7>É tudo culpa da A.o.A.<2,2><3>A Tomomi vai entender.<1>Pelo menos eu espero.<2,2>
+
+# Etapa 4 (prog 27..37: TALK00 671) <- Q205 (PONTE CRUZADA @asuka-inn: Shiro Novato!)
+Q205=1 TALK00 671: <7>Masato<7>Até aquele novato Shiro<1>tá curtindo o passeio<1>e eu aqui lascado!<2,2><3>A Tomomi vai me dar<1>um gelo eterno!<2,2>
+Q205=2 TALK00 671: <7>Masato<7>Vi o novato Shiro se<1>beliscando no saguão!<2,2><3>Quem dera esse fora da<1>Tomomi fosse sonho!<2,2>
+Q205=3 TALK00 671: <7>Masato<7>Aquele Shiro disse que<1>a Matrix era sinistra.<1>E acertou em cheio!<2,2><3>Agora a Tomomi vai me<1>dar um gelo eterno!<2,2>
+Q205=0 TALK00 671: <7>Masato<7>Já era. A Tomomi vai<1>me dar um gelo eterno.<2,2>
+
+# Etapa 5 Finale (prog 38: TALK00 672) <- Q242
+Q242=1 TALK00 672: <7>Masato<7>Chegou a hora da real!<1>Mas ó... confirma pra<1>Tomomi que eu ajudei?<2,2><3>Só um empurrãozinho,<1>vai, camarada!<2,2>
+Q242=2 TALK00 672: <7>Masato<7>Ei! Fala pra Tomomi<1>que a gente derrubou<1>a A.o.A lado a lado!<2,2><3>Não estraga meu filme,<1>por favor!<2,2>
+Q242=3 TALK00 672: <7>Masato<7>Se você disser pra<1>Tomomi que lutou<1>comigo, eu me salvo!<2,2><3>Deixa de secar meu<1>namoro, ô boca-suja!<2,2>
+Q242=0 TALK00 672: <7>Masato<7>Diga a ela que lutou<1>comigo!<2,2><3>Aí a Tomomi vai ficar<1>impressionada.<2,2>
+
+# ---- Agumon Coach (0x200 a365, TALK00) ----
+# Etapa 1 (prog 5..10: TALK00 602) <- Q202
 Q202=1 TALK00 602: <7>Agumon<7>Boa, fera! Nota mil!<1>Mas ó: quem esquenta<1>banco não ganha EXP!<2,2><3>Bota o time pra suar<1>a camisa na arena!<2,2>
-Q202=2 TALK00 602: <7>Agumon<7>Tudo bem, curte campo.<1>Mas só um lutando vai<1>deixar o resto fraco!<2,2><3>Ganha EXP só quem<1>entra na briga!<2,2>
+Q202=2 TALK00 602: <7>Agumon<7>Beleza, curte campo.<1>Mas só um lutando vai<1>deixar o resto fraco!<2,2><3>Ganha EXP só quem<1>entra na briga!<2,2>
 Q202=3 TALK00 602: <7>Agumon<7>Confesso: se pintar um<1>churrasco eu largo a<1>academia na hora!<2,2><3>Só reveza o time pra<1>todos ganharem EXP!<2,2>
 Q202=0 TALK00 602: <7>Agumon<7>Ninguém quer suar!<1>Anota aí: só ganha EXP<1>quem entra na luta!<2,2>
-Q202=1 TALK00 603: <7>Agumon<7>Quer entrar no Centro<1>Admin? Nós Digimon<1>passamos de boa!<2,2><3>Humano fica barrado.<1>Usa a cuca!<2,2>
+
+# Etapa 2 (prog 12: TALK00 603) <- Q202 (preserva dica crítica do Centro Admin!)
+Q202=1 TALK00 603: <7>Agumon<7>Quer entrar no Centro<1>Admin? Nós Digimon<1>passamos de boa!<2,2><3>Humano fica barrado.<1>Usa a cuca, campeão!<2,2>
 Q202=2 TALK00 603: <7>Agumon<7>Quer invadir o Centro<1>Admin na marra, né?<2,2><3>A porta barra humano!<1>Só quem tem cauda e<1>garra passa ali!<2,2>
 Q202=3 TALK00 603: <7>Agumon<7>Dizem que tem rango no<1>Centro Admin, mas só<1>Digimon pode entrar!<2,2>
 Q202=0 TALK00 603: <7>Agumon<7>Quer ir ao Centro<1>Admin? Só Digimon<1>entra, humano não!<2,2>
-# Vovô Jake (Q203) — Etapa 1 (prog 5..10: TALK00 642) & Etapa 2 (prog 22+: TALK00 646)
-Q203=1 TALK00 642: <7>Jake<7>Pensei bem: acho que<1>viraria um Agumon!<1>Hyo hyo hyo!<2,2>
-Q203=2 TALK00 642: <7>Jake<7>Que susto você me deu!<1>Mas o sonho de virar<1>Digimon não morre!<2,2>
-Q203=3 TALK00 642: <7>Jake<7>Pode me chamar de<1>maluco, mas ainda viro<1>Digimon! Hyo hyo!<2,2>
-Q203=0 TALK00 642: <7>Jake<7>Virar Digimon é meu<1>sonho. Quem será que<1>realiza isso?<2,2>
-Q203=1 TALK00 646: <7>Jake<7>Esses tais de L.o.L.<1>ou A.o.A tão acabando<1>com meu sossego!<2,2>
-Q203=2 TALK00 646: <7>Jake<7>Com essa A.o.A solta,<1>melhor ficar humano<1>mesmo! Hyo hyo!<2,2>
-Q203=3 TALK00 646: <7>Jake<7>Humpf! Maluco mesmo é<1>esse pessoal da A.o.A!<2,2>
-Q203=0 TALK00 646: <7>Jake<7>Esses L.o.L. ou A.o.A<1>deviam parar de criar<1>confusão!<2,2>
-# Jack Maníaco (Q204) — Etapa 1 (TALK00 711) & Etapa 2 (TALK00 712)
-Q204=1 TALK00 711: <7>Jack Maníaco<7>Equipei tanto o<1>Guilmon que ele sumiu<1>no meio da muvuca!<2,2><3>Ao menos tô jogando<1>de graça! Que beleza!<2,2>
-Q204=2 TALK00 711: <7>Jack Maníaco<7>Perdi o Guilmon, mas<1>escuta: sem arma você<1>vai penar nos chefes!<2,2>
-Q204=3 TALK00 711: <7>Jack Maníaco<7>Tu perguntou dele e o<1>Guilmon sumiu mesmo!<2,2><3>Ao menos o jogo tá na<1>faixa agora!<2,2>
-Q204=0 TALK00 711: <7>Jack Maníaco<7>Me separei do Guilmon!<1>Pelo menos tô jogando<1>de graça!<2,2>
-Q204=1 TALK00 712: <7>Jack Maníaco<7>Esquece o Centro,<1>tá fechado! E cadê o<1>meu Guilmon?!<2,2>
-Q204=2 TALK00 712: <7>Jack Maníaco<7>O Centro tá trancado!<1>Agora até eu queria<1>uma arma pra abrir!<2,2><3>Se achar meu Guilmon,<1>dá um grito aí!<2,2>
-Q204=3 TALK00 712: <7>Jack Maníaco<7>Ainda sem sinal do<1>Guilmon e o Centro tá<1>trancado! Que zica!<2,2>
-Q204=0 TALK00 712: <7>Jack Maníaco<7>Nem tenta, o Centro tá<1>fechado. Cadê o meu<1>Guilmon?!<2,2>
-# Shiro Novato (Q205) — Etapa 1 (prog 4: TALK00 329) — divergência real!
-Q205=1 TALK00 329: <7>Shiro Novato<7>...Ai! Belisquei forte<1>demais a bochecha!<2,2><3>Doeu! Não é sonho<1>mesmo não!<2,2>
-Q205=2 TALK00 329: <7>Shiro Novato<7>Fiquei encucado com a<1>máquina... até o ar<1>parece artificial.<2,2><3>Que arrepio!<2,2>
-Q205=3 TALK00 329: <7>Shiro Novato<7>É real demais, cara!<1>Sinto até o vento no<1>rosto! Incrível!<2,2>
-Q205=0 TALK00 329: <7>Shiro Novato<7>...Ai! Me belisquei<1>pra testar e doeu!<1>Não é sonho!<2,2>
-# Alan Preguiçoso (Q206) — Etapa 1 (prog 4: TALK00 331)
-Q206=1 TALK00 331: <7>Alan Preguiçoso<7>Tá bom, explico...<1>Cada Digimon tem seu<1>elemento.<2,2><3>Bate na fraqueza que<1>cansa menos... uaaah.<2,2>
-Q206=2 TALK00 331: <7>Alan Preguiçoso<7>Tomei dois expressos!<1>Escuta: cada Digimon<1>tem seu elemento!<2,2><3>Usa a fraqueza pra<1>acabar rápido!<2,2>
-Q206=3 TALK00 331: <7>Alan Preguiçoso<7>Já que manja tudo, nem<1>preciso falar sobre<1>elementos... uaaah.<2,2>
-Q206=0 TALK00 331: <7>Alan Preguiçoso<7>Uaaah... cada Digimon<1>tem atributo próprio.<1>Estude isso...<2,2>
-# Mary Fã de Digimon (Q207) — Etapa 1 (prog 4: TALK00 330)
-Q207=1 TALK00 330: <7>Mary Fã de Digimon<7>Eu ia de Gallantmon,<1>mas vi um Beelzemon<1>agora! E agora?!<2,2>
-Q207=2 TALK00 330: <7>Mary Fã de Digimon<7>A culpa é tua! Botou<1>Beelzemon na minha<1>cabeça e eu travei!<2,2><3>Qual deles eu pego?!<2,2>
-Q207=3 TALK00 330: <7>Mary Fã de Digimon<7>Tô subindo de nível<1>direitinho, mas já tô<1>na dúvida:<2,2><3>Gallantmon ou<1>Beelzemon?!<2,2>
-Q207=0 TALK00 330: <7>Mary Fã de Digimon<7>Vi na revista e parei:<1>Gallantmon ou<1>Beelzemon?! Qual?!<2,2>
-# ---- Seiryu City (TALK01) ----
-# Maria Chorona (Q208) — Etapa 1 (TALK01 16) & Etapa 2 (TALK01 41)
-Q208=1 TALK01 16: <7>Maria Chorona<7>Olhei nas lojas e nada<1>da Elle! Combinamos na<1>Torre Gale, buáá!<2,2>
-Q208=2 TALK01 16: <7>Maria Chorona<7>Engoli o choro, mas<1>cadê a Elle?! Era pra<1>ser na Torre Gale!<2,2>
-Q208=3 TALK01 16: <7>Maria Chorona<7>O salgado ajudou, mas<1>a Elle sumiu de vez!<2,2><3>Combinamos na Torre<1>Gale... Buáá, voltou!<2,2>
-Q208=0 TALK01 16: <7>Maria Chorona<7>Não acho a Elle! Era<1>na Torre Gale, buáá!<2,2>
-Q208=1 TALK01 41: <7>Maria Chorona<7>Com a A.o.A solta, e<1>se pegaram a Elle?!<1>Ai meu Deus!<2,2>
-Q208=2 TALK01 41: <7>Maria Chorona<7>Tô tentando ser forte,<1>mas e se a A.o.A pegou<1>a Elle?!<2,2>
-Q208=3 TALK01 41: <7>Maria Chorona<7>Nem comida resolve<1>agora! E se algo ruim<1>rolou com a Elle?!<2,2>
-Q208=0 TALK01 41: <7>Maria Chorona<7>E se algo aconteceu<1>com a Elle?! O que eu<1>faço agora?!<2,2>
-# Elle Encantadora (Q209) — Etapa 1 (TALK01 67)
-Q209=1 TALK01 67: <7>Elle Encantadora<7>Saí correndo e nem<1>sinal da chorona!<2,2><3>Falei Torre Zephyr!<1>Será que ela errou?<2,2>
-Q209=2 TALK01 67: <7>Elle Encantadora<7>Deixei ela se virar e<1>sumiu de vez! Eu falei<1>Torre Zephyr!<2,2>
-Q209=3 TALK01 67: <7>Elle Encantadora<7>Não ri! Acho que falei<1>Zephyr e ela entendeu<1>outra torre!<2,2>
-Q209=0 TALK01 67: <7>Elle Encantadora<7>Cadê a Maria? Eu disse<1>Torre Zephyr...<2,2>
-# Sarah (Q210) — Etapa 1 (TALK01 17) & Etapa 2 (TALK01 42)
-Q210=1 TALK01 17: <7>Sarah<7>Humpf! Mesmo perdendo,<1>o Líder continua um<1>gato! E estiloso!<2,2>
-Q210=2 TALK01 17: <7>Sarah<7>Olhei de novo e ele<1>parece um retriever<1>mesmo! Muito fofo!<2,2>
-Q210=3 TALK01 17: <7>Sarah<7>Tentei focar na luta,<1>mas aquele olhar de<1>retriever não deixa!<2,2>
-Q210=0 TALK01 17: <7>Sarah<7>O Líder de Seiryu<1>parece um retriever!<1>Que fofo!<2,2>
-Q210=1 TALK01 42: <7>Sarah<7>Tô nem aí pro teu<1>troféu agora! Esqueci<1>a ração da Doria!<2,2><3>Minha cachorra vai<1>devorar o sofá hoje!<2,2>
-Q210=2 TALK01 42: <7>Sarah<7>Falando em cachorro...<1>ai! Será que minha<1>Doria tá com fome?!<2,2>
-Q210=3 TALK01 42: <7>Sarah<7>Não consigo treinar<1>pensando se minha<1>Doria comeu hoje!<2,2>
-Q210=0 TALK01 42: <7>Sarah<7>Será que a Doria tá<1>com fome? O que faço?!<2,2>
-# Gerente Sasaki (Q211) — Etapa 1 (TALK01 81) & Etapa 2 (TALK01 93)
-Q211=1 TALK01 81: <7>Gerente Sasaki<7>Psiu! Agora tô mudo...<1>Mas a Sra. Olivia tá<1>soltando fumaça!<2,2><3>A MAGAMI deu um banho<1>na nossa firma!<2,2>
-Q211=2 TALK01 81: <7>Gerente Sasaki<7>Sobre a vaga... a Sra.<1>Olivia tá pra pedir<1>as contas!<2,2><3>A MAGAMI tá anos luz<1>na nossa frente.<2,2>
-Q211=3 TALK01 81: <7>Gerente Sasaki<7>Xiu! Chamar a MAGAMI?!<1>A Sra. Olivia já tá<1>espumando de raiva!<2,2><3>Eles deixam a firma<1>no chinelo em tudo!<2,2>
-Q211=0 TALK01 81: <7>Gerente Sasaki<7>A Sra. Olivia tá brava.<1>A MAGAMI tem bem mais<1>conteúdo.<2,2>
-Q211=1 TALK01 93: <7>Gerente Sasaki<7>Fazer um jogo bom<1>assim dá um trabalho<1>danado, viu...<2,2>
-Q211=2 TALK01 93: <7>Gerente Sasaki<7>Esquece a vaga! Ainda<1>bem que não copiei o<1>código da MAGAMI...<2,2><3>Vai que vinha até<1>terrorista no pacote!<2,2>
-Q211=3 TALK01 93: <7>Gerente Sasaki<7>Calma, só queríamos<1>fazer um produto bom<1>também... não é fácil.<2,2>
-Q211=0 TALK01 93: <7>Gerente Sasaki<7>Queremos fazer um bom<1>produto também. Mas<1>não é simples.<2,2>
-# Sra. Olivia (Q212) — Etapa 1 (TALK01 82) & Etapa 2 (TALK01 97)
-Q212=1 TALK01 82: <7>Sra. Olivia<7>Logo quando eu tava<1>curtindo: manutenção?!<2,2><3>A tecnologia deles nem<1>é lá essas coisas!<2,2>
-Q212=2 TALK01 82: <7>Sra. Olivia<7>Anotei tudo: servidor<1>caindo toda hora! A<1>tecnologia falha!<2,2>
-Q212=3 TALK01 82: <7>Sra. Olivia<7>Viu?! Nem tô viciada!<1>Com essa manutenção,<1>perderam meu respeito!<2,2>
-Q212=0 TALK01 82: <7>Sra. Olivia<7>Manutenção?! Então a<1>tecnologia deles não<1>é tudo isso!<2,2>
-Q212=1 TALK01 97: <7>Sra. Olivia<7>A A.o.A tava por trás<1>disso?! Que escândalo!<1>Fim da MAGAMI!<2,2>
-Q212=2 TALK01 97: <7>Sra. Olivia<7>Anotado no dossiê:<1>MAGAMI era fachada da<1>A.o.A! Que vexame!<2,2><3>Ainda bem que eu só<1>tava analisando, viu!<2,2>
-Q212=3 TALK01 97: <7>Sra. Olivia<7>A A.o.A tava por trás!<1>Ainda bem que não<1>comprei o passe VIP!<2,2>
-Q212=0 TALK01 97: <7>Sra. Olivia<7>A A.o.A estava por<1>trás?! É o fim da<1>MAGAMI!<2,2>
-# Agumon de Seiryu (Q213) — Etapa 1 (prog 5..10: TALK01 15)
-Q213=1 TALK01 15: <7>Agumon<7>A água me renovou!<1>Boas-vindas a Seiryu,<1>a Cidade do Vento!<2,2>
-Q213=2 TALK01 15: <7>Agumon<7>Dobrei a série só pra<1>provar meu valor!<1>Boas-vindas a Seiryu!<2,2>
-Q213=3 TALK01 15: <7>Agumon<7>O Líder fica lá no<1>alto! Boas-vindas a<1>Seiryu, e boa sorte!<2,2>
-Q213=0 TALK01 15: <7>Agumon<7>Boas-vindas a Seiryu,<1>a Cidade do Vento!<1>Fique à vontade!<2,2>
-# ---- Suzaku City (TALK01) ----
-# Lena (Q214) — Etapa 1 (TALK01 114) & Etapa 2 (TALK01 124)
-Q214=1 TALK01 114: <7>Lena<7>Travaram a volta pro<1>Mundo Real! Será que<1>Lucky Mouse fez isso?!<2,2>
-Q214=2 TALK01 114: <7>Lena<7>Mau sinal mesmo...<1>ninguém volta pro<1>Mundo Real agora!<2,2>
-Q214=3 TALK01 114: <7>Lena<7>Agora vai lembrar do<1>nome dele: travaram a<1>saída do servidor!<2,2>
-Q214=0 TALK01 114: <7>Lena<7>Não dá pra voltar pro<1>Mundo Real! Foi obra<1>do Lucky Mouse?!<2,2>
-Q214=1 TALK01 124: <7>Lena<7>Sentiu o terremoto?!<1>Passou de 6 na escala!<1>Deve ser Lucky Mouse!<2,2>
-Q214=2 TALK01 124: <7>Lena<7>O chão tremeu todo!<1>Isso tá piorando a<1>cada minuto!<2,2>
-Q214=3 TALK01 124: <7>Lena<7>Esquece o rato! Sentiu<1>aquele terremoto?!<1>Quase caí no chão!<2,2>
-Q214=0 TALK01 124: <7>Lena<7>Ei! Foi um terremoto?!<1>Passou de 6 na escala<1>Richter!<2,2>
-# Kyle Fortão (Q215) — Etapa 1 (TALK01 121)
-Q215=1 TALK01 121: <7>Kyle Fortão<7>Ih, olha a marra!<1>Quero ver peitar um<1>Marsmon na arena!<2,2><3>Ou encarar o temido<1>Imperialdramon FM!<2,2>
-Q215=2 TALK01 121: <7>Kyle Fortão<7>Se Zanbamon apertou,<1>imagina enfrentar um<1>Marsmon na arena!<2,2>
-Q215=3 TALK01 121: <7>Kyle Fortão<7>Fiquei pensando: entre<1>Imperialdramon FM e<1>Marsmon, vou de Mars!<2,2>
-Q215=0 TALK01 121: <7>Kyle Fortão<7>Imperialdramon FM é<1>forte, mas Marsmon<1>também não fica atrás!<2,2>
-# Renamon de Suzaku (Q216) — Etapa 1 (TALK01 150) — voz serena/enigmática
-Q216=1 TALK01 150: <7>Renamon<7>Firmeza rara. A arena<1>espera por você.<1>Não vacile lá dentro.<2,2>
-Q216=2 TALK01 150: <7>Renamon<7>Curiosidade demais<1>custa caro aqui.<2,2><3>Logo verá a força da<1>Líder cara a cara.<2,2>
-Q216=3 TALK01 150: <7>Renamon<7>Tanta pressa costuma<1>custar caro. Siga em<1>frente, por sua conta.<2,2>
-Q216=0 TALK01 150: <7>Renamon<7>Quer ir mais fundo?<1>Prossiga com cautela.<2,2>
-# Patamon Fã-Clube (Q217) — Etapa 1 (TALK01 154)
-Q217=1 TALK01 154: <7>Patamon<7>Um, dois, três!<1>Balança o esqueleto!<2,2><3>Tô na aula de dança<1>da Floramon, colega!<2,2>
-Q217=2 TALK01 154: <7>Patamon<7>Un, deux, trois! Ela é<1>demais, não perigosa!<1>Olha meus passinhos!<2,2>
-Q217=3 TALK01 154: <7>Patamon<7>Un, deux, trois! Botei<1>a dancinha em prática<1>com a Floramon!<2,2>
-Q217=0 TALK01 154: <7>Patamon<7>Un, deux, trois! A<1>Floramon tá me dando<1>aula de dança!<2,2>
-# ---- Byakko City (TALK01) ----
-# Maya (Q218) — Etapa 1 (TALK01 328) — divergência real
-Q218=1 TALK01 328: <7>Maya<7>Em paz enfim! Queria<1>ver o Servidor Asuka<1>lá de cima um dia!<2,2>
-Q218=2 TALK01 328: <7>Maya<7>Lavei o tênis todo!<1>Agora só quero subir<1>e ver Asuka do alto!<2,2>
-Q218=3 TALK01 328: <7>Maya<7>Se a A.o.A voltar, eu<1>fujo voando! Deve dar<1>pra ver Asuka inteira!<2,2>
-Q218=0 TALK01 328: <7>Maya<7>Queria ver o Servidor<1>Asuka lá de cima.<1>Deve ser lindo!<2,2>
-# Vovó Plum (Q219) — Etapa 1 (TALK01 333)
-Q219=1 TALK01 333: <7>Vovó Plum<7>Acredito em você, mas<1>ainda perco o sono<1>temendo a A.o.A.<2,2>
-Q219=2 TALK01 333: <7>Vovó Plum<7>Sinceridade dói, viu?<1>Fico de vigília na<1>janela até amanhecer.<2,2><3>Se a A.o.A voltar, eu<1>recebo na vassourada!<2,2>
-Q219=3 TALK01 333: <7>Vovó Plum<7>Tomei três chás de<1>camomila, mas o medo<1>da A.o.A não passa!<2,2>
-Q219=0 TALK01 333: <7>Vovó Plum<7>Morro de medo da A.o.A<1>voltar. Nem consigo<1>dormir.<2,2>
-# Aluno Tony (Q226) — Etapa 1 (TALK01 194)
-Q226=1 TALK01 194: <7>Aluno Tony<7>Escapei, mas a A.o.A<1>tomou Amaterasu!<2,2><3>Será que meu amigo<1>Tatsuya tá bem?!<2,2>
-Q226=2 TALK01 194: <7>Aluno Tony<7>Não confio em mais<1>ninguém! E o Tatsuya<1>tá preso em Amaterasu!<2,2>
-Q226=3 TALK01 194: <7>Aluno Tony<7>Se for pra Amaterasu,<1>salva o Tatsuya!<1>É meu melhor amigo!<2,2>
-Q226=0 TALK01 194: <7>Aluno Tony<7>A.o.A tomou Amaterasu!<1>Tomara que o Tatsuya<1>esteja bem...<2,2>
-# Aiko Representante (Q227) — Etapa 1 (TALK01 195)
-Q227=1 TALK01 195: <7>Aiko Representante<7>Retomamos a cidade,<1>mas o que a A.o.A<1>queria de verdade?<2,2>
-Q227=2 TALK01 195: <7>Aiko Representante<7>Tô com a pulga atrás<1>da orelha com a A.o.A!<2,2><3>Eles recuaram fácil<1>demais dessa vez...<2,2>
-Q227=3 TALK01 195: <7>Aiko Representante<7>Desculpa! Você também<1>salvou a gente! Mas o<1>que a A.o.A planeja?<2,2>
-Q227=0 TALK01 195: <7>Aiko Representante<7>Retomamos a cidade,<1>mas ainda temo o plano<1>da A.o.A!<2,2>
-# ---- Genbu City (TALK01) ----
-# Guarda DO Portão (Q229) — Etapa 1 (TALK01 249)
-Q229=1 TALK01 249: <7>Guarda DO<7>Aqui tá sossegado, mas<1>e Amaterasu? Tô com o<1>coração na mão!<2,2><3>Meu amigo Chuck tá lá<1>e não dá notícias...<2,2>
-Q229=2 TALK01 249: <7>Guarda DO<7>Reforçamos os postos!<1>Mas sem sinal do meu<1>amigo Chuck lá fora.<2,2>
-Q229=3 TALK01 249: <7>Guarda DO<7>Se for pra Amaterasu,<1>procure o Chuck. Ele<1>sumiu sem deixar pista.<2,2>
-Q229=0 TALK01 249: <7>Guarda DO<7>O que houve lá fora?<1>Estou preocupado com<1>meu amigo Chuck...<2,2>
-# Guarda DO Veterano (Q230) — Etapa 1 (prog 38+: TALK01 262)
-Q230=1 TALK01 262: <7>Guarda DO<7>O Líder tinha razão:<1>o mundo é salvo por<1>jovens como você!<2,2>
-Q230=2 TALK01 262: <7>Guarda DO<7>Valeu o sacode! Como<1>o Líder dizia: o peso<1>do mundo é de vocês.<2,2>
-Q230=3 TALK01 262: <7>Guarda DO<7>O plano? O Líder<1>sempre dizia antes:<2,2><3>"Não somos nós, mas<1>jovens como você que<1>salvam o mundo!"<2,2>
-Q230=0 TALK01 262: <7>Guarda DO<7>O Líder de Genbu diz:<1>são jovens corajosos<1>que protegem o mundo!<2,2>
-# ---- Encerramentos Finais de NPCs Antigos (prog 38+ / 21+) ----
-# Shiro Novato (Q205) — Etapa 2 Finale (prog 38+: TALK00 428)
-Q205=1 TALK00 428: <7>Shiro Novato<7>A A.o.A caiu! Nem<1>preciso me beliscar:<1>vamos pra casa!<2,2>
-Q205=2 TALK00 428: <7>Shiro Novato<7>A A.o.A já era! Nunca<1>mais confio cegamente<1>em máquina nenhuma!<2,2>
-Q205=3 TALK00 428: <7>Shiro Novato<7>Que aventura maluca!<1>Mas agora quero mesmo<1>é o rango da mamãe!<2,2>
+
+# Etapa 3 (prog 24..26: TALK00 607) <- Q200 (ponte interna Praça: Mika+Patamon -> Agumon!)
+Q200=1 TALK00 607: <7>Agumon<7>Detesto essa A.o.A!<1>Viu o Patamon da Mika?<1>O Ginásio deu efeito!<2,2><3>Se voltarem aqui, vão<1>levar é mordida!<2,2>
+Q200=2 TALK00 607: <7>Agumon<7>Odeio a A.o.A! E aquele<1>"pão de queijo" da Mika<1>botou eles pra correr!<2,2><3>Se voltarem, mordida<1>dupla neles!<2,2>
+Q200=3 TALK00 607: <7>Agumon<7>Odeio a A.o.A! Até o<1>Patamon tranquilo da<1>Mika partiu pra cima!<2,2><3>Se derem as caras,<1>vão levar mordida!<2,2>
+Q200=0 TALK00 607: <7>Agumon<7>Eu detesto a A.o.A.<2,2><3>Se derem as caras,<1>vão levar mordida!<2,2>
+
+# Etapa 4 (prog 27..37: TALK00 608) <- Q243 (preserva dica do Ginásio Lendário!)
+Q243=1 TALK00 608: <7>Agumon<7>Pra quem treina sério:<1>existe um Ginásio<1>Lendário por aí!<2,2><3>Com teu foco, teu time<1>vai virar monstro lá!<2,2>
+Q243=2 TALK00 608: <7>Agumon<7>Existe um Ginásio<1>Lendário neste servidor.<2,2><3>Leva o banco todo lá,<1>não só teu favorito!<2,2>
+Q243=3 TALK00 608: <7>Agumon<7>Achava Ginásio lento,<1>né? Pois existe um<1>Ginásio Lendário aí!<2,2><3>Lá até você ia pedir<1>arrego no treino!<2,2>
+Q243=0 TALK00 608: <7>Agumon<7>Existe um Ginásio<1>Lendário neste servidor.<2,2><3>Qualquer Digimon fica<1>monstro treinando lá!<2,2>
+
+# Etapa 5 Finale (prog 38: TALK00 609) <- Q243
+Q243=1 TALK00 609: <7>Agumon<7>Você derrubou a A.o.A!<1>Prova viva de que<1>treino sério vence!<2,2><3>Por todos os Digimon<1>daqui: obrigado, fera!<2,2>
+Q243=2 TALK00 609: <7>Agumon<7>Você venceu a A.o.A!<1>E aposto que o time<1>todo ajudou no final!<2,2><3>Por todos os Digimon<1>daqui: valeu mesmo!<2,2>
+Q243=3 TALK00 609: <7>Agumon<7>Você derrubou a A.o.A!<1>Tá bom, perdoo a fala<1>contra o Ginásio!<2,2><3>Por todos nós Digimon:<1>obrigado, campeão!<2,2>
+Q243=0 TALK00 609: <7>Agumon<7>Você derrotou a A.o.A.<2,2><3>Por todos os Digimon<1>daqui: obrigado!<2,2>
+
+# ---- Yuka Preguiçosa (0x206 Digimon Lab a50, TALK05) ----
+# Etapa 1 (prog 5..10: TALK05 399) <- Q244
+Q244=1 TALK05 399: <7>Yuka Preguiçosa<7>Tentei equilibrar meu<1>time, mas trancaram a<1>saída do servidor...<2,2><3>Cadê o manual dessa<1>pane? Preguiça disso.<2,2>
+Q244=2 TALK05 399: <7>Yuka Preguiçosa<7>Eu só queria treinar<1>sem suar e me prendem<1>no jogo... uaaah.<2,2><3>Alguém nos deve uma<1>explicação decente.<2,2>
+Q244=3 TALK05 399: <7>Yuka Preguiçosa<7>Nem teu treino de pura<1>porrada abre a saída<1>pro Mundo Real...<2,2><3>Que bagunça sem nota.<2,2>
+Q244=0 TALK05 399: <7>Yuka Preguiçosa<7>Hmm... por que a gente<1>não volta ao Mundo Real?<2,2><3>Alguém nos deve uma<1>explicação decente.<2,2>
+
+# Etapa 2 (prog 15..18: TALK05 402) <- Q206 (PONTE CRUZADA @asuka-inn: Alan Preguiçoso!)
+Q206=1 TALK05 402: <7>Yuka Preguiçosa<7>O Alan lá do saguão<1>entornou café e veio<1>palestrar de evolução!<2,2><3>Me deu até sono ouvir.<1>Evolução é longo prazo.<2,2>
+Q206=2 TALK05 402: <7>Yuka Preguiçosa<7>O Alan do saguão falou<1>que você poupou o<1>fôlego dele. Gostei.<2,2><3>Pensa com calma na<1>evolução. Longo prazo.<2,2>
+Q206=3 TALK05 402: <7>Yuka Preguiçosa<7>O Alan tá reclamando<1>que você deu bronca<1>na moleza dele.<2,2><3>Calma, evolução leva<1>tempo. Sem afobação.<2,2>
+Q206=0 TALK05 402: <7>Yuka Preguiçosa<7>Hmm... como evoluir<1>meus Digimon?<2,2><3>Cada forma define o<1>futuro. Longo prazo.<2,2>
+
+# Etapa 3 (prog 24..26: TALK05 404) <- Q245
+Q245=1 TALK05 404: <7>Yuka Preguiçosa<7>Viu só? Não era Lucky<1>Mouse, era a A.o.A.<1>Provas sempre vencem.<2,2><3>O jogo é bom. Merecia<1>coisa bem melhor.<2,2>
+Q245=2 TALK05 404: <7>Yuka Preguiçosa<7>Falei que a fumaça era<1>cortina da A.o.A...<2,2><3>Pena. O jogo em si é<1>bom, merecia respeito.<2,2>
+Q245=3 TALK05 404: <7>Yuka Preguiçosa<7>E aí, ainda acha que<1>foi o rato? Era a A.o.A<1>o tempo todo.<2,2><3>Eu bem que avisei...<1>uaaah.<2,2>
+Q245=0 TALK05 404: <7>Yuka Preguiçosa<7>Hmm... o que vai ser<1>do Digimon Online agora?<2,2><3>O jogo em si é bom.<1>Merecia coisa melhor.<2,2>
+
+# Etapa 4 Finale (prog 38: TALK05 406) <- Q244
+Q244=1 TALK05 406: <7>Yuka Preguiçosa<7>A.o.A sumiu... mas deu<1>certo fácil demais.<2,2><3>Mantém o equilíbrio,<1>viu? Isso me cheira<1>a calma antes do caos.<2,2>
+Q244=2 TALK05 406: <7>Yuka Preguiçosa<7>A A.o.A foi embora?<1>Fácil demais pro meu<1>gosto... uaaah.<2,2><3>Vou tirar um cochilo,<1>mas de olho aberto.<2,2>
+Q244=3 TALK05 406: <7>Yuka Preguiçosa<7>A.o.A sumiu fácil.<1>Se voltar, aí sim tu<1>usa tua porrada toda.<2,2><3>Mas não baixa a guarda.<2,2>
+Q244=0 TALK05 406: <7>Yuka Preguiçosa<7>Hmm... a A.o.A foi<1>embora mesmo?<2,2><3>Tudo deu certo fácil<1>demais. Me incomoda.<2,2>
+
+# ---- Takashi Gamer (0x203 Lobby a47, TALK00) ----
+# Etapa 1 (prog 4: TALK00 327) <- Q246
+Q246=1 TALK00 327: <7>Takashi Gamer<7>Foi estudar lá dentro?<1>E as gatas do Lab, hein?<2,2><3>Sou fã número um<1>daquelas moças!<2,2>
+Q246=2 TALK00 327: <7>Takashi Gamer<7>Tá bom, me entreguei!<1>As moças do Digimon<1>Lab são um espetáculo!<2,2><3>Sou fã número um!<2,2>
+Q246=3 TALK00 327: <7>Takashi Gamer<7>Chato nada! Tu nem viu<1>as gatas do Digimon Lab!<2,2><3>Quem passa reto ali<1>não sabe o que perde!<2,2>
+Q246=0 TALK00 327: <7>Takashi Gamer<7>As moças do Digimon<1>Lab são um espetáculo!<2,2><3>Sou fã número um<1>daquelas gatas!<2,2>
+
+# Etapa 2 (prog 5..10: TALK00 398) <- Q244 (ponte interna Lab Yuka -> Takashi!)
+Q244=1 TALK00 398: <7>Takashi Gamer<7>Aquela moça calma do<1>Lab anotou tua dica e<1>sorriu! Meu coração!<2,2><3>O Lab só tem deusa!<2,2>
+Q244=2 TALK00 398: <7>Takashi Gamer<7>A moça preguiçosa do<1>Lab riu do teu papo!<1>Que inveja, meu chapa!<2,2><3>Meu coração não aguenta!<2,2>
+Q244=3 TALK00 398: <7>Takashi Gamer<7>Ei! Você assustou a<1>moça do Lab com papo<1>de porrada! Que vacilo!<2,2><3>Ela é linda demais pra<1>ouvir gritaria!<2,2>
+Q244=0 TALK00 398: <7>Takashi Gamer<7>As moças do Digimon<1>Lab são lindíssimas.<2,2><3>Meu coração não<1>sossega.<2,2>
+
+# ---- Srta. Misha (0x203 Lobby a54, TALK00) ----
+# Etapa 0b (prog 12: TALK00 465) <- Q268 (PONTE CRUZADA @asuka-inn: Freda Chata!)
+Q268=1 TALK00 465: <7>Srta. Misha<7>Entrar no Centro? Não<1>dá, querido! Aliás, a<1>Freda tá toda feliz.<2,2><3>Disse que você elogiou<1>a faxina dela!<2,2>
+Q268=2 TALK00 465: <7>Srta. Misha<7>O Centro tá fechado!<1>E corre: a Freda tá<1>atrás de você com rodo!<2,2><3>Falou que vai dar um<1>trato no teu quarto!<2,2>
+Q268=3 TALK00 465: <7>Srta. Misha<7>Não dá pra entrar no<1>Centro! E você irritou<1>a Freda da Pousada!<2,2><3>Ela tá varrendo o ar<1>de pura raiva! Credo!<2,2>
+Q268=0 TALK00 465: <7>Srta. Misha<7>Um jeito de entrar no<1>Centro? Não dá pra<1>entrar. Não sabia?<2,2>
+
+# Etapa 1 (prog 24..26: TALK00 470) <- Q247
+Q247=1 TALK00 470: <7>Srta. Misha<7>A Game Master era da<1>A.o.A?! Tô passada!<2,2><3>Você bem que avisou<1>sobre aparência... Ai!<2,2>
+Q247=2 TALK00 470: <7>Srta. Misha<7>A Game Master era da<1>A.o.A?! E eu querendo<1>autógrafo dela! Mico!<2,2><3>O mundo tá perdido!<2,2>
+Q247=3 TALK00 470: <7>Srta. Misha<7>Game Master da A.o.A?!<1>E nem vem rir de mim,<1>seu mal-educado!<2,2><3>Que vergonha alheia!<2,2>
+Q247=0 TALK00 470: <7>Srta. Misha<7>A Game Master era da<1>A.o.A?!<2,2><3>Tô passada! O mundo<1>tá perdido mesmo!<2,2>
+
+# Etapa 2 (prog 27..37: TALK00 471) <- Q245 (ponte interna Lab Yuka -> Misha!)
+Q245=1 TALK00 471: <7>Srta. Misha<7>A.o.A solta em Amaterasu<1>tira toda a graça!<2,2><3>Aprendi com a menina do<1>Lab: nunca mais caio<1>em boato sem prova!<2,2>
+Q245=2 TALK00 471: <7>Srta. Misha<7>Ainda tem A.o.A em<1>Amaterasu! Era fumaça<1>pra enganar a gente!<2,2><3>Acabou com meu sossego!<2,2>
+Q245=3 TALK00 471: <7>Srta. Misha<7>Cheio de A.o.A lá fora<1>e a gente culpando o<1>tal Lucky Mouse!<2,2><3>A menina do Lab tava<1>certa e nós erramos!<2,2>
+Q245=0 TALK00 471: <7>Srta. Misha<7>Ainda há muitos da<1>A.o.A em Amaterasu.<2,2><3>Isso tira todo o<1>prazer de jogar.<2,2>
+
+# Etapa 3 Finale (prog 38: TALK00 472) <- Q248
+Q248=1 TALK00 472: <7>Srta. Misha<7>Ufa! Ainda bem que<1>segurei meu emprego!<2,2><3>A MAGAMI tá contratando<1>de novo... mas passo!<2,2>
+Q248=2 TALK00 472: <7>Srta. Misha<7>A MAGAMI tá contratando<1>de novo! Mandei o CV...<2,2><3>Agora quero ver se tem<1>vale-refeição sem vilão!<2,2>
+Q248=3 TALK00 472: <7>Srta. Misha<7>A MAGAMI abriu vagas!<1>Vou tentar de novo, mas<1>agora checo o chefe!<2,2><3>E sem teu pitaco, viu!<2,2>
+Q248=0 TALK00 472: <7>Srta. Misha<7>Soube? A MAGAMI está<1>contratando de novo.<2,2><3>Acho que vou tentar.<2,2>
+
+# ---- Renamon Solitária (0x203 Lobby a373, TALK00) ----
+# Etapa 1 (prog 22: TALK00 60) <- Q249
+Q249=1 TALK00 60: <7>Renamon<7>Não pude fazer nada.<1>Lembrei do que você<1>disse sobre parceria.<2,2><3>Sozinha... não basta.<2,2>
+Q249=2 TALK00 60: <7>Renamon<7>Eu não pude detê-los.<1>Só poder bruto não<1>segurou a A.o.A.<2,2><3>Com um parceiro, teria<1>sido bem diferente.<2,2>
+Q249=3 TALK00 60: <7>Renamon<7>...Não pude fazer nada.<1>Odeio admitir, humano,<1>mas ficar só falhou.<2,2>
+Q249=0 TALK00 60: <7>Renamon<7>Eu não pude fazer<1>nada.<2,2><3>Com um parceiro, teria<1>sido diferente.<2,2>
+
+# Etapa 2 (prog 27..37: TALK00 62) <- Q249
+Q249=1 TALK00 62: <7>Renamon<7>Você ficou forte. E<1>honra seu parceiro.<2,2><3>Entendi suas palavras.<1>Tenho inveja disso.<2,2>
+Q249=2 TALK00 62: <7>Renamon<7>Ficou forte, e com um<1>parceiro afinado.<2,2><3>Nossa luta futura vai<1>valer a pena.<2,2>
+Q249=3 TALK00 62: <7>Renamon<7>Você ficou forte... e<1>se dá bem com seu<1>parceiro.<2,2><3>Apesar da língua afiada,<1>tenho inveja disso.<2,2>
+Q249=0 TALK00 62: <7>Renamon<7>Você ficou forte. E se<1>dá bem com seu<1>parceiro.<2,2><3>Tenho inveja disso.<2,2>
+
+# Etapa 3 Finale (prog 38: TALK00 63) <- Q249
+Q249=1 TALK00 63: <7>Renamon<7>Nada mal. Um dia terei<1>um parceiro de verdade<1>como você disse.<2,2><3>Aí quero lutar contigo.<2,2>
+Q249=2 TALK00 63: <7>Renamon<7>Nada mal, humano.<1>Quando eu estiver no<1>topo, cobro a revanche.<2,2>
+Q249=3 TALK00 63: <7>Renamon<7>Nada mal. Não vou<1>ficar sozinha pra<1>sempre, falastrão.<2,2><3>Quando crescer, quero<1>lutar com você.<2,2>
+Q249=0 TALK00 63: <7>Renamon<7>Nada mal.<2,2><3>Quando eu for forte o<1>bastante, quero lutar<1>com você.<2,2>
+
+# ---- Cluster: asuka-inn ----
+# Cluster: ASUKA INN & SUBSOLO (Asuka City — mapas 0x201, 0x203, 0x20A)
+# Regra: toda fala com eco cobre Q<n>=1, =2, =3 e =0 (tempo passa sem o jogador).
+
+# ============================================================
+# VOVÔ JAKE (0x201, actor 57, TALK00)
+# ============================================================
+# Etapa 1 (prog 5..10): TALK00 642 — eco de Q203 (Jake)
+Q203=1 TALK00 642: <7>Jake<7>Pensei bem: acho que<1>viraria um Agumon!<1>Hyo hyo hyo!<2,2><3>A Beth já tá de olho<1>num jeito de fazer<1>isso aqui!<2,2>
+Q203=2 TALK00 642: <7>Jake<7>Você me botou pilha<1>com aquele aviso...<2,2><3>Mas o sonho de virar<1>Digimon não morre!<1>Hyo hyo!<2,2>
+Q203=3 TALK00 642: <7>Jake<7>Pode me chamar de<1>coroa doido, mas eu<1>ainda viro Digimon!<2,2><3>Me aguarde! Hyo hyo!<2,2>
+Q203=0 TALK00 642: <7>Jake<7>Virar Digimon é meu<1>maior sonho! Quem<1>será que realiza?<2,2>
+
+# Etapa 3 (prog 22): TALK00 646 — eco de Q203 (Jake)
+Q203=1 TALK00 646: <7>Jake<7>Esses tais de L.o.L.<1>ou A.o.A tão acabando<1>com meu sossego!<2,2><3>Se eu fosse um Agumon<1>mesmo, dava uma baforada<1>neles! Hyo hyo!<2,2>
+Q203=2 TALK00 646: <7>Jake<7>Com essa A.o.A solta,<1>melhor ficar humano<1>mesmo! Você avisou!<2,2>
+Q203=3 TALK00 646: <7>Jake<7>Humpf! Maluco mesmo é<1>esse bando da A.o.A!<1>Cadê a polícia?!<2,2>
+Q203=0 TALK00 646: <7>Jake<7>Esses L.o.L. ou A.o.A<1>deviam parar de fazer<1>baderna na cidade!<2,2>
+
+# Etapa 4 (prog 27..37): TALK00 648 — eco de Q260 (Fantasia roubada)
+Q260=1 TALK00 648: <7>Jake<7>Valeu pela força na<1>caça à fantasia!<2,2><3>Não dá pra virar<1>Digimon, mas dá pra<1>ser um no coração!<2,2>
+Q260=2 TALK00 648: <7>Jake<7>Desisti da fantasia<1>de Patamon! Hyo hyo!<2,2><3>Basta ter alma de<1>Digimon aqui dentro,<1>no peito!<2,2>
+Q260=3 TALK00 648: <7>Jake<7>Pode rir da minha<1>fantasia, pirralho...<2,2><3>Mas ninguém rouba um<1>coração de Digimon!<1>Hyo hyo!<2,2>
+Q260=0 TALK00 648: <7>Jake<7>A gente não vira<1>Digimon de corpo, mas<1>pode ser no coração!<2,2>
+
+# Etapa 5 Finale (prog 38): TALK00 649 — eco cruzado de Q264 (Vovó Beth!)
+Q264=1 TALK00 649: <7>Jake<7>A Beth contou que tu<1>botou fé na gente!<2,2><3>Decidimos: viremos<1>aqui todo dia, de<1>mãos dadas! Hyo hyo!<2,2>
+Q264=2 TALK00 649: <7>Jake<7>O tal Etemon foi só<1>furada, mas a Beth<1>amou a aventura!<2,2><3>Viremos todo dia!<1>Hyo hyo!<2,2>
+Q264=3 TALK00 649: <7>Jake<7>A Beth disse que tu<1>chamou nosso sonho de<1>papo furado!<2,2><3>Pois a gente volta<1>todo dia, só de pirraça!<1>Hyo hyo!<2,2>
+Q264=0 TALK00 649: <7>Jake<7>Beth e eu decidimos!<1>Adoramos este lugar!<1>Viremos todo dia!<2,2>
+
+# ============================================================
+# VOVÓ BETH (0x201, actor 58, TALK00) — NOVO NPC
+# ============================================================
+# Etapa 1 (prog 5..10): TALK00 653 — eco de Q264 (Vovó Beth)
+Q264=1 TALK00 653: <7>Vovó Beth<7>O Jake ficou todo<1>bobo com teu apoio!<2,2><3>Estamos na pista do<1>segredo pra virar<1>Digimon!<2,2>
+Q264=2 TALK00 653: <7>Vovó Beth<7>Fomos falar com aquele<1>Etemon que tu indicou!<2,2><3>Ele prometeu uma<1>surpresa! Ai que emoção!<2,2>
+Q264=3 TALK00 653: <7>Vovó Beth<7>Papo furado nada!<1>Já achamos um jeito<1>de virar Digimon, viu!<2,2>
+Q264=0 TALK00 653: <7>Vovó Beth<7>Viemos aqui pra virar<1>Digimon! Existe um<1>jeito aqui, sabia?<2,2>
+
+# Etapa 2 (prog 14): TALK00 655 — eco cruzado de Q260 (Jake!)
+Q260=1 TALK00 655: <7>Vovó Beth<7>Aquele falso Agumon<1>invadiu o Centro e<1>nós levamos bronca!<2,2><3>Se achar o larápio,<1>puxa a orelha dele<1>por mim!<2,2>
+Q260=2 TALK00 655: <7>Vovó Beth<7>Levamos bronca por<1>culpa do falso Agumon!<2,2><3>E o Jake agora quer<1>fantasia de Patamon!<1>Vê se pode!<2,2>
+Q260=3 TALK00 655: <7>Vovó Beth<7>Levamos bronca por<1>causa do falso Agumon,<1>e você ainda zombou!<2,2><3>Queria ver se fosse<1>com você, mocinho!<2,2>
+Q260=0 TALK00 655: <7>Vovó Beth<7>Um falso Agumon entrou<1>no Centro de Admin...<2,2><3>E nós dois ainda<1>levamos bronca!<2,2>
+
+# Etapa 3 Finale (prog 38): TALK00 660 — eco de Q264 (Vovó Beth)
+Q264=1 TALK00 660: <7>Vovó Beth<7>Nem precisamos mais<1>de fantasia nenhuma!<2,2><3>Só de estar aqui com<1>o Jake já é sonho!<1>Obrigada pelo carinho!<2,2>
+Q264=2 TALK00 660: <7>Vovó Beth<7>O truque do Etemon<1>deu rolo, mas valeu<1>cada risada!<2,2><3>Temos um ao outro, e<1>isso já basta!<2,2>
+Q264=3 TALK00 660: <7>Vovó Beth<7>Viu só, cético?!<1>Sem fantasia nem nada,<1>a gente saiu feliz!<2,2><3>Aprende com os mais<1>velhos, viu!<2,2>
+Q264=0 TALK00 660: <7>Vovó Beth<7>Estamos felizes só de<1>estar aqui juntos.<1>Temos um ao outro!<2,2>
+
+# ============================================================
+# JACK MANÍACO (0x201, actor 51, TALK00)
+# ============================================================
+# Etapa 1 (prog 5..10): TALK00 711 — eco de Q204 (Jack)
+Q204=1 TALK00 711: <7>Jack Maníaco<7>Você avisou do pão e<1>o Guilmon sumiu mesmo!<2,2><3>Ao menos o servidor<1>tá na faixa agora!<1>Que beleza!<2,2>
+Q204=2 TALK00 711: <7>Jack Maníaco<7>Equipei tanto o<1>Guilmon que perdi ele<1>no meio da muvuca!<2,2><3>Pelo menos tô jogando<1>de graça! Hahaha!<2,2>
+Q204=3 TALK00 711: <7>Jack Maníaco<7>Perdi o Guilmon, mas<1>ouve aqui: sem arma<1>tu vai penar feio!<2,2><3>Depois não chora!<2,2>
+Q204=0 TALK00 711: <7>Jack Maníaco<7>Me separei do Guilmon!<1>Pelo menos tô jogando<1>de graça agora!<2,2>
+
+# Etapa 2 (prog 12): TALK00 712 — eco de Q204 (Jack)
+Q204=1 TALK00 712: <7>Jack Maníaco<7>O Centro tá trancado<1>e nada do Guilmon!<2,2><3>Se achar ele roendo<1>pão, me dá um grito!<2,2>
+Q204=2 TALK00 712: <7>Jack Maníaco<7>Esquece o Centro, tá<1>fechado! E cadê o meu<1>Guilmon, cara?!<2,2>
+Q204=3 TALK00 712: <7>Jack Maníaco<7>O Centro tá trancado!<1>Até eu queria uma arma<1>pra arrombar aquilo!<2,2><3>E cadê meu Guilmon?!<2,2>
+Q204=0 TALK00 712: <7>Jack Maníaco<7>Nem tenta o Centro,<1>tá fechado. Aliás,<1>cadê meu Guilmon?!<2,2>
+
+# Etapa 4 Finale (prog 38): TALK00 718 — eco de Q261 (Jack na crise A.o.A)
+Q261=1 TALK00 718: <7>Jack Maníaco<7>Você tinha razão!!<1>Achei o Guilmon inteiro!<2,2><3>Nunca mais tiro o olho<1>desse comilão! Valeu!<2,2>
+Q261=2 TALK00 718: <7>Jack Maníaco<7>Na mosca!! Ele tava<1>mesmo perto do cheiro<1>de pão! Hahaha!<2,2><3>Agora não desgrudo<1>dele por nada!<2,2>
+Q261=3 TALK00 718: <7>Jack Maníaco<7>Chupa, ô urubu!! Achei<1>o Guilmon são e salvo!<2,2><3>E nunca mais vamos<1>nos separar, tá?!<2,2>
+Q261=0 TALK00 718: <7>Jack Maníaco<7>Achei o Guilmon! Agora<1>a gente não se separa<1>nunca mais!<2,2>
+
+# ============================================================
+# GUILMON DO JACK (0x201, actor 369, TALK00) — NOVO NPC
+# ============================================================
+# Etapa 1 (prog 5..10): TALK00 721 — eco cruzado de Q204 (Jack Maníaco!)
+Q204=1 TALK00 721: <7>Guilmon<7>Você conhece o Jack?<1>Ele falou que eu fugi<1>atrás de pão?!<2,2><3>Mentira! Foi só um<1>pãozinho! Tô aqui<1>esperando ele!<2,2>
+Q204=2 TALK00 721: <7>Guilmon<7>Você conhece o Jack?<1>Ele fica falando de<1>arma e esquece de mim!<2,2><3>Tô esperando ele aqui!<2,2>
+Q204=3 TALK00 721: <7>Guilmon<7>Você conhece o Jack?<1>Ele veio bravo falando<1>de alguém sem arma!<2,2><3>Nem me viu aqui!<2,2>
+Q204=0 TALK00 721: <7>Guilmon<7>Você conhece o Jack?<1>Estou esperando ele<1>bem aqui!<2,2>
+
+# Etapa 2 (prog 12): TALK00 722 — PONTE CRUZADA com @asuka-praca Q202 (Agumon Coach!)
+Q202=1 TALK00 722: <7>Guilmon<7>O Agumon da praça me<1>chamou pro Ginásio,<1>mas não sei do Centro!<2,2><3>Cadê o Jack?!<2,2>
+Q202=2 TALK00 722: <7>Guilmon<7>O Agumon da praça tá<1>bufando com quem não<1>treina no Ginásio!<2,2><3>E eu só quero achar<1>o Jack...<2,2>
+Q202=3 TALK00 722: <7>Guilmon<7>O Agumon da praça<1>falou de churrasco!<1>Deu mais fome ainda!<2,2><3>Cadê o Jack?!<2,2>
+Q202=0 TALK00 722: <7>Guilmon<7>Não sei como entrar<1>no Centro de Admin.<1>Cadê o Jack?!<2,2>
+
+# Etapa 3 (prog 14): TALK00 723 — eco de Q265 (Guilmon)
+Q265=1 TALK00 723: <7>Guilmon<7>Minha barriga tá<1>roncando alto!<2,2><3>Cadê aquele pão que<1>você prometeu, hein?!<2,2>
+Q265=2 TALK00 723: <7>Guilmon<7>Tô com a barriga<1>roncando! Dormir na<1>Pousada não mata fome!<2,2>
+Q265=3 TALK00 723: <7>Guilmon<7>Tô morrendo de fome...<1>Mas nem vou pedir pro<1>Tamer pão-duro!<2,2>
+Q265=0 TALK00 723: <7>Guilmon<7>Grrr... tô com a<1>barriga roncando!<2,2>
+
+# Etapa 4 Finale (prog 38): TALK00 728 — eco cruzado de Q261 (Jack na crise A.o.A!)
+Q261=1 TALK00 728: <7>Guilmon<7>Achei o Jack! Ele<1>disse que você avisou<1>onde eu tava!<2,2><3>Agora ele vai pagar<1>petiscos pro Guilmon!<2,2>
+Q261=2 TALK00 728: <7>Guilmon<7>O Jack me achou pelo<1>cheiro de pão! Hihi!<2,2><3>Agora vai pagar uma<1>fornada pro Guilmon!<2,2>
+Q261=3 TALK00 728: <7>Guilmon<7>Achei o Jack! Viu que<1>não "já era" nada?!<2,2><3>E ele vai pagar muitos<1>petiscos pro Guilmon!<2,2>
+Q261=0 TALK00 728: <7>Guilmon<7>Achei o Jack! Ele vai<1>pagar petiscos pro<1>Guilmon!<2,2>
+
+# ============================================================
+# SHIRO NOVATO (0x203, actor 45, TALK00)
+# ============================================================
+# Etapa 1 (prog 4): TALK00 329 — eco de Q205 (Shiro)
+Q205=1 TALK00 329: <7>Shiro Novato<7>Cara, é real demais!<1>Sinto até o vento na<1>cara! Que irado!<2,2>
+Q205=2 TALK00 329: <7>Shiro Novato<7>...Ai! Belisquei forte<1>demais a bochecha!<2,2><3>Ardeu! Não é sonho<1>mesmo não! Hahaha!<2,2>
+Q205=3 TALK00 329: <7>Shiro Novato<7>Fiquei encucado com<1>teu papo... até o ar<1>parece de plástico!<2,2><3>Que arrepio, cara!<2,2>
+Q205=0 TALK00 329: <7>Shiro Novato<7>...Ai! Me belisquei<1>pra testar e ardeu!<1>Não é sonho não!<2,2>
+
+# Etapa 2 (prog 12): TALK00 421 — PONTE CRUZADA com @asuka-praca Q201 (Masato!)
+Q201=1 TALK00 421: <7>Shiro Novato<7>Entrar no Centro? Nem<1>o Masato da praça sabe!<2,2><3>Ele só sabe mandar o<1>povo pra Seiryu!<2,2>
+Q201=2 TALK00 421: <7>Shiro Novato<7>Entrar no Centro? Nem<1>ideia! Mas ri demais<1>do Masato na praça!<2,2><3>Fala bonito e nunca<1>saiu de lá! Hahaha!<2,2>
+Q201=3 TALK00 421: <7>Shiro Novato<7>Entrar no Centro? Sei<1>não! Mas o Masato<1>falou de você!<2,2><3>Disse que você venceu<1>Seiryu antes do rango!<2,2>
+Q201=0 TALK00 421: <7>Shiro Novato<7>Entrar no Centro de<1>Admin? Sou novato,<1>não faço ideia!<2,2>
+
+# Etapa 4 (prog 27..37): TALK00 427 — eco de Q262 (Chinelada da mãe!)
+Q262=1 TALK00 427: <7>Shiro Novato<7>Decidi contar a real<1>em casa... mas entrei<1>escondido dos dois!<2,2><3>Meu pai vai arrancar<1>meu couro também!<2,2>
+Q262=2 TALK00 427: <7>Shiro Novato<7>A desculpa da pane<1>não cola pro meu pai!<2,2><3>Entrei escondido!<1>Ele vai arrancar meu<1>couro, certeza!<2,2>
+Q262=3 TALK00 427: <7>Shiro Novato<7>Para de secar, cara!<1>Entrei escondido e meu<1>pai vai me matar!<2,2>
+Q262=0 TALK00 427: <7>Shiro Novato<7>Entrei escondido dos<1>meus pais... Meu pai<1>vai arrancar meu couro!<2,2>
+
+# Etapa 5 Finale (prog 38): TALK00 428 — eco de Q205 (Shiro)
+Q205=1 TALK00 428: <7>Shiro Novato<7>Que aventura insana!<1>Explorei tudo, mas<1>quero o rango da mãe!<2,2>
+Q205=2 TALK00 428: <7>Shiro Novato<7>A A.o.A caiu! Nem<1>preciso me beliscar:<1>vamos pra casa!<2,2>
+Q205=3 TALK00 428: <7>Shiro Novato<7>A A.o.A já era! Nunca<1>mais confio cegamente<1>em máquina nenhuma!<2,2>
 Q205=0 TALK00 428: <7>Shiro Novato<7>A A.o.A acabou! Enfim<1>vamos voltar pro<1>Mundo Real!<2,2>
-# Alan Preguiçoso (Q206) — Etapa 2 Finale (prog 38+: TALK00 450)
-Q206=1 TALK00 450: <7>Alan Preguiçoso<7>A.o.A presa! Agora<1>posso voltar a dormir<1>em paz... uaaah.<2,2>
-Q206=2 TALK00 450: <7>Alan Preguiçoso<7>Com a A.o.A fora, o<1>café venceu! Mas que<1>cansaço... uaaah.<2,2>
-Q206=3 TALK00 450: <7>Alan Preguiçoso<7>Já que você salvou<1>tudo, eu tiro férias<1>daqui... uaaah.<2,2>
+
+# ============================================================
+# ALAN PREGUIÇOSO (0x203, actor 49, TALK00)
+# ============================================================
+# Etapa 1 (prog 4): TALK00 331 — eco de Q206 (Alan)
+Q206=1 TALK00 331: <7>Alan Preguiçoso<7>Tomei dois expressos!<1>Escuta: cada Digimon<1>tem seu elemento!<2,2><3>Bate na fraqueza pra<1>acabar rápido!<2,2>
+Q206=2 TALK00 331: <7>Alan Preguiçoso<7>Já que manja tudo, nem<1>gasto saliva falando<1>de atributo... uaaah.<2,2>
+Q206=3 TALK00 331: <7>Alan Preguiçoso<7>Tá bom, nervosinho...<1>Cada Digimon tem seu<1>atributo. Estuda aí.<2,2>
+Q206=0 TALK00 331: <7>Alan Preguiçoso<7>Uaaah... cada Digimon<1>tem atributo próprio.<1>Estuda isso aí...<2,2>
+
+# Etapa 3 (prog 22): TALK00 447 — eco de Q263 (Alan tenso)
+Q263=1 TALK00 447: <7>Alan Preguiçoso<7>Fiquei de butuca como<1>tu pediu! Olha a zica:<2,2><3>Tem soldados da A.o.A<1>lá dentro do Centro!<2,2>
+Q263=2 TALK00 447: <7>Alan Preguiçoso<7>Acordei do cochilo e<1>o bicho pegou!<2,2><3>Tem soldados da A.o.A<1>dentro do Centro!<2,2>
+Q263=3 TALK00 447: <7>Alan Preguiçoso<7>Falei que a casa ia<1>cair! Agora ri aí:<2,2><3>Tem soldados da A.o.A<1>dentro do Centro!<2,2>
+Q263=0 TALK00 447: <7>Alan Preguiçoso<7>Isso é sério... Tem<1>soldados da A.o.A lá<1>dentro do Centro!<2,2>
+
+# Etapa 4 Finale (prog 38): TALK00 450 — eco de Q206 (Alan)
+Q206=1 TALK00 450: <7>Alan Preguiçoso<7>Com a A.o.A presa, o<1>café venceu! Mas que<1>sono... uaaah.<2,2>
+Q206=2 TALK00 450: <7>Alan Preguiçoso<7>Já que salvou tudo,<1>vou tirar umas férias<1>dormindo... uaaah.<2,2>
+Q206=3 TALK00 450: <7>Alan Preguiçoso<7>A.o.A presa! Agora<1>posso cochilar sem<1>ninguém encher... uaaah.<2,2>
 Q206=0 TALK00 450: <7>Alan Preguiçoso<7>Prenderam toda a<1>A.o.A! Chega de<1>ciberterroristas.<2,2>
-# Mary Fã de Digimon (Q207) — Etapa 2 Finale (prog 21+: TALK00 431)
-Q207=1 TALK00 431: <7>Mary Fã de Digimon<7>Esquece Gallantmon!<1>Descobri Sukamon e<1>Vegiemon! São demais!<2,2>
-Q207=2 TALK00 431: <7>Mary Fã de Digimon<7>Nem Gallantmon nem<1>Beelzemon! Agora sou<1>fã de Sukamon!<2,2>
-Q207=3 TALK00 431: <7>Mary Fã de Digimon<7>Fui pro básico e me<1>apaixonei por Sukamon<1>e Vegiemon! Fofos!<2,2>
-Q207=0 TALK00 431: <7>Mary Fã de Digimon<7>Sukamon ou Vegiemon,<1>qual prefere? Curto<1>os dois! Quem julga?<2,2>
-# Guarda DO Portão de Genbu (Q229) — Etapa 2 Finale (prog 38+: TALK01 250)
-Q229=1 TALK01 250: <7>Guarda DO<7>O Chuck tá inteiro!<1>E acredita?! Ele virou<1>líder da Resistência!<2,2>
-Q229=2 TALK01 250: <7>Guarda DO<7>A vigília valeu! E o<1>Chuck? O danado ainda<1>liderou a Resistência!<2,2>
-Q229=3 TALK01 250: <7>Guarda DO<7>Você salvou o dia e o<1>Chuck liderou a linha<1>de frente! Que dupla!<2,2>
-Q229=0 TALK01 250: <7>Guarda DO<7>O Chuck tá bem, que<1>alívio! Quem diria:<1>líder da Resistência!<2,2>
-# ---- Novos Mini-Arcos de Amaterasu City (TALK03, prog 38 -> 43 pós-game) ----
-# Jim Mentiroso (Q231) — Etapa 1 Pós-Game (prog 43+: TALK03 196)
-Q231=1 TALK03 196: <7>Jim Mentiroso<7>Calma, hoje é verdade:<1>voltaram os torneios!<1>Glu-glu, ié-ié!<2,2>
-Q231=2 TALK03 196: <7>Jim Mentiroso<7>Juro que parei com a<1>pegadinha da A.o.A...<1>Mas olha atrás de tu!<2,2>
-Q231=3 TALK03 196: <7>Jim Mentiroso<7>Você derrubou até o<1>chefão do espaço! Nem<1>tenho coragem de zoar!<2,2>
+
+# ============================================================
+# MARY FÃ DE DIGIMON (0x203, actor 52, TALK00)
+# ============================================================
+# Etapa 1 (prog 4): TALK00 330 — eco de Q207 (Mary)
+Q207=1 TALK00 330: <7>Mary Fã de Digimon<7>Tô subindo o básico<1>direitinho, mas bati<1>o olho na revista:<2,2><3>Gallantmon ou<1>Beelzemon?! E agora?!<2,2>
+Q207=2 TALK00 330: <7>Mary Fã de Digimon<7>Eu ia de Gallantmon,<1>mas vi um Beelzemon<1>agora! Travei total!<2,2>
+Q207=3 TALK00 330: <7>Mary Fã de Digimon<7>Culpa tua! Botou o<1>Beelzemon na minha<1>cabeça e eu travei!<2,2><3>Qual deles eu pego?!<2,2>
+Q207=0 TALK00 330: <7>Mary Fã de Digimon<7>Vi na revista e parei:<1>Gallantmon ou<1>Beelzemon?! Qual?!<2,2>
+
+# Etapa 2 Finale (prog 5..10): TALK00 431 — eco de Q207 (Mary)
+Q207=1 TALK00 431: <7>Mary Fã de Digimon<7>Fui pro básico e me<1>apaixonei por Sukamon<1>e Vegiemon! Fofos!<2,2>
+Q207=2 TALK00 431: <7>Mary Fã de Digimon<7>Esquece Gallantmon!<1>Descobri Sukamon e<1>Vegiemon! São demais!<2,2>
+Q207=3 TALK00 431: <7>Mary Fã de Digimon<7>Nem Gallantmon nem<1>Beelzemon! Agora sou<1>fã raiz de Sukamon!<2,2>
+Q207=0 TALK00 431: <7>Mary Fã de Digimon<7>Sukamon ou Vegiemon,<1>qual prefere? Quem<1>torce o nariz é cafona!<2,2>
+
+# ============================================================
+# PROGRAMADOR TONY (0x203, actor 55, TALK00) — NOVO NPC
+# ============================================================
+# Etapa 1 (prog 14): TALK00 478 — eco de Q266 (Tony)
+Q266=1 TALK00 478: <7>Programador Tony<7>Fucei os logs como tu<1>pediu! Essa pane não<1>acaba nunca!<2,2><3>Tem caroço nesse angu,<1>pode apostar!<2,2>
+Q266=2 TALK00 478: <7>Programador Tony<7>Não derrubei nada, juro!<1>Mas essa manutenção tá<1>cheirando a gambiarra!<2,2>
+Q266=3 TALK00 478: <7>Programador Tony<7>Chama de nerd, vai!<1>Mas essa pane eterna<1>tem caroço no angu!<2,2>
+Q266=0 TALK00 478: <7>Programador Tony<7>Essa manutenção não<1>acaba nunca! Tem caroço<1>nesse angu, certeza!<2,2>
+
+# Etapa 3 (prog 22): TALK00 480 — eco de Q267 (Tony ET)
+Q267=1 TALK00 480: <7>Programador Tony<7>Você acertou na mosca!<1>Não era disco voador,<1>era a A.o.A aqui dentro!<2,2>
+Q267=2 TALK00 480: <7>Programador Tony<7>Pior que ET: era a<1>A.o.A por trás de tudo!<1>Eu sentia o cheiro!<2,2>
+Q267=3 TALK00 480: <7>Programador Tony<7>E o chapéu de alumínio<1>agora?! Era a A.o.A<1>o tempo todo!<2,2>
+Q267=0 TALK00 480: <7>Programador Tony<7>Pronto, a A.o.A estava<1>por trás de tudo!<1>Eu já sentia isso!<2,2>
+
+# Etapa 4 (prog 24..26): TALK00 481 — PONTE CRUZADA com @seiryu Q211 (Gerente Sasaki!)
+Q211=1 TALK00 481: <7>Programador Tony<7>Soube dum espião<1>boca-aberta em Seiryu!<2,2><3>O cara quis copiar a<1>MAGAMI... sem saber<1>que era a A.o.A! Haha!<2,2>
+Q211=2 TALK00 481: <7>Programador Tony<7>Soube dum rival em<1>Seiryu que decidiu<1>vencer no mérito!<2,2><3>Ainda bem! Copiar o<1>código da A.o.A ia<1>ser baita roubada!<2,2>
+Q211=3 TALK00 481: <7>Programador Tony<7>Um espião em Seiryu<1>quase infartou com<1>medo da MAGAMI!<2,2><3>Imagina quando souber<1>que era a A.o.A!<2,2>
+Q211=0 TALK00 481: <7>Programador Tony<7>Ainda me pergunto o<1>que a A.o.A planejava.<1>Isso não acabou não!<2,2>
+
+# Etapa 5 Finale (prog 38): TALK00 483 — eco de Q266 (Tony)
+Q266=1 TALK00 483: <7>Programador Tony<7>A A.o.A rodou e o<1>código tá limpo!<2,2><3>Valeu pela parceria<1>de hacker do bem!<2,2>
+Q266=2 TALK00 483: <7>Programador Tony<7>A A.o.A se foi e o<1>servidor ficou de pé!<1>Sem Ctrl+Z dessa vez!<2,2>
+Q266=3 TALK00 483: <7>Programador Tony<7>A A.o.A rodou! Viu<1>como olho de nerd<1>enxerga longe?!<2,2>
+Q266=0 TALK00 483: <7>Programador Tony<7>A A.o.A se foi e o ar<1>tá mais leve! Bom pro<1>mundo, enquanto dura!<2,2>
+
+# ============================================================
+# FREDA CHATA (0x20A, actor 56, TALK05) — NOVO NPC (ASUKA INN!)
+# ============================================================
+# Etapa 1 (prog 12): TALK05 511 — eco de Q268 (Freda)
+Q268=1 TALK05 511: <7>Freda Chata<7>Entrar no Centro? Com<1>essa educação, entra<1>pela equipe da faxina!<2,2><3>Alguém tem que passar<1>pano lá dentro!<2,2>
+Q268=2 TALK05 511: <7>Freda Chata<7>Antes de pedir faxina<1>no quarto, entra no<1>Centro de vassoura!<2,2><3>Ninguém barra faxina!<2,2>
+Q268=3 TALK05 511: <7>Freda Chata<7>Quer entrar no Centro?<1>Se vira! Quem chama<1>faxina de chata não<2,2><3>ganha dica minha!<2,2>
+Q268=0 TALK05 511: <7>Freda Chata<7>Entrar no Centro? Vai<1>pela faxina! Alguém<1>tem que limpar lá!<2,2>
+
+# Etapa 2 (prog 15..21): TALK05 513 — eco de Q268 (Freda)
+Q268=1 TALK05 513: <7>Freda Chata<7>Aaah! Uma barata no<1>meu piso de brinco!<2,2><3>Sai da frente que a<1>chinela vai cantar!<2,2>
+Q268=2 TALK05 513: <7>Freda Chata<7>Aaah! Barata cascuda!<1>Se teu quarto tiver<1>isso, cobro o dobro!<2,2><3>Agora a chinela canta!<2,2>
+Q268=3 TALK05 513: <7>Freda Chata<7>Aaah! Barata cascuda!<1>É isso que dá gente<1>porca entrando aqui!<2,2><3>A chinela vai cantar!<2,2>
+Q268=0 TALK05 513: <7>Freda Chata<7>Aaah! Uma barata<1>cascuda! Agora a<1>chinela vai cantar!<2,2>
+
+# Etapa 3 Finale (prog 38): TALK05 517 — eco de Q268 (Freda)
+Q268=1 TALK05 517: <7>Freda Chata<7>Soube que você varreu<1>a A.o.A do mapa!<2,2><3>Tá um brinco mesmo!<1>Orgulho da dona Freda!<2,2>
+Q268=2 TALK05 517: <7>Freda Chata<7>Você limpou a A.o.A<1>inteira! Agora eu<1>limpo teu quarto grátis!<2,2>
+Q268=3 TALK05 517: <7>Freda Chata<7>Viu só?! Limpar uma<1>bagunça feito a A.o.A<1>dá gosto, não dá?!<2,2><3>Chama de mania agora!<2,2>
+Q268=0 TALK05 517: <7>Freda Chata<7>Soube que você venceu<1>a A.o.A! Satisfatório<1>limpar uma bagunça!<2,2>
+
+# ---- Cluster: seiryu ----
+# ---- Ecos de Seiryu City (TALK01) ----
+# Todos os ecos incluem o ramo Q<n>=0 (o tempo passa sem o jogador).
+# Inclui conexões cruzadas internas (Maria<->Elle, Sasaki<->Olivia<->Tom, Agumon<->Guilmon)
+# e pontes inter-cidades com Suzaku (Q214 Lena, Q217 Patamon) e Asuka Inn (Q205 Shiro).
+
+# ==============================================================================
+# 1. TEIA MARIA CHORONA <-> ELLE ENCANTADORA
+# ==============================================================================
+
+# Maria Chorona — Etapa 1 (prog 5..10: TALK01 16) — Eco Q208
+Q208=1 TALK01 16: <7>Maria Chorona<7>Corri até a Torre Zephyr<1>e desencontrei! Eu jurei<1>que era na Gale, buáá!<2,2>
+Q208=2 TALK01 16: <7>Maria Chorona<7>O salgado caiu bem, mas<1>cadê a Elle?! Combinamos<1>na Torre Gale... buáá!<2,2>
+Q208=3 TALK01 16: <7>Maria Chorona<7>Engoli o choro na marra,<1>mas sem sinal da Elle!<1>Onde ela se meteu?!<2,2>
+Q208=0 TALK01 16: <7>Maria Chorona<7>Não acho a Elle em lugar<1>nenhum! Combinamos na<1>Torre Gale, buáá!<2,2>
+
+# Maria Chorona — Etapa 2 (prog 12: TALK01 21) — ECO CRUZADO Q209 (Elle)
+Q209=1 TALK01 21: <7>Maria Chorona<7>Me disseram que a Elle<1>correu pra praça atrás<1>de mim! Desencontramos!<2,2>
+Q209=2 TALK01 21: <7>Maria Chorona<7>Ouvi que a Elle tá lá<1>mantendo a pose! Humpf,<1>e eu aqui no sufoco!<2,2>
+Q209=3 TALK01 21: <7>Maria Chorona<7>Soube que mandaram ela<1>me largar, mas ela me<1>defendeu! Snif... amiga!<2,2>
+Q209=0 TALK01 21: <7>Maria Chorona<7>Nada da Elle! Será que<1>eu confundi o nome da<1>torre de novo?! Buáá!<2,2>
+
+# Maria Chorona — Etapa 3 (prog 20..22: TALK01 36) — Eco Q283
+Q283=1 TALK01 36: <7>Maria Chorona<7>Tô firme! Você disse que<1>amiga não foge! Mas sem<1>voltar pra Asuka... ai!<2,2>
+Q283=2 TALK01 36: <7>Maria Chorona<7>Com Asuka fechada, nem<1>cheguei na Torre Zephyr!<1>E se ela nunca vier?!<2,2>
+Q283=3 TALK01 36: <7>Maria Chorona<7>Você disse que fugiria<1>de mim... e agora Asuka<1>fechou! Tô perdida!<2,2>
+Q283=0 TALK01 36: <7>Maria Chorona<7>E se a Elle não vier?<1>Não consigo voltar pra<1>Asuka sozinha, buáá!<2,2>
+
+# Maria Chorona — Etapa 4 (prog 24..26: TALK01 41) — Eco Q208
+Q208=1 TALK01 41: <7>Maria Chorona<7>Com a A.o.A solta assim,<1>e se pegaram a Elle na<1>Torre Zephyr?! Socorro!<2,2>
+Q208=2 TALK01 41: <7>Maria Chorona<7>Nem coxinha acalma meu<1>coração agora! E se a<1>A.o.A pegou a Elle?!<2,2>
+Q208=3 TALK01 41: <7>Maria Chorona<7>Tô tentando ser durona,<1>mas e se a A.o.A pegou<1>minha amiga?! Snif!<2,2>
+Q208=0 TALK01 41: <7>Maria Chorona<7>A A.o.A tá atacando!<1>E se algo aconteceu com<1>a Elle?! O que eu faço?!<2,2>
+
+# Maria Chorona — Finale (prog 38: TALK01 51) — Eco Q208
+Q208=1 TALK01 51: <7>Maria Chorona<7>Você tinha razão: ela<1>tava na Zephyr o tempo<1>todo! Nunca mais sumo!<2,2>
+Q208=2 TALK01 51: <7>Maria Chorona<7>Achei a Elle na Zephyr!<1>Agora vamos comemorar<1>com um monte de salgado!<2,2>
+Q208=3 TALK01 51: <7>Maria Chorona<7>Viu só, seu grosso?! Eu<1>parei de chorar e achei<1>a Elle! Snif... alegria!<2,2>
+Q208=0 TALK01 51: <7>Maria Chorona<7>A Elle tava na Zephyr o<1>tempo todo! Que alívio,<1>nunca mais fico sozinha!<2,2>
+
+# Elle Encantadora — Etapa 1 (prog 5..10: TALK01 66) — ECO CRUZADO Q208 (Maria)
+Q208=1 TALK01 66: <7>Elle Encantadora<7>Mandaram a Maria pra cá?<1>Juro que pisquei e ela<1>passou direto! Que peça!<2,2>
+Q208=2 TALK01 66: <7>Elle Encantadora<7>Soube que a Maria parou<1>pra lanchar! Só ela pra<1>comer no meio do drama!<2,2>
+Q208=3 TALK01 66: <7>Elle Encantadora<7>Quem deu patada na Maria<1>lá fora?! Coitada, saiu<1>correndo toda brava!<2,2>
+Q208=0 TALK01 66: <7>Elle Encantadora<7>Cadê a Maria, meu pai?<1>Eu falei mil vezes que<1>era na Torre Zephyr!<2,2>
+
+# Elle Encantadora — Etapa 2 (prog 12: TALK01 67) — Eco Q209
+Q209=1 TALK01 67: <7>Elle Encantadora<7>Fui correndo pra praça e<1>nada da chorona! Acho<1>que cruzamos na ponte!<2,2>
+Q209=2 TALK01 67: <7>Elle Encantadora<7>Não ri! Falei Zephyr e<1>ela deve ter entendido<1>Gale! Que mico duplo!<2,2>
+Q209=3 TALK01 67: <7>Elle Encantadora<7>Eu jamais largaria ela,<1>tá?! Mas bem que a Maria<1>podia ter GPS!<2,2>
+Q209=0 TALK01 67: <7>Elle Encantadora<7>Cadê a Maria?! Eu falei<1>Torre Zephyr... ela<1>sempre erra o caminho!<2,2>
+
+# Elle Encantadora — Etapa 3 (prog 20..22: TALK01 70) — ECO CRUZADO Q283 (Maria)
+Q283=1 TALK01 70: <7>Elle Encantadora<7>Valeu por acalmar ela lá<1>fora! Agora com Asuka<1>fechada, tô num aperto!<2,2>
+Q283=2 TALK01 70: <7>Elle Encantadora<7>Ela lembrou da Zephyr e<1>cadê?! E se ela tentou<1>voltar pra Asuka City?!<2,2>
+Q283=3 TALK01 70: <7>Elle Encantadora<7>Ouvi que deixaram ela<1>aos prantos! E se ela<1>correu pra Asuka City?!<2,2>
+Q283=0 TALK01 70: <7>Elle Encantadora<7>Asuka City tá em apuros!<1>E se a Maria tentou<1>entrar lá sozinha?!<2,2>
+
+# Elle Encantadora — Etapa 4 (prog 27..37: TALK01 72) — Eco Q209
+Q209=1 TALK01 72: <7>Elle Encantadora<7>A A.o.A tá levando tudo!<1>Eu devia ter segurado a<1>mão da Maria na praça!<2,2>
+Q209=2 TALK01 72: <7>Elle Encantadora<7>Pode rir de mim agora...<1>só quero saber se a<1>Maria tá a salvo!<2,2>
+Q209=3 TALK01 72: <7>Elle Encantadora<7>Falaram pra eu largar<1>ela e agora a A.o.A tá<1>sequestrando todo mundo!<2,2>
+Q209=0 TALK01 72: <7>Elle Encantadora<7>A A.o.A tá sequestrando<1>todo mundo... ai, e se<1>levaram a Maria?!<2,2>
+
+# Elle Encantadora — Finale (prog 38: TALK01 73) — Eco Q209
+Q209=1 TALK01 73: <7>Elle Encantadora<7>A Maria tá inteira, ufa!<1>Valeu por ajudar antes!<1>Agora bora pra casa!<2,2>
+Q209=2 TALK01 73: <7>Elle Encantadora<7>Achamos uma à outra! Já<1>comprei um mapa enorme<1>pra nós duas, haha!<2,2>
+Q209=3 TALK01 73: <7>Elle Encantadora<7>Viu?! Nunca se larga uma<1>amiga! A Maria tá bem e<1>vamos pra casa juntas!<2,2>
+Q209=0 TALK01 73: <7>Elle Encantadora<7>A Maria tá bem, graças<1>a Deus! Nunca mais a<1>gente se separa aqui!<2,2>
+
+# ==============================================================================
+# 2. TEIA ESPIONAGEM ATRAPALHADA: SASAKI <-> OLIVIA <-> TOM REPETITIVO
+# ==============================================================================
+
+# Gerente Sasaki — Etapa 1 (prog 5..10: TALK01 81) — Eco Q211
+Q211=1 TALK01 81: <7>Gerente Sasaki<7>Psiu! Bico fechado hoje!<1>A Sra. Olivia tá bufando<1>que a MAGAMI deu banho!<2,2>
+Q211=2 TALK01 81: <7>Gerente Sasaki<7>Falei de agir no mérito<1>e a Sra. Olivia quase me<1>jogou pela janela, gulp!<2,2>
+Q211=3 TALK01 81: <7>Gerente Sasaki<7>Ainda bem que não chamou<1>a MAGAMI! Já basta a<1>Sra. Olivia espumando!<2,2>
+Q211=0 TALK01 81: <7>Gerente Sasaki<7>A Sra. Olivia tá bufando<1>de raiva! A MAGAMI tem<1>conteúdo demais!<2,2>
+
+# Gerente Sasaki — Etapa 2 (prog 12: TALK01 84) — ECO CRUZADO Q212 (Olivia)
+Q212=1 TALK01 84: <7>Gerente Sasaki<7>A Olivia jura que não tá<1>viciada, mas morre de<1>ciúme da Game Master!<2,2>
+Q212=2 TALK01 84: <7>Gerente Sasaki<7>Ela anotou tua dica, mas<1>agora tá com dor de<1>cotovelo da Game Master!<2,2>
+Q212=3 TALK01 84: <7>Gerente Sasaki<7>Mexeu no orgulho dela!<1>Agora ela tá implicando<1>até com a Game Master!<2,2>
+Q212=0 TALK01 84: <7>Gerente Sasaki<7>A Sra. Olivia morre de<1>dor de cotovelo da Game<1>Master! Coisa de ego!<2,2>
+
+# Gerente Sasaki — Etapa 3 (prog 20..22: TALK01 93) — Eco Q211
+Q211=1 TALK01 93: <7>Gerente Sasaki<7>Espião boca-aberta, né?<1>Mas fazer um jogão assim<1>dá um trampo danado!<2,2>
+Q211=2 TALK01 93: <7>Gerente Sasaki<7>Pensei no teu conselho.<1>Criar algo com alma é<1>duro, mas vale a pena!<2,2>
+Q211=3 TALK01 93: <7>Gerente Sasaki<7>Calma, não me dedura!<1>A gente só queria fazer<1>um jogo bom também...<2,2>
+Q211=0 TALK01 93: <7>Gerente Sasaki<7>Queremos criar um jogo<1>bom também, mas não é<1>moleza não, viu...<2,2>
+
+# Gerente Sasaki — Etapa 4 (prog 24..26: TALK01 96) — Eco Q284
+Q284=1 TALK01 96: <7>Gerente Sasaki<7>Mandei a real pra Olivia<1>e ela ouviu! E a MAGAMI<1>era A.o.A?! Que loucura!<2,2>
+Q284=2 TALK01 96: <7>Gerente Sasaki<7>Aquele cara ali acha que<1>somos da A.o.A! Gulp...<1>a rival caiu, mas e eu?!<2,2>
+Q284=3 TALK01 96: <7>Gerente Sasaki<7>Ainda bem que não pedi<1>as contas! A MAGAMI era<1>da A.o.A e nós sobramos!<2,2>
+Q284=0 TALK01 96: <7>Gerente Sasaki<7>A empresa rival sumiu do<1>mapa... mas será que a<1>gente sai vivo dessa?!<2,2>
+
+# Gerente Sasaki — Finale (prog 38: TALK01 102) — Eco Q211
+Q211=1 TALK01 102: <7>Gerente Sasaki<7>Sobrevivi! Prometo nunca<1>mais abrir o bico em<1>missão! Que alívio!<2,2>
+Q211=2 TALK01 102: <7>Gerente Sasaki<7>Vamos pra casa! E agora<1>vamos fazer nosso jogo<1>no mérito, sem copiar!<2,2>
+Q211=3 TALK01 102: <7>Gerente Sasaki<7>Ainda bem que a MAGAMI<1>caiu antes de você me<1>dedurar! Ufa, tô livre!<2,2>
+Q211=0 TALK01 102: <7>Gerente Sasaki<7>Que alívio! Enfim vamos<1>voltar pro Mundo Real!<1>Chega de hora extra!<2,2>
+
+# Sra. Olivia — Etapa 1 (prog 5..10: TALK01 82) — Eco Q212
+Q212=1 TALK01 82: <7>Sra. Olivia<7>Viu?! Manutenção bem na<1>hora boa! Não é vício,<1>é revolta com amador!<2,2>
+Q212=2 TALK01 82: <7>Sra. Olivia<7>Anotei no dossiê: laço<1>ótimo, mas servidor cai!<1>A tech deles falha feio!<2,2>
+Q212=3 TALK01 82: <7>Sra. Olivia<7>Perdemos, é?! Olha essa<1>manutenção ridícula! Já<1>tô vendo a brecha deles!<2,2>
+Q212=0 TALK01 82: <7>Sra. Olivia<7>Manutenção?! Então a<1>tecnologia da MAGAMI nem<1>é lá essas coisas!<2,2>
+
+# Sra. Olivia — Etapa 2 (prog 12: TALK01 85) — ECO CRUZADO Q211 (Sasaki)
+Q211=1 TALK01 85: <7>Sra. Olivia<7>O Sasaki abriu o bico?!<1>Que amador! E quem liga<1>praquela Game Master?!<2,2>
+Q211=2 TALK01 85: <7>Sra. Olivia<7>Sasaki veio com papo de<1>mérito! Humpf, eu quero<1>bater a Game Master!<2,2>
+Q211=3 TALK01 85: <7>Sra. Olivia<7>Ameaçou o Sasaki com a<1>MAGAMI?! Quero ver essa<1>Game Master tentar algo!<2,2>
+Q211=0 TALK01 85: <7>Sra. Olivia<7>Quem liga praquela Game<1>Master? Beleza não deixa<1>servidor de pé!<2,2>
+
+# Sra. Olivia — Etapa 3 (prog 15..18: TALK01 91) — Eco Q212
+Q212=1 TALK01 91: <7>Sra. Olivia<7>Sasaki, acorda! A gente<1>tá tomando surra! E eu<1>não tô jogando viciada!<2,2>
+Q212=2 TALK01 91: <7>Sra. Olivia<7>Sasaki! Mexe as pernas!<1>Se o segredo é o laço,<1>quero dobro de carisma!<2,2>
+Q212=3 TALK01 91: <7>Sra. Olivia<7>Sasaki! Melhora logo!<1>Não vou engolir derrota<1>pra MAGAMI nem a pau!<2,2>
+Q212=0 TALK01 91: <7>Sra. Olivia<7>Sasaki! Acorda pra vida!<1>Estamos perdendo feio<1>pra MAGAMI, entendeu?!<2,2>
+
+# Sra. Olivia — Etapa 4 (prog 20..22: TALK01 94) — ECO CRUZADO Q284 (Sasaki)
+Q284=1 TALK01 94: <7>Sra. Olivia<7>O Sasaki enfim bateu na<1>mesa e deu boa ideia!<1>Vamos bater esse jogo!<2,2>
+Q284=2 TALK01 94: <7>Sra. Olivia<7>Sasaki tá paranoico com<1>aquele sujeito ali! Foca<1>no nosso projeto, homem!<2,2>
+Q284=3 TALK01 94: <7>Sra. Olivia<7>Sasaki quis pedir conta,<1>mas não deixei! Ainda<1>vamos passar a MAGAMI!<2,2>
+Q284=0 TALK01 94: <7>Sra. Olivia<7>Certo, Sasaki! Vamos<1>criar algo muito maior<1>que Digimon Online!<2,2>
+
+# Sra. Olivia — Etapa 5 (prog 24..26: TALK01 97) — Eco Q212
+Q212=1 TALK01 97: <7>Sra. Olivia<7>A A.o.A mandava nisso?!<1>Ainda bem que eu nunca<1>assinei o passe VIP!<2,2>
+Q212=2 TALK01 97: <7>Sra. Olivia<7>Dossiê fechado: MAGAMI<1>era fachada da A.o.A!<1>Que vexame histórico!<2,2>
+Q212=3 TALK01 97: <7>Sra. Olivia<7>Haha! E você disse que a<1>gente perdeu! A MAGAMI<1>afundou com a A.o.A!<2,2>
+Q212=0 TALK01 97: <7>Sra. Olivia<7>A A.o.A mandava nisso?!<1>Fim de linha pra MAGAMI!<2,2>
+
+# Sra. Olivia — Finale (prog 38: TALK01 103) — Eco Q212
+Q212=1 TALK01 103: <7>Sra. Olivia<7>Tive a sacada do século!<1>Cookiemon Online! Vai<1>viciar até você, anota!<2,2>
+Q212=2 TALK01 103: <7>Sra. Olivia<7>Segui teu conselho: foco<1>no laço! Vem aí o hit:<1>Cookiemon Online!<2,2>
+Q212=3 TALK01 103: <7>Sra. Olivia<7>Prepara pra morder a<1>língua: Cookiemon Online<1>vai dominar o planeta!<2,2>
+Q212=0 TALK01 103: <7>Sra. Olivia<7>Sacada genial! Cookiemon<1>Online! Vai ser o maior<1>sucesso da rede!<2,2>
+
+# Tom Repetitivo — Etapa 1 (prog 12: TALK01 83) — Eco Q280
+Q280=1 TALK01 83: <7>Tom Repetitivo<7>Voltou inteiro, voltou<1>inteiro! Centro Admin?<1>Esqueça, é trancado!<2,2>
+Q280=2 TALK01 83: <7>Tom Repetitivo<7>Centro Admin? Sem modo!<1>E tô de olho nos dois<1>ali! Suspeito demais!<2,2>
+Q280=3 TALK01 83: <7>Tom Repetitivo<7>Quer entrar no Centro?<1>Boa sorte, mal-educado!<1>É trancado, trancado!<2,2>
+Q280=0 TALK01 83: <7>Tom Repetitivo<7>Centro Admin? Esqueça,<1>esqueça! A segurança lá<1>é impenetrável!<2,2>
+
+# Tom Repetitivo — Etapa 2 (prog 15..18: TALK01 89) — PONTE SUZAKU: Eco Q214 (Lena)
+Q214=1 TALK01 89: <7>Tom Repetitivo<7>Lucky Mouse voltou! Você<1>duvidou em Suzaku, né?<1>Mas eu checo, eu checo!<2,2>
+Q214=2 TALK01 89: <7>Tom Repetitivo<7>Não conhece Lucky Mouse?<1>Pois tá na boca do povo!<1>Estranho, bem estranho!<2,2>
+Q214=3 TALK01 89: <7>Tom Repetitivo<7>Dedetizadora pro rato?!<1>Ri não, que o boato de<1>Suzaku tá pegando fogo!<2,2>
+Q214=0 TALK01 89: <7>Tom Repetitivo<7>Dizem que Lucky Mouse<1>apareceu! Por que agora?<1>Estranho, bem estranho!<2,2>
+
+# Tom Repetitivo — Etapa 3 (prog 22: TALK01 92) — ECO CRUZADO Q211 (Sasaki)
+Q211=1 TALK01 92: <7>Tom Repetitivo<7>Aquele sujeito cochicha<1>alto demais! Espião, é<1>espião! Eu saquei tudo!<2,2>
+Q211=2 TALK01 92: <7>Tom Repetitivo<7>Os dois ali não param de<1>tramar! Usam "mérito" em<1>código! São espiões!<2,2>
+Q211=3 TALK01 92: <7>Tom Repetitivo<7>Aquele cara tá suando<1>frio desde a ameaça! É<1>espião, com certeza!<2,2>
+Q211=0 TALK01 92: <7>Tom Repetitivo<7>Aqueles dois não param<1>de cochichar! Suspeito!<1>Podem ser espiões!<2,2>
+
+# Tom Repetitivo — Etapa 4 (prog 24..26: TALK01 95) — Eco Q280
+Q280=1 TALK01 95: <7>Tom Repetitivo<7>A.o.A infiltrada! Aposto<1>que aqueles dois ali são<1>deles! Fica ligado!<2,2>
+Q280=2 TALK01 95: <7>Tom Repetitivo<7>Bem que você me avisou<1>daqueles dois! Certeza<1>que são da A.o.A, sim!<2,2>
+Q280=3 TALK01 95: <7>Tom Repetitivo<7>Direto ao ponto, direto:<1>tem A.o.A aqui e aposto<1>que são aqueles dois!<2,2>
+Q280=0 TALK01 95: <7>Tom Repetitivo<7>Tem A.o.A lá dentro!<1>Esses dois cochichando<1>devem ser da A.o.A!<2,2>
+
+# Tom Repetitivo — Finale (prog 38: TALK01 101) — Eco Q280
+Q280=1 TALK01 101: <7>Tom Repetitivo<7>Haha, alarme falso! Eram<1>só da rival! O jogo<1>deles é sem graça mesmo!<2,2>
+Q280=2 TALK01 101: <7>Tom Repetitivo<7>Vigiei semanas pra nada!<1>Eram só da concorrente!<1>Que mico, que mico!<2,2>
+Q280=3 TALK01 101: <7>Tom Repetitivo<7>Curto e grosso pra você:<1>eram só rivais da firma!<1>Nem vilão prestavam!<2,2>
+Q280=0 TALK01 101: <7>Tom Repetitivo<7>Ah, eles são só da firma<1>rival! O jogo deles é<1>sem graça, sem graça!<2,2>
+
+# ==============================================================================
+# 3. TEIA SARAH (FÃ-CLUBE + DORIA) + PONTE SUZAKU (Q217 PATAMON)
+# ==============================================================================
+
+# Sarah — Etapa 1 (prog 5..10: TALK01 17) — Eco Q210
+Q210=1 TALK01 17: <7>Sarah<7>Humpf! Pode ter ganho,<1>mas o Líder continua um<1>gato! E elegante demais!<2,2>
+Q210=2 TALK01 17: <7>Sarah<7>A culpa é tua! Agora só<1>vejo um golden retriever<1>nobre nele! Que fofura!<2,2>
+Q210=3 TALK01 17: <7>Sarah<7>Tentei focar no treino,<1>mas aquele olhar nobre<1>de retriever me derrete!<2,2>
+Q210=0 TALK01 17: <7>Sarah<7>O Líder de Seiryu parece<1>um retriever nobre! Ai,<1>que charme!<2,2>
+
+# Sarah — Etapa 2 (prog 15..18: TALK01 32) — PONTE SUZAKU: Eco Q217 (Patamon Fã-Clube)
+Q217=1 TALK01 32: <7>Sarah<7>Soube que você entrou no<1>fã-clube de Suzaku! Mas<1>nosso Líder vence fácil!<2,2><3>E um MetalGarurumon ia<1>ser o mascote perfeito!<2,2>
+Q217=2 TALK01 32: <7>Sarah<7>Dancinha no fã-clube de<1>Suzaku?! Aqui é classe!<1>Quero um MetalGarurumon!<2,2>
+Q217=3 TALK01 32: <7>Sarah<7>Falou que fã-clube é<1>brega lá em Suzaku?! Ah,<1>queria MetalGarurumon...<2,2>
+Q217=0 TALK01 32: <7>Sarah<7>MetalGarurumon é tipo um<1>cachorrão, né? Eu ia<1>amar ter um desses!<2,2>
+
+# Sarah — Etapa 3 (prog 24..26: TALK01 42) — Eco Q210
+Q210=1 TALK01 42: <7>Sarah<7>Tô nem aí pra sua marra<1>agora! Esqueci a ração<1>da minha Doria em casa!<2,2>
+Q210=2 TALK01 42: <7>Sarah<7>Falando em retriever...<1>ai meu Deus! Minha Doria<1>deve tá varada de fome!<2,2>
+Q210=3 TALK01 42: <7>Sarah<7>Não consigo treinar em<1>paz sem saber se a Doria<1>já jantou lá em casa!<2,2>
+Q210=0 TALK01 42: <7>Sarah<7>A Doria deve estar com<1>fome lá em casa... o que<1>eu faço agora?!<2,2>
+
+# Sarah — Etapa 4 (prog 27..37: TALK01 47) — Eco Q210
+Q210=1 TALK01 47: <7>Sarah<7>Dizem que a A.o.A vira<1>gente em porco! Faz teu<1>show e impede isso logo!<2,2>
+Q210=2 TALK01 47: <7>Sarah<7>A.o.A virando gente em<1>porco?! Cachorrinho até<1>vai, mas porco?! Jamais!<2,2>
+Q210=3 TALK01 47: <7>Sarah<7>Tô treinando dobrado!<1>Virar cachorrinho vá lá,<1>mas porco?! Sai fora!<2,2>
+Q210=0 TALK01 47: <7>Sarah<7>A A.o.A vira gente em<1>porco?! Cachorrinho até<1>encarava, mas porco?!<2,2>
+
+# Sarah — Finale (prog 38: TALK01 52) — Eco Q210
+Q210=1 TALK01 52: <7>Sarah<7>Mandou bem, marrentinho!<1>Agora vou voar pra casa<1>encher a Doria de mimo!<2,2>
+Q210=2 TALK01 52: <7>Sarah<7>Enfim livres! Vou voar<1>pra casa abraçar a Doria<1>e contar do retriever!<2,2>
+Q210=3 TALK01 52: <7>Sarah<7>Valeu por tudo! Vou ver<1>a Doria e depois voltar<1>a treinar firme aqui!<2,2>
+Q210=0 TALK01 52: <7>Sarah<7>Ótimo! Podemos voltar<1>pro Mundo Real! Mal<1>espero pra ver a Doria!<2,2>
+
+# ==============================================================================
+# 4. DUPLA AGUMON MAROMBA <-> GUILMON DA PIZZA
+# ==============================================================================
+
+# Agumon de Seiryu — Etapa 1 (prog 5..10: TALK01 15) — Eco Q213
+Q213=1 TALK01 15: <7>Agumon<7>A água salvou! Oss!<1>Boas-vindas a Seiryu,<1>a Cidade do Vento!<2,2>
+Q213=2 TALK01 15: <7>Agumon<7>Achou o Líder, né?!<1>Boas-vindas a Seiryu,<1>a Cidade do Vento!<2,2>
+Q213=3 TALK01 15: <7>Agumon<7>Dobrei as flexões na<1>força do ódio! Agora<1>respeita Seiryu, ouviu?!<2,2>
+Q213=0 TALK01 15: <7>Agumon<7>Boas-vindas a Seiryu,<1>a Cidade do Vento!<1>Sinta-se em casa!<2,2>
+
+# Agumon de Seiryu — Etapa 2 (prog 14: TALK01 25) — ECO CRUZADO Q281 (Guilmon)
+Q281=1 TALK01 25: <7>Agumon<7>Um, dois! Você ainda deu<1>corda pra pizza daquele<1>Guilmon folgado?! Oss!<2,2>
+Q281=2 TALK01 25: <7>Agumon<7>Um, dois! Bem que você<1>cobrou o Guilmon! Eu<1>treino aqui pelo Líder!<2,2>
+Q281=3 TALK01 25: <7>Agumon<7>Um, dois! O Guilmon tá<1>emburrado contigo, mas<1>alguém tinha que falar!<2,2>
+Q281=0 TALK01 25: <7>Agumon<7>Um, dois! Um, dois!<1>Vou ficar mais forte<1>pelo Líder de Seiryu!<2,2>
+
+# Agumon de Seiryu — Etapa 3 (prog 20..22: TALK01 35) — Eco Q213
+Q213=1 TALK01 35: <7>Agumon<7>Asuka City trancada...<1>espero que meus irmãos<1>lá estejam descansados!<2,2>
+Q213=2 TALK01 35: <7>Agumon<7>Ninguém entra em Asuka!<1>Se achar uma brecha,<1>olha meus irmãos lá!<2,2>
+Q213=3 TALK01 35: <7>Agumon<7>Asuka trancada! Se eu<1>não arregar no treino,<1>posso ajudar meus manos!<2,2>
+Q213=0 TALK01 35: <7>Agumon<7>Ninguém consegue entrar<1>em Asuka City... tomara<1>que todos estejam bem!<2,2>
+
+# Agumon de Seiryu — Finale (prog 38: TALK01 50) — Eco Q213
+Q213=1 TALK01 50: <7>Agumon<7>Você derrubou a A.o.A!<1>Treino e descanso certo<1>fazem um campeão! Oss!<2,2>
+Q213=2 TALK01 50: <7>Agumon<7>Você derrotou a A.o.A!<1>Bateu até o Líder e<1>salvou tudo! Monstro!<2,2>
+Q213=3 TALK01 50: <7>Agumon<7>Derrubou a A.o.A?! Tá,<1>você tem moral pra falar<1>do meu treino... Oss!<2,2>
+Q213=0 TALK01 50: <7>Agumon<7>Você derrotou a A.o.A!<1>Como ficou tão forte<1>assim?! Me ensina!<2,2>
+
+# Guilmon da Pizza — Etapa 1 (prog 14: TALK01 29) — ECO CRUZADO Q213 (Agumon)
+Q213=1 TALK01 29: <7>Guilmon<7>Boa! Até você mandou o<1>Agumon descansar! O cara<1>não larga o haltere!<2,2>
+Q213=2 TALK01 29: <7>Guilmon<7>O Agumon é certinho<1>demais! Eu prefiro pegar<1>uma brisa numa boa!<2,2>
+Q213=3 TALK01 29: <7>Guilmon<7>Você provocou o Agumon e<1>ele tá suando até agora!<1>Tô fora dessa vida!<2,2>
+Q213=0 TALK01 29: <7>Guilmon<7>O Agumon é certinho<1>demais! Eu curto mesmo<1>a vida numa boa!<2,2>
+
+# Guilmon da Pizza — Etapa 2 (prog 20..22: TALK01 39) — Eco Q281
+Q281=1 TALK01 39: <7>Guilmon<7>Acabei de amassar uma<1>pizza gigante! Guardei<1>um pedaço pro meu chapa!<2,2>
+Q281=2 TALK01 39: <7>Guilmon<7>Mandei uma pizza inteira<1>agora! Mandíbula em dia,<1>viu, fiscal?! Haha!<2,2>
+Q281=3 TALK01 39: <7>Guilmon<7>Comi pizza de novo, sim!<1>E tava deliciosa! Pode<1>fazer cara feia aí!<2,2>
+Q281=0 TALK01 39: <7>Guilmon<7>Acabei de comer pizza.<1>Tava boa demais, viu!<2,2>
+
+# Guilmon da Pizza — Etapa 3 (prog 24..26: TALK01 44) — Eco Q281
+Q281=1 TALK01 44: <7>Guilmon<7>Tô de vigia cá em cima!<1>De barriga cheia, vejo a<1>A.o.A de longe, chapa!<2,2>
+Q281=2 TALK01 44: <7>Guilmon<7>Viu só? Também ajudo!<1>Fico de sentinela aqui<1>pro Agumon treinar!<2,2>
+Q281=3 TALK01 44: <7>Guilmon<7>Quem disse que eu só<1>como?! Tô vigiando o céu<1>pra barrar a A.o.A!<2,2>
+Q281=0 TALK01 44: <7>Guilmon<7>Eu vigio tudo daqui de<1>cima! Se o inimigo vier,<1>eu vejo primeiro!<2,2>
+
+# Guilmon da Pizza — Finale (prog 38: TALK01 54) — Eco Q281
+Q281=1 TALK01 54: <7>Guilmon<7>Hoje tem festa, chapa!<1>Vamos atacar a mesa de<1>bolo e pizza juntos!<2,2>
+Q281=2 TALK01 54: <7>Guilmon<7>Dia de festa! Hoje até o<1>Agumon vai largar o peso<1>pra encarar o bolo!<2,2>
+Q281=3 TALK01 54: <7>Guilmon<7>Sem dieta hoje, hein!<1>Você salvou o mundo e eu<1>vou atacar todo o bolo!<2,2>
+Q281=0 TALK01 54: <7>Guilmon<7>Hoje tem festança! Quero<1>atacar a mesa de bolo<1>antes que acabe!<2,2>
+
+# ==============================================================================
+# 5. TAMER CHRIS + PONTE ASUKA INN (Q205 SHIRO NOVATO)
+# ==============================================================================
+
+# Tamer Chris — Etapa 1 (prog 24..37: TALK01 214) — PONTE ASUKA INN: Eco Q205 (Shiro)
+Q205=1 TALK01 214: <7>Tamer Chris<7>Jogo de graça agora!<1>Um novato chamado Shiro<1>tá rodando tudo igual!<2,2><3>Mas eu quero é luta!<2,2>
+Q205=2 TALK01 214: <7>Tamer Chris<7>Agora tô jogando grátis!<1>Ouvi que um tal de Shiro<1>até se beliscou! Haha!<2,2><3>Vamos pro pau logo!<2,2>
+Q205=3 TALK01 214: <7>Tamer Chris<7>Jogo grátis! Um novato<1>de Asuka tava pilhado<1>com a Matrix, eu não!<2,2><3>Quero é batalhar!<2,2>
+Q205=0 TALK01 214: <7>Tamer Chris<7>Agora posso jogar de<1>graça! Seria desperdício<1>não cair na porrada!<2,2>
+
+# Tamer Chris — Finale (prog 38: TALK01 215) — Eco Q282
+Q282=1 TALK01 215: <7>Tamer Chris<7>A A.o.A caiu! Valeu a<1>dica de curtir o rolê,<1>mas agora bora lutar!<2,2>
+Q282=2 TALK01 215: <7>Tamer Chris<7>Acabou a A.o.A! Agora<1>sem desculpa: quero<1>tirar a prova contigo!<2,2>
+Q282=3 TALK01 215: <7>Tamer Chris<7>Chega de A.o.A! O novato<1>folgado aqui treinou!<1>Vem encarar a revanche!<2,2>
+Q282=0 TALK01 215: <7>Tamer Chris<7>Acabou o perrengue com a<1>A.o.A! Aproveita pra<1>batalhar enquanto dá!<2,2>
+
+# ---- Cluster: suzaku ----
+# ============================================================================
+# SUZAKU CITY — Ecos PT-BR (Fase 2B)
+# Regra obrigatória: TODO eco cobre Q<n>=1, 2, 3 E Q<n>=0 (tempo passa sem você!)
+# Inclui conexões internas (Lena <-> Kyle <-> Ayumi <-> Alice; Líder <-> Patamon <-> Renamon)
+# e pontes cruzadas: Q210 (Sarah de Seiryu -> Patamon) e Q226 (Tony de Byakko -> Prof. Ayumi)
+# ============================================================================
+
+# ---- Lena (Q214) — Stage 1 (prog 12: TALK01 114) ----
+Q214=1 TALK01 114: <7>Lena<7>E agora, ô checador de<1>fonte?! Travaram nossa<1>volta pro Mundo Real!<2,2><3>Fofoca nada! Isso tem<1>dedo do Lucky Mouse!<2,2>
+Q214=2 TALK01 114: <7>Lena<7>Lembra do rato que tu<1>não conhecia?! Travou<1>a volta pro Mundo Real!<2,2><3>Agora o servidor todo<1>sabe quem ele é!<2,2>
+Q214=3 TALK01 114: <7>Lena<7>Riu da dedetizadora,<1>né?! Pois travaram a<1>saída pro Mundo Real!<2,2><3>Quero ver fazer piada<1>preso aqui dentro!<2,2>
+Q214=0 TALK01 114: <7>Lena<7>Plantão urgente! Não<1>dá pra voltar pro<1>Mundo Real! Que caos!<2,2><3>Aposto que o Lucky<1>Mouse tá nessa!<2,2>
+
+# ---- Lena (Q214) — Stage 2 (prog 20..22: TALK01 120) [Cruza com Kyle] ----
+Q214=1 TALK01 120: <7>Lena<7>Chequei minhas fontes!<1>Lucky Mouse é do bem,<1>não causaria isso!<2,2><3>Diferente do Kyle, ele<1>age sem fazer pose!<2,2>
+Q214=2 TALK01 120: <7>Lena<7>Pesquisei pro novato:<1>Lucky Mouse é hacker<1>do bem, confia!<2,2><3>Enquanto o Kyle só faz<1>músculo, ele trabalha!<2,2>
+Q214=3 TALK01 120: <7>Lena<7>Ainda zoa o rato?! Ele<1>é herói da rede, não<1>praga, seu teimoso!<2,2><3>Bem melhor que o Kyle<1>só contando vantagem!<2,2>
+Q214=0 TALK01 120: <7>Lena<7>Bota fé no meu furo:<1>Lucky Mouse é do bem!<1>Jamais faria mal!<2,2>
+
+# ---- Lena (Q214) — Stage 4 (prog 25..26: TALK01 124) [Cruza com Kyle] ----
+Q214=1 TALK01 124: <7>Lena<7>Isso aí não é fofoca!<1>Passou de 6 na escala<1>Richter! Que tremor!<2,2><3>Até o Kyle Fortão deu<1>um pulo de susto!<2,2>
+Q214=2 TALK01 124: <7>Lena<7>Esquece o rato, sentiu<1>aquele terremoto?!<1>Quase fui pro chão!<2,2><3>E o Kyle Fortão ficou<1>branco feito papel!<2,2>
+Q214=3 TALK01 124: <7>Lena<7>Vai chamar dedetizador<1>pro terremoto também?!<1>O chão quase abriu!<2,2><3>Até o Kyle afinou ali<1>na frente de todos!<2,2>
+Q214=0 TALK01 124: <7>Lena<7>Urgente!! Sentiu esse<1>terremoto?! Passou de<1>6 na escala Richter!<2,2>
+
+# ---- Lena (Q300) — Stage 5 (prog 27..37: TALK01 126) ----
+Q300=1 TALK01 126: <7>Lena<7>Viu como você acertou?<1>Lucky Mouse tá lutando<1>nas sombras agora!<2,2><3>Eu sei que ele vai<1>virar esse jogo!<2,2>
+Q300=2 TALK01 126: <7>Lena<7>Sei que você jura que<1>foi você... mas aposto<1>no Lucky Mouse agora!<2,2><3>Mas se tu ajudar ele,<1>eu faço capa dupla!<2,2>
+Q300=3 TALK01 126: <7>Lena<7>Continua duvidando?!<1>Lucky Mouse tá dando o<1>sangue lá fora agora!<2,2><3>Quando vencer, vou<1>esfregar isso na cara!<2,2>
+Q300=0 TALK01 126: <7>Lena<7>Tenho certeza: Lucky<1>Mouse tá enfrentando a<1>A.o.A agora mesmo!<2,2>
+
+# ---- Lena (Q300) — Stage 6 Finale (prog 38: TALK01 128) ----
+Q300=1 TALK01 128: <7>Lena<7>Um jovem tamer varreu<1>os chefões da A.o.A!<1>Pena não ser o rato...<2,2><3>Espera... esse sorriso<1>maroto... FOI VOCÊ?!<2,2>
+Q300=2 TALK01 128: <7>Lena<7>Um jovem tamer acabou<1>com os chefões... Pera!<1>Tu não tava mentindo?!<2,2><3>Me dá uma entrevista<1>exclusiva AGORA!!<2,2>
+Q300=3 TALK01 128: <7>Lena<7>Tá bom, tá bom! Não<1>foi o Lucky Mouse, foi<1>um jovem tamer!<2,2><3>Engoli essa... mas meu<1>fã-clube dele continua!<2,2>
+Q300=0 TALK01 128: <7>Lena<7>Furo final: um jovem<1>tamer derrubou a A.o.A!<1>Pena não ser o rato...<2,2>
+
+# ---- Kyle Fortão (Q215) — Stage 1 (prog 12: TALK01 115) [Cruza com Lena] ----
+Q215=1 TALK01 115: <7>Kyle Fortão<7>Quer entrar no Centro<1>Admin na tática? Haha!<1>Vai de cabeça logo!<2,2><3>E ignora a Lena, ela<1>só espalha teoria!<2,2>
+Q215=2 TALK01 115: <7>Kyle Fortão<7>Aí, ô casca grossa!<1>Pro Centro Admin não<1>tem segredo: vai logo!<2,2><3>A Lena tá surtando ali,<1>mas músculo resolve!<2,2>
+Q215=3 TALK01 115: <7>Kyle Fortão<7>Humpf! Quer dica pro<1>Centro Admin? Enfia a<1>cara na porta, sabidão!<2,2><3>Vai perguntar pra Lena<1>se não gostou!<2,2>
+Q215=0 TALK01 115: <7>Kyle Fortão<7>Caminho pro Centro<1>Admin? Vai de cabeça,<1>no braço! Único jeito!<2,2>
+
+# ---- Kyle Fortão (Q215) — Stage 2 (prog 20..22: TALK01 121) ----
+Q215=1 TALK01 121: <7>Kyle Fortão<7>Tô estudando tática<1>igual tu falou! Entre<1>Marsmon e ImperialFM...<2,2><3>Vou de Marsmon! Puro<1>fogo e técnica!<2,2>
+Q215=2 TALK01 121: <7>Kyle Fortão<7>Tu que é marrento:<1>encara um Marsmon ou<1>Imperialdramon FM?!<2,2><3>Aí sim eu quero ver<1>se dá caldo!<2,2>
+Q215=3 TALK01 121: <7>Kyle Fortão<7>Ficou tirando onda de<1>mim, né? Quero ver tu<1>peitar um Marsmon!<2,2><3>Aí tu baixa a bola<1>rapidinho!<2,2>
+Q215=0 TALK01 121: <7>Kyle Fortão<7>Imperialdramon FM é<1>brabo demais... mas um<1>Marsmon também detona!<2,2>
+
+# ---- Kyle Fortão (Q215) — Stage 3 (prog 24: TALK01 123) [Cruza com Lena] ----
+Q215=1 TALK01 123: <7>Kyle Fortão<7>O Persiamon da Game<1>Master caiu! Quem<1>venceu usou a cuca!<2,2><3>A Lena jura que foi o<1>rato, eu aposto em tu!<2,2>
+Q215=2 TALK01 123: <7>Kyle Fortão<7>Derrubaram o Persiamon<1>da Game Master! Esse<1>tamer é barra pesada!<2,2><3>Mais forte que o papo<1>da Lena, certeza!<2,2>
+Q215=3 TALK01 123: <7>Kyle Fortão<7>Venceram o Persiamon<1>da Game Master! Aquele<1>sim é forte de verdade!<2,2><3>...Não que eu não<1>conseguisse também!<2,2>
+Q215=0 TALK01 123: <7>Kyle Fortão<7>A Game Master usava um<1>Persiamon! Quem venceu<1>aquilo é fera demais!<2,2>
+
+# ---- Kyle Fortão (Q301) — Stage 5 (prog 27..37: TALK01 127) [Cruza com Prof. Ayumi] ----
+Q301=1 TALK01 127: <7>Kyle Fortão<7>Eu juro que ia peitar<1>a A.o.A! Mas a Prof.<1>Ayumi me pegou no pé!<2,2><3>Contra o olhar dela<1>nem casca grossa vence!<2,2>
+Q301=2 TALK01 127: <7>Kyle Fortão<7>Queria ajudar a Líder,<1>mas a Prof. Ayumi me<1>barrou na Pousada!<2,2><3>Mandou eu ficar quieto<1>esperando a chamada!<2,2>
+Q301=3 TALK01 127: <7>Kyle Fortão<7>Nem vem zoar! Eu ia<1>pra cima da A.o.A, mas<1>a Prof. Ayumi barrou!<2,2><3>Você já levou bronca<1>dela? Dá mais medo!<2,2>
+Q301=0 TALK01 127: <7>Kyle Fortão<7>Eu queria ir além, mas<1>a Professora Ayumi não<1>deixou! Fazer o quê...<2,2>
+
+# ---- Kyle Fortão (Q301) — Stage 6 Finale (prog 38: TALK01 129) ----
+Q301=1 TALK01 129: <7>Kyle Fortão<7>Você que deu um pau na<1>A.o.A?! E ainda me deu<1>moral no terremoto!<2,2><3>Sou fã de carteirinha!<1>Me treina, mestre!!<2,2>
+Q301=2 TALK01 129: <7>Kyle Fortão<7>Você varreu a A.o.A!<1>Nem a Líder segurou<1>tanto rojão assim!<2,2><3>Não sou digno! Aceita<1>um fã maromba?!<2,2>
+Q301=3 TALK01 129: <7>Kyle Fortão<7>Tá bom, cê pode zoar<1>meu joelho o quanto<1>quiser! Tu salvou tudo!<2,2><3>Eu me rendo: sou teu<1>fã número um agora!<2,2>
+Q301=0 TALK01 129: <7>Kyle Fortão<7>Você que deu um pau na<1>A.o.A?! Sou teu fã de<1>carteirinha! Monstro!<2,2>
+
+# ---- Renamon de Suzaku (Q216) — Stage 1 (prog 14: TALK01 150) ----
+Q216=1 TALK01 150: <7>Renamon<7>Seu passo continua<1>firme. Prossiga mais<1>fundo com cautela.<2,2>
+Q216=2 TALK01 150: <7>Renamon<7>Viu o fogo da Líder de<1>perto, não viu? Siga<1>adiante com atenção.<2,2>
+Q216=3 TALK01 150: <7>Renamon<7>Ainda com essa marra?<1>O caminho adiante não<1>perdoa arrogância.<2,2>
+Q216=0 TALK01 150: <7>Renamon<7>Quer ir mais fundo?<1>Muito bem. Prossiga<1>com cautela.<2,2>
+
+# ---- Renamon de Suzaku (Q216) — Stage 2 (prog 24: TALK01 159) ----
+Q216=1 TALK01 159: <7>Renamon<7>A Game Master caiu.<1>Pelo seu olhar sereno,<1>já sei quem foi.<2,2><3>Continue afiando essa<1>lâmina interior.<2,2>
+Q216=2 TALK01 159: <7>Renamon<7>Quem derrubou a Game<1>Master brilhou como a<1>Líder. Foi você, não?<2,2>
+Q216=3 TALK01 159: <7>Renamon<7>A Game Master caiu.<1>Talvez sua língua não<1>seja mais rápida que<2,2><3>seus golpes. Bom.<2,2>
+Q216=0 TALK01 159: <7>Renamon<7>Quem venceu a Game<1>Master tem fibra. Quero<1>ver até onde você vai.<2,2>
+
+# ---- Renamon de Suzaku (Q216) — Stage 3 (prog 25..26: TALK01 162) [Cruza com Patamon] ----
+Q216=1 TALK01 162: <7>Renamon<7>A Líder foi checar os<1>danos do tremor. O<1>Patamon quase desmaiou.<2,2><3>Mas seu olhar calmo<1>acalmaria ele.<2,2>
+Q216=2 TALK01 162: <7>Renamon<7>Você queria saber como<1>a Líder é: ela correu<1>pro tremor sem hesitar.<2,2><3>Já o Patamon... só faz<1>drama no fã-clube.<2,2>
+Q216=3 TALK01 162: <7>Renamon<7>A Líder foi inspecionar<1>o tremor. Enquanto uns<1>só falam, ela age.<2,2>
+Q216=0 TALK01 162: <7>Renamon<7>A Líder saiu pra ver<1>o terremoto. O dever<1>dela nunca descansa.<2,2>
+
+# ---- Renamon de Suzaku (Q302) — Stage 5 Finale (prog 38: TALK01 168) ----
+Q302=1 TALK01 168: <7>Renamon<7>Você honrou cada lição.<1>No próximo Torneio do<1>Servidor, vou aplaudir.<2,2>
+Q302=2 TALK01 168: <7>Renamon<7>O pacto segue de pé.<1>No próximo Torneio,<1>nossas garras se cruzam!<2,2>
+Q302=3 TALK01 168: <7>Renamon<7>Você venceu, admito.<1>No próximo Torneio,<1>veremos quem sobra.<2,2>
+Q302=0 TALK01 168: <7>Renamon<7>Você ficou muito bom.<1>Espero ansiosa pelo<1>próximo Torneio!<2,2>
+
+# ---- Patamon Fã-Clube (Q217) — Stage 1 (prog 15..18: TALK01 154) ----
+Q217=1 TALK01 154: <7>Patamon<7>Sócio VIP!! Um, dois,<1>três! Balança o corpo!<2,2><3>As Floramon estão me<1>ensinando a coreografia<1>oficial do fã-clube!<2,2>
+Q217=2 TALK01 154: <7>Patamon<7>Um, dois, três! Peguei<1>tua dica e fui treinar<1>passinho com Floramon!<2,2><3>Olha o rebolado do<1>fã-clube de Suzaku!!<2,2>
+Q217=3 TALK01 154: <7>Patamon<7>Brega nada!! Um, dois,<1>três! Tô fazendo aula<1>com a Floramon!<2,2><3>Quando eu brilhar, cê<1>vai pedir autógrafo!<2,2>
+Q217=0 TALK01 154: <7>Patamon<7>Um, dois, três! Mexe o<1>esqueleto! A Floramon<1>tá me dando aula!<2,2>
+
+# ---- Patamon Fã-Clube (PONTE SEIRYU Q210: Sarah) — Stage 2 (prog 20..22: TALK01 157) ----
+Q210=1 TALK01 157: <7>Patamon<7>Soube que tu deu marra<1>lá na fã do Seiryu!<1>Boa! A nossa Líder é<2,2><3>mil vezes mais braba e<1>confiável! Zero medo!<2,2>
+Q210=2 TALK01 157: <7>Patamon<7>Haha! Ouvi que o Líder<1>de Seiryu tem cara de<1>cachorrinho pidão!<2,2><3>Aqui em Suzaku a Líder<1>impõe respeito de vez!<2,2>
+Q210=3 TALK01 157: <7>Patamon<7>Tu mandou a fã de<1>Seiryu ir treinar, né?<1>Justo! Mas a nossa<2,2><3>Líder dá show de força<1>e fofura ao mesmo tempo!<2,2>
+Q210=0 TALK01 157: <7>Patamon<7>Fã-clube de Seiryu?<1>Pff! A Líder de Suzaku<1>é a melhor! Zero medo!<2,2>
+
+# ---- Patamon Fã-Clube (Q217) — Stage 3 (prog 24: TALK01 160) ----
+Q217=1 TALK01 160: <7>Patamon<7>Sócio VIP, que choque!<1>A Game Master era da<1>A.o.A! Que falsiane!<2,2><3>A nossa Líder jamais<1>faria uma sujeira dessa!<2,2>
+Q217=2 TALK01 160: <7>Patamon<7>A Game Master era da<1>A.o.A! Ainda bem que<1>não fiz dança pra ela!<2,2><3>Eu sempre desconfiei<1>daquela cara fechada!<2,2>
+Q217=3 TALK01 160: <7>Patamon<7>Viu?! A Game Master<1>era vilã da A.o.A!<2,2><3>Agora admite que o<1>fã-clube da Líder tá<1>do lado certo!<2,2>
+Q217=0 TALK01 160: <7>Patamon<7>A Game Master tava com<1>a A.o.A! Eu sabia que<1>tinha caroço nesse angu!<2,2>
+
+# ---- Patamon Fã-Clube (Q303) — Stage 5 (prog 27..37: TALK01 166) ----
+Q303=1 TALK01 166: <7>Patamon<7>A Líder ainda não<1>voltou... mas lembrei<1>do que você disse!<2,2><3>Ela é braba demais pra<1>perder! Eu confio!<2,2>
+Q303=2 TALK01 166: <7>Patamon<7>A Líder ainda não<1>voltou e até a Renamon<1>tá séria... onde tá?!<2,2>
+Q303=3 TALK01 166: <7>Patamon<7>A Líder sumiu, mas o<1>fã-clube segue firme,<1>viu, seu coração duro!<2,2>
+Q303=0 TALK01 166: <7>Patamon<7>A Líder ainda não<1>voltou... onde será<1>que ela se meteu?!<2,2>
+
+# ---- Patamon Fã-Clube (Q217) — Stage 6 Finale (prog 38: TALK01 169) ----
+Q217=1 TALK01 169: <7>Patamon<7>Sócio VIP! A paz voltou<1>e o show das Floramon<1>tá impecável!<2,2><3>Reservei fila A pra<1>você e pra Líder!<2,2>
+Q217=2 TALK01 169: <7>Patamon<7>Nossa coreografia com<1>as Floramon vai ganhar<1>o concurso de lavada!<2,2><3>Obrigado pelo empurrão!<2,2>
+Q217=3 TALK01 169: <7>Patamon<7>Pode chamar de brega,<1>mas o show das Floramon<1>vai lotar Suzaku toda!<2,2>
+Q217=0 TALK01 169: <7>Patamon<7>A dança das Floramon<1>tá perfeita! Elas vão<1>levar o concurso fácil!<2,2>
+
+# ---- [NOVO] Professora Ayumi (Q304) — Stage 1 (prog 12: TALK01 134) ----
+Q304=1 TALK01 134: <7>Professora Ayumi<7>Quer entrar no Centro<1>Admin? Como você tem<1>juízo, eu confio...<2,2><3>Mas juízo dobrado lá!<2,2>
+Q304=2 TALK01 134: <7>Professora Ayumi<7>Isso é a "só mais uma<1>fase"?! Quer invadir o<1>Centro Admin agora?!<2,2><3>Vê se não apronta!<2,2>
+Q304=3 TALK01 134: <7>Professora Ayumi<7>Férias não é passe pra<1>invadir o Centro Admin!<1>Que coisa feia!<2,2><3>Tô de olho em você!<2,2>
+Q304=0 TALK01 134: <7>Professora Ayumi<7>Por que quer entrar no<1>Centro Admin? É bom<1>não aprontar nada!<2,2>
+
+# ---- [NOVO] Professora Ayumi (Q304) — Stage 3 (prog 20..22: TALK01 137) [Cruza com Kyle] ----
+Q304=1 TALK01 137: <7>Professora Ayumi<7>Já tá tarde no Mundo<1>Real e nada de sair!<2,2><3>Cadê o equilíbrio agora?<1>Até o Kyle sumiu!<2,2>
+Q304=2 TALK01 137: <7>Professora Ayumi<7>Essa "só mais uma fase"<1>virou noite inteira!<1>E não dá pra deslogar!<2,2><3>Os pais vão me matar!<2,2>
+Q304=3 TALK01 137: <7>Professora Ayumi<7>Viu só?! Tá tarde no<1>Mundo Real e ninguém<1>volta! Belas férias!<2,2>
+Q304=0 TALK01 137: <7>Professora Ayumi<7>No Mundo Real já é<1>tarde... e ainda não<1>podemos voltar!<2,2>
+
+# ---- [NOVO] Professora Ayumi (Q305) — Stage 4 (prog 25..26: TALK01 139) [Cruza com Kyle] ----
+Q305=1 TALK01 139: <7>Professora Ayumi<7>Um terremoto?! Eu ia<1>jogar com a turma e<1>agora o chão treme!<2,2><3>Se o Kyle se machucar<1>eu puxo a orelha dele!<2,2>
+Q305=2 TALK01 139: <7>Professora Ayumi<7>Esquece adotar Digimon,<1>teve um terremoto!<1>Cadê meus alunos?!<2,2><3>Espero que o Kyle não<1>faça besteira lá fora!<2,2>
+Q305=3 TALK01 139: <7>Professora Ayumi<7>Devia ter ficado na<1>lousa mesmo! Que tremor<1>foi esse?!<2,2><3>Tomara que meus alunos<1>estejam inteiros!<2,2>
+Q305=0 TALK01 139: <7>Professora Ayumi<7>Um terremoto?! Ai meu<1>Deus, espero que meus<1>alunos estejam bem!<2,2>
+
+# ---- [NOVO] Professora Ayumi (PONTE BYAKKO Q226: Aluno Tony) — Stage 5 (prog 27..37: TALK01 140) ----
+Q226=1 TALK01 140: <7>Professora Ayumi<7>Soube que um tal Tony<1>avisou a escola sobre<1>o golpe da A.o.A!<2,2><3>Menos mal... mas que<1>perigo! Já segurei o<1>Kyle aqui dentro!<2,2>
+Q226=2 TALK01 140: <7>Professora Ayumi<7>Aquele aluno de Byakko<1>escapou colando na<1>representante, né?!<2,2><3>Por isso barrei o Kyle!<1>Deviam proibir isso!<2,2>
+Q226=3 TALK01 140: <7>Professora Ayumi<7>Chamaram um aluno de<1>Byakko de pato por<1>quase cair na A.o.A?!<2,2><3>Isso é sério demais!<1>Deviam proibir o jogo!<2,2>
+Q226=0 TALK01 140: <7>Professora Ayumi<7>Não sabia que era tão<1>perigoso! Até segurei<1>o Kyle! Proíbam isso!<2,2>
+
+# ---- [NOVO] Professora Ayumi (Q305) — Stage 6 Finale (prog 38: TALK01 141) ----
+Q305=1 TALK01 141: <7>Professora Ayumi<7>Sua dica venceu! O jogo<1>é ótimo quando a gente<1>joga junto e com juízo!<2,2><3>Vou trazer a turma<1>toda na próxima aula!<2,2>
+Q305=2 TALK01 141: <7>Professora Ayumi<7>Agora que a A.o.A caiu,<1>vou adotar meu Digimon<1>e treinar com a turma!<2,2><3>Vai ser nota dez!<2,2>
+Q305=3 TALK01 141: <7>Professora Ayumi<7>Pois saiba que não vou<1>ficar só na lousa! Vou<1>trazer a turma jogar!<2,2><3>E sem faltar na lição!<2,2>
+Q305=0 TALK01 141: <7>Professora Ayumi<7>Digimon Online é bom<1>do jeito certo! Vou<1>voltar com meus alunos!<2,2>
+
+# ---- [NOVO] Líder Suzaku (CRUZA COM LENA Q214) — Stage 1 (prog 14: TALK01 152) ----
+Q214=1 TALK01 152: <7>Líder Suzaku<7>A Lena anda espalhando<1>que Lucky Mouse voltou.<1>Você checou os fatos?<2,2><3>Confesso: queria ver<1>a cara desse sujeito.<2,2>
+Q214=2 TALK01 152: <7>Líder Suzaku<7>Nunca ouviu falar do<1>Lucky Mouse? A Lena já<1>botou fogo na praça.<2,2><3>Se ele está aqui, quero<1>conhecer a lenda.<2,2>
+Q214=3 TALK01 152: <7>Líder Suzaku<7>Haha, a Lena reclamou<1>da tua piada do rato.<2,2><3>Piadas à parte, se o<1>Lucky Mouse está aqui,<1>quero vê-lo de perto.<2,2>
+Q214=0 TALK01 152: <7>Líder Suzaku<7>Lucky Mouse está neste<1>servidor? Queria muito<1>ver como ele é.<2,2>
+
+# ---- [NOVO] Líder Suzaku (Q306) — Stage 2 (prog 20..22: TALK01 158) [Cruza com Patamon] ----
+Q306=1 TALK01 158: <7>Líder Suzaku<7>Algo feio rola em Asuka<1>City. Mantenha aquela<1>cabeça fria, ouviu?<2,2><3>Aqui eu e o fã-clube<1>do Patamon seguramos!<2,2>
+Q306=2 TALK01 158: <7>Líder Suzaku<7>Asuka City tá pegando<1>fogo. Gosto do teu gás,<1>mas não vá sem plano.<2,2><3>Suzaku segue segura!<2,2>
+Q306=3 TALK01 158: <7>Líder Suzaku<7>Asuka City entrou em<1>caos. Ainda acha que<1>eu não ajudo em nada?<2,2><3>Pelo menos aqui há paz.<2,2>
+Q306=0 TALK01 158: <7>Líder Suzaku<7>Algo estranho rola em<1>Asuka City. Mas aqui<1>é seguro. Fique frio.<2,2>
+
+# ---- [NOVO] Líder Suzaku (Q306) — Stage 3 (prog 24: TALK01 161) ----
+Q306=1 TALK01 161: <7>Líder Suzaku<7>A A.o.A invadiu tudo.<1>Se alguém acha a brecha<1>nessa muralha, é você.<2,2>
+Q306=2 TALK01 161: <7>Líder Suzaku<7>A A.o.A estragou o jogo<1>de todo mundo. Aí está<1>o desafio que pediu.<2,2>
+Q306=3 TALK01 161: <7>Líder Suzaku<7>A A.o.A invadiu a rede.<1>Menos reclamação e mais<1>luta agora, Tamer.<2,2>
+Q306=0 TALK01 161: <7>Líder Suzaku<7>A A.o.A entrou no<1>servidor. Ninguém mais<1>consegue curtir o jogo.<2,2>
+
+# ---- [NOVO] Líder Suzaku (Q306) — Stage 4 Finale (prog 38: TALK01 170) ----
+Q306=1 TALK01 170: <7>Líder Suzaku<7>Você achou a brecha e<1>derrubou a A.o.A!<2,2><3>Quando a poeira baixar,<1>quero revanche com<1>calma. Combinado?<2,2>
+Q306=2 TALK01 170: <7>Líder Suzaku<7>Transformou o impossível<1>em vitória! Que gás!<2,2><3>Quando acabar, passa<1>aqui pra um duelo<1>só por diversão!<2,2>
+Q306=3 TALK01 170: <7>Líder Suzaku<7>Língua afiada, mas deu<1>conta da A.o.A. Tiro o<1>chapéu pra você.<2,2><3>Volta depois pra uma<1>revanche de respeito.<2,2>
+Q306=0 TALK01 170: <7>Líder Suzaku<7>Você derrotou a A.o.A.<1>Quando tudo acabar,<1>quero te ver de novo.<2,2>
+
+# ---- [NOVO] Tamer Alice (Q307) — Stage 1 (prog 10..26 pós-derrota: TALK01 234) ----
+Q307=1 TALK01 234: <7>Tamer Alice<7>...tô fora... não quero<1>outro coro seu... mas<1>valeu por ser gentil...<2,2><3>...bem diferente do<1>Kyle gritando ali...<2,2>
+Q307=2 TALK01 234: <7>Tamer Alice<7>...eu vi tudo daqui...<1>e ainda assim perdi...<1>...não quero revanche...<2,2>
+Q307=3 TALK01 234: <7>Tamer Alice<7>...tá feliz agora...?<1>Me deu um coro... vai<1>se gabar pro Kyle...<2,2>
+Q307=0 TALK01 234: <7>Tamer Alice<7>...tô fora... não quero<1>levar outro coro seu...<2,2>
+
+# ---- [NOVO] Tamer Alice (Q307) — Stage 2 (prog 27..37: TALK01 235) ----
+Q307=1 TALK01 235: <7>Tamer Alice<7>...você é forte... e<1>gentil... tô torcendo<1>baixinho por você...<2,2>
+Q307=2 TALK01 235: <7>Tamer Alice<7>...tô de olho na praça<1>por você... acaba com<1>essa A.o.A...<2,2>
+Q307=3 TALK01 235: <7>Tamer Alice<7>...você é forte demais,<1>mesmo sendo chato...<1>...não perde lá fora...<2,2>
+Q307=0 TALK01 235: <7>Tamer Alice<7>...não... você é...<1>...muito forte...<2,2>
+
+# ---- Cluster: byakko ----
+# ---- Byakko City (TALK01, mapas 0x25D / 0x25E) ----
+# Todos os ecos cobrem os 4 ramos (=1, =2, =3 e =0 para tempo passando sem o jogador).
+
+# ==========================================================
+# MAPA 0x25D — PRAÇA DE BYAKKO (Maya, Vovó Plum, Ryan)
+# ==========================================================
+
+# Maya (Q218) — Etapa 1 (prog 27..37: TALK01 328)
+Q218=1 TALK01 328: <7>Maya<7>Descansei legal! Agora<1>só sonho em ver Asuka<1>lá do alto um dia!<2,2>
+Q218=2 TALK01 328: <7>Maya<7>Lavei o tênis todo e<1>saiu um balde de areia!<2,2><3>Queria ver Asuka lá de<1>cima, longe das dunas!<2,2>
+Q218=3 TALK01 328: <7>Maya<7>Viu?! Sem moleza nada!<1>Se a A.o.A voltar, eu<1>fujo é voando alto!<2,2><3>Deve dar pra ver Asuka<1>inteirinha de cima!<2,2>
+Q218=0 TALK01 328: <7>Maya<7>Queria ver o Servidor<1>Asuka lá de cima.<1>Deve ser lindo demais!<2,2>
+
+# Maya — Etapa 2 (prog 38: TALK01 329) [ECO CRUZADO: Q219 Vovó Plum]
+Q219=1 TALK01 329: <7>Maya<7>Prenderam a A.o.A?! A<1>Vovó Plum acreditou na<1>tua palavra e dormiu!<2,2><3>Valeu por acalmar ela,<1>agora tô aliviada!<2,2>
+Q219=2 TALK01 329: <7>Maya<7>A A.o.A rodou mesmo?!<1>A Vovó Plum fez tanto<1>chá que perfumou tudo!<2,2><3>Finalmente a gente pode<1>respirar em paz aqui!<2,2>
+Q219=3 TALK01 329: <7>Maya<7>A A.o.A caiu! Ainda<1>bem, a Vovó Plum tava<1>de vassoura na mão!<2,2><3>Cê deixou a coitada<1>pilhada, viu? Haha!<2,2>
+Q219=0 TALK01 329: <7>Maya<7>É verdade que pegaram<1>a A.o.A?! Até a Vovó<1>Plum tá sorrindo hoje!<2,2>
+
+# Vovó Plum (Q219) — Etapa 1 (prog 27..37: TALK01 333)
+Q219=1 TALK01 333: <7>Vovó Plum<7>Confio na tua promessa,<1>meu bem, mas o sono<1>ainda foge de noite...<2,2>
+Q219=2 TALK01 333: <7>Vovó Plum<7>Já tomei três bules de<1>camomila, mas o medo<1>da A.o.A não sossega!<2,2>
+Q219=3 TALK01 333: <7>Vovó Plum<7>Fico de tocaia na<1>janela a noite toda!<2,2><3>Se a A.o.A botar o pé<1>aqui, leva vassourada!<2,2>
+Q219=0 TALK01 333: <7>Vovó Plum<7>Morro de medo da A.o.A<1>voltar. Nem consigo<1>pregar o olho à noite.<2,2>
+
+# Vovó Plum — Etapa 2 (prog 38: TALK01 334) [ECO CRUZADO: Q218 Maya]
+Q218=1 TALK01 334: <7>Vovó Plum<7>Obrigada, meu bem! A<1>Maya contou que você<1>acalmou ela toda!<2,2><3>Hoje eu durmo que nem<1>pedra a noite inteira!<2,2>
+Q218=2 TALK01 334: <7>Vovó Plum<7>Obrigada! A Maya riu<1>tanto da areia no tênis<1>que até espantou o medo!<2,2><3>Agora posso dormir em<1>paz finalmente!<2,2>
+Q218=3 TALK01 334: <7>Vovó Plum<7>Obrigada, mas pega leve<1>com a Maya! Ela quase<1>não dormiu de susto!<2,2><3>Ainda bem que a A.o.A<1>já era de vez!<2,2>
+Q218=0 TALK01 334: <7>Vovó Plum<7>Obrigada, meu bem.<1>Agora posso dormir em<1>paz a noite inteira!<2,2>
+
+# Ryan Energético (Q320) — Etapa 1 (prog 27..37: TALK01 337)
+Q320=1 TALK01 337: <7>Ryan Energético<7>Tô de olho na Maya e<1>na Vovó Plum, chapa!<2,2><3>Pode vir, A.o.A! Agora<1>eu luto com a cabeça!<2,2>
+Q320=2 TALK01 337: <7>Ryan Energético<7>Aí sim! Pode mandar a<1>A.o.A inteira pra cá!<2,2><3>Vou defender Byakko na<1>raça, que nem cê falou!<2,2>
+Q320=3 TALK01 337: <7>Ryan Energético<7>Voo longe nada! Treinei<1>dobrado só pra calar<1>essa tua boca!<2,2><3>Mostra o que sabe,<1>A.o.A! Tô prontinho!<2,2>
+Q320=0 TALK01 337: <7>Ryan Energético<7>Vamos, A.o.A! Mostrem<1>o que sabem! Eu defendo<1>a paz de Byakko City!<2,2>
+
+# Ryan Energético (Q320) — Etapa 2 Finale (prog 38: TALK01 338)
+Q320=1 TALK01 338: <7>Ryan Energético<7>Decidi, chapa! Vou me<1>alistar na S.A.P. pra<1>proteger todo mundo!<2,2><3>Teu conselho de usar a<1>cabeça abriu meu olho!<2,2>
+Q320=2 TALK01 338: <7>Ryan Energético<7>Decidi! Vou entrar pra<1>S.A.P. e botar vilão<1>pra correr na rede!<2,2><3>Quando eu virar chefe,<1>te mando um salve!<2,2>
+Q320=3 TALK01 338: <7>Ryan Energético<7>Decidi! Vou entrar pra<1>S.A.P. e provar que não<1>sou só garganta, viu?!<2,2>
+Q320=0 TALK01 338: <7>Ryan Energético<7>Decidi! Vou trabalhar<1>na S.A.P. e defender<1>a paz na rede inteira!<2,2>
+
+# ==========================================================
+# MAPA 0x25E — DOMO DE BYAKKO (Tony, Aiko, Remy, Max, Líder)
+# ==========================================================
+
+# Aluno Tony (Q226) — Etapa 1 (prog 27..37: TALK01 194)
+Q226=1 TALK01 194: <7>Aluno Tony<7>Avisei a turma toda,<1>mas a A.o.A invadiu o<1>Amaterasu Server!<2,2><3>Meu amigo Tatsuya tá<1>preso lá! Que sufoco!<2,2>
+Q226=2 TALK01 194: <7>Aluno Tony<7>Colei na Aiko e levei<1>um sermão de uma hora!<2,2><3>Mas agora só penso no<1>Tatsuya lá em Amaterasu!<2,2>
+Q226=3 TALK01 194: <7>Aluno Tony<7>Pode me chamar de pato,<1>mas me ajuda numa coisa!<2,2><3>A A.o.A tomou Amaterasu<1>e o Tatsuya tá lá!<2,2>
+Q226=0 TALK01 194: <7>Aluno Tony<7>A A.o.A tomou o<1>Amaterasu Server?!<2,2><3>Tomara que meu amigo<1>Tatsuya esteja bem...<2,2>
+
+# Aluno Tony — Etapa 2 (prog 38: TALK01 199) [ECO CRUZADO: Q227 Aiko]
+Q227=1 TALK01 199: <7>Aluno Tony<7>A Aiko ficou tão focada<1>no plano da A.o.A que<1>esqueceu meu sermão!<2,2><3>Ufa! Finalmente posso<1>curtir o jogo em paz!<2,2>
+Q227=2 TALK01 199: <7>Aluno Tony<7>Valeu por pedir pra<1>Aiko pegar leve comigo!<2,2><3>A gente até fez as<1>pazes! Agora só paz!<2,2>
+Q227=3 TALK01 199: <7>Aluno Tony<7>A Aiko ainda tá brava<1>com a tua marra, haha!<2,2><3>Pelo menos sobrou pra<1>você e eu tô livre!<2,2>
+Q227=0 TALK01 199: <7>Aluno Tony<7>A A.o.A rodou de vez!<1>Enfim posso aproveitar<1>o jogo sem susto!<2,2>
+
+# Aiko Representante (Q227) — Etapa 1 (prog 27..37: TALK01 195)
+Q227=1 TALK01 195: <7>Aiko Representante<7>Você tinha toda razão:<1>o recuo deles foi fácil<1>demais! Tem caroço aí!<2,2><3>Tô vigiando tudo aqui,<1>até o abobado do Tony!<2,2>
+Q227=2 TALK01 195: <7>Aiko Representante<7>Dei uma folga pro Tony,<1>mas continuo inquieta!<2,2><3>O que a A.o.A quer de<1>verdade no fim disso?!<2,2>
+Q227=3 TALK01 195: <7>Aiko Representante<7>Tá, senhor "eu resolvo<1>tudo", então me diz:<2,2><3>Qual é o plano real da<1>A.o.A?! Tô preocupada!<2,2>
+Q227=0 TALK01 195: <7>Aiko Representante<7>Retomamos a cidade, mas<1>ainda tô encucada com<1>o plano real da A.o.A!<2,2>
+
+# Aiko Representante — Etapa 2 (prog 38: TALK01 200) [ECO CRUZADO: Q226 Tony]
+Q226=1 TALK01 200: <7>Aiko Representante<7>A A.o.A caiu! E acredita<1>que o Tony avisou toda<1>a turma direitinho?!<2,2><3>Mandou bem no conselho!<1>Agora dá pra relaxar!<2,2>
+Q226=2 TALK01 200: <7>Aiko Representante<7>A A.o.A acabou! O Tony<1>grudou no meu pé, mas<1>até que aprendeu, viu?<2,2><3>Chega de preocupação!<2,2>
+Q226=3 TALK01 200: <7>Aiko Representante<7>A A.o.A foi derrotada!<1>Mas coitado do Tony,<1>ficou mal de ser "pato"!<2,2><3>Da próxima pega leve,<1>tá? Mas valeu por tudo!<2,2>
+Q226=0 TALK01 200: <7>Aiko Representante<7>A A.o.A foi derrotada!<1>Enfim não precisamos<1>mais perder o sono!<2,2>
+
+# Aiko Representante — Etapa 3 Pós-Game (prog 43+: TALK01 210) [PONTE @suzaku: Q304 Prof. Ayumi]
+Q304=1 TALK01 210: <7>Aiko Representante<7>A Prof. Ayumi de Suzaku<1>elogiou seu equilíbrio<1>na reunião da escola!<2,2><3>Nota dez como Tamer e<1>como aluno! Arrasou!<2,2>
+Q304=2 TALK01 210: <7>Aiko Representante<7>A Prof. Ayumi contou do<1>seu "só mais uma fase"!<2,2><3>Haha, igualzinho o Tony!<1>Mas você salvou tudo!<2,2>
+Q304=3 TALK01 210: <7>Aiko Representante<7>A Prof. Ayumi riu do<1>seu papo de "tô de<1>férias" lá em Suzaku!<2,2><3>Mas depois de salvar o<1>mundo, tá perdoado!<2,2>
+Q304=0 TALK01 210: <7>Aiko Representante<7>A escola voltou ao<1>normal e a cidade tá<1>linda! Valeu por tudo!<2,2>
+
+# Operador Remy (Q321) — Etapa 1 (prog 27..37: TALK01 192)
+Q321=1 TALK01 192: <7>Operador Remy<7>O Max é forte e super<1>responsável... e você<1>reconheceu o time!<2,2><3>Te conto um segredo:<1>a gente tá namorando!<2,2>
+Q321=2 TALK01 192: <7>Operador Remy<7>Haha, cê me pegou no<1>pulo aquela hora, né?<2,2><3>Assumo logo: o Max é<1>demais e tamos juntos!<2,2>
+Q321=3 TALK01 192: <7>Operador Remy<7>Diferente de uns aí que<1>se acham, o Max cuida<1>de todo mundo aqui!<2,2><3>É... a gente tá junto,<1>tá bom? Não espalha!<2,2>
+Q321=0 TALK01 192: <7>Operador Remy<7>O Max é forte e muito<1>responsável. Na real,<1>a gente está junto!<2,2>
+
+# Operador Remy — Etapa 2 (prog 38: TALK01 197) [ECO CRUZADO: Q322 Guarda Max]
+Q322=1 TALK01 197: <7>Operador Remy<7>A batalha acabou! O Max<1>contou que você mandou<1>ele cuidar de mim!<2,2><3>Ai, que fofo! Ainda bem<1>que ele tá inteirinho!<2,2>
+Q322=2 TALK01 197: <7>Operador Remy<7>Acabou tudo! A ronda<1>com Genbu deu certo e<1>o Max nem se arranhou!<2,2>
+Q322=3 TALK01 197: <7>Operador Remy<7>Acabou! O Max ficou<1>mordido com tua bronca,<1>mas não se machucou!<2,2><3>É só isso que importa!<2,2>
+Q322=0 TALK01 197: <7>Operador Remy<7>Então a batalha acabou!<1>Que alívio... não quero<1>ver o Max ferido nunca.<2,2>
+
+# Guarda Max (Q322) — Etapa 1 (prog 27..37: TALK01 193)
+Q322=1 TALK01 193: <7>Guarda Max<7>Palavra dada! Sou um<1>guarda e vou proteger<1>todos e a Remy sempre!<2,2>
+Q322=2 TALK01 193: <7>Guarda Max<7>Genbu já tá em alerta!<1>E aqui eu protejo todos<1>e a Remy com minha vida!<2,2>
+Q322=3 TALK01 193: <7>Guarda Max<7>Não dormimos no ponto<1>mais! Protejo a cidade<1>e a Remy a todo custo!<2,2>
+Q322=0 TALK01 193: <7>Guarda Max<7>Sou um guarda. Vou<1>proteger todos, e a<1>Remy, com minha vida!<2,2>
+
+# Guarda Max — Etapa 2 (prog 38: TALK01 198) [ECO CRUZADO: Q321 Operador Remy]
+Q321=1 TALK01 198: <7>Guarda Max<7>Missão cumprida! A Remy<1>elogiou tua humildade<1>e eu concordo em tudo!<2,2><3>A cidade toda te admira!<2,2>
+Q321=2 TALK01 198: <7>Guarda Max<7>Ótimo trabalho! Cof...<1>a Remy contou que você<1>sacou a gente de cara!<2,2><3>Todos vão te admirar!<2,2>
+Q321=3 TALK01 198: <7>Guarda Max<7>Mandou bem, apesar da<1>marra que a Remy contou!<2,2><3>Dessa vez eu deixo<1>passar. Belo trabalho!<2,2>
+Q321=0 TALK01 198: <7>Guarda Max<7>Você fez um trabalho<1>excelente! A cidade<1>inteira vai te admirar!<2,2>
+
+# ==========================================================
+# GOLPE DO FALSO LÍDER BYAKKO & PONTES EXTERNAS
+# ==========================================================
+
+# Cidadão Byakko Olheiro (0x25E, actor 69, prog 15: TALK01 343) [PONTE @suzaku: Q215 Kyle Fortão]
+Q215=1 TALK01 343: <7>Cidadão Byakko<7>He he... chegou o gênio<1>da tática que deu aula<1>pro Kyle lá em Suzaku!<2,2><3>Quero ver se essa cuca<1>aguenta o Líder daqui!<2,2>
+Q215=2 TALK01 343: <7>Cidadão Byakko<7>He he... ouvi que você<1>tirou o Zanbamon pra<1>nada na frente do Kyle!<2,2><3>Belo alvo... digo, belo<1>Tamer! Vai ver o Líder!<2,2>
+Q215=3 TALK01 343: <7>Cidadão Byakko<7>He he... o marrento que<1>tirou onda com o Kyle<1>lá em Suzaku chegou!<2,2><3>O Líder de Byakko vai<1>adorar te conhecer...<2,2>
+Q215=0 TALK01 343: <7>Cidadão Byakko<7>He he. Chegou mais um<1>Tamer forte pro nosso...<1>digo, pro Líder!<2,2>
+
+# Líder Byakko (0x25E, actor 122, prog 24..26: TALK01 186) [PAYOFF Q323 Golpe do Falso Líder]
+Q323=1 TALK01 186: <7>Líder Byakko<7>Você sacou a cilada do<1>apostador falso de cara!<1>Olho clínico, jovem!<2,2><3>Procura Amaterasu?<1>Tente a caverna abaixo.<2,2><3>Trancamos lá embaixo a<1>corja toda da A.o.A!<2,2>
+Q323=2 TALK01 186: <7>Líder Byakko<7>Haha, dobrou a aposta<1>do impostor e ainda<1>derrubou o esquema!<2,2><3>Procura Amaterasu?<1>Tente a caverna abaixo.<2,2><3>Prendemos lá embaixo a<1>tropa toda da A.o.A!<2,2>
+Q323=3 TALK01 186: <7>Líder Byakko<7>Os 100 BIT eram golpe<1>da A.o.A, jovem! Ainda<1>bem que deu a volta!<2,2><3>Procura Amaterasu?<1>Tente a caverna abaixo.<2,2><3>Prendemos o apostador e<1>toda a A.o.A lá embaixo!<2,2>
+Q323=0 TALK01 186: <7>Líder Byakko<7>Então é você. Lutamos e<1>tomamos a cidade de<1>volta da A.o.A!<2,2><3>Procura Amaterasu?<1>Tente a caverna abaixo.<2,2><3>Prendemos lá embaixo<1>todo mundo da A.o.A.<2,2>
+
+# Líder Byakko (0x25E, actor 122, prog 38: TALK01 196) [PONTE @genbu-amaterasu: Q340 Guarda Patrulha]
+Q340=1 TALK01 196: <7>Líder Byakko<7>Graças a você, a A.o.A<1>caiu! Genbu até passou<1>a conferir crachá!<2,2><3>Ninguém cai mais no<1>truque de Líder falso!<2,2>
+Q340=2 TALK01 196: <7>Líder Byakko<7>A A.o.A caiu! O pessoal<1>de Genbu ficou de olho<1>nas capas pretas também!<2,2><3>Com a Matrix de volta,<1>tudo ficará em paz.<2,2>
+Q340=3 TALK01 196: <7>Líder Byakko<7>A A.o.A acabou! E olha,<1>a patrulha de Genbu não<1>tava vendo fantasma não!<2,2><3>Mas agora o Matrix<1>System vai voltar bem.<2,2>
+Q340=0 TALK01 196: <7>Líder Byakko<7>Graças a você, a A.o.A<1>acabou! Quando o Matrix<1>voltar, tudo fica bem.<2,2>
+
+# ---- Cluster: genbu-amaterasu ----
+# Ecos PT-BR — Cluster GENBU & AMATERASU CITY
+# Toda fala tem ramo Q<n>=1/2/3 e obrigatoriamente Q<n>=0 (tempo passa sem o jogador).
+
+# ==============================================================================
+# GENBU CITY (TALK01, mapa 0x26F, wstag760.c)
+# ==============================================================================
+
+# Guarda DO Portão (Q229) — Etapa 1 (prog 31: TALK01 248)
+Q229=1 TALK01 248: <7>Guarda DO<7>Você avisou pra abrir<1>o olho e já deu pane!<1>Corre pra Mina Kulon!<2,2>
+Q229=2 TALK01 248: <7>Guarda DO<7>Chegou tua hora de<1>varrer o chão! Corre<1>pra Mina Kulon já!<2,2>
+Q229=3 TALK01 248: <7>Guarda DO<7>Humpf... folgado ou<1>não, precisamos de ti!<1>Voa pra Mina Kulon!<2,2>
+Q229=0 TALK01 248: <7>Guarda DO<7>Já soube da notícia!<1>Corre pra Mina Kulon,<1>direto pra Câmara!<2,2>
+
+# Guarda DO Portão (Q229) — Etapa 2 (prog 33..37: TALK01 249)
+Q229=1 TALK01 249: <7>Guarda DO<7>Dobrei a ronda como<1>você mandou! Mas tô<1>aflito pelo Chuck...<2,2><3>Ele tá em Amaterasu e<1>não dá nem sinal!<2,2>
+Q229=2 TALK01 249: <7>Guarda DO<7>Se for pra Amaterasu<1>encara eles por mim!<2,2><3>E procura meu amigo<1>Chuck! Sumiu do mapa!<2,2>
+Q229=3 TALK01 249: <7>Guarda DO<7>Tá, os muros não<1>ajudam quem tá fora.<2,2><3>Meu amigo Chuck tá em<1>Amaterasu... tomara<1>que esteja inteiro!<2,2>
+Q229=0 TALK01 249: <7>Guarda DO<7>O que tá rolando em<1>Amaterasu?! Tô com o<1>coração na mão...<2,2><3>Meu amigo Chuck tá lá<1>e sumiu sem rastro!<2,2>
+
+# Guarda DO Portão (Q229) — Etapa 3 Finale (prog 38: TALK01 250)
+Q229=1 TALK01 250: <7>Guarda DO<7>A ronda valeu! E o<1>Chuck tá inteiro!<2,2><3>Acredita que o danado<1>chefiou a Resistência?!<2,2>
+Q229=2 TALK01 250: <7>Guarda DO<7>Você varreu a A.o.A e<1>o Chuck liderou a<1>Resistência! Que dupla!<2,2>
+Q229=3 TALK01 250: <7>Guarda DO<7>Vai ver tu tinha razão<1>sobre muros... o Chuck<1>virou herói lá fora!<2,2><3>Chefiou a Resistência<1>inteira! Que orgulho!<2,2>
+Q229=0 TALK01 250: <7>Guarda DO<7>O Chuck tá inteiro,<1>que alívio! E acredita?<1>Chefiou a Resistência!<2,2>
+
+# Guarda DO Portão (Q229) — Etapa 4 Pós-Game (prog 43: TALK01 252)
+Q229=1 TALK01 252: <7>Guarda DO<7>O Chuck passou aqui e<1>elogiou minha ronda!<1>Te devo um churrasco!<2,2>
+Q229=2 TALK01 252: <7>Guarda DO<7>Três meses de paz!<1>Mas se brotar encrenca<1>eu te ligo na hora!<2,2>
+Q229=3 TALK01 252: <7>Guarda DO<7>Ainda implico com teu<1>jeitão, mas salvou o<1>Chuck. Tamo quite!<2,2>
+Q229=0 TALK01 252: <7>Guarda DO<7>O Chuck veio visitar<1>Genbu! Fortaleza em<1>paz é outra vida!<2,2>
+
+# Guarda DO Veterano (actor 39, prog 30: TALK01 259) — Eco Cruzado de Q229 (Guarda Portão)!
+Q229=1 TALK01 259: <7>Guarda DO<7>Vi você dando um toque<1>no novato do portão.<2,2><3>Boa! O Líder de Genbu<1>ensina cautela sempre!<2,2>
+Q229=2 TALK01 259: <7>Guarda DO<7>O novato lá da frente<1>ficou todo pilhado com<1>a tua coragem!<2,2><3>Mas respeita o Líder:<1>ele é osso duro!<2,2>
+Q229=3 TALK01 259: <7>Guarda DO<7>O guarda do portão tá<1>bufando contigo, viu.<2,2><3>Pega leve: o Líder de<1>Genbu cuida bem da<1>nossa fortaleza!<2,2>
+Q229=0 TALK01 259: <7>Guarda DO<7>O Líder de Genbu é<1>forte e confiável.<1>Todos nós o adoramos!<2,2>
+
+# Guarda DO Patrulha (actor 38, prog 31: TALK01 254) — PONTE COM @byakko (Q322 Guarda Max)!
+Q322=1 TALK01 254: <7>Guarda DO<7>Soube que você deu a<1>dica pro Max em Byakko<1>proteger o portão!<2,2><3>Aí sim! Tô torcendo<1>por ti contra a A.o.A!<2,2>
+Q322=2 TALK01 254: <7>Guarda DO<7>O Max de Byakko me<1>passou o rádio! Valeu<1>por unir as rondas!<2,2><3>Agora a A.o.A não<1>passa nem a pau!<2,2>
+Q322=3 TALK01 254: <7>Guarda DO<7>O Max me contou que<1>você zoou a guarda de<1>Byakko! Pegou pesado!<2,2><3>Mas aqui ninguém vai<1>dormir no ponto, viu!<2,2>
+Q322=0 TALK01 254: <7>Guarda DO<7>Tô na torcida por ti!<1>Não vou deixar a A.o.A<1>pintar e bordar aqui!<2,2>
+
+# Guarda DO Patrulha (Q340) — Etapa 1 (prog 33..37: TALK01 255)
+Q340=1 TALK01 255: <7>Guarda DO<7>Chequei tanto crachá<1>que até o Wizardmon<1>reclamou! Mas valeu!<2,2><3>A cidade tá blindada!<1>Vai lá pegar a A.o.A!<2,2>
+Q340=2 TALK01 255: <7>Guarda DO<7>Nenhuma capa preta<1>por aqui! Tô de olho<1>aberto igual coruja!<2,2>
+Q340=3 TALK01 255: <7>Guarda DO<7>Viu só?! Chamaram de<1>paranoia e a A.o.A<1>roubou o Juggernaut!<2,2><3>Mesmo assim, tô na<1>torcida! Acaba com<1>eles!<2,2>
+Q340=0 TALK01 255: <7>Guarda DO<7>Tô torcendo por você!<1>Aqui a A.o.A não vai<1>fazer o que quiser!<2,2>
+
+# Guarda DO Patrulha (Q340) — Etapa 2 Finale (prog 38: TALK01 256)
+Q340=1 TALK01 256: <7>Guarda DO<7>Nenhum espião passou<1>e vocês salvaram os<1>dois mundos! Heróis!<2,2>
+Q340=2 TALK01 256: <7>Guarda DO<7>Ufa! Acabou a paranoia<1>de capa preta! Vocês<1>são heróis de verdade!<2,2>
+Q340=3 TALK01 256: <7>Guarda DO<7>Eu tinha razão sobre<1>eles, mas você salvou<1>o dia! Respeito total!<2,2>
+Q340=0 TALK01 256: <7>Guarda DO<7>Vocês são heróis até<1>no Mundo Real! Queria<1>ter metade dessa moral!<2,2>
+
+# Guarda DO Patrulha (Q340) — Etapa 3 Pós-Game (prog 43: TALK01 258)
+Q340=1 TALK01 258: <7>Guarda DO<7>Virei chefe de crachá<1>da cidade! O pessoal<1>de Byakko até copiou!<2,2>
+Q340=2 TALK01 258: <7>Guarda DO<7>Voltei a dormir oito<1>horas por noite! Sem<1>espião no bueiro!<2,2>
+Q340=3 TALK01 258: <7>Guarda DO<7>Pronto, parei de ver<1>fantasma! Agora só<1>vejo Tamer turista!<2,2>
+Q340=0 TALK01 258: <7>Guarda DO<7>A paz voltou pra<1>Genbu! Nem preciso<1>mais beber dez cafés!<2,2>
+
+# Guarda DO Veterano (Q230) — Etapa 1 Finale (prog 38: TALK01 262)
+Q230=1 TALK01 262: <7>Guarda DO<7>Valeu o chacoalhão!<1>Como dizia o Líder:<2,2><3>são jovens corajosos<1>como você que salvam<1>o mundo!<2,2>
+Q230=2 TALK01 262: <7>Guarda DO<7>Segurei o posto firme!<1>E o Líder tinha razão:<2,2><3>o futuro tá nas mãos<1>de jovens como você!<2,2>
+Q230=3 TALK01 262: <7>Guarda DO<7>Você me deu uma patada<1>feia... mas cumpriu!<2,2><3>O Líder dizia: jovens<1>abusados e corajosos<1>salvam o mundo!<2,2>
+Q230=0 TALK01 262: <7>Guarda DO<7>O Líder de Genbu<1>dizia: não somos nós,<1>mas jovens como você<2,2><3>que protegem o mundo!<2,2>
+
+# Guarda DO Veterano (Q230) — Etapa 2 Pós-Game (prog 43: TALK01 264)
+Q230=1 TALK01 264: <7>Guarda DO<7>Contei pro Líder como<1>você levantou meu<1>ânimo! Ele riu alto!<2,2>
+Q230=2 TALK01 264: <7>Guarda DO<7>Plano cumprido e paz<1>garantida! O veterano<1>aqui ainda dá pro gás!<2,2>
+Q230=3 TALK01 264: <7>Guarda DO<7>Ainda tenho marca da<1>tua patada, viu! Mas<1>tiro o chapéu pra ti!<2,2>
+Q230=0 TALK01 264: <7>Guarda DO<7>Três meses de sossego!<1>O Líder de Genbu tá<1>mais orgulhoso que eu!<2,2>
+
+# Vovô Tor (Q341) — Etapa 1 (prog 31: TALK01 266)
+Q341=1 TALK01 266: <7>Vovô Tor<7>Venceu o Líder pelos<1>amigos?! Nos meus<1>tempos eu fazia igual!<2,2><3>Que inveja desse gás!<2,2>
+Q341=2 TALK01 266: <7>Vovô Tor<7>Prometeu peitar o<1>Líder e derrubou! Eu<1>descia a lenha assim!<2,2>
+Q341=3 TALK01 266: <7>Vovô Tor<7>Pirralho mal-educado,<1>mas bate forte! Venceu<1>até o Líder de Genbu!<2,2>
+Q341=0 TALK01 266: <7>Vovô Tor<7>Nos meus tempos eu<1>descia a lenha neles!<1>Que inveja desse gás!<2,2>
+
+# Vovô Tor (Q341) — Etapa 2 (prog 33..37: TALK01 267)
+Q341=1 TALK01 267: <7>Vovô Tor<7>Os guardas tão suando<1>frio, mas você luta<1>pelos amigos.<2,2><3>Fique mais forte ainda<1>e traga todos de volta!<2,2>
+Q341=2 TALK01 267: <7>Vovô Tor<7>Só marra não derruba<1>o Juggernaut! Treina<1>pesado antes de ir!<2,2>
+Q341=3 TALK01 267: <7>Vovô Tor<7>Pode revirar os olhos,<1>pirralho, mas escuta:<1>fique bem mais forte!<2,2>
+Q341=0 TALK01 267: <7>Vovô Tor<7>Se for encarar aquela<1>turma, fique forte.<1>É só o que eu digo.<2,2>
+
+# Vovô Tor (Q342) — Etapa 3 Pós-Game (prog 43: TALK01 270)
+Q342=1 TALK01 270: <7>Vovô Tor<7>O livro saiu e virou<1>best-seller! O povo<1>chorou com teu time!<2,2><3>Guardei um autografado<1>pra você e os amigos!<2,2>
+Q342=2 TALK01 270: <7>Vovô Tor<7>Meu romance de ação<1>explodiu nas vendas!<1>Já querem fazer anime!<2,2>
+Q342=3 TALK01 270: <7>Vovô Tor<7>Haha, o livro bombou!<1>Te botei de mercenário<1>e o público adorou!<2,2><3>E relaxa: te pago um<1>pastel pelos direitos!<2,2>
+Q342=0 TALK01 270: <7>Vovô Tor<7>Escrevi um romance<1>sobre a queda da A.o.A<1>e virou best-seller!<2,2>
+
+# ==============================================================================
+# AMATERASU CITY (TALK03, mapas 0x270 / 0x271 / 0x275)
+# ==============================================================================
+
+# Rosa da Espanha (0x270, actor 46, prog 38: TALK03 202) — Eco Cruzado de Q231 (Jim Mentiroso)!
+Q231=1 TALK03 202: <7>Rosa da Espanha<7>Olé! Bem feito você<1>dar bronca no Jim!<2,2><3>Mal recuperei os pés<1>do flamenco e ele vem<1>com pegadinha?!<2,2>
+Q231=2 TALK03 202: <7>Rosa da Espanha<7>Não ri das graças do<1>Jim não! Quase tive<1>um treco aqui!<2,2><3>Com patinha de porco<1>não sai flamenco, viu!<2,2>
+Q231=3 TALK03 202: <7>Rosa da Espanha<7>Haha, adorei o susto<1>que tu deu no Jim!<1>Ficou branquinho!<2,2><3>Quem sabe assim para<1>de zoar quem virou<1>Oinkmon!<2,2>
+Q231=0 TALK03 202: <7>Rosa da Espanha<7>Deus me livre virar<1>Oinkmon de novo!<2,2><3>Com patinha de porco<1>não sai flamenco!<2,2>
+
+# Jim Mentiroso (Q231) — Etapa 1 Pós-Game (prog 43: TALK03 196)
+Q231=1 TALK03 196: <7>Jim Mentiroso<7>Juro de pé junto: não<1>faço mais pegadinha<1>com a A.o.A!<2,2><3>...Agora só faço com<1>o Comilão lá na ponte!<2,2>
+Q231=2 TALK03 196: <7>Jim Mentiroso<7>Calma, hoje é verdade:<1>os torneios voltaram!<1>Glu-glu, ié-ié!<2,2>
+Q231=3 TALK03 196: <7>Jim Mentiroso<7>Ui, abaixa a mão!<1>Prometo que tô santo!<1>Nem olha torto pra mim!<2,2>
 Q231=0 TALK03 196: <7>Jim Mentiroso<7>O jogo voltou novinho!<1>...Sério! Dessa vez<1>não é pegadinha!<2,2>
-# Comilão (Q232) — Etapa 1 Pós-Game (prog 43+: TALK03 218)
-Q232=1 TALK03 218: <7>Comilão<7>Você acertou! Voltei<1>pro torresmo na feira<1>ontem! Que delícia!<2,2>
-Q232=2 TALK03 218: <7>Comilão<7>Virei fã de alface e<1>perdi cinco quilos!<1>Oinkmon fez milagre!<2,2>
-Q232=3 TALK03 218: <7>Comilão<7>Valeu por salvar a<1>gente! Hoje eu pago um<1>churrasco pra você!<2,2>
+
+# Banqueiro Tsuyoshi (0x271, actor 53, prog 38: TALK03 223) — Eco Cruzado de Q232 (Comilão)!
+Q232=1 TALK03 223: <7>Banqueiro Tsuyoshi<7>Ouvi teu conselho pro<1>Comilão ali! Tem razão:<1>saúde não tem preço!<2,2><3>Mas pago o que pedir<1>pra não virar Oinkmon!<2,2>
+Q232=2 TALK03 223: <7>Banqueiro Tsuyoshi<7>Alface?! O Comilão tá<1>em choque mesmo! E eu<1>pago uma fortuna pra<2,2><3>nunca mais grunhir!<2,2>
+Q232=3 TALK03 223: <7>Banqueiro Tsuyoshi<7>Que frieza com o pobre<1>do Comilão! Você não<1>sabe o horror que foi!<2,2><3>Pago qualquer valor<1>pra não virar porco!<2,2>
+Q232=0 TALK03 223: <7>Banqueiro Tsuyoshi<7>Nunca mais quero ser<1>um Oinkmon! Pago o<1>que você pedir!<2,2>
+
+# Comilão (Q232) — Etapa 1 Pós-Game (prog 43: TALK03 218)
+Q232=1 TALK03 218: <7>Comilão<7>Tô vivo e curado!<1>Ontem encarei um<1>torresmo na feira!<2,2><3>E o Jim ainda tentou<1>me dar susto, o besta!<2,2>
+Q232=2 TALK03 218: <7>Comilão<7>Virei rei da salada e<1>sequei cinco quilos!<1>Até o médico chorou!<2,2>
+Q232=3 TALK03 218: <7>Comilão<7>Ainda lembro que tu<1>quis roubar meu prato!<1>Hoje eu como dobrado!<2,2>
 Q232=0 TALK03 218: <7>Comilão<7>Três meses depois e<1>ainda olho torto pro<1>torresmo... que fase!<2,2>
+
+# Aluno Kenta (0x271, actor 47, prog 38: TALK03 220) — PONTE COM @byakko (Q226 Aluno Tony)!
+Q226=1 TALK03 220: <7>Aluno Kenta<7>Você falou com o Tony<1>em Byakko?! O Tatsuya<1>tá salvo aqui!<2,2><3>Vou mandar recado que<1>a turma toda acordou!<2,2>
+Q226=2 TALK03 220: <7>Aluno Kenta<7>O Tony colou na Aiko<1>lá em Byakko? Haha,<1>típico dele!<2,2><3>Avisa que o Tatsuya e<1>eu saímos do Oinkmon!<2,2>
+Q226=3 TALK03 220: <7>Aluno Kenta<7>Ei, soube que você<1>chamou o Tony de pato<1>lá em Byakko!<2,2><3>Pega leve: o Tatsuya<1>aqui também quase caiu!<2,2>
+Q226=0 TALK03 220: <7>Aluno Kenta<7>Estou salvo! Nunca<1>mais quero virar um<1>Oinkmon na vida!<2,2>
+
+# Saki Amante de Cartas (Q343) — Etapa 1 Pós-Game (prog 43: TALK03 200)
+Q343=1 TALK03 200: <7>Saki Amante de Cartas<7>Meu e-mail bombou em<1>Asuka, Byakko e Genbu!<2,2><3>A Resistência virou<1>celebridade na rede!<2,2>
+Q343=2 TALK03 200: <7>Saki Amante de Cartas<7>Recebi mil respostas<1>agradecendo a notícia!<1>Adoro boas novas!<2,2>
+Q343=3 TALK03 200: <7>Saki Amante de Cartas<7>Botei teu nome gigante<1>e tua foto minúscula!<1>Virou meme no fórum!<2,2>
+Q343=0 TALK03 200: <7>Saki Amante de Cartas<7>A caixa de entrada<1>lotou de festa! Os<1>dois servers unidos!<2,2>
+
+# Digimon Navi (0x275, actor 32, prog 38: TALK03 81) — Eco Cruzado de Q344 (Dr. Osomatsu)!
+Q344=1 TALK03 81: <7>Digimon Navi<7>O Dr. Osomatsu achou<1>terrível, mas segredo:<2,2><3>os cientistas até<1>curtiram ser Oinkmon!<2,2>
+Q344=2 TALK03 81: <7>Digimon Navi<7>Pausa tática, aham...<1>Ele ficou lendo gibi<1>no banheiro!<2,2><3>E os outros cientistas<1>curtiram ser Oinkmon!<2,2>
+Q344=3 TALK03 81: <7>Digimon Navi<7>Haha, o chefe ficou<1>roxo com tua bronca!<2,2><3>Pior que os cientistas<1>gostaram de virar<1>Oinkmon! Cada doido...<2,2>
+Q344=0 TALK03 81: <7>Digimon Navi<7>Os cientistas gostaram<1>de virar Oinkmon.<1>Cada doido com a sua!<2,2>
+
+# Dr. Osomatsu (Q344) — Etapa 1 Pós-Game (prog 43: TALK03 88)
+Q344=1 TALK03 88: <7>Dr. Osomatsu<7>A diretoria me deu<1>medalha de sobrevivente<1>pelo pão estragado!<2,2><3>A ciência é misteriosa!<2,2>
+Q344=2 TALK03 88: <7>Dr. Osomatsu<7>Publiquei meu artigo:<1>"Pausas Táticas em<1>Crises Digitais"!<2,2><3>O Dr. Kadomatsu tá<1>mordendo o cotovelo!<2,2>
+Q344=3 TALK03 88: <7>Dr. Osomatsu<7>Humpf! Pode chamar de<1>molenga, mas quem não<1>virou presunto fui eu!<2,2>
+Q344=0 TALK03 88: <7>Dr. Osomatsu<7>O laboratório voltou<1>ao normal! Só falta<1>consertar a descarga!<2,2>
