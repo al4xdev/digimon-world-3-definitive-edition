@@ -648,12 +648,10 @@ def render_story(tables, inv, en_rows, lang_rows):
         q, opts = ref[key]
         opts = sorted(opts)
         n = len(opts)
-        pt_opts = sorted(loaded["pt"][key][1]) if key in loaded.get("pt", {}) else []
-        cd_vals = [x[6] if x[6] != 0 or i >= len(pt_opts) else pt_opts[i][6] for i, x in enumerate(opts)]
         allies = ", ".join(str(x[3]) for x in opts) + ", -1" * (3 - n)
         bdeltas = ", ".join(str(x[4]) for x in opts) + ", 0" * (3 - n)
         rdeltas = ", ".join(str(x[5]) for x in opts) + ", 0" * (3 - n)
-        cdeltas = ", ".join(str(v) for v in cd_vals) + ", 0" * (3 - n)
+        cdeltas = ", ".join(str(x[6]) for x in opts) + ", 0" * (3 - n)
         lines.append(f"    {{ 0x{jpn_id(key[0]):X}, {key[1]}, {q}, {n}, {cells(c, key, 'label')}, {cells(c, key, 'line')}, "
                      f"{{ {allies} }}, {{ {bdeltas} }}, {{ {rdeltas} }}, {{ {cdeltas} }} }}, /* {key[0]} {key[1]} */")
     lines += ["    { 0, 0, 0, 0, { { 0 } }, { { 0 } }, { -1, -1, -1 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 } },", "};",

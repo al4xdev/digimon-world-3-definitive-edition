@@ -1232,8 +1232,8 @@ static const DefNpcArc npc_arcs[] = {
     { 3, 0x200, 365, 38, 38, 6 },  /* Agumon Coach — Stage 6 Finale (prog 38: TALK00 609) */
     { 4, 0x201, 57, 0, 4, 0 },     /* Grandpa Jake — Stage 0 (prog 4: TALK00 22, Q203) */
     { 4, 0x201, 57, 5, 10, 1 },    /* Grandpa Jake — Stage 1 (prog 5..10: TALK00 642) */
-    { 4, 0x201, 57, 14, 14, 3 },   /* Grandpa Jake — Stage 3 (prog 14: TALK00 644, Q260) */
-    { 4, 0x201, 57, 22, 22, 2 },   /* Grandpa Jake — Stage 2 (prog 22: TALK00 646) */
+    { 4, 0x201, 57, 14, 14, 2 },   /* Grandpa Jake — Stage 2 (prog 14: TALK00 644, Q260) */
+    { 4, 0x201, 57, 22, 22, 3 },   /* Grandpa Jake — Stage 3 (prog 22: TALK00 646) */
     { 4, 0x201, 57, 27, 37, 4 },   /* Grandpa Jake — Stage 4 (prog 27..37: TALK00 648) */
     { 4, 0x201, 57, 38, 38, 5 },   /* Grandpa Jake — Stage 5 Finale (prog 38: TALK00 649) */
     { 5, 0x201, 51, 0, 4, 0 },     /* Maniac Jack — Stage 0 (prog 4: TALK00 11, Q204) */
@@ -1243,15 +1243,15 @@ static const DefNpcArc npc_arcs[] = {
     { 5, 0x201, 51, 38, 38, 4 },   /* Maniac Jack — Stage 4 Finale (prog 38: TALK00 718) */
     { 6, 0x203, 45, 0, 3, 0 },     /* Newbie Shiro — Stage 0 (prog 2: TALK00 17, Q205) */
     { 6, 0x203, 45, 4, 4, 1 },     /* Newbie Shiro — Stage 1 (prog 4: TALK00 329) */
-    { 6, 0x203, 45, 12, 12, 3 },   /* Newbie Shiro — Stage 3 (prog 12: TALK00 421, ponte Q201) */
-    { 6, 0x203, 45, 14, 14, 4 },   /* Newbie Shiro — Stage 4 (prog 14: TALK00 423, Q262) */
-    { 6, 0x203, 45, 27, 37, 5 },   /* Newbie Shiro — Stage 5 (prog 27..37: TALK00 427) */
-    { 6, 0x203, 45, 38, 38, 2 },   /* Newbie Shiro — Stage 2 Finale (prog 38: TALK00 428) */
+    { 6, 0x203, 45, 12, 12, 2 },   /* Newbie Shiro — Stage 2 (prog 12: TALK00 421, ponte Q201) */
+    { 6, 0x203, 45, 14, 14, 3 },   /* Newbie Shiro — Stage 3 (prog 14: TALK00 423, Q262) */
+    { 6, 0x203, 45, 27, 37, 4 },   /* Newbie Shiro — Stage 4 (prog 27..37: TALK00 427) */
+    { 6, 0x203, 45, 38, 38, 5 },   /* Newbie Shiro — Stage 5 Finale (prog 38: TALK00 428) */
     { 7, 0x203, 49, 0, 3, 0 },     /* Lazy Alan — Stage 0 (prog 2: TALK00 13, Q206) */
     { 7, 0x203, 49, 4, 4, 1 },     /* Lazy Alan — Stage 1 (prog 4: TALK00 331) */
-    { 7, 0x203, 49, 14, 14, 3 },   /* Lazy Alan — Stage 3 (prog 14: TALK00 445, Q263) */
-    { 7, 0x203, 49, 22, 22, 4 },   /* Lazy Alan — Stage 4 (prog 22: TALK00 447) */
-    { 7, 0x203, 49, 38, 38, 2 },   /* Lazy Alan — Stage 2 Finale (prog 38: TALK00 450) */
+    { 7, 0x203, 49, 14, 14, 2 },   /* Lazy Alan — Stage 2 (prog 14: TALK00 445, Q263) */
+    { 7, 0x203, 49, 22, 22, 3 },   /* Lazy Alan — Stage 3 (prog 22: TALK00 447) */
+    { 7, 0x203, 49, 38, 38, 4 },   /* Lazy Alan — Stage 4 Finale (prog 38: TALK00 450) */
     { 8, 0x203, 52, 0, 3, 0 },     /* Digimon Fan Mary — Stage 0 (prog 2: TALK00 239, Q207) */
     { 8, 0x203, 52, 4, 4, 1 },     /* Digimon Fan Mary — Stage 1 (prog 4: TALK00 330) */
     { 8, 0x203, 52, 5, 10, 2 },    /* Digimon Fan Mary — Stage 2 Finale (prog 5..10: TALK00 431) */
@@ -1418,9 +1418,9 @@ static const DefNpcArc npc_arcs[] = {
     { 46, 0x25E, 122, 38, 38, 1 }, /* Líder Byakko — Stage 1 (prog 38: TALK01 196, ponte Q340) */
     /* Genbu City, 0x26F: wstag760 progress ranges */
     { 23, 0x26F, 37, 30, 30, 0 },  /* Genbu Gate Guard — Stage 0 (prog 30: TALK01 247, Q229) */
-    { 23, 0x26F, 37, 31, 31, 3 },  /* Genbu Gate Guard — Stage 3 (prog 31: TALK01 248) */
-    { 23, 0x26F, 37, 33, 37, 1 },  /* Genbu Gate Guard — Stage 1 (prog 33..37: TALK01 249) */
-    { 23, 0x26F, 37, 38, 38, 2 },  /* Genbu Gate Guard — Stage 2 Finale (prog 38: TALK01 250) */
+    { 23, 0x26F, 37, 31, 31, 1 },  /* Genbu Gate Guard — Stage 1 (prog 31: TALK01 248) */
+    { 23, 0x26F, 37, 33, 37, 2 },  /* Genbu Gate Guard — Stage 2 (prog 33..37: TALK01 249) */
+    { 23, 0x26F, 37, 38, 38, 3 },  /* Genbu Gate Guard — Stage 3 Finale (prog 38: TALK01 250) */
     { 23, 0x26F, 37, 43, 999, 4 }, /* Genbu Gate Guard — Stage 4 Post-Game (prog 43+: TALK01 252) */
     { 24, 0x26F, 39, 33, 37, 0 },  /* Genbu Veteran Guard — Stage 0 (prog 33..37: TALK01 261, Q230) */
     { 24, 0x26F, 39, 38, 38, 1 },  /* Genbu Veteran Guard — Stage 1 (prog 38: TALK01 262) */
