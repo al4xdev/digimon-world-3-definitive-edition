@@ -1034,3 +1034,14 @@ $GymT8P0: Ante enemigos más fuertes, sus<1>golpes elementales (☆ ★ ● ◆ 
 $GymT8P1: Tu afinidad con ☆ Fuego templa<1>ese golpe: cuanto más ☆ Fuego<1>entrenas, menos daño extra hace<1>CUALQUIER elemento enemigo, hasta<1>anularlo por completo.<1>Consejo: entrena ☆ Fuego si la<1>magia enemiga pega demasiado.
 CARDST 9: Anula la Carta PG recién<1>jugada y la descarta.
 CARDST 48: Anula la Carta PG marrón<1>recién jugada y descarta.
+
+$ChaHint0A: "<7><9><7>(Hmm... siento que nos<1>faltan "
+$ChaHint0B: " en algún<1>atributo...)<2,2><3>(...solo no sé cuál.)<2,2>"
+$ChaHint1A: "<7><9><7>(Ni me tomó en serio...<1>parece que faltan "
+$ChaHint1B: "<1>de algo...)<2,2><3>(...pero de qué?)<2,2>"
+$ChaHint2A: "<7><9><7>(Creo que necesitamos<1>"
+$ChaHint2B: " más en algún<1>stat...)<2,2><3>(Lástima no saber cuál.)<2,2>"
+$ChaHint3A: "<7><9><7>(Qué raro... faltan unos<1>"
+$ChaHint3B: " de algo en<1>nosotros.)<2,2><3>(No tengo idea de qué.)<2,2>"
+$ChaHint4A: "<7><9><7>(Aún no alcanza... nos<1>faltan "
+$ChaHint4B: " en algún<1>atributo...)<2,2><3>(...pero cuál será?)<2,2>"

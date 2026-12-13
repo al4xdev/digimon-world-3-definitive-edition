@@ -260,6 +260,34 @@ int def_hard_slot_closed(int slot) {
     return slot >= 2 && def_save_flag(DEF_SAVE_HARD);
 }
 
+int def_charisma_req(int index) {
+    extern s32 gamestate_party_stat_levels[];
+    int req;
+
+    if (index < 0 || index >= 15) {
+        return 0;
+    }
+    req = gamestate_party_stat_levels[index];
+    if (def_on() && def_save_flag(DEF_SAVE_HARD)) {
+        req /= 2;
+    }
+    return req;
+}
+
+int def_party_charisma(void) {
+    GamestateStats stats;
+    int sum = 0, n, id;
+
+    for (n = 0; n < 3; n++) {
+        id = gamestate_data.funcs.get_party_member(n);
+        if (id >= 0) {
+            gamestate_data.funcs.get_stats(id, &stats);
+            sum += stats.stats[5];
+        }
+    }
+    return sum;
+}
+
 /* New Game's choice, kept past the new game's own reset of the save's port state (gamestate_init_records). */
 static int new_game_hard;
 

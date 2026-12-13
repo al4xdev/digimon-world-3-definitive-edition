@@ -4721,6 +4721,9 @@ void fieldstg_actor_run_state(FieldstgActor *obj, void **data) {
             if (!special && def_story_npc_talk(obj->base.key1, talk->message)) {
                 break;
             }
+            if (!special) {
+                def_story_npc_charisma_check(obj->base.key1, obj->placed->flags_required, talk->flags_required, talk->message);
+            }
 #endif
             if (obj->sprite_file != 0 && !special) {
                 data[3] = fieldstg_dialog_create_talk(obj, talk->message);

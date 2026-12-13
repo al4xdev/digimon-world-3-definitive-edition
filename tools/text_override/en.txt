@@ -1181,3 +1181,14 @@ $GymT8P0: Against stronger foes, their<1>elemental hits (☆ ★ ● ◆ ■ ▲
 $GymT8P1: Your ☆ Fire affinity tempers that<1>blow: the more ☆ Fire you train,<1>the less extra damage ANY enemy<1>element deals, down to none at all.<1>Tip: train ☆ Fire when enemy magic<1>starts hitting too hard.
 CARDST 9: Cancels the PG Card just<1>played into trash can.
 CARDST 48: Cancels the Brown PG Card<1>just played into trash.
+
+$ChaHint0A: "<7><9><7>(Hmm... feels like I'm<1>short by "
+$ChaHint0B: " in some<1>stat...)<2,2><3>(...just no idea which.)<2,2>"
+$ChaHint1A: "<7><9><7>(Didn't even take me<1>seriously... short by<1>"
+$ChaHint1B: " of something...)<2,2><3>(...but what?)<2,2>"
+$ChaHint2A: "<7><9><7>(Think we need "
+$ChaHint2B: " more<1>in some stat for this...)<2,2><3>(Wish I knew which one.)<2,2>"
+$ChaHint3A: "<7><9><7>(Weird... feels like we<1>lack "
+$ChaHint3B: " of something.)<2,2><3>(No clue what, though.)<2,2>"
+$ChaHint4A: "<7><9><7>(Not enough yet... we're<1>missing "
+$ChaHint4B: " in some<1>stat...)<2,2><3>(...but which one?)<2,2>"

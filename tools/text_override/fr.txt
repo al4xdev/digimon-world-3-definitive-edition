@@ -1034,3 +1034,14 @@ $GymT8P0: Face aux ennemis plus forts, leurs<1>coups élémentaires (☆ ★ ●
 $GymT8P1: Votre affinité ☆ Feu tempère ce<1>coup : plus vous entraînez ☆ Feu,<1>moins TOUT élément ennemi ajoute<1>de dégâts, jusqu'à les annuler.<1>Astuce : entraînez ☆ Feu si la<1>magie ennemie frappe trop fort.
 CARDST 9: Annule la carte CP juste<1>jouée vers la corbeille.
 CARDST 48: Annule la CP marron juste<1>jouée vers la corbeille.
+
+$ChaHint0A: "<7><9><7>(Hmm... il nous manque<1>environ "
+$ChaHint0B: " dans une<1>stat...)<2,2><3>(...mais laquelle ?)<2,2>"
+$ChaHint1A: "<7><9><7>(Pas pris au sérieux...<1>il manque "
+$ChaHint1B: " de<1>quelque chose...)<2,2><3>(...mais quoi ?)<2,2>"
+$ChaHint2A: "<7><9><7>(Il nous faut "
+$ChaHint2B: " de plus<1>dans une stat...)<2,2><3>(Dommage, je sais pas<1>laquelle.)<2,2>"
+$ChaHint3A: "<7><9><7>(Bizarre... il manque<1>environ "
+$ChaHint3B: " de quelque<1>chose...)<2,2><3>(Aucune idée de quoi.)<2,2>"
+$ChaHint4A: "<7><9><7>(Pas encore assez... il<1>manque "
+$ChaHint4B: " dans une<1>stat...)<2,2><3>(...laquelle, déjà ?)<2,2>"

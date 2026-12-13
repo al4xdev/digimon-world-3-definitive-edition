@@ -366,6 +366,7 @@ int def_blast_heated(s32 id);        /* the Digimon `id` is still overheated: it
 void def_blast_cool_party(void);     /* the inn's rest (Gatomon): the party's overheat is gone */
 void def_story_frame(void);          /* the Velvet Room's story hooks (definitive_story.c), each idle field frame */
 int def_story_npc_talk(s32 actor_id, s32 msg);
+void def_story_npc_charisma_check(s32 actor_id, const u16 *placed_flags, const u16 *talk_flags, s32 msg);
 int def_story_npc_after_dialog(s32 actor_id, s32 *msg_out);
 void def_story_npc_indicator_draw(s32 actor_id, void *layer, s32 x, s32 y);
 void def_blast_started(s32 id);      /* the Digimon `id` took its Blast form (wfightmn_blast) */
@@ -611,6 +612,8 @@ void def_new_game_apply(void);
 void def_new_game_hero(int kaili); /* Girls Power: New Game's hero (DEF_SAVE_KAILI), asked after the difficulty */
 void def_hard_party_fix(void);
 int def_hard_slot_closed(int slot);
+int def_charisma_req(int index);
+int def_party_charisma(void);
 int def_bestiary_active(void);
 /* The hit callouts (port/game/definitive_callout.c): one frame of the word over the target, from the battle's tick. */
 void def_callout_frame(void);

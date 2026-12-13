@@ -1034,3 +1034,14 @@ $GymT8P0: Bei stärkeren Gegnern treffen ihre<1>Elementarangriffe (☆ ★ ● �
 $GymT8P1: Deine ☆ Feuer-Affinität dämpft das:<1>Je mehr ☆ Feuer du trainierst,<1>desto weniger Extraschaden macht<1>JEDES Gegnerelement, bis gar nichts.<1>Tipp: Trainiere ☆ Feuer, wenn<1>Gegnermagie zu hart trifft.
 CARDST 9: Annulliert die gerade<1>gespielte PG−Karte.
 CARDST 48: Annulliert die gerade<1>gespielte braune PG−Karte.
+
+$ChaHint0A: "<7><9><7>(Hmm... mir fehlen wohl<1>"
+$ChaHint0B: " in irgendeinem<1>Wert...)<2,2><3>(...nur in welchem?)<2,2>"
+$ChaHint1A: "<7><9><7>(Nimmt mich nicht ernst...<1>es fehlen "
+$ChaHint1B: " von<1>irgendwas...)<2,2><3>(...aber wovon?)<2,2>"
+$ChaHint2A: "<7><9><7>(Wir brauchen noch "
+$ChaHint2B: "<1>in einem Wert dafür...)<2,2><3>(Wenn ich nur wüsste,<1>in welchem.)<2,2>"
+$ChaHint3A: "<7><9><7>(Seltsam... uns fehlen<1>etwa "
+$ChaHint3B: " von irgendwas.)<2,2><3>(Keine Ahnung, wovon.)<2,2>"
+$ChaHint4A: "<7><9><7>(Reicht noch nicht... es<1>fehlen "
+$ChaHint4B: " in einem<1>Wert...)<2,2><3>(...aber in welchem?)<2,2>"

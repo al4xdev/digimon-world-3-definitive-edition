@@ -262,6 +262,16 @@ int def_story_text_own(int base_id, int index) {
 
 static unsigned char st_igor_text[1024]; /* Igor's reading of the bonds (ST_IGOR_READ) */
 
+static struct {
+    int phase;
+    s32 actor;
+    s32 file;
+    s32 msg;
+    int missing;
+    int last_pick;
+    unsigned char buf[512];
+} cha_hint = { 0, 0, 0, 0, 0, -1, { 0 } };
+
 /* A line of the disc said otherwise while a hook holds the story (def_text_override; `file` is a DMG container's table
  * as file | (table + 1) << 16): NULL keeps the usual one. */
 const unsigned char *def_story_text(int file, int index) {
@@ -277,6 +287,9 @@ const unsigned char *def_story_text(int file, int index) {
         if (fin != NULL) {
             return fin;
         }
+    }
+    if (cha_hint.phase == 2 && file == cha_hint.file && index == cha_hint.msg && cha_hint.buf[0] != 0) {
+        return cha_hint.buf;
     }
     if (file == ST_TALK01 && index == ST_TOM_LINE && seiryu_ask()) {
         story.tom_told = 1; /* his talk is the news: the player's feeling and the door follow it (def_story_frame) */
@@ -1309,11 +1322,105 @@ int def_story_npc_talk(s32 actor_id, s32 msg) {
     return 0;
 }
 
+static int find_failed_charisma_flag(const u16 *flags) {
+    int k;
+
+    if (flags == NULL) {
+        return -1;
+    }
+    for (k = 0; k < 64 && flags[k] != 0xFFFF; k += 2) {
+        u16 flag = flags[k];
+        u16 val = flags[k + 1];
+
+        if (((flag >> 8) & ~1) == 0x72 && val == 0) {
+            int idx = (int)(flag & 0x1FF);
+            if (idx >= 0 && idx < 15) {
+                return idx;
+            }
+        }
+    }
+    return -1;
+}
+
+void def_story_npc_charisma_check(s32 actor_id, const u16 *placed_flags, const u16 *talk_flags, s32 msg) {
+    int idx, missing;
+
+    cha_hint.phase = 0;
+    cha_hint.buf[0] = 0;
+    if (!def_on() || fieldstg_stage.talk_file == 0) {
+        return;
+    }
+    idx = find_failed_charisma_flag(talk_flags);
+    if (idx < 0) {
+        idx = find_failed_charisma_flag(placed_flags);
+    }
+    if (idx < 0) {
+        return;
+    }
+    missing = def_charisma_req(idx) - def_party_charisma();
+    if (missing <= 0) {
+        return;
+    }
+    cha_hint.phase = 1;
+    cha_hint.actor = actor_id;
+    cha_hint.file = fieldstg_stage.talk_file - records_language;
+    cha_hint.msg = msg;
+    cha_hint.missing = missing;
+}
+
+static void build_charisma_hint(int missing, int pick) {
+    extern unsigned char def_str_ChaHint0A[], def_str_ChaHint0B[];
+    extern unsigned char def_str_ChaHint1A[], def_str_ChaHint1B[];
+    extern unsigned char def_str_ChaHint2A[], def_str_ChaHint2B[];
+    extern unsigned char def_str_ChaHint3A[], def_str_ChaHint3B[];
+    extern unsigned char def_str_ChaHint4A[], def_str_ChaHint4B[];
+    const unsigned char *prefixes[5] = {
+        def_str_ChaHint0A, def_str_ChaHint1A, def_str_ChaHint2A, def_str_ChaHint3A, def_str_ChaHint4A,
+    };
+    const unsigned char *suffixes[5] = {
+        def_str_ChaHint0B, def_str_ChaHint1B, def_str_ChaHint2B, def_str_ChaHint3B, def_str_ChaHint4B,
+    };
+    int p = 0;
+
+    if (pick < 0 || pick >= 5) {
+        pick = 0;
+    }
+    cha_hint.buf[0] = 0;
+    def_glyph_put(cha_hint.buf, &p, (int)sizeof(cha_hint.buf), prefixes[pick]);
+    def_glyph_number(cha_hint.buf, &p, (int)sizeof(cha_hint.buf), missing);
+    def_glyph_put(cha_hint.buf, &p, (int)sizeof(cha_hint.buf), suffixes[pick]);
+}
+
 int def_story_npc_after_dialog(s32 actor_id, s32 *msg_out) {
     const DefStoryChoice *c;
     const unsigned char *const *labels;
 
-    if (npc_choice.phase == 0 || npc_choice.actor != actor_id) {
+    if (npc_choice.phase == 0) {
+        if (cha_hint.phase == 2 && cha_hint.actor == actor_id) {
+            cha_hint.phase = 0;
+            cha_hint.buf[0] = 0;
+            return 0;
+        }
+        if (cha_hint.phase == 1 && cha_hint.actor == actor_id) {
+            int pick = (int)((port_frames + (unsigned long)(u32)actor_id * 7ul) % 5ul);
+            if (pick == cha_hint.last_pick) {
+                pick = (pick + 1) % 5;
+            }
+            cha_hint.last_pick = pick;
+            build_charisma_hint(cha_hint.missing, pick);
+            if (cha_hint.buf[0] == 0) {
+                cha_hint.phase = 0;
+                return 0;
+            }
+            cha_hint.phase = 2;
+            if (msg_out != NULL) {
+                *msg_out = cha_hint.msg;
+            }
+            return 2;
+        }
+        return 0;
+    }
+    if (npc_choice.actor != actor_id) {
         return 0;
     }
     if (npc_choice.phase == 4) {
@@ -1833,6 +1940,7 @@ void def_story_savestate(struct PortState *s) {
     PORT_STATE_VAR(s, dream);
     PORT_STATE_VAR(s, choice);
     PORT_STATE_VAR(s, npc_choice);
+    PORT_STATE_VAR(s, cha_hint);
     PORT_STATE_VAR(s, st_galactic);
     PORT_STATE_VAR(s, oik);
     PORT_STATE_VAR(s, ok_talks);

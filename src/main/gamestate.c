@@ -389,6 +389,9 @@ s32 gamestate_check_party_stat(s32 i, s32 flag) {
     s32 sum = 0;
     s32 n;
     s32 id;
+#ifdef PC_PORT
+    s32 req = def_charisma_req(i);
+#endif
 
     for (n = 0; n < 3; n++) {
         id = gamestate_data.funcs.get_party_member(n);
@@ -398,13 +401,25 @@ s32 gamestate_check_party_stat(s32 i, s32 flag) {
         }
     }
     if (flag) {
+#ifdef PC_PORT
+        if (sum >= req) {
+            return 1;
+        }
+#else
         if (sum >= gamestate_party_stat_levels[i]) {
             return 1;
         }
+#endif
     } else {
+#ifdef PC_PORT
+        if (sum < req) {
+            return 1;
+        }
+#else
         if (sum < gamestate_party_stat_levels[i]) {
             return 1;
         }
+#endif
     }
     return 0;
 }
