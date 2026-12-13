@@ -609,7 +609,7 @@ const unsigned char *def_mat_held_text(int i, int slot);
 const unsigned char *def_mat_kind(int i);
 void def_new_game_difficulty(int hard);
 void def_new_game_apply(void);
-void def_new_game_hero(int kaili); /* Girls Power: New Game's hero (DEF_SAVE_KAILI), asked after the difficulty */
+void def_new_game_hero(int kail); /* Girls Power: New Game's hero (DEF_SAVE_KAIL), asked after the difficulty */
 void def_hard_party_fix(void);
 int def_hard_slot_closed(int slot);
 int def_charisma_req(int index);
@@ -671,8 +671,8 @@ int def_train_no_stat_loss(void);
 extern s32 port_field_wide;
 extern s32 port_field_slots[3][3];
 
-/* Girls Power (port/game/girls_power.c): Kaili is the hero and Junior her friend,
- * in a save whose New Game chose her (DEF_SAVE_KAILI). cdload calls port_girls_loaded when file `id` has just been read
+/* Girls Power (port/game/girls_power.c): Kail is the hero and Junior her friend,
+ * in a save whose New Game chose her (DEF_SAVE_KAIL). cdload calls port_girls_loaded when file `id` has just been read
  * into `data`: the field sprite files of the two are repainted in place (the other's head, the clothes recoloured).
  * port_girls_refresh: the save's hero may have changed (New Game, a save read from a card): the cached sprite files
  * painted the other way are dropped, so they load again. Off under a replay script; DW3_GIRLS=0/1 forces it. */
@@ -682,17 +682,17 @@ void port_girls_refresh(void);
 /* Sprite packs (port/game/sprite_packs.c, docs/definitive-edition/sprite-packs.md): hand-drawn field sprite frames from
  * a data mod ("sprites") or DW3_SPRITE_PACK. port_sprite_packs_patch raises the sizes of the files the pack grows
  * (before cdload reads them; port_girls_loaded calls it for every file); port_sprite_packs_apply changes a file just
- * read (kaili: Girls Power has repainted it, for a pack made for her); port_sprite_packs_data_mod is game_data_mod's. */
+ * read (kail: Girls Power has repainted it, for a pack made for her); port_sprite_packs_data_mod is game_data_mod's. */
 struct PortJson;
 void port_sprite_packs_patch(void);
-void port_sprite_packs_apply(s32 id, u8 *data, int kaili);
+void port_sprite_packs_apply(s32 id, u8 *data, int kail);
 int port_sprite_packs_load(const char *path);
 int port_sprite_packs_data_mod(const char *id, const char *dir, const struct PortJson *manifest);
-int port_girls_on(void); /* 1: Kaili is the hero (the story's Kaili-mode lines, definitive_story.c) */
+int port_girls_on(void); /* 1: Kail is the hero (the story's Kail-mode lines, definitive_story.c) */
 void port_girls_reskin(void); /* the hero's skin worn changed (definitive_skins.c): the files in memory repainted */
 struct PortState;
 void port_girls_savestate(struct PortState *s); /* what the files in memory were painted for */
-void port_girls_tim(u8 *tim); /* tim_load_all, before each TIM's upload: Junior's portrait frame -> Kaili's */
+void port_girls_tim(u8 *tim); /* tim_load_all, before each TIM's upload: Junior's portrait frame -> Kail's */
 /* The rare foes' palette swap (port/game/definitive_recolor.c): fightstg_slots_add tells which model it added with
  * which id; fightstg_model_update tells where a model's texture went (its VRAM page); the mesh's texture command
  * tells each CLUT it uses, and a recoloured model's CLUT is turned in VRAM the first time. */

@@ -38,7 +38,7 @@ after every load). The first half ends with the port's event command **`0x7F00 1
 `fieldstg_event.c` case 0x7F): Junior is pulled into the room alone with Igor, who gives him the key (`TALK05` 18,
 `DEF_STORY_IGOR`); the room sends him back to the spot he stood on (`st_junior`) and the stage replays the scene from the
 cut: actors put back (PLACE, idle facing) and the camera snapped, then Ivy and Teddy ask why he froze (event texts 1..4
-replaced by `$OpenIvy1`, `$OpenTeddy`, `$OpenJunior`, `$OpenIvy2`; the Kaili mode swaps the names), then the game's own scene
+replaced by `$OpenIvy1`, `$OpenTeddy`, `$OpenJunior`, `$OpenIvy2`; the Kail mode swaps the names), then the game's own scene
 from text 13 ("You still haven't made up your mind?"). If the script is not the expected one the cut is skipped (logged).
 
 **Step 4, "The Seiryu Badge": Repeating Tom**. The Guide's row asks
@@ -96,12 +96,12 @@ it done (its flag 0x40A5 is set by no one).
 **The hero's choices and the echoes.** The scenes' choices (`en_choices.txt`, `Q<n> FILE:sub index@<k>: label | full balloon
 text`): before entry `index` the event's dialog holds (`def_story_event_dialog`, asked by `fieldstg_event.c` before each event
 dialog) while the same panel shows up to 3 labels (at most 26 letters); the balloon then says the line picked
-(`def_story_line`) and the scene goes on as the game's. An echo (`en_echoes.txt`, `Q<n>=<k>[,<k>...] [kaili] FILE[:sub] index:
-text`) is said in place of an entry while answer n is one of the options listed (`kaili`: only in Girls Power's mode, a plain
+(`def_story_line`) and the scene goes on as the game's. An echo (`en_echoes.txt`, `Q<n>=<k>[,<k>...] [kail] FILE[:sub] index:
+text`) is said in place of an entry while answer n is one of the options listed (`kail`: only in Girls Power's mode, a plain
 echo in both); an entry's echoes are tried in file order, the first that holds wins; an echo keeps the entry's speaker, and a
-choice entry cannot have one. `def_story_line(file, index)` answers in this order: the hero's choice, an echo, the Kaili
+choice entry cannot have one. `def_story_line(file, index)` answers in this order: the hero's choice, an echo, the Kail
 line, the rewritten line, then the disc's. Counts today: 111 scene questions (numbered between Q8 and Q150, never
-renumbered) with 336 options; 600 echoes (30 of them Kaili-only).
+renumbered) with 336 options; 600 echoes (30 of them Kail-only).
 
 **Story answers in the save** (`def_record_story_answer` / `_set_`, `definitive_bestiary.c`): `DEF_STORY_ANSWERS` = 160 answers
 at 2 bits each (`DEF_STORY_ANSWER_BYTES` = 40 bytes at `REC2_ANSWERS`, right after the Blast data in card record 2; answer q
@@ -111,17 +111,17 @@ an older record reads 0. See [Save format](save-format.md#save-format-memory-car
 **The story rewrite.** Written in Brazilian Portuguese, with the English, French, German, Italian and Spanish
 translated from it. The sources are in `tools/text_override/`. `pt_story.txt` / `en_story.txt` (`FILE:sub index: text`
 for an event scene's table, `FILE index: text` for a talk file): childish or simple dialogue made more serious without
-changing order or quests, and gender-neutral wherever the hero is concerned. `pt_kaili.txt` / `en_kaili.txt`: Girls
+changing order or quests, and gender-neutral wherever the hero is concerned. `pt_kail.txt` / `en_kail.txt`: Girls
 Power's mode, the lines the automatic name swap gets wrong; a text starting `>hero ` is said by the hero (the balloon
 moves to the player). FR/DE/IT/ES have the same four files. `DW3_STORY=0` turns the layer off (the game's own text, to compare). Logs: `story: echo ...`, `story:
-kaili line ...`, `story: ... choice N answered M`. Text rules: the same speaker plate and control codes as the disc's line, 22 letters a line in balloons (38 in unplated
+kail line ...`, `story: ... choice N answered M`. Text rules: the same speaker plate and control codes as the disc's line, 22 letters a line in balloons (38 in unplated
 narration), 3 lines a page, each page ending with `<2,2>` and every later page starting with `<3>`, and no gendered word
 about the hero. Girls Power's swap (`tools/gen_text_override.py`, `NAMES`): every line without its own
 entry names Junior as Ivy, and Ivy or Kail as Junior (Smith Junior keeps his name), rewrapped within its page. With
-their own entries in `en_kaili.txt`: the brother's lines, the "he/him" ones (DMG700:0 2, DMG200:32 3, DMG600:15
+their own entries in `en_kail.txt`: the brother's lines, the "he/him" ones (DMG700:0 2, DMG200:32 3, DMG600:15
 18/20/23) and the account-name joke (DMG200:3/4/5 7-8); the swap makes the `$Open*` lines. Portuguese swaps the same
 names: its rewrite is written without gendered words or articles next to them, and a line that still needs its own
-Girls Power wording has one in `pt_kaili.txt`.
+Girls Power wording has one in `pt_kail.txt`.
 
 **The Oikawa's arc (step 26 -> 27, `oikawa_hook`).** After Bulbmon, event 711 sets step 27 and leaves the player in the
 Bug Maze Pit's hall (map 0x245, WSTAG540) at (1800,524). While he is unbeaten the hooded dealer is added to that map's

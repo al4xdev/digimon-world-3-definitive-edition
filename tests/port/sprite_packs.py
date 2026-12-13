@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Sprite packs (port/game/sprite_packs.c, docs/definitive-edition/sprite-packs.md): a pack made here from the disc's
-own frames (no art in the repository) is given with DW3_SPRITE_PACK, Kaili the hero (DW3_GIRLS=1), and the files
+own frames (no art in the repository) is given with DW3_SPRITE_PACK, Kail the hero (DW3_GIRLS=1), and the files
 Girls Power writes with DW3_GIRLS_DUMP are checked against what the pack asks:
   - NEW: the ladder file grows by one frame, after its old frames, with the pack's pixels and colours;
   - ENTRY: a script entry shows that frame at the pack's offsets;

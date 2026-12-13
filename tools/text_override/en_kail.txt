@@ -1,4 +1,4 @@
-# The story's lines in Girls Power's Kaili mode, same format as en_story.txt. The roles swap: the hero is the girl
+# The story's lines in Girls Power's Kail mode, same format as en_story.txt. The roles swap: the hero is the girl
 # (Ivy in the Real World, the player's account name in the Digital World) and Kurt is her brother; the friend is the
 # boy, Junior, in both worlds (he kept his real name as his account name, where the original's Ivy took Kail). A text
 # starting `>hero ` is said by the hero (the balloon moves to the player). Every entry left out that names Junior, Ivy

@@ -17,7 +17,7 @@ STGMCARD steps: 0x48 read and 0x36 write for record 1; 0x49 read and 0x37 write 
 for record 3. The slot size is 0x2700 (`memcard_init`, `src/main/memcard.c`), so three slots fit in 0x7800 and the card's
 last 0x800 bytes hold eight 0x100 records the game never writes.
 
-`REC_EXTRA` (record 1, offsets): 0-1 "X1"; 2 flags (`DEF_SAVE_HARD` 1, `DEF_SAVE_KAILI` 2); 4-7 Guardromon network mask; 8
+`REC_EXTRA` (record 1, offsets): 0-1 "X1"; 2 flags (`DEF_SAVE_HARD` 1, `DEF_SAVE_KAIL` 2); 4-7 Guardromon network mask; 8
 region_area; 9 region_chain; 10-25 sixteen common materials (u8, cap 99); 26-27 replica bits (16); 28-29 and 30-33 DRI
 unlocked/best stage.
 

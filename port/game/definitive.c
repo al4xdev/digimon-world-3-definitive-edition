@@ -299,20 +299,20 @@ void def_new_game_difficulty(int hard) {
     def_save_flag_set(DEF_SAVE_HARD, hard);
 }
 
-/* Girls Power: the hero New Game chose, kept the same way (the save's DEF_SAVE_KAILI). */
-static int new_game_kaili;
+/* Girls Power: the hero New Game chose, kept the same way (the save's DEF_SAVE_KAIL). */
+static int new_game_kail;
 
-void def_new_game_hero(int kaili) {
-    new_game_kaili = kaili;
-    def_save_flag_set(DEF_SAVE_KAILI, kaili);
+void def_new_game_hero(int kail) {
+    new_game_kail = kail;
+    def_save_flag_set(DEF_SAVE_KAIL, kail);
     port_girls_refresh();
 }
 
 void def_new_game_apply(void) {
     def_save_flag_set(DEF_SAVE_HARD, new_game_hard);
-    def_save_flag_set(DEF_SAVE_KAILI, new_game_kaili);
+    def_save_flag_set(DEF_SAVE_KAIL, new_game_kail);
     new_game_hard = 0;
-    new_game_kaili = 0;
+    new_game_kail = 0;
     port_girls_refresh();
 }
 
@@ -1218,7 +1218,7 @@ void def_savestate(struct PortState *s) {
     def_recolor_savestate(s); /* which model is the rare foe's, for its palette */
     def_persona_savestate(s); /* the enemy personas: who is fought, each slot's phase and what was learnt */
     def_skin_savestate(s);
-    port_girls_savestate(s); /* what the hero's files in memory were painted for (Kaili, the skin) */
+    port_girls_savestate(s); /* what the hero's files in memory were painted for (Kail, the skin) */
     def_guide_savestate(s); /* the Guide's screen and notice, with the field's heap they point into */
     def_gym_savestate(s);   /* the gym's question and guide, the same way */
     def_bm_savestate(s);    /* the Black Market's screen, the same way */

@@ -180,10 +180,10 @@ typedef struct DefTextOverride {
     int index;
     const unsigned char *bytes;
 } DefTextOverride;
-/* The story rewrite (tools/text_override/<lang>_story.txt, _kaili.txt, _choices.txt, _echoes.txt,
+/* The story rewrite (tools/text_override/<lang>_story.txt, _kail.txt, _choices.txt, _echoes.txt,
  * generated into definitive_story_text.c, read by definitive_story.c), in every language of DEF_STORY_LANGS (def_lang()'s
  * order): sorted by file then entry, the file named as def_text_override matches it (a DMG container's table:
- * file | (table + 1) << 16). `hero` (Kaili mode): the balloon moves to the hero. A choice: the hero line `index` the
+ * file | (table + 1) << 16). `hero` (Kail mode): the balloon moves to the hero. A choice: the hero line `index` the
  * player picks among `count` (labels for the panel, lines for the balloon); its answer is kept as story answer
  * `question` (def_record_story_answer). What a language lacks (a NULL, an entry not in its table) is the English's. */
 #define DEF_STORY_LANGS 6 /* English, Portuguese, French, German, Italian, Spanish */
@@ -205,8 +205,8 @@ typedef struct DefStoryChoice {
     signed char rep_delta[3];
     short cha_delta[3];
 } DefStoryChoice;
-extern const DefStoryLine *const def_story_lines[DEF_STORY_LANGS], *const def_kaili_lines[DEF_STORY_LANGS];
-extern const int def_story_line_count[DEF_STORY_LANGS], def_kaili_line_count[DEF_STORY_LANGS];
+extern const DefStoryLine *const def_story_lines[DEF_STORY_LANGS], *const def_kail_lines[DEF_STORY_LANGS];
+extern const int def_story_line_count[DEF_STORY_LANGS], def_kail_line_count[DEF_STORY_LANGS];
 extern const DefStoryChoice def_story_choices[];
 extern const int def_story_choice_count;
 /* A line that remembers an earlier answer (<lang>_echoes.txt): said in place of the entry's line while story answer
@@ -237,7 +237,7 @@ static inline const char *def_pick(const char *en, const char *pt, const char *f
 
     return l > 0 && l < 6 && t[l] != NULL ? t[l] : en;
 }
-void def_language_kaili(int on); /* the port's own strings name Kail's friend Junior in the Kaili mode */
+void def_language_kail(int on); /* the port's own strings name Kail's friend Junior in the Kail mode */
 
 /* The rookies' MP (port/game/definitive_mp.c). The MP is the rookie's; the forms have none of their own. */
 #define DEF_MP_START 140        /* starting MP and max MP of Kotemon, Kumamon, Monmon and Guilmon (Veemon keeps its 150) */
@@ -1062,7 +1062,7 @@ void def_bestiary_reset(void);
 /* The slot's other port state, kept in the same card record: the Guardromon network's unlocked nodes (a bit each,
  * game_mods.c's table) and the save's flags. Reset with the table (a new game), read and written with it. */
 #define DEF_SAVE_HARD 1 /* the save is a Hard Mode one: the party is two Digimon */
-#define DEF_SAVE_KAILI 2 /* the save's hero is Kaili (Girls Power, port/game/girls_power.c); without it, Junior */
+#define DEF_SAVE_KAIL 2 /* the save's hero is Kail (Girls Power, port/game/girls_power.c); without it, Junior */
 unsigned int def_network_mask(void);
 void def_network_unlock(int node);
 int def_save_flag(int flag);

@@ -11,14 +11,14 @@
  *            then n+1, ...); the template, an existing frame, gives the VRAM fields
  *   2 PAINT  u16 frame, u8 w, u8 h, u16 clut[16], w*h indices: an existing frame (skipped when the size differs)
  *   3 ENTRY  u16 script, u16 entry, u16 frame, s16 x, s16 y: a script entry's frame and offsets
- * Flags: SP_KAILI, only while Kaili is the hero (Girls Power), applied over its repaint and before the skin's.
+ * Flags: SP_KAIL, only while Kail is the hero (Girls Power), applied over its repaint and before the skin's.
  *
  * A drawing per step needs more frames than the game has where it slides one frame along (a ladder's top, a jump),
  * so a file with new frames grows: its filetable_sectors entry is raised when the pack is read, before the file is,
  * so cdload's heap buffer (sectors << 11) has room; once read, the offset table gets the new entries (the data after
  * it moves down, every offset with it) and the new TIMs go after the file's old end. Scripts and tables name frames by
  * index, which the old frames keep. A buffer read at the old size (a state saved without the pack) is left alone.
- * The sizes are raised only while the pack applies (a Kaili pack: while she is the hero), so a Junior game, and every
+ * The sizes are raised only while the pack applies (a Kail pack: while she is the hero), so a Junior game, and every
  * replay against the emulator, reads the disc's sizes and keeps the original heap. */
 #include <stdio.h>
 #include <stdlib.h>
@@ -31,7 +31,7 @@
 #include "port.h"
 #include "port_harness.h"
 
-#define SP_KAILI 1
+#define SP_KAIL 1
 #define SP_FILES 16
 #define SP_REC_NEW 1
 #define SP_REC_PAINT 2
@@ -107,7 +107,7 @@ void port_sprite_packs_patch(void) {
             sp_take("the built-in pack (Ivy, by Fiore)", copy, (long)sizeof(sp_builtin_pack));
         }
     }
-    on = sp_state == 1 && (!(sp_flags & SP_KAILI) || port_girls_on());
+    on = sp_state == 1 && (!(sp_flags & SP_KAIL) || port_girls_on());
     for (i = 0; i < sp_nfiles; i++) {
         filetable_sectors[sp_files[i].id] = (u16)(on ? sp_files[i].grown : sp_files[i].sectors);
     }
@@ -191,7 +191,7 @@ static int sp_take(const char *path, u8 *data, long len) {
     sp_count = sp_u32(data + 12);
     sp_state = 1;
     port_sprite_packs_patch();
-    port_log("sprite packs: %s (%u records%s)", path, sp_count, sp_flags & SP_KAILI ? ", while Kaili is the hero" : "");
+    port_log("sprite packs: %s (%u records%s)", path, sp_count, sp_flags & SP_KAIL ? ", while Kail is the hero" : "");
     return 1;
 }
 
@@ -299,13 +299,13 @@ static int sp_grow(u8 *data, s32 id) {
     return 1;
 }
 
-void port_sprite_packs_apply(s32 id, u8 *data, int kaili) {
+void port_sprite_packs_apply(s32 id, u8 *data, int kail) {
     const u8 *p, *end;
     u32 r;
     s32 n;
 
     port_sprite_packs_patch();
-    if (sp_state != 1 || data == NULL || ((sp_flags & SP_KAILI) && !kaili) || !sp_grow(data, id)) {
+    if (sp_state != 1 || data == NULL || ((sp_flags & SP_KAIL) && !kail) || !sp_grow(data, id)) {
         return;
     }
     n = sp_count_of(data);

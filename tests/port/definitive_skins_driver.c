@@ -26,7 +26,7 @@ static void check(const char *name, int ok) {
 #define RGB(r, g, b) ((unsigned short)((r) | (g) << 5 | (b) << 10))
 
 int main(void) {
-    /* Kaili's roles (girls_power.c's gp_kaili): hair 4, 6, 14; skin 1, 2. */
+    /* Kail's roles (girls_power.c's gp_kail): hair 4, 6, 14; skin 1, 2. */
     static const unsigned short hair = (1 << 4) | (1 << 6) | (1 << 14), skin = (1 << 1) | (1 << 2);
     unsigned short base[16], clut[16];
     unsigned char rec[DEF_SKIN_RECORD], bad[DEF_SKIN_RECORD];

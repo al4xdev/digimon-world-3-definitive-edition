@@ -177,7 +177,7 @@ Sepikmon's board.
 - Painting (`girls_power.c`): the hero's field sprites are 4-bit frames, each with its own 16-colour CLUT. The hero files are
   the ones Junior's actors use (0x186, 0x187, 0x3C9..0x3CC); with Girls Power they become Kail when cdload reads them. The
   hair and skin indices come from each person's `GpWho` masks (Kail hair 4/6/14, skin 1/2; Junior cap 2/3/7, skin 8/9).
-  `gp_skin` always starts from the hero's original CLUT (`gp_ref_kaili.clut` or `gp_ref_junior.clut`), so repainting never
+  `gp_skin` always starts from the hero's original CLUT (`gp_ref_kail.clut` or `gp_ref_junior.clut`), so repainting never
   accumulates and a frame with another CLUT is left alone. `port_girls_reskin` (every field frame, from
   `def_superhunt_frame`) repaints files already in memory when the worn skin changes; no map change is needed (it shows on
   the next animation frame; a standing sprite does not return to VRAM). `port_girls_refresh` (New Game, card read) also

@@ -15,7 +15,7 @@ Looking (FILE is the sprite file's id in hex, 187 for P002PLAY; FRAME the frame'
 
 Drawing (a set is sets/NAME.txt: the frames of one animation and direction, typed pixel by pixel; see SET below):
   set NAME [--open] [--slow N]    review/NAME.png (Junior's frames, the drawn ones big, both small and mirrored) and
-                                  review/NAME.gif (Junior, Kaili as she was, Kaili drawn, at the game's pace; --slow N
+                                  review/NAME.gif (Junior, Kail as she was, Kail drawn, at the game's pace; --slow N
                                   times slower); --open shows a numbered copy of the GIF. Nothing else is written:
                                   the one to review.
   lean NAME                       per frame, where his and her head, torso and legs sit across (the centre of each
@@ -23,12 +23,12 @@ Drawing (a set is sets/NAME.txt: the frames of one animation and direction, type
                                   or on tiptoe shows as legs under the torso where his are behind it
   far OUT NAME... [--open] [--scale N] [--slow N] [--no-game] [--mp4]
                                   review/OUT.gif seen from afar (N times the game's size, 3 by default), one column
-                                  per set: Junior, Kaili as the game has her now, Kaili as the set draws her, each
+                                  per set: Junior, Kail as the game has her now, Kail as the set draws her, each
                                   cycling at the game's pace. Small is how pixel art is judged: the lean of a body,
                                   a foot that reads as a tiptoe, show at a glance there and hide up close.
                                   --slow N holds each pose N times longer: for a model that watches video, which
                                   samples a second or two at a time and would miss most of a fast cycle;
-                                  --no-game leaves out the row of Kaili as the game has her (only the reference
+                                  --no-game leaves out the row of Kail as the game has her (only the reference
                                   and the new drawing, nothing to mix up); --mp4 also writes review/OUT.mp4 for a
                                   model that watches video: 60 fps, each pose held its vsyncs as in the game, three
                                   cycles at the game's speed and then two at a quarter of it, scaled up without
@@ -48,7 +48,7 @@ SET: lines of a set file. `#` a comment. `file 187`. `also 186`: `save` writes t
 to its frames (the same picture at the same place on screen). `part NAME` and then its pixel rows. `frame 42 the note the
 header gets` and then, in order, `use PART X Y [m]` (a part put at X, Y; m mirrored, the rows as wide as the widest)
 and `draw X Y` with pixel rows after it. A pixel row is `.` (leaves the pixel), `0` (empties it) and 1-9 A-F (an
-index of the palette the frame ends with: Kaili's in Junior's files, Junior's in hers). A frame starts empty: the set
+index of the palette the frame ends with: Kail's in Junior's files, Junior's in hers). A frame starts empty: the set
 is the whole frame, nothing of the automatic one.
 
 The recipe (`save`): the header must never hold the disc's pixels, and a head that the pose does not change is drawn
@@ -90,7 +90,7 @@ HEADER = """/* Girls Power's hand-drawn retouches (port/game/girls_power.c, tool
  *     the file's table (a piece of his own frames in her colours)
  *   GP_ART(file id, frame, rows)
  *     one string per row of the frame, each as wide as the frame, top to bottom: '.' keeps the pixel, '0' empties
- *     it, 1-9 A-F set its colour, an index of the palette the frame ends with (Kaili's in Junior's files, Junior's in
+ *     it, 1-9 A-F set its colour, an index of the palette the frame ends with (Kail's in Junior's files, Junior's in
  *     hers)
  *
  * The pixels here are drawn by hand for this port (the clothes' patterns redrawn in new poses); the disc's own frames
@@ -606,7 +606,7 @@ def cmd_set(name, show=False, slow=1):
         big = im.resize((im.width * scale, im.height * scale), Image.NEAREST)
         full = Image.new("RGB", (big.width, big.height + 22), (30, 30, 40))
         full.paste(big, (0, 22))
-        for k, t in enumerate(("Junior original", "Kaili antes", "Kaili nova (quadro %d)" % f)):
+        for k, t in enumerate(("Junior original", "Kail antes", "Kail nova (quadro %d)" % f)):
             ImageDraw.Draw(full).text((k * cw * scale + 8, 5), t, fill=(235, 235, 235))
         ims.append(full)
     gif = REVIEW / (name + ".gif")
@@ -636,7 +636,7 @@ def cmd_lean(name):
             return sum(xs) / len(xs)
         return centre(top, top + n * 4 // 10), centre(top + n * 4 // 10, top + n * 7 // 10), centre(top + n * 7 // 10,
                                                                                                      ys[-1] + 1)
-    print("frame  Junior: torso-head legs-torso   Kaili: torso-head legs-torso   (columns; + is screen right)")
+    print("frame  Junior: torso-head legs-torso   Kail: torso-head legs-torso   (columns; + is screen right)")
     for f, _, rows in frames:
         j, k = bands(rows_of(d, f)), bands(rows)
         print("%5d          %+5.1f      %+5.1f            %+5.1f      %+5.1f" % (f, j[1] - j[0], j[2] - j[1],
@@ -661,7 +661,7 @@ def cmd_far(out, names, show=False, scale=3, slow=1, game=True, mp4=False):
     H = max(c[5] for c in cells)
     label = 12
     ims, times_ = [], []
-    shown = ("Junior", "Kaili no jogo", "Kaili nova") if game else ("Junior", "Kaili nova")
+    shown = ("Junior", "Kail no jogo", "Kail nova") if game else ("Junior", "Kail nova")
     for i in range(n):
         im = Image.new("RGB", (W, len(shown) * (H + 4) + 4), FIELD)
         x = 6

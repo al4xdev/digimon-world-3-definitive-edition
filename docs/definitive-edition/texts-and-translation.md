@@ -17,7 +17,7 @@
   4 it, 5 es: from the preset or `DW3_LANG=pt`, else `records_language`); `def_text_overrides_of(lang)` gives the table
   and `def_pick()` picks among six C literals (title questions, Rush and flee prompts, compass). The callout font
   (`def_poly_text`) draws capitals only: no apostrophe, `¿ ¡` or `ß` (write SS).
-- **The story rewrite** (`<lang>_story.txt`, `<lang>_kaili.txt`, `<lang>_choices.txt`, `<lang>_echoes.txt` for `en`,
+- **The story rewrite** (`<lang>_story.txt`, `<lang>_kail.txt`, `<lang>_choices.txt`, `<lang>_echoes.txt` for `en`,
   `pt`, `fr`, `de`, `it` and `es`) is generated into `port/game/definitive_story_text.c`. Formats, counts and the lookup
   order are in [The story layer](story.md#the-story-layer-velvet-room-in-the-main-story).
 - **PT-BR is the story rewrite's source language**, in the tone of the classic 80s/90s Brazilian anime dubs; the

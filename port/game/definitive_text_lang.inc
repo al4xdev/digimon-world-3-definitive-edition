@@ -15936,10 +15936,10 @@ const DefTextOverride *def_text_overrides_of(int lang, int *count) {
 }
 
 static int def_lang_now = -1;
-static int def_lang_kaili; /* Girls Power's Kaili mode: the strings with Junior, Ivy and Kail swapped */
+static int def_lang_kail; /* Girls Power's Kail mode: the strings with Junior, Ivy and Kail swapped */
 
 /* Language 0 English, 1 Portuguese, 2 French, 3 German, 4 Italian, 5 Spanish: every string of the port's own is copied
- * into its def_str_* buffer, the Kaili mode's variant when it has one. */
+ * into its def_str_* buffer, the Kail mode's variant when it has one. */
 void def_language_set(int lang) {
     def_lang_now = lang >= 0 && lang <= 5 ? lang : 0;
     switch (def_lang_now) {
@@ -16135,12 +16135,12 @@ void def_language_set(int lang) {
     case 5: memcpy(def_str_TomGone, def_es_str_TomGone, 155); break;
     }
     switch (def_lang_now) {
-    case 0: if (def_lang_kaili) memcpy(def_str_OpenIvy1, def_enk_str_OpenIvy1, 53); else memcpy(def_str_OpenIvy1, def_en_str_OpenIvy1, 59); break;
-    case 1: if (def_lang_kaili) memcpy(def_str_OpenIvy1, def_ptk_str_OpenIvy1, 58); else memcpy(def_str_OpenIvy1, def_pt_str_OpenIvy1, 64); break;
-    case 2: if (def_lang_kaili) memcpy(def_str_OpenIvy1, def_frk_str_OpenIvy1, 61); else memcpy(def_str_OpenIvy1, def_fr_str_OpenIvy1, 67); break;
-    case 3: if (def_lang_kaili) memcpy(def_str_OpenIvy1, def_dek_str_OpenIvy1, 52); else memcpy(def_str_OpenIvy1, def_de_str_OpenIvy1, 58); break;
-    case 4: if (def_lang_kaili) memcpy(def_str_OpenIvy1, def_itk_str_OpenIvy1, 51); else memcpy(def_str_OpenIvy1, def_it_str_OpenIvy1, 57); break;
-    case 5: if (def_lang_kaili) memcpy(def_str_OpenIvy1, def_esk_str_OpenIvy1, 57); else memcpy(def_str_OpenIvy1, def_es_str_OpenIvy1, 63); break;
+    case 0: if (def_lang_kail) memcpy(def_str_OpenIvy1, def_enk_str_OpenIvy1, 53); else memcpy(def_str_OpenIvy1, def_en_str_OpenIvy1, 59); break;
+    case 1: if (def_lang_kail) memcpy(def_str_OpenIvy1, def_ptk_str_OpenIvy1, 58); else memcpy(def_str_OpenIvy1, def_pt_str_OpenIvy1, 64); break;
+    case 2: if (def_lang_kail) memcpy(def_str_OpenIvy1, def_frk_str_OpenIvy1, 61); else memcpy(def_str_OpenIvy1, def_fr_str_OpenIvy1, 67); break;
+    case 3: if (def_lang_kail) memcpy(def_str_OpenIvy1, def_dek_str_OpenIvy1, 52); else memcpy(def_str_OpenIvy1, def_de_str_OpenIvy1, 58); break;
+    case 4: if (def_lang_kail) memcpy(def_str_OpenIvy1, def_itk_str_OpenIvy1, 51); else memcpy(def_str_OpenIvy1, def_it_str_OpenIvy1, 57); break;
+    case 5: if (def_lang_kail) memcpy(def_str_OpenIvy1, def_esk_str_OpenIvy1, 57); else memcpy(def_str_OpenIvy1, def_es_str_OpenIvy1, 63); break;
     }
     switch (def_lang_now) {
     case 0: memcpy(def_str_OpenTeddy, def_en_str_OpenTeddy, 118); break;
@@ -16151,20 +16151,20 @@ void def_language_set(int lang) {
     case 5: memcpy(def_str_OpenTeddy, def_es_str_OpenTeddy, 138); break;
     }
     switch (def_lang_now) {
-    case 0: if (def_lang_kaili) memcpy(def_str_OpenJunior, def_enk_str_OpenJunior, 119); else memcpy(def_str_OpenJunior, def_en_str_OpenJunior, 122); break;
-    case 1: if (def_lang_kaili) memcpy(def_str_OpenJunior, def_ptk_str_OpenJunior, 122); else memcpy(def_str_OpenJunior, def_pt_str_OpenJunior, 125); break;
-    case 2: if (def_lang_kaili) memcpy(def_str_OpenJunior, def_frk_str_OpenJunior, 119); else memcpy(def_str_OpenJunior, def_fr_str_OpenJunior, 122); break;
-    case 3: if (def_lang_kaili) memcpy(def_str_OpenJunior, def_dek_str_OpenJunior, 127); else memcpy(def_str_OpenJunior, def_de_str_OpenJunior, 130); break;
-    case 4: if (def_lang_kaili) memcpy(def_str_OpenJunior, def_itk_str_OpenJunior, 120); else memcpy(def_str_OpenJunior, def_it_str_OpenJunior, 123); break;
-    case 5: if (def_lang_kaili) memcpy(def_str_OpenJunior, def_esk_str_OpenJunior, 119); else memcpy(def_str_OpenJunior, def_es_str_OpenJunior, 122); break;
+    case 0: if (def_lang_kail) memcpy(def_str_OpenJunior, def_enk_str_OpenJunior, 119); else memcpy(def_str_OpenJunior, def_en_str_OpenJunior, 122); break;
+    case 1: if (def_lang_kail) memcpy(def_str_OpenJunior, def_ptk_str_OpenJunior, 122); else memcpy(def_str_OpenJunior, def_pt_str_OpenJunior, 125); break;
+    case 2: if (def_lang_kail) memcpy(def_str_OpenJunior, def_frk_str_OpenJunior, 119); else memcpy(def_str_OpenJunior, def_fr_str_OpenJunior, 122); break;
+    case 3: if (def_lang_kail) memcpy(def_str_OpenJunior, def_dek_str_OpenJunior, 127); else memcpy(def_str_OpenJunior, def_de_str_OpenJunior, 130); break;
+    case 4: if (def_lang_kail) memcpy(def_str_OpenJunior, def_itk_str_OpenJunior, 120); else memcpy(def_str_OpenJunior, def_it_str_OpenJunior, 123); break;
+    case 5: if (def_lang_kail) memcpy(def_str_OpenJunior, def_esk_str_OpenJunior, 119); else memcpy(def_str_OpenJunior, def_es_str_OpenJunior, 122); break;
     }
     switch (def_lang_now) {
-    case 0: if (def_lang_kaili) memcpy(def_str_OpenIvy2, def_enk_str_OpenIvy2, 62); else memcpy(def_str_OpenIvy2, def_en_str_OpenIvy2, 59); break;
-    case 1: if (def_lang_kaili) memcpy(def_str_OpenIvy2, def_ptk_str_OpenIvy2, 63); else memcpy(def_str_OpenIvy2, def_pt_str_OpenIvy2, 60); break;
-    case 2: if (def_lang_kaili) memcpy(def_str_OpenIvy2, def_frk_str_OpenIvy2, 67); else memcpy(def_str_OpenIvy2, def_fr_str_OpenIvy2, 64); break;
-    case 3: if (def_lang_kaili) memcpy(def_str_OpenIvy2, def_dek_str_OpenIvy2, 67); else memcpy(def_str_OpenIvy2, def_de_str_OpenIvy2, 64); break;
-    case 4: if (def_lang_kaili) memcpy(def_str_OpenIvy2, def_itk_str_OpenIvy2, 71); else memcpy(def_str_OpenIvy2, def_it_str_OpenIvy2, 68); break;
-    case 5: if (def_lang_kaili) memcpy(def_str_OpenIvy2, def_esk_str_OpenIvy2, 61); else memcpy(def_str_OpenIvy2, def_es_str_OpenIvy2, 58); break;
+    case 0: if (def_lang_kail) memcpy(def_str_OpenIvy2, def_enk_str_OpenIvy2, 62); else memcpy(def_str_OpenIvy2, def_en_str_OpenIvy2, 59); break;
+    case 1: if (def_lang_kail) memcpy(def_str_OpenIvy2, def_ptk_str_OpenIvy2, 63); else memcpy(def_str_OpenIvy2, def_pt_str_OpenIvy2, 60); break;
+    case 2: if (def_lang_kail) memcpy(def_str_OpenIvy2, def_frk_str_OpenIvy2, 67); else memcpy(def_str_OpenIvy2, def_fr_str_OpenIvy2, 64); break;
+    case 3: if (def_lang_kail) memcpy(def_str_OpenIvy2, def_dek_str_OpenIvy2, 67); else memcpy(def_str_OpenIvy2, def_de_str_OpenIvy2, 64); break;
+    case 4: if (def_lang_kail) memcpy(def_str_OpenIvy2, def_itk_str_OpenIvy2, 71); else memcpy(def_str_OpenIvy2, def_it_str_OpenIvy2, 68); break;
+    case 5: if (def_lang_kail) memcpy(def_str_OpenIvy2, def_esk_str_OpenIvy2, 61); else memcpy(def_str_OpenIvy2, def_es_str_OpenIvy2, 58); break;
     }
     switch (def_lang_now) {
     case 0: memcpy(def_str_IgorMeet, def_en_str_IgorMeet, 137); break;
@@ -18623,12 +18623,12 @@ void def_language_set(int lang) {
     case 5: memcpy(def_str_Q0, def_es_str_Q0, 16); break;
     }
     switch (def_lang_now) {
-    case 0: if (def_lang_kaili) memcpy(def_str_Q0T, def_enk_str_Q0T, 89); else memcpy(def_str_Q0T, def_en_str_Q0T, 86); break;
-    case 1: if (def_lang_kaili) memcpy(def_str_Q0T, def_ptk_str_Q0T, 75); else memcpy(def_str_Q0T, def_pt_str_Q0T, 72); break;
-    case 2: if (def_lang_kaili) memcpy(def_str_Q0T, def_frk_str_Q0T, 80); else memcpy(def_str_Q0T, def_fr_str_Q0T, 77); break;
-    case 3: if (def_lang_kaili) memcpy(def_str_Q0T, def_dek_str_Q0T, 87); else memcpy(def_str_Q0T, def_de_str_Q0T, 84); break;
-    case 4: if (def_lang_kaili) memcpy(def_str_Q0T, def_itk_str_Q0T, 79); else memcpy(def_str_Q0T, def_it_str_Q0T, 76); break;
-    case 5: if (def_lang_kaili) memcpy(def_str_Q0T, def_esk_str_Q0T, 81); else memcpy(def_str_Q0T, def_es_str_Q0T, 78); break;
+    case 0: if (def_lang_kail) memcpy(def_str_Q0T, def_enk_str_Q0T, 89); else memcpy(def_str_Q0T, def_en_str_Q0T, 86); break;
+    case 1: if (def_lang_kail) memcpy(def_str_Q0T, def_ptk_str_Q0T, 75); else memcpy(def_str_Q0T, def_pt_str_Q0T, 72); break;
+    case 2: if (def_lang_kail) memcpy(def_str_Q0T, def_frk_str_Q0T, 80); else memcpy(def_str_Q0T, def_fr_str_Q0T, 77); break;
+    case 3: if (def_lang_kail) memcpy(def_str_Q0T, def_dek_str_Q0T, 87); else memcpy(def_str_Q0T, def_de_str_Q0T, 84); break;
+    case 4: if (def_lang_kail) memcpy(def_str_Q0T, def_itk_str_Q0T, 79); else memcpy(def_str_Q0T, def_it_str_Q0T, 76); break;
+    case 5: if (def_lang_kail) memcpy(def_str_Q0T, def_esk_str_Q0T, 81); else memcpy(def_str_Q0T, def_es_str_Q0T, 78); break;
     }
     switch (def_lang_now) {
     case 0: memcpy(def_str_Q1, def_en_str_Q1, 8); break;
@@ -18895,12 +18895,12 @@ void def_language_set(int lang) {
     case 5: memcpy(def_str_Q8, def_es_str_Q8, 19); break;
     }
     switch (def_lang_now) {
-    case 0: if (def_lang_kaili) memcpy(def_str_Q8T, def_enk_str_Q8T, 290); else memcpy(def_str_Q8T, def_en_str_Q8T, 288); break;
-    case 1: if (def_lang_kaili) memcpy(def_str_Q8T, def_ptk_str_Q8T, 292); else memcpy(def_str_Q8T, def_pt_str_Q8T, 290); break;
-    case 2: if (def_lang_kaili) memcpy(def_str_Q8T, def_frk_str_Q8T, 294); else memcpy(def_str_Q8T, def_fr_str_Q8T, 292); break;
-    case 3: if (def_lang_kaili) memcpy(def_str_Q8T, def_dek_str_Q8T, 277); else memcpy(def_str_Q8T, def_de_str_Q8T, 275); break;
-    case 4: if (def_lang_kaili) memcpy(def_str_Q8T, def_itk_str_Q8T, 300); else memcpy(def_str_Q8T, def_it_str_Q8T, 298); break;
-    case 5: if (def_lang_kaili) memcpy(def_str_Q8T, def_esk_str_Q8T, 296); else memcpy(def_str_Q8T, def_es_str_Q8T, 294); break;
+    case 0: if (def_lang_kail) memcpy(def_str_Q8T, def_enk_str_Q8T, 290); else memcpy(def_str_Q8T, def_en_str_Q8T, 288); break;
+    case 1: if (def_lang_kail) memcpy(def_str_Q8T, def_ptk_str_Q8T, 292); else memcpy(def_str_Q8T, def_pt_str_Q8T, 290); break;
+    case 2: if (def_lang_kail) memcpy(def_str_Q8T, def_frk_str_Q8T, 294); else memcpy(def_str_Q8T, def_fr_str_Q8T, 292); break;
+    case 3: if (def_lang_kail) memcpy(def_str_Q8T, def_dek_str_Q8T, 277); else memcpy(def_str_Q8T, def_de_str_Q8T, 275); break;
+    case 4: if (def_lang_kail) memcpy(def_str_Q8T, def_itk_str_Q8T, 300); else memcpy(def_str_Q8T, def_it_str_Q8T, 298); break;
+    case 5: if (def_lang_kail) memcpy(def_str_Q8T, def_esk_str_Q8T, 296); else memcpy(def_str_Q8T, def_es_str_Q8T, 294); break;
     }
     switch (def_lang_now) {
     case 0: memcpy(def_str_Q9, def_en_str_Q9, 17); break;
@@ -18959,12 +18959,12 @@ void def_language_set(int lang) {
     case 5: memcpy(def_str_Q11, def_es_str_Q11, 9); break;
     }
     switch (def_lang_now) {
-    case 0: if (def_lang_kaili) memcpy(def_str_Q11T, def_enk_str_Q11T, 123); else memcpy(def_str_Q11T, def_en_str_Q11T, 121); break;
-    case 1: if (def_lang_kaili) memcpy(def_str_Q11T, def_ptk_str_Q11T, 133); else memcpy(def_str_Q11T, def_pt_str_Q11T, 131); break;
-    case 2: if (def_lang_kaili) memcpy(def_str_Q11T, def_frk_str_Q11T, 131); else memcpy(def_str_Q11T, def_fr_str_Q11T, 129); break;
-    case 3: if (def_lang_kaili) memcpy(def_str_Q11T, def_dek_str_Q11T, 132); else memcpy(def_str_Q11T, def_de_str_Q11T, 130); break;
-    case 4: if (def_lang_kaili) memcpy(def_str_Q11T, def_itk_str_Q11T, 131); else memcpy(def_str_Q11T, def_it_str_Q11T, 129); break;
-    case 5: if (def_lang_kaili) memcpy(def_str_Q11T, def_esk_str_Q11T, 127); else memcpy(def_str_Q11T, def_es_str_Q11T, 125); break;
+    case 0: if (def_lang_kail) memcpy(def_str_Q11T, def_enk_str_Q11T, 123); else memcpy(def_str_Q11T, def_en_str_Q11T, 121); break;
+    case 1: if (def_lang_kail) memcpy(def_str_Q11T, def_ptk_str_Q11T, 133); else memcpy(def_str_Q11T, def_pt_str_Q11T, 131); break;
+    case 2: if (def_lang_kail) memcpy(def_str_Q11T, def_frk_str_Q11T, 131); else memcpy(def_str_Q11T, def_fr_str_Q11T, 129); break;
+    case 3: if (def_lang_kail) memcpy(def_str_Q11T, def_dek_str_Q11T, 132); else memcpy(def_str_Q11T, def_de_str_Q11T, 130); break;
+    case 4: if (def_lang_kail) memcpy(def_str_Q11T, def_itk_str_Q11T, 131); else memcpy(def_str_Q11T, def_it_str_Q11T, 129); break;
+    case 5: if (def_lang_kail) memcpy(def_str_Q11T, def_esk_str_Q11T, 127); else memcpy(def_str_Q11T, def_es_str_Q11T, 125); break;
     }
     switch (def_lang_now) {
     case 0: memcpy(def_str_Q12, def_en_str_Q12, 25); break;
@@ -18975,12 +18975,12 @@ void def_language_set(int lang) {
     case 5: memcpy(def_str_Q12, def_es_str_Q12, 20); break;
     }
     switch (def_lang_now) {
-    case 0: if (def_lang_kaili) memcpy(def_str_Q12T, def_enk_str_Q12T, 205); else memcpy(def_str_Q12T, def_en_str_Q12T, 203); break;
-    case 1: if (def_lang_kaili) memcpy(def_str_Q12T, def_ptk_str_Q12T, 198); else memcpy(def_str_Q12T, def_pt_str_Q12T, 196); break;
-    case 2: if (def_lang_kaili) memcpy(def_str_Q12T, def_frk_str_Q12T, 238); else memcpy(def_str_Q12T, def_fr_str_Q12T, 236); break;
-    case 3: if (def_lang_kaili) memcpy(def_str_Q12T, def_dek_str_Q12T, 233); else memcpy(def_str_Q12T, def_de_str_Q12T, 231); break;
-    case 4: if (def_lang_kaili) memcpy(def_str_Q12T, def_itk_str_Q12T, 213); else memcpy(def_str_Q12T, def_it_str_Q12T, 211); break;
-    case 5: if (def_lang_kaili) memcpy(def_str_Q12T, def_esk_str_Q12T, 236); else memcpy(def_str_Q12T, def_es_str_Q12T, 234); break;
+    case 0: if (def_lang_kail) memcpy(def_str_Q12T, def_enk_str_Q12T, 205); else memcpy(def_str_Q12T, def_en_str_Q12T, 203); break;
+    case 1: if (def_lang_kail) memcpy(def_str_Q12T, def_ptk_str_Q12T, 198); else memcpy(def_str_Q12T, def_pt_str_Q12T, 196); break;
+    case 2: if (def_lang_kail) memcpy(def_str_Q12T, def_frk_str_Q12T, 238); else memcpy(def_str_Q12T, def_fr_str_Q12T, 236); break;
+    case 3: if (def_lang_kail) memcpy(def_str_Q12T, def_dek_str_Q12T, 233); else memcpy(def_str_Q12T, def_de_str_Q12T, 231); break;
+    case 4: if (def_lang_kail) memcpy(def_str_Q12T, def_itk_str_Q12T, 213); else memcpy(def_str_Q12T, def_it_str_Q12T, 211); break;
+    case 5: if (def_lang_kail) memcpy(def_str_Q12T, def_esk_str_Q12T, 236); else memcpy(def_str_Q12T, def_es_str_Q12T, 234); break;
     }
     switch (def_lang_now) {
     case 0: memcpy(def_str_Q12b, def_en_str_Q12b, 12); break;
@@ -18991,12 +18991,12 @@ void def_language_set(int lang) {
     case 5: memcpy(def_str_Q12b, def_es_str_Q12b, 12); break;
     }
     switch (def_lang_now) {
-    case 0: if (def_lang_kaili) memcpy(def_str_Q12bT, def_enk_str_Q12bT, 74); else memcpy(def_str_Q12bT, def_en_str_Q12bT, 72); break;
-    case 1: if (def_lang_kaili) memcpy(def_str_Q12bT, def_ptk_str_Q12bT, 69); else memcpy(def_str_Q12bT, def_pt_str_Q12bT, 67); break;
-    case 2: if (def_lang_kaili) memcpy(def_str_Q12bT, def_frk_str_Q12bT, 71); else memcpy(def_str_Q12bT, def_fr_str_Q12bT, 69); break;
-    case 3: if (def_lang_kaili) memcpy(def_str_Q12bT, def_dek_str_Q12bT, 58); else memcpy(def_str_Q12bT, def_de_str_Q12bT, 56); break;
-    case 4: if (def_lang_kaili) memcpy(def_str_Q12bT, def_itk_str_Q12bT, 71); else memcpy(def_str_Q12bT, def_it_str_Q12bT, 69); break;
-    case 5: if (def_lang_kaili) memcpy(def_str_Q12bT, def_esk_str_Q12bT, 76); else memcpy(def_str_Q12bT, def_es_str_Q12bT, 74); break;
+    case 0: if (def_lang_kail) memcpy(def_str_Q12bT, def_enk_str_Q12bT, 74); else memcpy(def_str_Q12bT, def_en_str_Q12bT, 72); break;
+    case 1: if (def_lang_kail) memcpy(def_str_Q12bT, def_ptk_str_Q12bT, 69); else memcpy(def_str_Q12bT, def_pt_str_Q12bT, 67); break;
+    case 2: if (def_lang_kail) memcpy(def_str_Q12bT, def_frk_str_Q12bT, 71); else memcpy(def_str_Q12bT, def_fr_str_Q12bT, 69); break;
+    case 3: if (def_lang_kail) memcpy(def_str_Q12bT, def_dek_str_Q12bT, 58); else memcpy(def_str_Q12bT, def_de_str_Q12bT, 56); break;
+    case 4: if (def_lang_kail) memcpy(def_str_Q12bT, def_itk_str_Q12bT, 71); else memcpy(def_str_Q12bT, def_it_str_Q12bT, 69); break;
+    case 5: if (def_lang_kail) memcpy(def_str_Q12bT, def_esk_str_Q12bT, 76); else memcpy(def_str_Q12bT, def_es_str_Q12bT, 74); break;
     }
     switch (def_lang_now) {
     case 0: memcpy(def_str_Q13, def_en_str_Q13, 20); break;
@@ -19007,12 +19007,12 @@ void def_language_set(int lang) {
     case 5: memcpy(def_str_Q13, def_es_str_Q13, 19); break;
     }
     switch (def_lang_now) {
-    case 0: if (def_lang_kaili) memcpy(def_str_Q13T, def_enk_str_Q13T, 138); else memcpy(def_str_Q13T, def_en_str_Q13T, 136); break;
-    case 1: if (def_lang_kaili) memcpy(def_str_Q13T, def_ptk_str_Q13T, 165); else memcpy(def_str_Q13T, def_pt_str_Q13T, 163); break;
-    case 2: if (def_lang_kaili) memcpy(def_str_Q13T, def_frk_str_Q13T, 153); else memcpy(def_str_Q13T, def_fr_str_Q13T, 151); break;
-    case 3: if (def_lang_kaili) memcpy(def_str_Q13T, def_dek_str_Q13T, 144); else memcpy(def_str_Q13T, def_de_str_Q13T, 142); break;
-    case 4: if (def_lang_kaili) memcpy(def_str_Q13T, def_itk_str_Q13T, 144); else memcpy(def_str_Q13T, def_it_str_Q13T, 142); break;
-    case 5: if (def_lang_kaili) memcpy(def_str_Q13T, def_esk_str_Q13T, 161); else memcpy(def_str_Q13T, def_es_str_Q13T, 159); break;
+    case 0: if (def_lang_kail) memcpy(def_str_Q13T, def_enk_str_Q13T, 138); else memcpy(def_str_Q13T, def_en_str_Q13T, 136); break;
+    case 1: if (def_lang_kail) memcpy(def_str_Q13T, def_ptk_str_Q13T, 165); else memcpy(def_str_Q13T, def_pt_str_Q13T, 163); break;
+    case 2: if (def_lang_kail) memcpy(def_str_Q13T, def_frk_str_Q13T, 153); else memcpy(def_str_Q13T, def_fr_str_Q13T, 151); break;
+    case 3: if (def_lang_kail) memcpy(def_str_Q13T, def_dek_str_Q13T, 144); else memcpy(def_str_Q13T, def_de_str_Q13T, 142); break;
+    case 4: if (def_lang_kail) memcpy(def_str_Q13T, def_itk_str_Q13T, 144); else memcpy(def_str_Q13T, def_it_str_Q13T, 142); break;
+    case 5: if (def_lang_kail) memcpy(def_str_Q13T, def_esk_str_Q13T, 161); else memcpy(def_str_Q13T, def_es_str_Q13T, 159); break;
     }
     switch (def_lang_now) {
     case 0: memcpy(def_str_Q14, def_en_str_Q14, 30); break;
@@ -19455,12 +19455,12 @@ void def_language_set(int lang) {
     case 5: memcpy(def_str_Q39, def_es_str_Q39, 7); break;
     }
     switch (def_lang_now) {
-    case 0: if (def_lang_kaili) memcpy(def_str_Q39T, def_enk_str_Q39T, 142); else memcpy(def_str_Q39T, def_en_str_Q39T, 140); break;
-    case 1: if (def_lang_kaili) memcpy(def_str_Q39T, def_ptk_str_Q39T, 136); else memcpy(def_str_Q39T, def_pt_str_Q39T, 134); break;
-    case 2: if (def_lang_kaili) memcpy(def_str_Q39T, def_frk_str_Q39T, 145); else memcpy(def_str_Q39T, def_fr_str_Q39T, 143); break;
-    case 3: if (def_lang_kaili) memcpy(def_str_Q39T, def_dek_str_Q39T, 153); else memcpy(def_str_Q39T, def_de_str_Q39T, 151); break;
-    case 4: if (def_lang_kaili) memcpy(def_str_Q39T, def_itk_str_Q39T, 140); else memcpy(def_str_Q39T, def_it_str_Q39T, 138); break;
-    case 5: if (def_lang_kaili) memcpy(def_str_Q39T, def_esk_str_Q39T, 141); else memcpy(def_str_Q39T, def_es_str_Q39T, 139); break;
+    case 0: if (def_lang_kail) memcpy(def_str_Q39T, def_enk_str_Q39T, 142); else memcpy(def_str_Q39T, def_en_str_Q39T, 140); break;
+    case 1: if (def_lang_kail) memcpy(def_str_Q39T, def_ptk_str_Q39T, 136); else memcpy(def_str_Q39T, def_pt_str_Q39T, 134); break;
+    case 2: if (def_lang_kail) memcpy(def_str_Q39T, def_frk_str_Q39T, 145); else memcpy(def_str_Q39T, def_fr_str_Q39T, 143); break;
+    case 3: if (def_lang_kail) memcpy(def_str_Q39T, def_dek_str_Q39T, 153); else memcpy(def_str_Q39T, def_de_str_Q39T, 151); break;
+    case 4: if (def_lang_kail) memcpy(def_str_Q39T, def_itk_str_Q39T, 140); else memcpy(def_str_Q39T, def_it_str_Q39T, 138); break;
+    case 5: if (def_lang_kail) memcpy(def_str_Q39T, def_esk_str_Q39T, 141); else memcpy(def_str_Q39T, def_es_str_Q39T, 139); break;
     }
     switch (def_lang_now) {
     case 0: memcpy(def_str_Q40, def_en_str_Q40, 14); break;
@@ -20623,12 +20623,12 @@ void def_language_set(int lang) {
     case 5: memcpy(def_str_FinIgorKey, def_es_str_FinIgorKey, 322); break;
     }
     switch (def_lang_now) {
-    case 0: if (def_lang_kaili) memcpy(def_str_FinBond1, def_enk_str_FinBond1, 141); else memcpy(def_str_FinBond1, def_en_str_FinBond1, 141); break;
-    case 1: if (def_lang_kaili) memcpy(def_str_FinBond1, def_ptk_str_FinBond1, 135); else memcpy(def_str_FinBond1, def_pt_str_FinBond1, 135); break;
-    case 2: if (def_lang_kaili) memcpy(def_str_FinBond1, def_frk_str_FinBond1, 133); else memcpy(def_str_FinBond1, def_fr_str_FinBond1, 133); break;
-    case 3: if (def_lang_kaili) memcpy(def_str_FinBond1, def_dek_str_FinBond1, 128); else memcpy(def_str_FinBond1, def_de_str_FinBond1, 128); break;
-    case 4: if (def_lang_kaili) memcpy(def_str_FinBond1, def_itk_str_FinBond1, 146); else memcpy(def_str_FinBond1, def_it_str_FinBond1, 146); break;
-    case 5: if (def_lang_kaili) memcpy(def_str_FinBond1, def_esk_str_FinBond1, 137); else memcpy(def_str_FinBond1, def_es_str_FinBond1, 137); break;
+    case 0: if (def_lang_kail) memcpy(def_str_FinBond1, def_enk_str_FinBond1, 141); else memcpy(def_str_FinBond1, def_en_str_FinBond1, 141); break;
+    case 1: if (def_lang_kail) memcpy(def_str_FinBond1, def_ptk_str_FinBond1, 135); else memcpy(def_str_FinBond1, def_pt_str_FinBond1, 135); break;
+    case 2: if (def_lang_kail) memcpy(def_str_FinBond1, def_frk_str_FinBond1, 133); else memcpy(def_str_FinBond1, def_fr_str_FinBond1, 133); break;
+    case 3: if (def_lang_kail) memcpy(def_str_FinBond1, def_dek_str_FinBond1, 128); else memcpy(def_str_FinBond1, def_de_str_FinBond1, 128); break;
+    case 4: if (def_lang_kail) memcpy(def_str_FinBond1, def_itk_str_FinBond1, 146); else memcpy(def_str_FinBond1, def_it_str_FinBond1, 146); break;
+    case 5: if (def_lang_kail) memcpy(def_str_FinBond1, def_esk_str_FinBond1, 137); else memcpy(def_str_FinBond1, def_es_str_FinBond1, 137); break;
     }
     switch (def_lang_now) {
     case 0: memcpy(def_str_FinBond2, def_en_str_FinBond2, 158); break;
@@ -20639,12 +20639,12 @@ void def_language_set(int lang) {
     case 5: memcpy(def_str_FinBond2, def_es_str_FinBond2, 155); break;
     }
     switch (def_lang_now) {
-    case 0: if (def_lang_kaili) memcpy(def_str_FinBond3, def_enk_str_FinBond3, 168); else memcpy(def_str_FinBond3, def_en_str_FinBond3, 166); break;
-    case 1: if (def_lang_kaili) memcpy(def_str_FinBond3, def_ptk_str_FinBond3, 165); else memcpy(def_str_FinBond3, def_pt_str_FinBond3, 163); break;
-    case 2: if (def_lang_kaili) memcpy(def_str_FinBond3, def_frk_str_FinBond3, 197); else memcpy(def_str_FinBond3, def_fr_str_FinBond3, 195); break;
-    case 3: if (def_lang_kaili) memcpy(def_str_FinBond3, def_dek_str_FinBond3, 169); else memcpy(def_str_FinBond3, def_de_str_FinBond3, 167); break;
-    case 4: if (def_lang_kaili) memcpy(def_str_FinBond3, def_itk_str_FinBond3, 179); else memcpy(def_str_FinBond3, def_it_str_FinBond3, 177); break;
-    case 5: if (def_lang_kaili) memcpy(def_str_FinBond3, def_esk_str_FinBond3, 178); else memcpy(def_str_FinBond3, def_es_str_FinBond3, 176); break;
+    case 0: if (def_lang_kail) memcpy(def_str_FinBond3, def_enk_str_FinBond3, 168); else memcpy(def_str_FinBond3, def_en_str_FinBond3, 166); break;
+    case 1: if (def_lang_kail) memcpy(def_str_FinBond3, def_ptk_str_FinBond3, 165); else memcpy(def_str_FinBond3, def_pt_str_FinBond3, 163); break;
+    case 2: if (def_lang_kail) memcpy(def_str_FinBond3, def_frk_str_FinBond3, 197); else memcpy(def_str_FinBond3, def_fr_str_FinBond3, 195); break;
+    case 3: if (def_lang_kail) memcpy(def_str_FinBond3, def_dek_str_FinBond3, 169); else memcpy(def_str_FinBond3, def_de_str_FinBond3, 167); break;
+    case 4: if (def_lang_kail) memcpy(def_str_FinBond3, def_itk_str_FinBond3, 179); else memcpy(def_str_FinBond3, def_it_str_FinBond3, 177); break;
+    case 5: if (def_lang_kail) memcpy(def_str_FinBond3, def_esk_str_FinBond3, 178); else memcpy(def_str_FinBond3, def_es_str_FinBond3, 176); break;
     }
     switch (def_lang_now) {
     case 0: memcpy(def_str_FinBond4, def_en_str_FinBond4, 155); break;
@@ -21320,9 +21320,9 @@ void def_language_set(int lang) {
     }
 }
 
-void def_language_kaili(int on) {
-    if ((on != 0) != def_lang_kaili) {
-        def_lang_kaili = on != 0;
+void def_language_kail(int on) {
+    if ((on != 0) != def_lang_kail) {
+        def_lang_kail = on != 0;
         def_language_set(def_lang());
     }
 }

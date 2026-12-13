@@ -1,6 +1,6 @@
-/* The hero's skins: new colours for the hero (Kaili, or Junior without Girls Power),
+/* The hero's skins: new colours for the hero (Kail, or Junior without Girls Power),
  * picked at the Velvet Room's skins NPC. The hero's field sprites are 4-bit frames, each with its own 16-colour CLUT
- * (girls_power.c paints Junior's files into Kaili as cdload reads them); a skin changes that CLUT: the hair (or cap)
+ * (girls_power.c paints Junior's files into Kail as cdload reads them); a skin changes that CLUT: the hair (or cap)
  * and the clothes each turned on the colour wheel and given a saturation and a lightness, the skin's colours left as
  * they are. Which CLUT index is hair and which is skin is the person's own (girls_power.c's GpWho masks), so one skin
  * suits both.
@@ -27,13 +27,13 @@ typedef struct SkinPart {
 } SkinPart;
 
 typedef struct SkinRecipe {
-    SkinPart hair;    /* the hair (Kaili) or the cap (Junior) */
+    SkinPart hair;    /* the hair (Kail) or the cap (Junior) */
     SkinPart clothes; /* everything else but the skin and the transparent colour */
 } SkinRecipe;
 
 typedef char skin_per_hunt[DEF_SKIN_COUNT == DEF_SUPER_COUNT ? 1 : -1];
 
-/* ROT turns the colours round the wheel from the hero's own, so one recipe gives each hero a different colour (Kaili's
+/* ROT turns the colours round the wheel from the hero's own, so one recipe gives each hero a different colour (Kail's
  * pink hair and Junior's light blue cap went violet and mint under the same turn). TINT gives every colour of the part
  * one hue and keeps its lightness (the shading), so a skin looks alike on both heroes and its name can be a colour;
  * a colour near grey (Junior's white clothes) is given TINT_MIN_SAT of saturation first, or it would stay grey. */
@@ -43,8 +43,8 @@ typedef char skin_per_hunt[DEF_SKIN_COUNT == DEF_SUPER_COUNT ? 1 : -1];
 #define TINT_MIN_SAT 0.45
 
 /* In unlock order: skin i + 1 is hunt i's (def_super_rares order). Names: $Skin1..$Skin13 ($Skin0 the
- * own colours) in tools/text_override. Chosen on both heroes' field sprites (Kaili's pink hair and small outfit,
- * Junior's light blue cap and white clothes): every skin changes the hair, the part that shows most on Kaili, or the
+ * own colours) in tools/text_override. Chosen on both heroes' field sprites (Kail's pink hair and small outfit,
+ * Junior's light blue cap and white clothes): every skin changes the hair, the part that shows most on Kail, or the
  * clothes strongly enough to see; the hair hues keep away from pink (~345) and light blue (~215), which one hero
  * already wears. */
 static const SkinRecipe skin_recipes[DEF_SKIN_COUNT] = {

@@ -8,7 +8,7 @@
  *     the file's table (a piece of his own frames in her colours)
  *   GP_ART(file id, frame, rows)
  *     one string per row of the frame, each as wide as the frame, top to bottom: '.' keeps the pixel, '0' empties
- *     it, 1-9 A-F set its colour, an index of the palette the frame ends with (Kaili's in Junior's files, Junior's in
+ *     it, 1-9 A-F set its colour, an index of the palette the frame ends with (Kail's in Junior's files, Junior's in
  *     hers)
  *
  * The pixels here are drawn by hand for this port (the clothes' patterns redrawn in new poses); the disc's own frames

@@ -14,7 +14,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import disc_files  # noqa: E402
 
-# file id: (name, animation table, becomes Kaili)
+# file id: (name, animation table, becomes Kail)
 FILES = {0x186: ("P001PLAY", 0xCA, True), 0x187: ("P002PLAY", 0x70, True), 0x3C9: ("P002PLYD", 0x0B, True),
          0x3CA: ("P002PLYF", 0x64, True), 0x3CB: ("P002PLYK", 0x1E, True), 0x3CC: ("P002PLYL", 0x17, True),
          0x190: ("P011MINO", 0xA8, False), 0x2F8: ("P012MINT", 0x26, False)}
@@ -27,7 +27,7 @@ WHOLE = (1, 4, 7, 9, 12, 51)
 # His animations she has no drawing for (running, its start and stop) -> the animation of hers (walking) whose frames
 # give the head and trunk, step by step, put on his legs.
 BUST = {5: 4, 6: 4}
-JUNIOR_WAIST, KAILI_WAIST = 7, 8  # rows from the chin down to the belt: his cut there, hers kept down to there
+JUNIOR_WAIST, KAIL_WAIST = 7, 8  # rows from the chin down to the belt: his cut there, hers kept down to there
 # His legs in her colours: the head swap's table, but his grey trousers are her violet ones (his greys elsewhere are
 # shadows on white, which she has as a brown grey)
 LEGS = [0, 4, 5, 13, 6, 7, 5, 12, 1, 2, 10, 13, 14, 7, 12, 15]
@@ -192,7 +192,7 @@ class Who:
 
 
 JUNIOR = Who(0x187, cap={2, 3, 7}, key={7}, skin={8, 9}, neck=16, top={3: 4, 7: 6, 2: 14, 6: 14})
-KAILI = Who(0x190, cap={4, 6, 14}, key={4}, skin={1, 2}, neck=15, outline={7}, top={4: 3, 6: 7, 14: 2},
+KAIL = Who(0x190, cap={4, 6, 14}, key={4}, skin={1, 2}, neck=15, outline={7}, top={4: 3, 6: 7, 14: 2},
             hang={4: 3, 6: 2, 14: 2, 7: 2})
 
 
@@ -390,7 +390,7 @@ def bust(img, kimg, way):
     Everything of his down to the belt goes; hers down to her belt comes, face on face. He runs crouched, his head
     as much as 4 rows under where he holds it standing, and her trunk is longer than his: she drops only half as far
     (rounded down), or no legs would be left under her, and takes as many more rows of her own hips to reach his."""
-    a, b = spot(JUNIOR, img, way), spot(KAILI, kimg, way)
+    a, b = spot(JUNIOR, img, way), spot(KAIL, kimg, way)
     if not a or not b:
         return None
     H, W = len(img), len(img[0])
@@ -400,7 +400,7 @@ def bust(img, kimg, way):
     gone |= loose(img, gone)
     out = [[LEGS[v] if (y, x) not in gone else 0 for x, v in enumerate(r)] for y, r in enumerate(img)]
     sh = round((a[1] - b[1]) / 2)
-    for y, r in enumerate(kimg[:b[0] + KAILI_WAIST + lift + 1]):
+    for y, r in enumerate(kimg[:b[0] + KAIL_WAIST + lift + 1]):
         for x, v in enumerate(r):
             yy, xx = y - b[0] + a[0] - lift, x + sh
             if v and 0 <= yy < H and 0 <= xx < W:
@@ -441,7 +441,7 @@ def art():
     return out
 
 
-def draw_steps(o, steps, to_kaili):
+def draw_steps(o, steps, to_kail):
     """the frame `o` (rows of indices) with the steps of art() drawn on it, in place"""
     H, W = len(o), len(o[0])
     for st in steps:
@@ -457,20 +457,20 @@ def draw_steps(o, steps, to_kaili):
                 sy, sx, yy, xx = y0 + y, x0 + x, ty + y, tx + (w - 1 - x if how & 1 else x)
                 if 0 <= sy < len(piece) and 0 <= sx < len(piece[0]) and 0 <= yy < H and 0 <= xx < W and piece[sy][sx]:
                     v = piece[sy][sx]
-                    o[yy][xx] = ((J2K if to_kaili else K2J)[v]) if how & 2 else v
+                    o[yy][xx] = ((J2K if to_kail else K2J)[v]) if how & 2 else v
 
 
 def repaint(fid, retouch=True):
     """the file as Girls Power leaves it (what port/game/girls_power.c writes, byte for byte); (bytes, the whole
     frames' plan, the bust frames' plan)"""
-    name, table, to_kaili = FILES[fid]
+    name, table, to_kail = FILES[fid]
     d0 = disc_files.read(fid)
     d, hint = bytearray(d0), hints(d0, table)
     jclut, jheads = JUNIOR.refs()
-    kclut, kheads = KAILI.refs()
+    kclut, kheads = KAIL.refs()
     sd = disc_files.read(SOURCE[fid]) if fid in SOURCE else None
-    full = whole(d0, table, sd, FILES[SOURCE[fid]][1], JUNIOR if to_kaili else KAILI) if sd else {}
-    half = busts(d0, table, sd, FILES[SOURCE[fid]][1], full) if sd and to_kaili else {}
+    full = whole(d0, table, sd, FILES[SOURCE[fid]][1], JUNIOR if to_kail else KAIL) if sd else {}
+    half = busts(d0, table, sd, FILES[SOURCE[fid]][1], full) if sd and to_kail else {}
     drawn = art() if retouch else {}
     for f in frames_of(d0, table):
         _, idx = tim(d0, f)
@@ -485,10 +485,10 @@ def repaint(fid, retouch=True):
         elif f in half:
             o = bust(idx, tim(sd, half[f][0])[1], half[f][1])
         if o is None:
-            o = swap(idx, JUNIOR, kheads, J2K, hint.get(f)) if to_kaili else swap(idx, KAILI, jheads, K2J, hint.get(f))
-        draw_steps(o, drawn.get((fid, f), ()), to_kaili)
+            o = swap(idx, JUNIOR, kheads, J2K, hint.get(f)) if to_kail else swap(idx, KAIL, jheads, K2J, hint.get(f))
+        draw_steps(o, drawn.get((fid, f), ()), to_kail)
         q = sub(d0, f) + 8
-        struct.pack_into("<16H", d, q + 12, *(kclut if to_kaili else jclut))
+        struct.pack_into("<16H", d, q + 12, *(kclut if to_kail else jclut))
         q += struct.unpack_from("<I", d0, q)[0] + 12
         for y, r in enumerate(o):
             for x in range(0, len(r), 2):
@@ -539,7 +539,7 @@ def main():
     out = Path(sys.argv[1])
     scale = int(sys.argv[2]) if len(sys.argv) > 2 else 2
     out.mkdir(parents=True, exist_ok=True)
-    for fid, (name, table, to_kaili) in FILES.items():
+    for fid, (name, table, to_kail) in FILES.items():
         data = disc_files.read(fid)
         new, full, half = repaint(fid)
         before, after = [], []

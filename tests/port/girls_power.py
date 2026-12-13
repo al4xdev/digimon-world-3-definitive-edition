@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Girls Power (port/game/girls_power.c): Kaili is the hero, Junior her friend. The game is run with DW3_GIRLS_DUMP,
+"""Girls Power (port/game/girls_power.c): Kail is the hero, Junior her friend. The game is run with DW3_GIRLS_DUMP,
 which writes the eight field sprite files of the two as the port repaints them, and each is checked against the disc's
 own file: every frame the animation tables name has the other's CLUT, every frame changed, and the other's head is on
 (her pink hair, index 4 of her palette, in the top half of his frames; his cap's lavender, index 7 of his, in hers).
 Also: under a replay script the swap is off unless DW3_GIRLS is set (the scripts are shared with the emulator); in a
-normal run the save's DEF_SAVE_KAILI (New Game's hero question, after the difficulty) decides.
+normal run the save's DEF_SAVE_KAIL (New Game's hero question, after the difficulty) decides.
 Needs the built port (build/port/dw2003) and the disc (iso/dw2003.cue)."""
 import os
 import struct
@@ -20,8 +20,8 @@ import disc_files  # noqa: E402
 BINARY = ROOT / "build/port/dw2003"
 DISC = ROOT / "iso/dw2003.cue"
 SCRIPT = ROOT / "tests/replay/scripts/first_battle_save.json"
-JUNIOR, KAILI = 0x187, 0x190  # the files whose idle frames give the CLUTs
-# file id: (animation table, becomes Kaili)
+JUNIOR, KAIL = 0x187, 0x190  # the files whose idle frames give the CLUTs
+# file id: (animation table, becomes Kail)
 FILES = {0x186: (0xCA, True), 0x187: (0x70, True), 0x3C9: (0x0B, True), 0x3CA: (0x64, True), 0x3CB: (0x1E, True),
          0x3CC: (0x17, True), 0x190: (0xA8, False), 0x2F8: (0x26, False)}
 HAIR, CAP = 4, 7
@@ -72,23 +72,23 @@ def main():
         return 0
     ok = True
     clut_of = {}
-    for who in (JUNIOR, KAILI):
+    for who in (JUNIOR, KAIL):
         d = disc_files.read(who)
         clut_of[who] = tim(d, frames(d, FILES[who][0])[0])[0]
     with tempfile.TemporaryDirectory() as out:
         r = run({"DW3_GIRLS": "1", "DW3_GIRLS_DUMP": out}, ["--script", str(SCRIPT), "--max-frames", "2500"])
-        on_line = "girls power: the hero is Kaili" in r.stderr
+        on_line = "girls power: the hero is Kail" in r.stderr
         print(f"{'ok' if on_line else 'FAIL'} DW3_GIRLS=1 turns it on under a script")
         ok &= on_line
-        for fid, (table, to_kaili) in FILES.items():
+        for fid, (table, to_kail) in FILES.items():
             path = Path(out) / f"{fid:03X}.bin"
             if not path.exists():
                 print(f"FAIL {fid:#x}: not written")
                 ok = False
                 continue
             orig, new = disc_files.read(fid), path.read_bytes()
-            want_clut = clut_of[KAILI if to_kaili else JUNIOR]
-            key = HAIR if to_kaili else CAP
+            want_clut = clut_of[KAIL if to_kail else JUNIOR]
+            key = HAIR if to_kail else CAP
             fl = frames(orig, table)
             n_clut = n_changed = n_head = 0
             for f in fl:

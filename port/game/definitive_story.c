@@ -277,7 +277,7 @@ static struct {
  * as file | (table + 1) << 16): NULL keeps the usual one. */
 const unsigned char *def_story_text(int file, int index) {
     extern unsigned char def_str_TomNews[], def_str_TomGone[], def_str_OpenIvy1[], def_str_OpenTeddy[],
-        def_str_OpenJunior[], def_str_OpenIvy2[]; /* Kaili mode: Junior and Ivy swapped (def_language_kaili) */
+        def_str_OpenJunior[], def_str_OpenIvy2[]; /* Kail mode: Junior and Ivy swapped (def_language_kail) */
 
     if (!def_on()) {
         return NULL;
@@ -906,7 +906,7 @@ static void dream_choose(void) {
     story_begin(reply, 1, DR_IGOR);
 }
 
-/* ---- The story rewrite (generated tables, definitive_story_text.c): its lines in place of the game's, the Kaili
+/* ---- The story rewrite (generated tables, definitive_story_text.c): its lines in place of the game's, the Kail
  * mode's own lines, and the scenes' choices (a hero line the player picks; the scene goes on as the game's), in the
  * language shown. Off in a replay script and with DW3_STORY=0 (the game's own text, to compare), and in the Japanese
  * text set, whose font has none of its letters. */
@@ -1011,9 +1011,9 @@ static const unsigned char *echo_find(int file, int index) {
     return NULL;
 }
 
-/* The Kaili mode's line for an entry in language `lang` (<lang>_kaili.txt, and every other line that names Kail with
+/* The Kail mode's line for an entry in language `lang` (<lang>_kail.txt, and every other line that names Kail with
  * the name swapped to Junior), NULL outside that mode. */
-static const DefStoryLine *kaili_find(int file, int index, int lang) {
+static const DefStoryLine *kail_find(int file, int index, int lang) {
     static unsigned char seen[DEF_STORY_LANGS][256]; /* one log line per entry, not per frame it is drawn */
     const DefStoryLine *l;
     int k;
@@ -1021,10 +1021,10 @@ static const DefStoryLine *kaili_find(int file, int index, int lang) {
     if (!port_girls_on()) {
         return NULL;
     }
-    l = line_find(def_kaili_lines[lang], def_kaili_line_count[lang], file, index);
-    if (l != NULL && (k = (int)(l - def_kaili_lines[lang])) < 256 && !seen[lang][k]) {
+    l = line_find(def_kail_lines[lang], def_kail_line_count[lang], file, index);
+    if (l != NULL && (k = (int)(l - def_kail_lines[lang])) < 256 && !seen[lang][k]) {
         seen[lang][k] = 1;
-        port_log("story: kaili line 0x%X %d (language %d)%s", file, index, lang, l->hero ? ", the hero's" : "");
+        port_log("story: kail line 0x%X %d (language %d)%s", file, index, lang, l->hero ? ", the hero's" : "");
     }
     return l;
 }
@@ -1121,14 +1121,14 @@ const unsigned char *def_story_line(int file, int index) {
         return e;
     }
     if (lang != 0) { /* the language's rewrite; an entry not translated yet falls through to the English one below */
-        if ((l = kaili_find(file, index, lang)) != NULL) {
+        if ((l = kail_find(file, index, lang)) != NULL) {
             return l->bytes;
         }
         if ((l = line_find(def_story_lines[lang], def_story_line_count[lang], file, index)) != NULL) {
             return l->bytes;
         }
     }
-    if ((l = kaili_find(file, index, 0)) != NULL) {
+    if ((l = kail_find(file, index, 0)) != NULL) {
         return l->bytes;
     }
     if ((l = line_find(def_story_lines[0], def_story_line_count[0], file, index)) != NULL) {
@@ -1155,7 +1155,7 @@ static void choice_apply_fx(const DefStoryChoice *c, int ans) {
 }
 
 /* fieldstg_event's dialog command is about to show event text `msg` on actor `*actor`: 1 holds the script on it while
- * the hero's choice is on screen (en_choices.txt); the Kaili mode may move the balloon to the hero (`>hero`). */
+ * the hero's choice is on screen (en_choices.txt); the Kail mode may move the balloon to the hero (`>hero`). */
 int def_story_event_dialog(s32 msg, s32 *actor) {
     s32 text = fieldstg_stage.event_text, file;
     const DefStoryChoice *c;
@@ -1166,7 +1166,7 @@ int def_story_event_dialog(s32 msg, s32 *actor) {
         return 0;
     }
     file = (((text >> 16) & 0xFFFF) - records_language) | (((text & 0xFFFF) + 1) << 16);
-    if (((l = kaili_find(file, msg, story_lang())) != NULL || (l = kaili_find(file, msg, 0)) != NULL) && l->hero) {
+    if (((l = kail_find(file, msg, story_lang())) != NULL || (l = kail_find(file, msg, 0)) != NULL) && l->hero) {
         FieldstgActor *hero = (FieldstgActor *)heap_objects.find(5, -1, 0);
 
         if (hero != NULL) {
@@ -2119,7 +2119,7 @@ static void story_release(void) {
 
 /* Every frame of the field's idle step (fieldstg_manager_update), before the room's portal. */
 void def_story_frame(void) {
-    def_language_kaili(port_girls_on()); /* the Guide's lines name Kail's friend Junior in the Kaili mode */
+    def_language_kail(port_girls_on()); /* the Guide's lines name Kail's friend Junior in the Kail mode */
     if (!def_on()) {
         return;
     }

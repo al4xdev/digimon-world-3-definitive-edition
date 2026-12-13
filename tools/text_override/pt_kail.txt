@@ -1,4 +1,4 @@
-# Portuguese Girls Power lines: en_kaili.txt translated, plus twins of lines the name swap cannot fix.
+# Portuguese Girls Power lines: en_kail.txt translated, plus twins of lines the name swap cannot fix.
 DMG200:3 7: <7>Junior<7>Aqui também é Junior.<1>Não mudei meu nome.<2,2>
 DMG200:3 8: <7><9><7>Seu nome de verdade?!<2,2><3>Que coragem... assim<1>todo mundo te acha!<2,2>
 DMG200:3 9: <7>Junior<7>Não devo nada!<1>Fica até mais fácil<1>me achar por aqui.<2,2>

@@ -11,7 +11,7 @@ game ships one (below); others come as data mods.
 `port/sprites/ivy_fiore.dwsp`: **Ivy's own drawings, by Fiore**, for running, stopping, the kick, the ladders, the
 jumps, fishing and talking, in place of Girls Power's head swap in those animations. It is part of the game, not an
 extra: `port/CMakeLists.txt` embeds it as a C array at configure time (psxstack's `cmake/embed.cmake`, into the
-gitignored `port/game/sprite_packs_builtin.inc`), and it applies whenever Kaili is the hero. Fiore, who offered the
+gitignored `port/game/sprite_packs_builtin.inc`), and it applies whenever Kail is the hero. Fiore, who offered the
 drawings in issue #40, agreed to them living in this repository and shipping with the game.
 
 To change it: `dw3-sprite-kit new P --disc iso/dw2003.cue --name Ivy`, `dw3-sprite-kit import-pack P
@@ -63,7 +63,7 @@ tables, scripts of `{time, frame, x, y}`) and changes them as cdload reads them,
 | 3 ENTRY | file, script, entry, frame, x, y | a script step shows that frame at those offsets |
 
 Header: `"DWSP"`, u32 version 1, u32 flags, u32 record count; each record starts `{u8 type, u8 0, u16 file}`,
-little-endian. Flag 1: only while Kaili is the hero (Girls Power), applied over its repaint and before the skin's.
+little-endian. Flag 1: only while Kail is the hero (Girls Power), applied over its repaint and before the skin's.
 
 **Why files grow.** The game often slides one frame along with the script's offsets (a ladder's top: one frame for
 ten steps), where an artist draws a pose per step. New frames need room: the pack raises the file's
@@ -71,7 +71,7 @@ ten steps), where an artist draws a pose per step. New frames need room: the pac
 offset table gets the new entries, everything after it moves down by as much (and every offset with it), and the new
 TIMs go after the file's old end. Frames keep their indices, so tables and scripts stay right. A file read at its old
 size (a state saved without the pack) is left as it is. The sizes are raised only while the pack applies (a pack for
-Kaili: while she is the hero; `port_girls_refresh` sets them again when the hero changes), so a game with Junior, and
+Kail: while she is the hero; `port_girls_refresh` sets them again when the hero changes), so a game with Junior, and
 every replay checked against the emulator, reads the disc's sizes and keeps the original heap.
 
 ## Tests

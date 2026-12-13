@@ -1,8 +1,8 @@
-/* Girls Power: Kaili is the hero and Junior her friend, with no text changed.
+/* Girls Power: Kail is the hero and Junior her friend, with no text changed.
  *
  * The field draws people from 4-bit TIM frames in FIELD/SPRT P-files (docs/FORMATS.md "Actor sprites"). Junior's
  * are P001PLAY (actor 1, the scenes), P002PLAY (actor 2, the one the player walks) and the action files P002PLYD/F/K/L
- * that fieldstg_actor_update_sprite switches to for the kick, fishing and event actions; Kaili's are P011MINO
+ * that fieldstg_actor_update_sprite switches to for the kick, fishing and event actions; Kail's are P011MINO
  * (actor 11) and P012MINT (actor 178). She has 9 animations where he has 27 plus the actions, so pointing his actor
  * at her file would leave most of his moves on her idle frame. Instead every frame of the loaded file is repainted in
  * place, when cdload has just read it: the head found in the frame is cut out and the other's head of the same
@@ -18,7 +18,7 @@
  * else the matched head's. When at least half of the matched head's pixels are equal the other's head of that
  * direction goes exactly there, so it moves as the original did (guessing the direction from the face's skin, as this
  * first did, turned the head from frame to frame of one animation); else (tilted and lying heads) it goes on the chin
- * found under the cap (Junior) or hair (Kaili). What is removed: the matched head's pixels, the cap/hair blobs under
+ * found under the cap (Junior) or hair (Kail). What is removed: the matched head's pixels, the cap/hair blobs under
  * it down to the chin (the last row with skin), stray hair beside it (the pigtails), and the small pieces that
  * removal cuts loose from the body. The two heads are put face on face: a head's axis is the mean x of its skin.
  *
@@ -72,7 +72,7 @@ typedef struct GpWho {
 static const GpWho gp_junior = { 0x187, 0x70, (1 << 2) | (1 << 3) | (1 << 7), 1 << 7, (1 << 8) | (1 << 9), 0, 16,
                                  (1 << 2) | (1 << 3) | (1 << 6) | (1 << 7), { [3] = 4, [7] = 6, [2] = 14, [6] = 14 },
                                  { 0 } };
-static const GpWho gp_kaili = { 0x190, 0xA8, (1 << 4) | (1 << 6) | (1 << 14), 1 << 4, (1 << 1) | (1 << 2), 1 << 7, 15,
+static const GpWho gp_kail = { 0x190, 0xA8, (1 << 4) | (1 << 6) | (1 << 14), 1 << 4, (1 << 1) | (1 << 2), 1 << 7, 15,
                                 (1 << 4) | (1 << 6) | (1 << 14), { [4] = 3, [6] = 7, [14] = 2 },
                                 { [4] = 3, [6] = 2, [14] = 2, [7] = 2 } };
 
@@ -97,14 +97,14 @@ typedef struct GpRefs {
     GpHead head[5];
 } GpRefs;
 
-static GpRefs gp_ref_junior, gp_ref_kaili;
+static GpRefs gp_ref_junior, gp_ref_kail;
 
 /* The two screens that show Junior standing (the name entry, NAMEENT/STNMETTM; the card screens, SCREEN/NAMEDTTM) keep
  * his front frame, P002PLAY's sub-file 85 (animation 7, direction 0), in an RLEN-packed VRAM page with his CLUT beside
- * it; port_girls_tim puts Kaili's own front idle frame and CLUT there. Only his frame is touched in the page, and only
+ * it; port_girls_tim puts Kail's own front idle frame and CLUT there. Only his frame is touched in the page, and only
  * his CLUT (an exact 16-colour match: no other image on the disc has it). */
 #define GP_UI_FRAME 85
-static u8 gp_ui_junior[GP_MAX][GP_MAX], gp_ui_kaili[GP_MAX][GP_MAX];
+static u8 gp_ui_junior[GP_MAX][GP_MAX], gp_ui_kail[GP_MAX][GP_MAX];
 static s32 gp_ui_jw, gp_ui_jh, gp_ui_kw, gp_ui_kh, gp_ui_dx, gp_ui_dy;
 static u16 gp_ui_jclut[16];
 static void gp_dump(const char *dir);
@@ -113,7 +113,7 @@ static int gp_refs_state; /* 0 not read, 1 ready, -1 failed */
 static u8 gp_img[GP_MAX][GP_MAX], gp_out[GP_MAX][GP_MAX];
 static s32 gp_w, gp_h;
 
-/* Kaili is the hero: the save's choice (DEF_SAVE_KAILI, New Game's question after the difficulty), never under a replay
+/* Kail is the hero: the save's choice (DEF_SAVE_KAIL, New Game's question after the difficulty), never under a replay
  * script; DW3_GIRLS=0/1 overrides both. */
 static int gp_on(void) {
     static int forced = -2;
@@ -126,7 +126,7 @@ static int gp_on(void) {
     if (forced >= 0) {
         return forced;
     }
-    return !port_script_active && def_save_flag(DEF_SAVE_KAILI);
+    return !port_script_active && def_save_flag(DEF_SAVE_KAIL);
 }
 
 int port_girls_on(void) {
@@ -153,11 +153,11 @@ void port_girls_refresh(void) {
     gp_painted = on;
     gp_skinned = def_skin_worn();
     port_sprite_packs_patch(); /* the files about to load again: the sizes for this hero */
-    port_log("girls power: the hero is %s, skin %d", on ? "Kaili" : "Junior", gp_skinned);
+    port_log("girls power: the hero is %s, skin %d", on ? "Kail" : "Junior", gp_skinned);
 }
 
 /* The files in memory go with the state: without what they were painted for, a state loaded in a fresh process takes
- * Kaili's frames for Junior's and the next skin leaves them alone (port_girls_reskin matches the hero's own CLUT). */
+ * Kail's frames for Junior's and the next skin leaves them alone (port_girls_reskin matches the hero's own CLUT). */
 void port_girls_savestate(struct PortState *s) {
     PORT_STATE_VAR(s, gp_painted);
     PORT_STATE_VAR(s, gp_skinned);
@@ -488,10 +488,10 @@ static int gp_read_refs(const GpWho *who, GpRefs *r) {
         }
         h->bottom = f.bottom;
         h->x2 = f.x2;
-        if (who == &gp_kaili && d == 0) {
+        if (who == &gp_kail && d == 0) {
             const s32 *sc = (const s32 *)gp_sub(data, ((const s16 *)gp_sub(data, who->table))[1]);
 
-            memcpy(gp_ui_kaili, gp_img, sizeof(gp_img));
+            memcpy(gp_ui_kail, gp_img, sizeof(gp_img));
             gp_ui_kw = gp_w;
             gp_ui_kh = gp_h;
             gp_ui_dx = sc[2];
@@ -510,17 +510,17 @@ static int gp_read_refs(const GpWho *who, GpRefs *r) {
 }
 
 /* The files the whole frames come from, as on the disc (kept: every load of a file repaints from them). */
-#define GP_SRC_KAILI 0x190  /* P011MINO, table 0xA8 */
+#define GP_SRC_KAIL 0x190  /* P011MINO, table 0xA8 */
 #define GP_SRC_JUNIOR 0x186 /* P001PLAY, table 0xCA */
-static u8 *gp_src_kaili, *gp_src_junior;
+static u8 *gp_src_kail, *gp_src_junior;
 
 static int gp_refs(void) {
     if (gp_refs_state == 0) {
-        gp_refs_state = gp_read_refs(&gp_junior, &gp_ref_junior) && gp_read_refs(&gp_kaili, &gp_ref_kaili) ? 1 : -1;
+        gp_refs_state = gp_read_refs(&gp_junior, &gp_ref_junior) && gp_read_refs(&gp_kail, &gp_ref_kail) ? 1 : -1;
         if (gp_refs_state > 0) {
-            gp_src_kaili = gp_read_file(GP_SRC_KAILI);
+            gp_src_kail = gp_read_file(GP_SRC_KAIL);
             gp_src_junior = gp_read_file(GP_SRC_JUNIOR);
-            if (gp_src_kaili == NULL || gp_src_junior == NULL) {
+            if (gp_src_kail == NULL || gp_src_junior == NULL) {
                 gp_refs_state = -1;
             }
         }
@@ -954,7 +954,7 @@ static const struct {
     s32 his, hers;
 } gp_busts[] = { { 5, 4 }, { 6, 4 } };
 #define GP_JUNIOR_WAIST 7 /* rows from the chin down to the belt: his cut there */
-#define GP_KAILI_WAIST 8  /* hers kept down to there */
+#define GP_KAIL_WAIST 8  /* hers kept down to there */
 /* His legs in her colours: the head swap's table, but his grey trousers are her violet ones (his greys elsewhere are
  * shadows on white, which she has as a brown grey). */
 static const u8 gp_legs[16] = { 0, 4, 5, 13, 6, 7, 5, 12, 1, 2, 10, 13, 14, 7, 12, 15 };
@@ -1038,7 +1038,7 @@ static int gp_spot(const GpWho *who, const GpRefs *own, s32 way, s32 *bottom, s3
  * comes, face on face. He runs crouched, his head as much as 4 rows under where he holds it standing, and her trunk
  * is longer than his: she drops only half as far (rounded down), or no legs would be left under her, and takes as
  * many more rows of her own hips to reach his. */
-static int gp_bust_frame(u8 *data, s32 i, u8 *sd, const GpRefs *junior, const GpRefs *kaili) {
+static int gp_bust_frame(u8 *data, s32 i, u8 *sd, const GpRefs *junior, const GpRefs *kail) {
     static u8 hers[GP_MAX][GP_MAX];
     u16 *clut;
     u8 *pixels;
@@ -1048,7 +1048,7 @@ static int gp_bust_frame(u8 *data, s32 i, u8 *sd, const GpRefs *junior, const Gp
         return 0;
     }
     gp_unpack(pixels);
-    if (!gp_spot(&gp_kaili, kaili, way, &kb, &kx2, &kidle)) {
+    if (!gp_spot(&gp_kail, kail, way, &kb, &kx2, &kidle)) {
         return 0;
     }
     memcpy(hers, gp_img, sizeof(hers));
@@ -1076,7 +1076,7 @@ static int gp_bust_frame(u8 *data, s32 i, u8 *sd, const GpRefs *junior, const Gp
     drop = b > idle ? b - idle : 0;
     lift = drop - drop / 2;
     sh = gp_round_half_even(x2 - kx2);
-    for (y = 0; y < kh && y <= kb + GP_KAILI_WAIST + lift; y++) {
+    for (y = 0; y < kh && y <= kb + GP_KAIL_WAIST + lift; y++) {
         for (x = 0; x < kw; x++) {
             s32 yy = y - kb + b - lift, xx = x + sh;
 
@@ -1086,7 +1086,7 @@ static int gp_bust_frame(u8 *data, s32 i, u8 *sd, const GpRefs *junior, const Gp
         }
     }
     gp_pack(pixels);
-    memcpy(clut, kaili->clut, sizeof(kaili->clut));
+    memcpy(clut, kail->clut, sizeof(kail->clut));
     return 1;
 }
 
@@ -1194,10 +1194,10 @@ static void gp_retouch(u8 *data, s32 id, s32 i, const u8 *map) {
 /* The frame's sub-file number written in its top left corner (3x5 digits, light on dark), to name a frame seen in the
  * game: on with the heavy logs (the launcher's DEBUG group, DW3_LOG=heavy), DW3_GIRLS_NUMBERS=0/1 overrides. The game
  * mirrors the left-hand directions, and the number with them. */
-static void gp_number(u8 *data, s32 i, int to_kaili) {
+static void gp_number(u8 *data, s32 i, int to_kail) {
     static const u16 digits[10] = { 075557, 026227, 071747, 071717, 055711, 074717, 074757, 071111, 075757, 075717 };
     static int on = -1;
-    u8 light = to_kaili ? 10 : 15, dark = to_kaili ? 7 : 13;
+    u8 light = to_kail ? 10 : 15, dark = to_kail ? 7 : 13;
     u16 *clut;
     u8 *pixels;
     s32 n = i >= 100 ? 3 : i >= 10 ? 2 : 1, d, y, x, v = i;
@@ -1301,7 +1301,7 @@ static void gp_file(u8 *data, s32 id, s32 table, const GpWho *src, const GpRefs 
 }
 
 static const struct {
-    s32 id, table, to_kaili;
+    s32 id, table, to_kail;
     s32 whole; /* has the animations whose frames the other's file gives whole */
 } gp_files[] = {
         { 0x186, 0xCA, 1, 1 }, /* P001PLAY: Junior in the scenes */
@@ -1310,17 +1310,17 @@ static const struct {
         { 0x3CA, 0x64, 1, 0 }, /* P002PLYF: fishing */
         { 0x3CB, 0x1E, 1, 0 }, /* P002PLYK: the kick */
         { 0x3CC, 0x17, 1, 0 }, /* P002PLYL */
-        { 0x190, 0xA8, 0, 1 }, /* P011MINO: Kaili */
-        { 0x2F8, 0x26, 0, 1 }, /* P012MINT: Kaili, the short set */
+        { 0x190, 0xA8, 0, 1 }, /* P011MINO: Kail */
+        { 0x2F8, 0x26, 0, 1 }, /* P012MINT: Kail, the short set */
 };
 
 static void gp_apply(u32 i, u8 *data) {
-    if (gp_files[i].to_kaili) {
-        gp_file(data, gp_files[i].id, gp_files[i].table, &gp_junior, &gp_ref_junior, &gp_ref_kaili, gp_j2k,
-                gp_files[i].whole ? gp_src_kaili : NULL, 0xA8);
+    if (gp_files[i].to_kail) {
+        gp_file(data, gp_files[i].id, gp_files[i].table, &gp_junior, &gp_ref_junior, &gp_ref_kail, gp_j2k,
+                gp_files[i].whole ? gp_src_kail : NULL, 0xA8);
         port_sprite_packs_apply(gp_files[i].id, data, 1); /* over the repaint, before the skin */
     } else {
-        gp_file(data, gp_files[i].id, gp_files[i].table, &gp_kaili, &gp_ref_kaili, &gp_ref_junior, gp_k2j,
+        gp_file(data, gp_files[i].id, gp_files[i].table, &gp_kail, &gp_ref_kail, &gp_ref_junior, gp_k2j,
                 gp_files[i].whole ? gp_src_junior : NULL, 0xCA);
     }
 }
@@ -1350,7 +1350,7 @@ static void gp_dump(const char *dir) {
 }
 
 /* The hero's skin (definitive_skins.c): every frame's CLUT of a file that draws the hero (the files Junior's actors
- * use, painted into Kaili or not; `who` NULL: not the hero's) through the skin worn, with `who`'s hair and skin
+ * use, painted into Kail or not; `who` NULL: not the hero's) through the skin worn, with `who`'s hair and skin
  * colours. The skin starts from the hero's own CLUT `base` each time: a frame whose CLUT is the base, or the base
  * through any skin, gets the base through gp_skinned, so a file already in memory is repainted when the skin changes
  * (port_girls_reskin); a frame with another CLUT is left alone. */
@@ -1380,10 +1380,10 @@ static void gp_skin(u8 *data, const GpWho *who, const u16 *base) {
     }
 }
 
-/* The hero's files' person: Kaili when they were painted, else Junior; and that person's own CLUT. */
+/* The hero's files' person: Kail when they were painted, else Junior; and that person's own CLUT. */
 static const GpWho *gp_hero(const u16 **base) {
-    *base = gp_painted ? gp_ref_kaili.clut : gp_ref_junior.clut;
-    return gp_painted ? &gp_kaili : &gp_junior;
+    *base = gp_painted ? gp_ref_kail.clut : gp_ref_junior.clut;
+    return gp_painted ? &gp_kail : &gp_junior;
 }
 
 void port_girls_reskin(void) {
@@ -1402,7 +1402,7 @@ void port_girls_reskin(void) {
     }
     who = gp_hero(&base);
     for (i = 0; i < sizeof(gp_files) / sizeof(gp_files[0]); i++) {
-        CdloadEntry *e = gp_files[i].to_kaili ? cdload_find_entry(gp_files[i].id) : NULL;
+        CdloadEntry *e = gp_files[i].to_kail ? cdload_find_entry(gp_files[i].id) : NULL;
 
         if (e != NULL && e->state == 3 && e->buffer != NULL) {
             gp_skin(e->buffer, who, base);
@@ -1427,7 +1427,7 @@ void port_girls_loaded(s32 id, u8 *data) {
     if (gp_painted && gp_refs()) {
         gp_apply(i, data);
     }
-    if (gp_files[i].to_kaili && gp_skinned != 0 && gp_refs()) {
+    if (gp_files[i].to_kail && gp_skinned != 0 && gp_refs()) {
         const u16 *base;
         const GpWho *who = gp_hero(&base);
 
@@ -1436,7 +1436,7 @@ void port_girls_loaded(s32 id, u8 *data) {
 }
 
 /* tim_load_all, before a TIM goes to VRAM (unpacked, or the file's own bytes): the VRAM page holding Junior's front
- * frame and his CLUT gets Kaili's. Found by content (the exact CLUT and the frame's every pixel), so a page that was
+ * frame and his CLUT gets Kail's. Found by content (the exact CLUT and the frame's every pixel), so a page that was
  * already changed is left alone. */
 void port_girls_tim(u8 *tim) {
     u32 flags;
@@ -1460,7 +1460,7 @@ void port_girls_tim(u8 *tim) {
     for (k = 0; k + 32 <= wb * h; k += 2) {
         if (memcmp(px + k, gp_ui_jclut, 32) == 0) {
             clut_at = k;
-            memcpy(px + k, gp_ref_kaili.clut, 32);
+            memcpy(px + k, gp_ref_kail.clut, 32);
         }
     }
     (void)clut_at;
@@ -1481,7 +1481,7 @@ void port_girls_tim(u8 *tim) {
                     for (x = 0; x < gp_ui_jw; x++) {
                         /* her frame's script offsets against frame 85's (-16, -28): where it sits in his slot */
                         s32 ky = y - (gp_ui_dy + 28), kx = x - (gp_ui_dx + 16);
-                        u8 v = (ky >= 0 && ky < gp_ui_kh && kx >= 0 && kx < gp_ui_kw) ? gp_ui_kaili[ky][kx] : 0;
+                        u8 v = (ky >= 0 && ky < gp_ui_kh && kx >= 0 && kx < gp_ui_kw) ? gp_ui_kail[ky][kx] : 0;
                         u8 *b = &px[(oy + y) * wb + (ox + x) / 2];
 
                         *b = (x + ox) & 1 ? (u8)((*b & 0x0F) | (v << 4)) : (u8)((*b & 0xF0) | v);
