@@ -1306,7 +1306,7 @@ TALK00 1123: <7>Programador Eddy<7>Cada Digimon tem seus<1>próprios conjuntos<1
 TALK00 1124: <7>Programador Eddy<7>Cada Digimon tem seus<1>próprios conjuntos<1>de equipamento.<2,2><3>Meu sonho é juntar<1>todos os conjuntos.<2,2>
 TALK00 1125: <7>Programador Eddy<7>Já foi no Kulon<1>Smith?<2,2><3>Dá um pulo lá pra<1>pegar arma braba!<2,2>
 TALK00 1127: <7>Programador Eddy<7>Dizem que o A.o.A foi<1>derrotado.<2,2><3>O que será dos itens<1>que eles tinham?<2,2>
-TALK00 1129: <7>Kimmy Boa Moça<7>Você também tem um ID<1>do El Dorado?<2,2><3>Então somos parecidas.<2,2>
+TALK00 1129: <7>Kimmy Boa Moça<7>Você também tem um ID<1>do El Dorado?<2,2><3>Então a gente se parece.<2,2>
 TALK00 1130: <7>Kimmy Boa Moça<7>Daqui dá pra chegar<1>à Cargo Tower.<2,2><3>Também dá pra entrar<1>no leilão.<2,2>
 TALK00 1131: <7>Kimmy Boa Moça<7>Itens de leilão são<1>difíceis de achar em<1>outro lugar.<2,2><3>Se quiser um, dê um<1>lance. Custe o que<1>custar.<2,2>
 TALK00 1132: <7>Kimmy Boa Moça<7>Itens de leilão são<1>difíceis de achar em<1>outro lugar.<2,2><3>Se quiser um, dê um<1>lance. Custe o que<1>custar.<2,2>

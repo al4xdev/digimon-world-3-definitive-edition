@@ -448,6 +448,9 @@ def parse_choice_fx(label):
     return label, ally, bdelta, rdelta, cdelta
 
 
+MAX_QUESTIONS = 512
+
+
 def load_choices(path):
     """`Q<n> FILE[:sub] index@<k>: label [fx] | text` -> {(name, index): (n, [(k, label, text, ally, bdelta, rdelta, cdelta)])}."""
     out = {}
@@ -460,6 +463,8 @@ def load_choices(path):
         if not m:
             sys.exit(f"{path.name}:{n}: expected `Q<n> FILE index@<k>: label | text`")
         q, name, idx, k, raw_label, text = int(m[1]), m[2].upper(), int(m[3]), int(m[4]), m[5], m[6].strip()
+        if q >= MAX_QUESTIONS:
+            sys.exit(f"{path.name}:{n}: Q{q} exceeds MAX_QUESTIONS ({MAX_QUESTIONS})")
         label, ally, bdelta, rdelta, cdelta = parse_choice_fx(raw_label)
         if len(label) > 26:
             sys.exit(f"{path.name}:{n}: the label is longer than 26 letters ({label!r})")
@@ -478,7 +483,6 @@ def load_choices(path):
 
 ECHO = re.compile(r"Q(\d+)=([0123](?:,[0123])*)\s+(?:(kaili)\s+)?(\S+)\s+(\d+):\s*(.*)$")
 DREAMS = 8  # story answers 0..7 are Igor's dreams (definitive_story.c), 3 options each
-MAX_QUESTIONS = 512
 
 
 def load_echoes(choices, path):

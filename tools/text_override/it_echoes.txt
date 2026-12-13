@@ -1519,10 +1519,10 @@ Q226=2 TALK03 220: <7>Alunno Kenta<7>Tony sta attaccato ad<1>Aiko a Byakko? Haha
 Q226=3 TALK03 220: <7>Alunno Kenta<7>Ehi, ho saputo che hai<1>dato del pollo a Tony<1>a Byakko!<2,2><3>Vacci piano: anche<1>Tatsuya ci cascava!<2,2>
 Q226=0 TALK03 220: <7>Alunno Kenta<7>Sono salvo! Mai più<1>voglio trasformarmi in<1>un Oinkmon!<2,2>
 
-Q343=1 TALK03 200: <7>Saki app. carte<7>La mia mail ha fatto il<1>giro di Asuka e Genbu!<2,2><3>La Resistenza ora è<1>famosa su tutta la rete!<2,2>
-Q343=2 TALK03 200: <7>Saki app. carte<7>Mille risposte di grazie<1>per la buona notizia!<1>Adoro le belle news!<2,2>
-Q343=3 TALK03 200: <7>Saki app. carte<7>Ho messo il tuo nome<1>enorme e foto minuscola!<1>È virale sul forum!<2,2>
-Q343=0 TALK03 200: <7>Saki app. carte<7>Casella piena di festa!<1>I due server di nuovo<1>uniti!<2,2>
+Q343=1 TALK03 200: <7>Saki app. email<7>La mia mail è volata in<1>Asuka, Byakko e Genbu!<2,2><3>La Resistenza ora è<1>famosa su tutta la rete!<2,2>
+Q343=2 TALK03 200: <7>Saki app. email<7>Mille risposte di grazie<1>per la buona notizia!<1>Adoro le belle news!<2,2>
+Q343=3 TALK03 200: <7>Saki app. email<7>Ho messo il tuo nome<1>enorme e foto minuscola!<1>È virale sul forum!<2,2>
+Q343=0 TALK03 200: <7>Saki app. email<7>Casella piena di festa!<1>I due server di nuovo<1>uniti!<2,2>
 
 Q344=1 TALK03 81: <7>Nav. Digimon<7>Il Dr. Osomatsu era<1>sconvolto, ma un<1>segreto:<2,2><3>agli scienziati essere<1>Oinkmon è piaciuto!<2,2>
 Q344=2 TALK03 81: <7>Nav. Digimon<7>Pausa tattica, certo...<1>Leggeva fumetti chiuso<1>in bagno!<2,2><3>E agli altri scienziati<1>Oinkmon è piaciuto!<2,2>
@@ -1819,7 +1819,7 @@ Q306=2 TALK07 343: <7>Operat. Mineri<7>Ho saputo che hai messo<1>fuoco parlando 
 Q306=3 TALK07 343: <7>Operat. Mineri<7>Ahi, ho sentito che hai<1>alzato i toni col Gov.<1>di Suzaku!<2,2><3>Non farlo con Chuck:<1>parla piano, ma impone<1>rispetto!<2,2>
 Q306=0 TALK07 343: <7>Operat. Mineri<7>Chuck parla piano. Ma<1>quando serve, combatte.<2,2><3>Il tipo forte e<1>silenzioso.<2,2>
 
-Q341=1 TALK07 345: <7>Nonno Marlo<7>Il mio amico Tor mi ha<1>scritto: un giovane che<1>lotta per gli altri!<2,2><3>Con te e Chuck<1>riprendiamo questo<1>server di sicuro!<2,2>
+Q341=1 TALK07 345: <7>Nonno Marlo<7>Il mio amico Tor da<1>Genbu scrisse: un eroe<1>che lotta per gli altri!<2,2><3>Con te e Chuck<1>riprendiamo questo<1>server di sicuro!<2,2>
 Q341=2 TALK07 345: <7>Nonno Marlo<7>Il vecchio Tor di Genbu<1>mi ha detto del tuo<1>sangue caldo! Hahaha!<2,2><3>Tu, Chuck e gli altri<1>vincerete! Lo so!<2,2>
 Q341=3 TALK07 345: <7>Nonno Marlo<7>Tor di Genbu ha detto<1>che sei frettoloso e<1>sgarbato, eh!<2,2><3>Ma se aiuti Chuck a<1>riprendere il server,<1>ti perdono!<2,2>
 Q341=0 TALK07 345: <7>Nonno Marlo<7>Riprenderemo questo<1>server.<2,2><3>Chuck e gli altri<1>vinceranno. Lo so.<2,2>

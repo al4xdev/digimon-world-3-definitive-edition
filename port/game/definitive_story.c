@@ -267,10 +267,11 @@ static struct {
     s32 actor;
     s32 file;
     s32 msg;
+    s32 map;
     int missing;
     int last_pick;
     unsigned char buf[512];
-} cha_hint = { 0, 0, 0, 0, 0, -1, { 0 } };
+} cha_hint = { 0, 0, 0, 0, 0, 0, -1, { 0 } };
 
 /* A line of the disc said otherwise while a hook holds the story (def_text_override; `file` is a DMG container's table
  * as file | (table + 1) << 16): NULL keeps the usual one. */
@@ -997,9 +998,9 @@ static const unsigned char *echo_find(int file, int index) {
             if (ret == NULL) {
                 continue;
             }
-            static unsigned char seen[1024]; /* one log line per echo, not per frame it is drawn */
+            static unsigned char seen[2048]; /* one log line per echo, not per frame it is drawn */
 
-            if (lo < 1024 && !seen[lo]) {
+            if (lo < (int)sizeof(seen) && !seen[lo]) {
                 seen[lo] = 1;
                 port_log("story: echo 0x%X %d (question %d answered %d)", file, index, e->question,
                          def_record_story_answer(e->question));
@@ -1581,7 +1582,7 @@ static int find_failed_charisma_flag(const u16 *flags) {
 
         if (((flag >> 8) & ~1) == 0x72) {
             if (val != 0) {
-                return -1;
+                return -2;
             }
             if (found < 0 && (int)(flag & 0x1FF) < 15) {
                 found = (int)(flag & 0x1FF);
@@ -1596,11 +1597,11 @@ void def_story_npc_charisma_check(s32 actor_id, const u16 *placed_flags, const u
 
     cha_hint.phase = 0;
     cha_hint.buf[0] = 0;
-    if (!def_on() || fieldstg_stage.talk_file == 0) {
+    if (!def_on() || fieldstg_stage.talk_file == 0 || npc_choice.phase != 0) {
         return;
     }
     idx = find_failed_charisma_flag(talk_flags);
-    if (idx < 0) {
+    if (idx == -1) {
         idx = find_failed_charisma_flag(placed_flags);
     }
     if (idx < 0) {
@@ -1614,6 +1615,7 @@ void def_story_npc_charisma_check(s32 actor_id, const u16 *placed_flags, const u
     cha_hint.actor = actor_id;
     cha_hint.file = fieldstg_stage.talk_file - records_language;
     cha_hint.msg = msg;
+    cha_hint.map = gamestate_data.funcs.get_map();
     cha_hint.missing = missing;
 }
 
@@ -2129,6 +2131,10 @@ void def_story_frame(void) {
             choice_close();
         }
         memset(&npc_choice, 0, sizeof(npc_choice));
+    }
+    if (cha_hint.phase != 0 && cha_hint.map != gamestate_data.funcs.get_map()) {
+        cha_hint.phase = 0;
+        cha_hint.buf[0] = 0;
     }
     if (story.releasing) {
         story_release();
