@@ -1,4 +1,8 @@
 #include "common.h"
+#ifdef PC_PORT
+#include <stdlib.h>
+#include <string.h>
+#endif
 #include "object.h"
 #include "heap.h"
 #include "cdload.h"
@@ -14,6 +18,405 @@
 #include "psyq/libgte.h"
 #include "overlay_common.h"
 #include "fieldstg.h"
+#ifdef PC_PORT
+#include "fieldstg_ghost.h"
+#endif
+
+#ifdef PC_PORT
+#define FIELDSTG_GHOST_MARK_INTERACTED() (interacted = 1)
+#else
+#define FIELDSTG_GHOST_MARK_INTERACTED() ((void)0)
+#endif
+
+#ifdef PC_PORT
+static FieldstgGhostConfig fieldstg_ghost_config;
+
+#define FIELDSTG_GHOST_RECORD_MAX_SAMPLES 1800
+#define FIELDSTG_GHOST_MAX_MAPS 320
+#define FIELDSTG_GHOST_RECORD_MIN_DISTANCE 512
+
+typedef struct FieldstgGhostMapStorage {
+    s32 map_id;
+    s32 next_track;
+    s32 track_count[FIELDSTG_GHOST_MAX_COUNT];
+    s32 playback_index[FIELDSTG_GHOST_MAX_COUNT];
+    s32 playback_active[FIELDSTG_GHOST_MAX_COUNT];
+    FieldstgGhostSample *tracks;
+} FieldstgGhostMapStorage;
+
+static FieldstgGhostMapStorage fieldstg_ghost_maps[FIELDSTG_GHOST_MAX_MAPS];
+static FieldstgGhostSample fieldstg_ghost_recording[FIELDSTG_GHOST_RECORD_MAX_SAMPLES];
+
+static s32 fieldstg_ghost_recording_count;
+static s32 fieldstg_ghost_current_map_id;
+static s32 fieldstg_ghost_has_current_map;
+static s32 fieldstg_ghost_last_x;
+static s32 fieldstg_ghost_last_y;
+static s32 fieldstg_ghost_last_dir;
+static s32 fieldstg_ghost_has_last_sample;
+
+static FieldstgGhostMapStorage *fieldstg_ghost_find_map(s32 map_id, s32 create) {
+    FieldstgGhostMapStorage *free_slot = NULL;
+    s32 i;
+
+    for (i = 0; i < FIELDSTG_GHOST_MAX_MAPS; i++) {
+        FieldstgGhostMapStorage *map = &fieldstg_ghost_maps[i];
+
+        if (map->tracks != NULL && map->map_id == map_id) {
+            return map;
+        }
+
+        if (map->tracks == NULL && free_slot == NULL) {
+            free_slot = map;
+        }
+    }
+
+    if (!create || free_slot == NULL) {
+        return NULL;
+    }
+
+    free_slot->tracks = (FieldstgGhostSample *)malloc(
+        sizeof(FieldstgGhostSample) *
+        FIELDSTG_GHOST_MAX_COUNT *
+        FIELDSTG_GHOST_RECORD_MAX_SAMPLES
+    );
+
+    if (free_slot->tracks == NULL) {
+        return NULL;
+    }
+
+    free_slot->map_id = map_id;
+    free_slot->next_track = 0;
+    memset(free_slot->track_count, 0, sizeof(free_slot->track_count));
+    memset(free_slot->playback_index, 0, sizeof(free_slot->playback_index));
+    memset(free_slot->playback_active, 0, sizeof(free_slot->playback_active));
+
+    return free_slot;
+}
+
+static FieldstgGhostSample *fieldstg_ghost_track_samples(
+    FieldstgGhostMapStorage *map,
+    s32 track
+) {
+    return map->tracks +
+        (track * FIELDSTG_GHOST_RECORD_MAX_SAMPLES);
+}
+
+static void fieldstg_ghost_playback_start_for_map(s32 map_id) {
+    FieldstgGhostMapStorage *map;
+    s32 i;
+
+    map = fieldstg_ghost_find_map(map_id, 0);
+    if (map == NULL) {
+        return;
+    }
+
+    for (i = 0; i < FIELDSTG_GHOST_MAX_COUNT; i++) {
+        map->playback_index[i] = 0;
+        map->playback_active[i] = map->track_count[i] > 0;
+    }
+}
+
+static void fieldstg_ghost_finalize_recording(void) {
+    FieldstgGhostMapStorage *map;
+    FieldstgGhostSample *destination;
+    s32 track;
+
+    if (fieldstg_ghost_recording_count < 2 ||
+        !fieldstg_ghost_has_current_map) {
+        fieldstg_ghost_recording_count = 0;
+        return;
+    }
+
+    map = fieldstg_ghost_find_map(fieldstg_ghost_current_map_id, 1);
+
+    if (map == NULL) {
+        fieldstg_ghost_recording_count = 0;
+        return;
+    }
+
+    track = map->next_track;
+    destination = fieldstg_ghost_track_samples(map, track);
+
+    memcpy(
+        destination,
+        fieldstg_ghost_recording,
+        sizeof(FieldstgGhostSample) * fieldstg_ghost_recording_count
+    );
+
+    map->track_count[track] = fieldstg_ghost_recording_count;
+    map->playback_index[track] = 0;
+    map->playback_active[track] = 0;
+    map->next_track = (track + 1) % FIELDSTG_GHOST_MAX_COUNT;
+
+    fieldstg_ghost_recording_count = 0;
+}
+
+static void fieldstg_ghost_record_local_sample(FieldstgActor *player) {
+    FieldstgGhostSample *sample;
+    s32 map_id;
+    s32 dx;
+    s32 dy;
+
+    if (player == NULL || gamestate_data.funcs.get_map == NULL) {
+        return;
+    }
+
+    map_id = gamestate_data.funcs.get_map();
+
+    if (!fieldstg_ghost_has_current_map ||
+        map_id != fieldstg_ghost_current_map_id) {
+        fieldstg_ghost_finalize_recording();
+
+        fieldstg_ghost_current_map_id = map_id;
+        fieldstg_ghost_has_current_map = 1;
+        fieldstg_ghost_has_last_sample = 0;
+
+        fieldstg_ghost_playback_start_for_map(map_id);
+    }
+
+
+    dx = player->pos.x - fieldstg_ghost_last_x;
+    dy = player->pos.y - fieldstg_ghost_last_y;
+
+    if (fieldstg_ghost_has_last_sample &&
+        player->dir == fieldstg_ghost_last_dir &&
+        dx > -FIELDSTG_GHOST_RECORD_MIN_DISTANCE &&
+        dx < FIELDSTG_GHOST_RECORD_MIN_DISTANCE &&
+        dy > -FIELDSTG_GHOST_RECORD_MIN_DISTANCE &&
+        dy < FIELDSTG_GHOST_RECORD_MIN_DISTANCE) {
+        return;
+    }
+
+    if (fieldstg_ghost_recording_count >= FIELDSTG_GHOST_RECORD_MAX_SAMPLES) {
+        return;
+    }
+
+    sample = &fieldstg_ghost_recording[fieldstg_ghost_recording_count++];
+    sample->x = player->pos.x;
+    sample->y = player->pos.y;
+    sample->dir = player->dir;
+    sample->map_id = map_id;
+
+    fieldstg_ghost_last_x = player->pos.x;
+    fieldstg_ghost_last_y = player->pos.y;
+    fieldstg_ghost_last_dir = player->dir;
+    fieldstg_ghost_has_last_sample = 1;
+}
+
+void fieldstg_ghost_reset(void) {
+    s32 i;
+
+    for (i = 0; i < FIELDSTG_GHOST_MAX_MAPS; i++) {
+        if (fieldstg_ghost_maps[i].tracks != NULL) {
+            free(fieldstg_ghost_maps[i].tracks);
+        }
+    }
+
+    memset(fieldstg_ghost_maps, 0, sizeof(fieldstg_ghost_maps));
+    fieldstg_ghost_recording_count = 0;
+    fieldstg_ghost_current_map_id = 0;
+    fieldstg_ghost_has_current_map = 0;
+    fieldstg_ghost_last_x = 0;
+    fieldstg_ghost_last_y = 0;
+    fieldstg_ghost_last_dir = 0;
+    fieldstg_ghost_has_last_sample = 0;
+
+    fieldstg_ghost_config.enabled = 0;
+    fieldstg_ghost_config.actor_id = 0;
+    fieldstg_ghost_config.x = 0;
+    fieldstg_ghost_config.y = 0;
+    fieldstg_ghost_config.dir = 0;
+}
+
+void fieldstg_ghost_set(const FieldstgGhostConfig *config) {
+    if (config == NULL) {
+        fieldstg_ghost_reset();
+        return;
+    }
+
+    fieldstg_ghost_config.enabled = config->enabled != 0;
+    fieldstg_ghost_config.actor_id = config->actor_id;
+    fieldstg_ghost_config.x = config->x;
+    fieldstg_ghost_config.y = config->y;
+    fieldstg_ghost_config.dir = config->dir;
+}
+
+int fieldstg_ghost_get_local_snapshot(FieldstgGhostConfig *snapshot) {
+    FieldstgActor *player;
+
+    if (snapshot == NULL) {
+        return 0;
+    }
+
+    player = (FieldstgActor *)heap_objects.find(5, -1, 0);
+    if (player == NULL) {
+        snapshot->enabled = 0;
+        return 0;
+    }
+
+    snapshot->enabled = 1;
+    snapshot->actor_id = player->base.key1;
+    snapshot->x = player->pos.x;
+    snapshot->y = player->pos.y;
+    snapshot->dir = player->dir;
+
+    return 1;
+}
+
+int fieldstg_ghost_get_recording_count(void) {
+    return fieldstg_ghost_recording_count;
+}
+
+int fieldstg_ghost_get_sample(int index, FieldstgGhostSample *sample) {
+    if (sample == NULL ||
+        index < 0 ||
+        index >= fieldstg_ghost_recording_count) {
+        return 0;
+    }
+
+    *sample = fieldstg_ghost_recording[index];
+    return 1;
+}
+
+int fieldstg_ghost_playback_start(void) {
+    s32 map_id;
+
+    if (gamestate_data.funcs.get_map == NULL) {
+        return 0;
+    }
+
+    map_id = gamestate_data.funcs.get_map();
+    fieldstg_ghost_playback_start_for_map(map_id);
+
+    return fieldstg_ghost_get_playback_count() > 0;
+}
+
+void fieldstg_ghost_playback_stop(void) {
+    FieldstgGhostMapStorage *map;
+    s32 i;
+
+    for (i = 0; i < FIELDSTG_GHOST_MAX_MAPS; i++) {
+        map = &fieldstg_ghost_maps[i];
+
+        if (map->tracks == NULL) {
+            continue;
+        }
+
+        memset(map->playback_active, 0, sizeof(map->playback_active));
+        memset(map->playback_index, 0, sizeof(map->playback_index));
+    }
+}
+
+void fieldstg_ghost_playback_update(void) {
+    FieldstgGhostMapStorage *map;
+    s32 map_id;
+    s32 i;
+
+    if (gamestate_data.funcs.get_map == NULL) {
+        return;
+    }
+
+    map_id = gamestate_data.funcs.get_map();
+    map = fieldstg_ghost_find_map(map_id, 0);
+
+    if (map == NULL) {
+        return;
+    }
+
+    for (i = 0; i < FIELDSTG_GHOST_MAX_COUNT; i++) {
+        if (!map->playback_active[i]) {
+            continue;
+        }
+
+        map->playback_index[i]++;
+
+        if (map->playback_index[i] >= map->track_count[i]) {
+            map->playback_active[i] = 0;
+        }
+    }
+}
+
+int fieldstg_ghost_get_playback_count(void) {
+    FieldstgGhostMapStorage *map;
+    s32 map_id;
+    s32 count = 0;
+    s32 i;
+
+    if (gamestate_data.funcs.get_map == NULL) {
+        return 0;
+    }
+
+    map_id = gamestate_data.funcs.get_map();
+    map = fieldstg_ghost_find_map(map_id, 0);
+
+    if (map == NULL) {
+        return 0;
+    }
+
+    for (i = 0; i < FIELDSTG_GHOST_MAX_COUNT; i++) {
+        if (map->playback_active[i]) {
+            count++;
+        }
+    }
+
+    return count;
+}
+
+int fieldstg_ghost_get_playback_sample_at(
+    int ghost_index,
+    FieldstgGhostSample *sample
+) {
+    FieldstgGhostMapStorage *map;
+    FieldstgGhostSample *track_samples;
+    s32 map_id;
+    s32 active_index = 0;
+    s32 i;
+
+    if (sample == NULL ||
+        ghost_index < 0 ||
+        ghost_index >= FIELDSTG_GHOST_MAX_COUNT ||
+        gamestate_data.funcs.get_map == NULL) {
+        return 0;
+    }
+
+    map_id = gamestate_data.funcs.get_map();
+    map = fieldstg_ghost_find_map(map_id, 0);
+
+    if (map == NULL) {
+        return 0;
+    }
+
+    for (i = 0; i < FIELDSTG_GHOST_MAX_COUNT; i++) {
+        if (!map->playback_active[i] ||
+            map->playback_index[i] >= map->track_count[i]) {
+            continue;
+        }
+
+        if (active_index == ghost_index) {
+            track_samples = fieldstg_ghost_track_samples(map, i);
+            *sample = track_samples[map->playback_index[i]];
+            return 1;
+        }
+
+        active_index++;
+    }
+
+    return 0;
+}
+int fieldstg_ghost_get_playback_sample(FieldstgGhostSample *sample) {
+    s32 i;
+
+    for (i = 0; i < FIELDSTG_GHOST_MAX_COUNT; i++) {
+        if (fieldstg_ghost_get_playback_sample_at(i, sample)) {
+            return 1;
+        }
+    }
+
+    return 0;
+}
+#endif
+
 
 #ifdef PC_PORT
 extern s32 fieldmenu_anim_pictures[6];
@@ -3601,9 +4004,7 @@ void fieldstg_player_control(FieldstgActor *obj) {
             LOOP_BLOCK(
                 if (gamestate_flags.get_flag(0x8004, 1) == 0 || flag || (sel = fieldstg_spots_find(&pos.x, 1)) == NULL) {
                     if (fieldstg_actor_talk_to(obj, &pos)) {
-#ifdef PC_PORT
-                        interacted = 1;
-#endif
+                        FIELDSTG_GHOST_MARK_INTERACTED();
                         if (flag) {
                             gamestate_flags.set_flag(0x12, 0);
                         }
@@ -3612,9 +4013,7 @@ void fieldstg_player_control(FieldstgActor *obj) {
                     fieldstg_stage.actor_busy = 1;
                     obj->base.set_step(obj, 0x49);
                     sel->base.set_state(sel, OBJECT_STATE_DONE);
-#ifdef PC_PORT
-                    interacted = 1;
-#endif
+                    FIELDSTG_GHOST_MARK_INTERACTED();
                 }
             );
 #ifdef PC_PORT
@@ -4010,6 +4409,68 @@ void fieldstg_actor_draw(void *arg0, void *arg1, s32 arg) {
                     poly++;
                 }
             }
+
+            if (obj->base.key2 == 0) {
+                static const u8 local_ghost_rgb[FIELDSTG_GHOST_MAX_COUNT][3] = {
+                    { 0x70, 0xA0, 0xD0 },
+                    { 0x60, 0xB0, 0xC0 },
+                    { 0x80, 0x90, 0xD0 },
+                    { 0x50, 0xA0, 0xB0 },
+                    { 0x90, 0xA0, 0xC0 }
+                };
+                FieldstgGhostSample ghost_sample;
+                s32 ghost_index;
+
+                for (ghost_index = 0; ghost_index < FIELDSTG_GHOST_MAX_COUNT; ghost_index++) {
+                    s32 gx;
+                    s32 gy;
+                    u8 temp_u;
+
+                    if (!fieldstg_ghost_get_playback_sample_at(ghost_index, &ghost_sample)) {
+                        break;
+                    }
+
+                    gx = (ghost_sample.x >> 8) - obj->pixel_pos.x;
+                    gy = (ghost_sample.y >> 8) - obj->pixel_pos.y;
+
+                    *poly = base_poly;
+                    poly->x0 += gx;
+                    poly->x1 += gx;
+                    poly->x2 += gx;
+                    poly->x3 += gx;
+                    poly->y0 += gy;
+                    poly->y1 += gy;
+                    poly->y2 += gy;
+                    poly->y3 += gy;
+
+                    if ((ghost_sample.dir >= 5) != (obj->dir >= 5)) {
+                        temp_u = poly->u0;
+                        poly->u0 = poly->u1;
+                        poly->u1 = temp_u;
+                        temp_u = poly->u2;
+                        poly->u2 = poly->u3;
+                        poly->u3 = temp_u;
+
+                        if (ghost_sample.dir >= 5) {
+                            poly->x1--;
+                            poly->x3--;
+                        } else {
+                            poly->x1++;
+                            poly->x3++;
+                        }
+                    }
+
+                    setSemiTrans(poly, 1);
+                    setRGB0(
+                        poly,
+                        local_ghost_rgb[ghost_index][0],
+                        local_ghost_rgb[ghost_index][1],
+                        local_ghost_rgb[ghost_index][2]
+                    );
+                    addPrim(ot, poly);
+                    poly++;
+                }
+            }
         } else {
             poly++;
         }
@@ -4039,6 +4500,11 @@ void fieldstg_actor_draw(void *arg0, void *arg1, s32 arg) {
             addPrim(ot, tpage);
             poly = (POLY_FT4 *)(tpage + 1);
         }
+#ifdef PC_PORT
+        if (obj->base.key2 == 0) {
+            fieldstg_ghost_playback_update();
+        }
+#endif
         gfx_module.funcs.set_packet(poly);
     }
 }
@@ -4882,6 +5348,11 @@ void fieldstg_actor_update(FieldstgActor *obj, void **data) {
         fieldstg_actor_run_state(obj, data);
         obj->pixel_pos.x = obj->pos.x >> 8;
         obj->pixel_pos.y = (obj->pos.y - obj->climb_height) >> 8;
+#ifdef PC_PORT
+        if (obj->base.key2 == 0) {
+            fieldstg_ghost_record_local_sample(obj);
+        }
+#endif
         if (obj->sprite_file != 0) {
             fieldstg_actor_update_sprite(obj);
             if (obj->pixel_pos.x + obj->pixel_pos.y != 0) {
@@ -5573,8 +6044,6 @@ void fieldstg_rush_frame(void) {
  * random encounters happen (attribute layer 4) that the player can walk to from where it stands: an 8-way flood over a
  * grid of the collision layer (gamestate_data.attr_layer: 0 is a wall, fieldstg_actor_collide_point), so the point is
  * never somewhere out of reach. Taken once per placement of the target. */
-#include <string.h>
-
 extern void port_log(const char *fmt, ...);
 
 #define FIELDSTG_SUPER_CELLS 16384
