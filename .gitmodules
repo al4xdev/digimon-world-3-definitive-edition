@@ -2,8 +2,8 @@
 	path = psxstack
 	# The fork, not upstream: this port's renderer, audio and signal work are commits that only exist here. Upstream is still there as the `origin` remote of the submodule. Named after the port so the two
 	# repositories read as one project: dw3 (the port) and dw3-psxstack (the runtime it runs on).
-	url = https://github.com/al4xdev/dw3-psxstack.git
-	branch = dw3-handheld
+	url = https://github.com/mostdeep123/dw3-psxstack.git
+	branch = ghosts
 [submodule "tools/sprite-kit"]
 	path = tools/sprite-kit
 	# The artists' tool for sprite packs (docs/definitive-edition/sprite-packs.md): its own public repository, since
