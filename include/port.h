@@ -337,6 +337,9 @@ void def_evohint_open(s32 layer, s32 slot);
 int def_evohint_frame(void);
 void def_evohint_tick(void);
 s32 def_evohint_slot(void);
+struct StgdglabMain;
+struct StgdglabMenu;
+struct StgdglabMenu *def_lab_create(struct StgdglabMain *main);
 /* A level's TP for a partner (the band's gain, capped; the loss is noted), whether the last level-up
  * lost TP (read once, by the report's message), and that message ("Level N! TP full: train!"). */
 s16 def_level_tp(s32 digimon, s16 tp, s16 level);
