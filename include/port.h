@@ -433,7 +433,6 @@ typedef struct DefInspectInfo {
 void def_inspect_info(DefInspectInfo *out);
 const unsigned char *def_inspect_legend(int kind);
 int def_resist_down_mask(int side, int slot);
-int def_resist_down_families(int side, int slot); /* the same, a pair of elements as its family's one bit */
 const unsigned char *def_message(int i);
 int def_swap_free(void);       /* a swap would be free now: the HUD's Tag button shows it */
 int def_target_staggered(void); /* the current target is open */

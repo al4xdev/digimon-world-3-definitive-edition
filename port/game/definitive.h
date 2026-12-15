@@ -41,9 +41,14 @@
 #define DEF_RELAY_MP 50         /* MP the Relay technique (Mega Boost, remade) costs */
 #define DEF_LIBRA_MP 1000       /* MP Libra costs (owner, 2026-12-02: the strongest technique, a once-a-fight call, not
                                  * a habit; its description says the cost is high, so no one takes it for a bug) */
-#define DEF_BREAK_SLOW_DELTA 80 /* how far Slow Down (remade) lowers the enemy's resist of the user's best element */
-#define DEF_BREAK_MEGA_DELTA 100 /* how far Mega Break lowers each of the user's two best elements */
-#define DEF_BREAK_TURNS 9       /* the enemy's turns a lowered resist lasts */
+/* Resist Down is tiered like the stat buffs (owner, 2026-12-15: it stacked with no ceiling): each element has a level,
+ * 0..-3, and its own turns. Slow Down (remade) takes the user's best element one level down; Mega Break takes each of its
+ * two at least to -2, one level further when already there. The resist goes down by the level's amount (a resist never
+ * goes under 1: def_apply_resist_mod), and a new hit on an element renews that element's turns only. */
+#define DEF_BREAK_SLOW_DELTA 80  /* level -1: the resist goes down this much */
+#define DEF_BREAK_MEGA_DELTA 100 /* level -2 */
+#define DEF_BREAK_LV3_DELTA 600  /* level -3: in practice the element's resist is gone */
+#define DEF_BREAK_TURNS 9        /* the victim's turns a lowered element lasts */
 #define DEF_FINAL_HP_PCT 150 /* percent of the HP the disc gives each of Galacticmon's three phases */
 #define DEF_BOSS_DEBUFF_PCT 100 /* strength of a stat debuff in a battle whose boss the original made immune to it */
 #define DEF_BUFF_LV1_PCT 20      /* Tier +1 stat buff: +20% of base stat */
@@ -137,6 +142,12 @@ int def_enemy_elem_resist(int mult);
 int def_mod_pct(int level);
 void def_mod_tech_spec(int tech, int kind, int amount, int *out_level, int *out_turns);
 int def_mod_level(int side, int slot, int kind);
+/* The UI's reading of the tiers (the battle HUD's arrows): a stat's buff/debuff level, -3..+3 (side 0 the party, 1 the
+ * enemy; kind 0 Attack, 1 Defense, 2 Speed), and a Resist Down's on an element (0..-3) or on a family (DEF_FAMILIES: the
+ * deeper of its elements). */
+int def_mod_tier(int side, int slot, int kind);
+int def_resist_down_tier(int side, int slot, int element);
+int def_resist_down_family_tier(int side, int slot, int family);
 int def_mod_turns_left(int side, int slot, int kind);
 
 /* Turns (definitive_mask.c, pure): stagger, the chain of extra actions and the free swap. Fed by definitive.c with the

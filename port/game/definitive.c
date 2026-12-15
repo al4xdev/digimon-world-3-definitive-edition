@@ -37,7 +37,9 @@ static int guard_hit; /* the DEF_GUARD_* that cut the blow being shown (guard_da
 static s32 overfinish_damage;
 static DefChain chain; /* stagger, window, free swap (definitive_mask.c) */
 static short resist_mod[2][3][7]; /* per side (0 party, 1 enemy) and slot, what Resist Down took off each element */
-static unsigned char resist_turns[2][3]; /* and the turns of that side it still lasts */
+static signed char resist_level[2][3][7];   /* its tier per element, 0..-3 (DEF_BREAK_*) */
+static unsigned char resist_turns[2][3][7]; /* and the victim's turns each element still has it */
+static int resist_turn(int side, int slot);
 static signed char mod_level[2][3][3]; /* 3-tier stat buff/debuff level (-3..+3) per side, slot, kind (0 Atk, 1 Def, 2 Spd) */
 static unsigned char mod_turns[2][3][3]; /* turns of that side remaining before the stat modifier expires */
 static int baton_paid; /* Baton Pass was chosen in the switch menu (its MP is paid there) */
@@ -135,6 +137,7 @@ void def_log_begin(void) {
     overfinish_damage = 0;
     memset(resist_mod, 0, sizeof(resist_mod));
     memset(resist_turns, 0, sizeof(resist_turns));
+    memset(resist_level, 0, sizeof(resist_level));
     memset(mod_level, 0, sizeof(mod_level));
     memset(mod_turns, 0, sizeof(mod_turns));
     if (!log_on()) {
@@ -981,20 +984,6 @@ const unsigned char *def_family_name(int f) {
     return def_inspect_element(family_elems[f][0]);
 }
 
-/* def_resist_down_mask by family: a lowered element sets its family's bit (Ice the Water's, Machine the Thunder's). */
-int def_resist_down_families(int side, int slot) {
-    int mask = def_resist_down_mask(side, slot);
-    int out = 0;
-    int e;
-
-    for (e = 0; e < 7; e++) {
-        if ((mask >> e) & 1) {
-            out |= 1 << def_element_family(e);
-        }
-    }
-    return out;
-}
-
 int def_tech_element(int tech) {
     int stat = tech >= 1 ? records_techniques[tech - 1].defense_stat : 0;
 
@@ -1189,6 +1178,7 @@ void def_savestate(struct PortState *s) {
     PORT_STATE_VAR(s, baton_paid);
     PORT_STATE_VAR(s, resist_mod);
     PORT_STATE_VAR(s, resist_turns);
+    PORT_STATE_VAR(s, resist_level);
     PORT_STATE_VAR(s, mod_level);
     PORT_STATE_VAR(s, mod_turns);
     def_bestiary_savestate(s);
@@ -1257,9 +1247,7 @@ void def_party_turn_begins(void) {
     m = fightstg_battle.state.current[0] % 3;
     def_chain_party_turn(&chain);
     if (!chain.cur_extra) {
-        if (resist_turns[0][m] != 0 && --resist_turns[0][m] == 0) { /* an enemy's Resist Down on us wears off */
-            memset(resist_mod[0][m], 0, sizeof(resist_mod[0][0]));
-        }
+        resist_turn(0, m); /* an enemy's Resist Down on us wears off, element by element */
         def_blast_overheat_turn(m);
         for (k = 0; k < 3; k++) {
             if (mod_turns[0][m][k] != 0 && --mod_turns[0][m][k] == 0) {
@@ -1927,11 +1915,8 @@ void def_enemy_turn_begins(void) {
     if (def_persona_enemy_turn(slot)) { /* PHASES(n): its turns in this phase ran out */
         persona_phase_changed(slot);
     }
-    if (resist_turns[1][slot] != 0 && --resist_turns[1][slot] == 0) { /* the lowered resists wear off */
-        memset(resist_mod[1][slot], 0, sizeof(resist_mod[1][0]));
-        if (log_on()) {
-            LOG("resist down worn off slot %d", target);
-        }
+    if (resist_turn(1, slot) && log_on()) { /* the lowered resists wear off, element by element */
+        LOG("resist down worn off slot %d", target);
     }
     for (k = 0; k < 3; k++) {
         if (fightstg_battle.state.type == 6 && fightstg_battle.state.final_phase != 0 && k == 1) {
@@ -2034,10 +2019,13 @@ void def_apply_resist_mod(int side, int member, FightstgStats *out) {
     int e;
 
     side = side != 0;
-    if (!def_on() || member < 0 || member > 2 || resist_turns[side][member] == 0) {
+    if (!def_on() || member < 0 || member > 2) {
         return;
     }
     for (e = 0; e < 7; e++) {
+        if (resist_turns[side][member][e] == 0) {
+            continue;
+        }
         out->resists[e] += resist_mod[side][member][e];
         if (out->resists[e] < 1) {
             out->resists[e] = 1; /* the old formulas divide by it */
@@ -2050,16 +2038,60 @@ int def_resist_down_mask(int side, int slot) {
     int e, mask = 0;
 
     side = side != 0;
-    if (!def_on() || slot < 0 || resist_turns[side][slot % 3] == 0) {
+    if (!def_on() || slot < 0) {
         return 0;
     }
     slot %= 3;
     for (e = 0; e < 7; e++) {
-        if (resist_mod[side][slot][e] < 0) {
+        if (resist_turns[side][slot][e] != 0 && resist_level[side][slot][e] < 0) {
             mask |= 1 << e;
         }
     }
     return mask;
+}
+
+/* A Resist Down level's amount off the resist (DEF_BREAK_*). */
+static int resist_delta(int level) {
+    return level <= -3 ? DEF_BREAK_LV3_DELTA : level == -2 ? DEF_BREAK_MEGA_DELTA : level == -1 ? DEF_BREAK_SLOW_DELTA : 0;
+}
+
+/* One of the victim's turns: each lowered element counts down, and one that runs out is back. 1: one wore off. */
+static int resist_turn(int side, int slot) {
+    int e, out = 0;
+
+    for (e = 0; e < 7; e++) {
+        if (resist_turns[side][slot][e] != 0 && --resist_turns[side][slot][e] == 0) {
+            resist_level[side][slot][e] = 0;
+            resist_mod[side][slot][e] = 0;
+            out = 1;
+        }
+    }
+    return out;
+}
+
+static void resist_clear(int side, int slot) {
+    memset(resist_mod[side][slot], 0, sizeof(resist_mod[0][0]));
+    memset(resist_level[side][slot], 0, sizeof(resist_level[0][0]));
+    memset(resist_turns[side][slot], 0, sizeof(resist_turns[0][0]));
+}
+
+int def_resist_down_tier(int side, int slot, int element) {
+    side = side != 0;
+    if (!def_on() || slot < 0 || slot > 2 || element < 0 || element > 6 || resist_turns[side][slot][element] == 0) {
+        return 0;
+    }
+    return resist_level[side][slot][element];
+}
+
+int def_resist_down_family_tier(int side, int slot, int family) {
+    int e, t, out = 0;
+
+    for (e = 0; e < 7; e++) {
+        if (def_element_family(e) == family && (t = def_resist_down_tier(side, slot, e)) < out) {
+            out = t;
+        }
+    }
+    return out;
 }
 
 /* 0: not one of the four; 1: done, `*msg` the message (0 Libra, 1 Relay, 2 resist lowered); 2: no effect (immune). */
@@ -2100,8 +2132,6 @@ int def_tech_effect(u8 side, int tech, int *msg) {
      * pair is one affinity). The best is the user's highest affinity as the multiplier counts it (def_affinity_fine: a pair's
      * squares), ties by the family order. On the player they are its affinities. */
     me = fightstg_rules.get_stats(side, 1, fightstg_battle.state.current[enemy]);
-    delta = enemy ? (tech == 208 ? DEF_BREAK_MEGA_DELTA : DEF_BREAK_SLOW_DELTA)
-                  : def_debuff_scale(10, tech == 208 ? DEF_BREAK_MEGA_DELTA : DEF_BREAK_SLOW_DELTA);
     for (n = tech == 208 ? 2 : 1, k = 0; k < n; k++) {
         best = -1;
         for (e = 0; e < 7; e++) {
@@ -2115,15 +2145,26 @@ int def_tech_effect(u8 side, int tech, int *msg) {
         }
         for (e = 0; e < 7; e++) {
             if ((def_family_bits(best) >> e) & 1) {
+                int lvl = resist_turns[victim][slot][e] != 0 ? resist_level[victim][slot][e] : 0;
+
                 taken[e] = 1;
-                resist_mod[victim][slot][e] -= delta;
+                lvl = lvl - 1; /* one level down, Mega Break at least to -2 */
+                if (tech == 208 && lvl > -2) {
+                    lvl = -2;
+                }
+                lvl = lvl < -3 ? -3 : lvl;
+                delta = resist_delta(lvl);
+                /* a boss the original made immune to the speed-down takes the player's scaled, as every stat debuff */
+                resist_mod[victim][slot][e] = (short)-(enemy ? delta : def_debuff_scale(10, delta));
+                resist_level[victim][slot][e] = (signed char)lvl;
+                resist_turns[victim][slot][e] = DEF_BREAK_TURNS;
                 if (log_on()) {
-                    LOG("resist down side %d slot %d element %d now %d", victim, slot, e, resist_mod[victim][slot][e]);
+                    LOG("resist down side %d slot %d element %d level %d now %d", victim, slot, e, lvl,
+                        resist_mod[victim][slot][e]);
                 }
             }
         }
     }
-    resist_turns[victim][slot] = DEF_BREAK_TURNS;
     *msg = 2;
     return 1;
 }
@@ -2553,6 +2594,21 @@ void def_member_knockout(s32 side, s32 member) {
     }
 }
 
+int def_mod_tier(int side, int slot, int kind) {
+    int lvl, raw;
+
+    if (!def_on() || slot < 0 || slot > 2 || kind < 0 || kind > 2) {
+        return 0;
+    }
+    lvl = def_mod_level(side, slot, kind);
+    raw = fightstg_battle.state.members[side != 0][slot].modifiers[kind];
+    /* every definitive buff goes through def_mod_apply; a modifier set any other way still shows, as one level */
+    if (raw == 0) {
+        return 0;
+    }
+    return lvl != 0 && (lvl > 0) == (raw > 0) ? lvl : raw > 0 ? 1 : -1;
+}
+
 int def_mod_level(int side, int slot, int kind) {
     int s = side != 0;
 
@@ -2971,8 +3027,7 @@ int def_enemy_next_wave(void) {
     if (slot < 0 || slot > 2) {
         return -1;
     }
-    memset(resist_mod[1][slot], 0, sizeof(resist_mod[1][0]));
-    resist_turns[1][slot] = 0;
+    resist_clear(1, slot);
     for (k = 0; k < 3; k++) {
         mod_level[1][slot][k] = 0;
         mod_turns[1][slot][k] = 0;

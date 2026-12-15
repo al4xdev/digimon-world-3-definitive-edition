@@ -3352,8 +3352,8 @@ typedef struct FightstgHud {
     /* 0x80 */ s32 update_time; /* frames since the last HP update */
     /* 0x84 */ s32 update_frames; /* frames between HP updates */
 #ifdef PC_PORT
-    s8 mod_sign[2][3]; /* last shown sign (-1, 0, 1) of modifiers[0..2] */
-    u8 mod_elem[2];    /* last shown def_resist_down_families per side */
+    s8 mod_sign[2][3]; /* last shown tier (-3..3, def_mod_tier) of modifiers[0..2] */
+    s8 mod_elem_tier[2][DEF_FAMILIES]; /* last shown tier of each family's Resist Down (def_resist_down_family_tier) */
 #endif
 } FightstgHud; /* size 0x88 */
 
@@ -3365,9 +3365,10 @@ typedef struct FightstgHudData {
     /* 0x0C */ MessageWindow *max_hp; /* max HP */
     /* 0x10 */ MessageWindow *hp;
 #ifdef PC_PORT
-    MessageWindow *stat_mod[2][3]; /* Attack, Defense, Speed buff/debuff icons */
+    MessageWindow *stat_mod[2][3]; /* Attack, Defense, Speed buff/debuff letters, */
+    MessageWindow *stat_arrow[2][3][3]; /* and an arrow a tier beside each */
     MessageWindow *elem_mod[2][DEF_FAMILIES];   /* Resist Down: the lowered family's picture, */
-    MessageWindow *elem_arrow[2][DEF_FAMILIES]; /* and the red arrow over it */
+    MessageWindow *elem_arrow[2][DEF_FAMILIES][3]; /* and a red arrow a tier over it */
     MessageWindow *sheet_icon; /* the Tech / Item sheet's header glyph (fightstg_sheet_tick; empty without a sheet) */
     /* The INFO panel (fightstg_info): the HUD holds it, so it stays open from the battle menu into Tech / Item */
     MessageWindow *info_title;     /* the enemy's name */
@@ -5341,16 +5342,46 @@ static void fightstg_battle_menu_quad(s32 x, s32 y, s32 w, s32 h, s32 abr, u8 r,
 
 #ifdef PC_PORT
 /* The acting member's buffs and debuffs, on a strip just under its HUD frame (clear of the frame's
- * edge and of the member squares' tab), from the frame's outer end inwards. A stat is its letter and an arrow, green
+ * edge and of the member squares' tab), from the frame's outer end inwards. A stat is its letter and its arrows, green
  * up or red down (A Attack, D Defense, S Speed); a lowered resist is the element family's own picture (the one the
- * bestiary and Inspect show) with the red arrow over its corner, so it reads as "this element, down" and never as a
- * stat. One picture a family: Water and Ice lowered together are one mark. */
+ * bestiary and Inspect show) with the red arrows over its corner, so it reads as "this element, down" and never as a
+ * stat. One picture a family: Water and Ice lowered together are one mark. One arrow a tier, one to three: the HUD
+ * only reads def_mod_tier / def_resist_down_family_tier, the rules (definitive.c) keep the count. */
 #define FIGHTSTG_HUD_MOD_Y 59
-#define FIGHTSTG_HUD_MOD_STAT_STEP 17
+#define FIGHTSTG_HUD_MOD_STAT_STEP 17 /* a stat's letter, one arrow and a gap */
 #define FIGHTSTG_HUD_MOD_ELEM_STEP 19 /* the 15-pixel picture, the arrow's overhang and a gap */
-#define FIGHTSTG_HUD_MOD_ARROW_DX 9   /* the arrow over the picture's right side */
+#define FIGHTSTG_HUD_MOD_LETTER_W 7   /* a stat's arrows start past its letter */
+#define FIGHTSTG_HUD_MOD_ARROW_DX 9   /* an element's arrows start over the picture's right side */
+#define FIGHTSTG_HUD_MOD_ARROW_STEP 6 /* each arrow past the first; closer, three ran into one shape */
+/* A side's row, up to the middle of the screen (the party's from its name box's start, x 164): past it, the side's
+ * next marks go on a row under it */
+#define FIGHTSTG_HUD_MOD_ROOM(side) ((side) == 1 ? 136 : 90)
+#define FIGHTSTG_HUD_MOD_ROW_H 16
+#define FIGHTSTG_HUD_MOD_TIERS(t) ((t) < 0 ? -(t) : (t))
 #define FIGHTSTG_HUD_MOD_ENEMY_X 18   /* the enemy's strip starts under its name box */
 #define FIGHTSTG_HUD_MOD_PARTY_X 256  /* the party's ends left of the Blast gauge (x 262..305 on this line) */
+
+/* A mark's `n` arrows (0: hidden), green up or red down, the first at x. */
+static void fightstg_hud_draw_arrows(MessageWindow **arrows, s32 n, s32 up, s32 x, s32 y) {
+    static const u8 glyph[2][3] = { { 1, 0x3A, 0 }, { 1, 0x39, 0 } };
+    s32 j;
+
+    for (j = 0; j < 3; j++) {
+        if (j >= n) {
+            if (arrows[j] != NULL) {
+                arrows[j]->set_visible(arrows[j], 0);
+            }
+            continue;
+        }
+        if (arrows[j] == NULL) {
+            arrows[j] = message_create_window(0x1005, 1, x, y);
+        }
+        arrows[j]->set_text(arrows[j], (u8 *)glyph[up != 0], -1);
+        arrows[j]->set_palette(arrows[j], up ? 4 : 5);
+        arrows[j]->set_pos(arrows[j], x + j * FIGHTSTG_HUD_MOD_ARROW_STEP, y);
+        arrows[j]->set_visible(arrows[j], 1);
+    }
+}
 
 static void fightstg_hud_hide_mods(FightstgHud *obj, FightstgHudData *data, s32 side) {
     s32 k;
@@ -5359,20 +5390,20 @@ static void fightstg_hud_hide_mods(FightstgHud *obj, FightstgHudData *data, s32 
         if (data->stat_mod[side][k] != NULL) {
             data->stat_mod[side][k]->set_visible(data->stat_mod[side][k], 0);
         }
+        fightstg_hud_draw_arrows(data->stat_arrow[side][k], 0, 0, 0, 0);
         obj->mod_sign[side][k] = 0;
     }
     for (k = 0; k < DEF_FAMILIES; k++) {
+        obj->mod_elem_tier[side][k] = 0;
         if (data->elem_mod[side][k] != NULL) {
             data->elem_mod[side][k]->set_visible(data->elem_mod[side][k], 0);
-            data->elem_arrow[side][k]->set_visible(data->elem_arrow[side][k], 0);
         }
+        fightstg_hud_draw_arrows(data->elem_arrow[side][k], 0, 0, 0, 0);
     }
-    obj->mod_elem[side] = 0;
 }
 
 static void fightstg_hud_draw_mods(FightstgHud *obj, FightstgHudData *data) {
-    static const u8 stat_glyph[3] = { 0x0E, 0x11, 0x20 }; /* A (Attack), D (Defense), S (Speed) */
-    static const u8 down[3] = { 1, 0x3A, 0 };
+    static const u8 stat_glyph[3][2] = { { 0x0E, 0 }, { 0x11, 0 }, { 0x20, 0 } }; /* A (Attack), D (Defense), S (Speed) */
     s32 side;
 
     if (!def_on()) {
@@ -5382,81 +5413,87 @@ static void fightstg_hud_draw_mods(FightstgHud *obj, FightstgHudData *data) {
     }
     for (side = 0; side < 2; side++) {
         s32 slot = fightstg_battle.state.current[side];
-        FightstgMember *m = &fightstg_battle.state.members[side][slot];
-        s8 signs[3];
-        u8 mask = (u8)def_resist_down_families(side, slot);
-        s32 changed = (mask != obj->mod_elem[side]);
-        s32 total_w = 0;
-        s32 k;
-        s32 x0;
-        s32 cur_x;
+        s8 tier[3 + DEF_FAMILIES]; /* the marks: Attack, Defense, Speed, then each family's Resist Down */
+        s32 width[3 + DEF_FAMILIES];
+        s32 row_w[3 + DEF_FAMILIES];
+        s32 row_of[3 + DEF_FAMILIES];
+        s32 rows = 0, changed = 0, wide_pad = port_video_widescreen_pad();
+        s32 k, n, x, y, r;
 
-        for (k = 0; k < 3; k++) {
-            signs[k] = m->modifiers[k] > 0 ? 1 : (m->modifiers[k] < 0 ? -1 : 0);
-            changed |= signs[k] != obj->mod_sign[side][k];
-            total_w += signs[k] != 0 ? FIGHTSTG_HUD_MOD_STAT_STEP : 0;
+        /* the tiers come from the rules (def_mod_tier, def_resist_down_family_tier): one arrow a tier */
+        for (k = 0; k < 3 + DEF_FAMILIES; k++) {
+            tier[k] = (s8)(k < 3 ? def_mod_tier(side, slot, k) : def_resist_down_family_tier(side, slot, k - 3));
+            changed |= tier[k] != (k < 3 ? obj->mod_sign[side][k] : obj->mod_elem_tier[side][k - 3]);
+            n = FIGHTSTG_HUD_MOD_TIERS(tier[k]);
+            width[k] = n == 0 ? 0
+                              : (k < 3 ? FIGHTSTG_HUD_MOD_STAT_STEP : FIGHTSTG_HUD_MOD_ELEM_STEP) +
+                                    (n - 1) * FIGHTSTG_HUD_MOD_ARROW_STEP;
+            if (n == 0) {
+                continue;
+            }
+            /* a mark that would cross into the other side's half goes on a row under it */
+            if (rows == 0 || row_w[rows - 1] + width[k] - 2 > FIGHTSTG_HUD_MOD_ROOM(side)) {
+                row_w[rows++] = 0;
+            }
+            row_of[k] = rows - 1;
+            row_w[rows - 1] += width[k];
         }
-        for (k = 0; k < DEF_FAMILIES; k++) {
-            total_w += (mask >> k) & 1 ? FIGHTSTG_HUD_MOD_ELEM_STEP : 0;
-        }
-        if (total_w == 0) {
+        if (rows == 0) {
             if (changed) {
                 fightstg_hud_hide_mods(obj, data, side);
             }
             continue;
         }
-        total_w -= 2; /* the last mark's gap */
-        {
-            s32 wide_pad = port_video_widescreen_pad();
-
-            x0 = side == 1 ? FIGHTSTG_HUD_MOD_ENEMY_X - wide_pad : FIGHTSTG_HUD_MOD_PARTY_X + wide_pad - total_w;
+        for (r = 0; r < rows; r++) {
+            row_w[r] -= 2; /* the last mark's gap */
+            x = side == 1 ? FIGHTSTG_HUD_MOD_ENEMY_X - wide_pad : FIGHTSTG_HUD_MOD_PARTY_X + wide_pad - row_w[r];
+            fightstg_battle_menu_quad(x - 3, FIGHTSTG_HUD_MOD_Y - 1 + r * FIGHTSTG_HUD_MOD_ROW_H, row_w[r] + 6, 15, 2,
+                                      150, 140, 100);
         }
-        fightstg_battle_menu_quad(x0 - 3, FIGHTSTG_HUD_MOD_Y - 1, total_w + 6, 15, 2, 150, 140, 100);
         if (!changed) {
             continue;
         }
-        cur_x = x0;
-        for (k = 0; k < 3; k++) {
-            if (signs[k] != 0) {
-                u8 buf[4];
-                if (data->stat_mod[side][k] == NULL) {
-                    data->stat_mod[side][k] = message_create_window(0x1005, 1, cur_x, FIGHTSTG_HUD_MOD_Y);
-                }
-                buf[0] = stat_glyph[k];
-                buf[1] = 1;
-                buf[2] = signs[k] > 0 ? 0x39 : 0x3A;
-                buf[3] = 0;
-                data->stat_mod[side][k]->set_text(data->stat_mod[side][k], buf, -1);
-                data->stat_mod[side][k]->set_palette(data->stat_mod[side][k], signs[k] > 0 ? 4 : 5);
-                data->stat_mod[side][k]->set_pos(data->stat_mod[side][k], cur_x, FIGHTSTG_HUD_MOD_Y);
-                data->stat_mod[side][k]->set_visible(data->stat_mod[side][k], 1);
-                cur_x += FIGHTSTG_HUD_MOD_STAT_STEP;
-            } else if (data->stat_mod[side][k] != NULL) {
-                data->stat_mod[side][k]->set_visible(data->stat_mod[side][k], 0);
+        r = -1;
+        x = 0;
+        for (k = 0; k < 3 + DEF_FAMILIES; k++) {
+            MessageWindow **mark = k < 3 ? &data->stat_mod[side][k] : &data->elem_mod[side][k - 3];
+            MessageWindow **arrows = k < 3 ? data->stat_arrow[side][k] : data->elem_arrow[side][k - 3];
+
+            n = FIGHTSTG_HUD_MOD_TIERS(tier[k]);
+            if (k < 3) {
+                obj->mod_sign[side][k] = tier[k];
+            } else {
+                obj->mod_elem_tier[side][k - 3] = tier[k];
             }
-            obj->mod_sign[side][k] = signs[k];
-        }
-        for (k = 0; k < DEF_FAMILIES; k++) {
-            if ((mask >> k) & 1) {
-                if (data->elem_mod[side][k] == NULL) {
-                    /* the picture first: the arrow, created after it, is drawn over it */
-                    data->elem_mod[side][k] = message_create_window(0x1005, 1, cur_x, FIGHTSTG_HUD_MOD_Y);
-                    data->elem_mod[side][k]->set_text(data->elem_mod[side][k], (u8 *)def_family_icon(k, 0), -1);
-                    data->elem_arrow[side][k] = message_create_window(0x1005, 1, cur_x, FIGHTSTG_HUD_MOD_Y);
-                    data->elem_arrow[side][k]->set_text(data->elem_arrow[side][k], (u8 *)down, -1);
-                    data->elem_arrow[side][k]->set_palette(data->elem_arrow[side][k], 5);
+            if (n == 0) {
+                if (*mark != NULL) {
+                    (*mark)->set_visible(*mark, 0);
                 }
-                data->elem_mod[side][k]->set_pos(data->elem_mod[side][k], cur_x, FIGHTSTG_HUD_MOD_Y);
-                data->elem_mod[side][k]->set_visible(data->elem_mod[side][k], 1);
-                data->elem_arrow[side][k]->set_pos(data->elem_arrow[side][k], cur_x + FIGHTSTG_HUD_MOD_ARROW_DX, FIGHTSTG_HUD_MOD_Y + 2);
-                data->elem_arrow[side][k]->set_visible(data->elem_arrow[side][k], 1);
-                cur_x += FIGHTSTG_HUD_MOD_ELEM_STEP;
-            } else if (data->elem_mod[side][k] != NULL) {
-                data->elem_mod[side][k]->set_visible(data->elem_mod[side][k], 0);
-                data->elem_arrow[side][k]->set_visible(data->elem_arrow[side][k], 0);
+                fightstg_hud_draw_arrows(arrows, 0, 0, 0, 0);
+                continue;
             }
+            if (row_of[k] != r) {
+                r = row_of[k];
+                x = side == 1 ? FIGHTSTG_HUD_MOD_ENEMY_X - wide_pad : FIGHTSTG_HUD_MOD_PARTY_X + wide_pad - row_w[r];
+            }
+            y = FIGHTSTG_HUD_MOD_Y + r * FIGHTSTG_HUD_MOD_ROW_H;
+            if (*mark == NULL) {
+                /* the letter or picture before its arrows: created after it, they are drawn over it */
+                *mark = message_create_window(0x1005, 1, x, y);
+                (*mark)->set_text(*mark, k < 3 ? (u8 *)stat_glyph[k] : (u8 *)def_family_icon(k - 3, 0), -1);
+            }
+            if (k < 3) {
+                (*mark)->set_palette(*mark, tier[k] > 0 ? 4 : 5);
+            }
+            (*mark)->set_pos(*mark, x, y);
+            (*mark)->set_visible(*mark, 1);
+            if (k < 3) {
+                fightstg_hud_draw_arrows(arrows, n, tier[k] > 0, x + FIGHTSTG_HUD_MOD_LETTER_W, y);
+            } else {
+                fightstg_hud_draw_arrows(arrows, n, 0, x + FIGHTSTG_HUD_MOD_ARROW_DX, y + 2);
+            }
+            x += width[k];
         }
-        obj->mod_elem[side] = mask;
     }
 }
 #endif

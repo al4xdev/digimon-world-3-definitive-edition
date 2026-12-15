@@ -40,6 +40,8 @@ static s32 stub_get_party_member(s32 slot) {
     return (slot >= 0 && slot < 3) ? party_ids[slot] : -1;
 }
 
+static short stub_resists[2][7]; /* per side, the resists stub_get_stats gives (Resist Down picks the user's best) */
+
 static FightstgStats *stub_get_stats(u8 side, s32 first, s32 member) {
     int s = side != 0;
     FightstgStats *out = first ? &fightstg_rules.stats[0] : &fightstg_rules.stats[1];
@@ -54,6 +56,7 @@ static FightstgStats *stub_get_stats(u8 side, s32 first, s32 member) {
     out->stats[1] += m->modifiers[1];
     out->stats[4] += m->modifiers[2];
     out->stats[2] += m->modifiers[3];
+    memcpy(out->resists, stub_resists[s], sizeof(stub_resists[s]));
     return out;
 }
 
@@ -585,6 +588,54 @@ int main(void) {
         dmg = def_get_special_damage(0, 56);
         check("red guard: magic off the weakness takes 30%", dmg == 300);
         stub_phys_damage = 0;
+    }
+    { /* Resist Down's tiers: a level per element (0..-3), its own turns, a ceiling at -3 */
+        int msg, t, ok;
+        FightstgStats live;
+
+        reset_battle();
+        memset(stub_resists, 0, sizeof(stub_resists));
+        stub_resists[0][0] = 900; /* the party's best: Fire, then Thunder */
+        stub_resists[0][3] = 500;
+        def_tech_effect(0, 207, &msg); /* Slow Down (remade): Fire -1 */
+        check("resist down: Slow Down takes the best element to -1, the others untouched",
+              msg == 2 && def_resist_down_tier(1, 0, 0) == -1 && def_resist_down_tier(1, 0, 3) == 0);
+        def_tech_effect(0, 207, &msg);
+        def_tech_effect(0, 207, &msg);
+        ok = def_resist_down_tier(1, 0, 0) == -3;
+        def_tech_effect(0, 207, &msg);
+        check("resist down: each use one level further, never past -3", ok && def_resist_down_tier(1, 0, 0) == -3);
+        memset(&live, 0, sizeof(live));
+        for (t = 0; t < 7; t++) {
+            live.resists[t] = 300;
+        }
+        def_apply_resist_mod(1, 0, &live);
+        check("resist down: -3 takes the resist to its floor (1), -600 and not the stacked -320",
+              live.resists[0] == 1 && live.resists[3] == 300);
+        def_tech_effect(0, 208, &msg); /* Mega Break: Fire and Thunder */
+        check("resist down: Mega Break takes a fresh element straight to -2, one at -3 stays there",
+              def_resist_down_tier(1, 0, 3) == -2 && def_resist_down_tier(1, 0, 0) == -3 &&
+                  def_resist_down_family_tier(1, 0, def_element_family(3)) == -2);
+        def_tech_effect(0, 208, &msg);
+        check("resist down: a second Mega Break, one level further", def_resist_down_tier(1, 0, 3) == -3);
+        for (t = 0; t < DEF_BREAK_TURNS - 1; t++) {
+            def_enemy_turn_begins();
+        }
+        ok = def_resist_down_tier(1, 0, 0) == -3;
+        def_tech_effect(0, 207, &msg); /* renews Fire only */
+        def_enemy_turn_begins();
+        check("resist down: turns per element, a new hit renews its own only, the other wears off on its count",
+              ok && def_resist_down_tier(1, 0, 0) == -3 && def_resist_down_tier(1, 0, 3) == 0 &&
+                  (def_resist_down_mask(1, 0) & 0x09) == 0x01);
+        for (t = 0; t < DEF_BREAK_TURNS - 1; t++) {
+            def_enemy_turn_begins();
+        }
+        check("resist down: ... and the renewed one lasts its full turns", def_resist_down_tier(1, 0, 0) == 0);
+        def_mod_apply(0, 0, 1, 2, 3, 0);
+        fightstg_battle.state.members[0][0].modifiers[2] = -5; /* set outside def_mod_apply */
+        check("mod tier: the HUD reads the level, and a stray modifier as one", def_mod_tier(0, 0, 1) == 2 &&
+              def_mod_tier(0, 0, 2) == -1 && def_mod_tier(0, 0, 0) == 0);
+        memset(stub_resists, 0, sizeof(stub_resists));
     }
 
     return failures ? 1 : 0;
