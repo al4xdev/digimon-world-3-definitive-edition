@@ -166,6 +166,11 @@ extern s32 port_preset_language;
 void port_party_xp_knocked_out(s32 slot, s32 knocked_out);
 s32 port_party_xp_share(s32 slot, s32 took_part, s32 exp);
 
+/* field_controls (port/game/game_mods.c, docs/LAUNCHER.md "Field controls"): whether the player's button for a field
+ * action is held, given the pad's held bits (pad_state.get_held). PORT_FIELD_DASH: Wind Dash's run (the confirm bit
+ * unless the launcher chose another); PORT_FIELD_CANDY: the CANDY row's button (nothing reads it yet). */
+enum { PORT_FIELD_DASH, PORT_FIELD_CANDY, PORT_FIELD_BUTTONS };
+int port_field_button_held(int which, u32 held);
 /* port_mod_battle_menu: battle_menu is on ("Battle menu"): FIGHTSTG's main command menu (fightstg_command_menu_create)
  * becomes a menu with one pad button per action, drawn where the list was (docs/LAUNCHER.md "Battle menu"). The
  * buttons are chosen by the place on the player's pad, so the menu follows pad.map (dw3_pad_permute, below): the bit an

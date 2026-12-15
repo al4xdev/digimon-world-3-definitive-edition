@@ -6,6 +6,9 @@
 
 enum { A_CROSS, A_SQUARE, A_CIRCLE, A_TRIANGLE, A_L1, A_R1, A_START, A_SELECT, A_COUNT };
 enum { H_FIGHT, H_TECH, H_DV, H_TAG, H_ITEM, H_RUN, H_INSPECT, H_BLAST, H_COUNT };
+/* The field buttons' choices (CONTROLS' WIND DASH and CANDY rows; settings.json's field_controls mod): off, whatever
+ * button CONFIRM is on, or one place on the pad. Their names are the mod's values, in this order. */
+enum { FB_NONE, FB_CONFIRM, FB_SOUTH, FB_WEST, FB_NORTH, FB_EAST, FB_L1, FB_R1, FB_L2, FB_R2, FB_COUNT };
 enum { LAYOUT_PS1, LAYOUT_XBOX, LAYOUT_NINTENDO, LAYOUT_CUSTOM };
 /* The KEYBOARD screen's keys, in its order (and keys.map's): the d-pad, then the PS1 buttons as CONTROLS lists them. */
 enum { KB_UP, KB_DOWN, KB_LEFT, KB_RIGHT, KB_CROSS, KB_CIRCLE, KB_TRIANGLE, KB_SQUARE, KB_L1, KB_R1, KB_L2, KB_R2,
@@ -47,6 +50,8 @@ typedef struct Cfg {
     char notice_ver[64];     /* version stamp whose community notice was dismissed */
     int hud[H_COUNT];        /* evdev code of each battle action's button */
     Bind pad[A_COUNT];
+    int dash;                /* WIND DASH: the FB_* held to run (FB_CONFIRM, as the game always had it) */
+    int candy;               /* CANDY: the FB_* for the candy action (FB_NONE until the game has it) */
     int hide_cursor;         /* video.hide_cursor: no mouse cursor over the fullscreen game (PC) */
     int kb_hints;            /* the game's button hints: 0 the pad's glyphs (BUTTON GLYPHS), 1 the keyboard's keys */
     char keys[KB_COUNT][KB_NAME_MAX]; /* each button's key, SDL3's scancode name; "" bound to nothing */
@@ -77,7 +82,10 @@ void cfg_set_layout(Cfg *c, int layout);
 int cfg_layout(const Cfg *c);
 char layout_letter(int layout, int code);
 int cfg_fmt_ff(const Cfg *c, char *out, size_t n); /* "SELECT+R1", "R3", "OFF": the turbo buttons as printed; 1 when set */
-void cfg_ff_cycle(Cfg *c, int dir);  /* the preset buttons: SELECT+R1, L3, R3, L2, R2, OFF */
+void cfg_ff_cycle(Cfg *c, int dir);
+int cfg_fb_code(const Cfg *c, int fb);              /* the pad place of a FB_* (CONFIRM's own place for FB_CONFIRM); 0 for FB_NONE */
+int cfg_fmt_fb(const Cfg *c, int fb, char *out, size_t n); /* "CONFIRM", "EAST", "OFF" as printed; 1 when set */
+int cfg_fb_cycle(int fb, int dir);                  /* the next FB_* choice, wrapping */  /* the preset buttons: SELECT+R1, L3, R3, L2, R2, OFF */
 int cfg_ff_lone_clash(const Cfg *c, int place); /* 1: a one-button TURBO there would also press a game action (pad or battle HUD) */
 const char *place_display(int code);  /* "SOUTH", "EAST", ... as the handheld's pad is printed */
 /* The "Fight button" row: Fight and Tag on the face buttons, Fight at the bottom (the default) or on

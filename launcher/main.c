@@ -223,7 +223,7 @@ static void foot_back(const char *lb) {
 
 #define VIDEO_STEP 25 /* the PC's ten rows */
 static int video_step(void) { return is_pc ? VIDEO_STEP : 44; } /* a handheld has three */
-#define CTRL_STEP 31 /* the glyph row, eight buttons and TURBO: ten rows above the footer */
+#define CTRL_STEP 25 /* the glyph row, eight buttons, TURBO, WIND DASH and CANDY: twelve rows above the footer */
 /* The KEYBOARD rows: HINTS, HIDE CURSOR, the fourteen keys in two columns of seven (sel 2 + KB_*), RESET KEYS. */
 #define KB_ROWS (2 + KB_COUNT + 1)
 #define KB_RESET_ROW (KB_ROWS - 1)
@@ -621,6 +621,15 @@ static void draw_controls(void) {
         if (capture && tsel) snprintf(tb, sizeof(tb), "%s", cap_n ? "PRESS A 2ND OR LET GO" : "PRESS 1 OR 2 BUTTONS...");
         else cfg_fmt_ff(&c, tb, sizeof(tb));
         row(128 + A_COUNT * CTRL_STEP, "TURBO", tb, tsel, 0, on && !(capture && tsel), 0);
+    }
+    {
+        /* The field's buttons (settings.json's field_controls): cycled, no capture. A place that is also an action's
+         * button does both, as the dash always did on CONFIRM. */
+        char fb[48];
+        int on = cfg_fmt_fb(&c, c.dash, fb, sizeof(fb));
+        row(128 + (A_COUNT + 1) * CTRL_STEP, "WIND DASH", fb, sel == A_COUNT + 2, 0, on, 0);
+        on = cfg_fmt_fb(&c, c.candy, fb, sizeof(fb));
+        row(128 + (A_COUNT + 2) * CTRL_STEP, "CANDY", fb, sel == A_COUNT + 3, 0, on, 0);
     }
     dup_note(bad);
     char gst[16], gsel[16], gb[16];
@@ -2152,7 +2161,7 @@ static void on_press(int code) {
     case S_GAME: n = game_n(); break;
     case S_VIDEO: n = video_rows(NULL); break;
     case S_HUD: n = HUD_ROWS; break;
-    case S_CONTROLS: n = 1 + A_COUNT + 1; break;
+    case S_CONTROLS: n = 1 + A_COUNT + 3; break;
     case S_SAVES: n = 6; break;
     case S_BACKUPS: n = bk_count; break;
     case S_CLOUD: n = cloud_n(); break;
@@ -2259,9 +2268,13 @@ static void on_press(int code) {
             memcpy(c.pad, def.pad, sizeof(c.pad));
             c.ff_n = def.ff_n;
             memcpy(c.ff_btns, def.ff_btns, sizeof(c.ff_btns));
+            c.dash = def.dash;
+            c.candy = def.candy;
             return;
         }
-        if (sel == A_COUNT + 1) {
+        if (sel == A_COUNT + 2 && (ok || d)) c.dash = cfg_fb_cycle(c.dash, d ? s : 1);
+        else if (sel == A_COUNT + 3 && (ok || d)) c.candy = cfg_fb_cycle(c.candy, d ? s : 1);
+        else if (sel == A_COUNT + 1) {
             if (is_start) { capture = 1; cap_n = 0; }
             else if (ok || d) cfg_ff_cycle(&c, d ? s : 1);
         } else if (sel == 0 && (ok || d)) {
@@ -2269,7 +2282,7 @@ static void on_press(int code) {
             int cur = cfg_layout(&c), i = 0;
             for (; i < 3; i++) if (cyc[i] == cur) break;
             cfg_set_layout(&c, cyc[(i + s + 3) % 3]);
-        } else if (sel > 0 && is_start) capture = 1;
+        } else if (sel > 0 && sel <= A_COUNT && is_start) capture = 1;
         break;
     case S_KEYBOARD:
         if (ok || d || back || code == K_UP || code == K_DOWN) kb_note[0] = 0;

@@ -591,6 +591,27 @@ void port_battle_text_log(const u8 *text) {
     port_log("battle text: frame %ld: %s", port_frames, out);
 }
 
+/* ---- field_controls (docs/LAUNCHER.md "Field controls"): the field's buttons the player picks on the launcher's
+ * CONTROLS page. `dash` is held to run (Wind Dash, src/fieldstg/fieldstg_80087DB0.c); `candy` is a placeholder the game
+ * does not read yet. Each is "none", "confirm" (the confirm bit the field always ran on, wherever pad.map put it) or a
+ * place on the pad, read the way the battle menu reads one (port_battle_menu_pressed, held instead of pressed). Without
+ * the mod (a replay script, an older settings file) the dash stays on confirm, so replays run as before. */
+static const char *const fc_buttons[] = { "none", "confirm", "south", "west", "north", "east", "l1", "r1", "l2", "r2",
+                                          NULL };
+static const PortModOption fc_options[PORT_FIELD_BUTTONS] = {
+    { .id = "dash", .type = PORT_MOD_ENUM, .def = "\"confirm\"", .values = fc_buttons, .applies = "live" },
+    { .id = "candy", .type = PORT_MOD_ENUM, .def = "\"none\"", .values = fc_buttons, .applies = "live" },
+};
+static int fc_choice[PORT_FIELD_BUTTONS] = { 1, 0 }; /* fc_buttons' index: dash on confirm, candy on nothing */
+
+static void fc_frame(struct PortMod *mod) {
+    int i;
+
+    for (i = 0; i < PORT_FIELD_BUTTONS; i++) {
+        fc_choice[i] = (int)mod->values[i].number;
+    }
+}
+
 static PortMod game_mod_table[] = {
     { .id = "skip_dialogues", .version = "0.1", .options = sd_options,
       .option_count = (int)(sizeof(sd_options) / sizeof(sd_options[0])), .start = sd_start, .frame = sd_frame,
@@ -604,6 +625,8 @@ static PortMod game_mod_table[] = {
     { .id = "led_bar", .version = "0.1", .start = led_bar_start, .frame = led_bar_frame,
       .status = led_bar_status },
     { .id = "battle_menu", .version = "0.1", .options = bm_options, .option_count = BM_OPTIONS, .start = bm_start },
+    { .id = "field_controls", .version = "0.1", .options = fc_options, .option_count = PORT_FIELD_BUTTONS,
+      .start = fc_frame, .frame = fc_frame },
     { .id = "battle_text", .version = "0.1", .options = bt_options,
       .option_count = (int)(sizeof(bt_options) / sizeof(bt_options[0])), .start = bt_frame, .frame = bt_frame },
 };
@@ -919,6 +942,37 @@ int port_battle_menu_pressed(int action) {
      * already applied the pad map before dw3_raw_pressed, so look up the logical bit holding that physical place. */
     bit = dw3_pad.remap ? bm_slot[bm_place[action]].bit : port_battle_menu_bit(action);
     return (bit >= 0 && bit < 16) ? ((dw3_raw_pressed >> bit) & 1) : 0;
+}
+
+u16 dw3_raw_held = 0; /* the buttons as the runtime delivers them, before pad.map (src/main/pad.c) */
+
+/* field_controls' button `which` is held (include/port.h). */
+int port_field_button_held(int which, u32 held) {
+    int choice, want, bit;
+
+    if (which < 0 || which >= PORT_FIELD_BUTTONS) {
+        return 0;
+    }
+    choice = fc_choice[which];
+    if (choice <= 0) {
+        return 0;
+    }
+    if (choice == 1) {
+        return (held & 0x2000) != 0;
+    }
+    /* fc_buttons' places are bm_slot's, in its order (south west north east l1 r1 l2 r2) */
+    want = bm_slot[choice - 2].bit;
+    dw3_pad_load();
+    bit = want;
+    if (!dw3_pad.remap) {
+        /* SDL3 (PC, Android): the runtime applied pad.map before dw3_raw_held; the logical bit holding that place */
+        for (bit = 0; bit < 16 && port_battle_menu_place(bit) != want; bit++) {
+        }
+        if (bit == 16) {
+            bit = want;
+        }
+    }
+    return (dw3_raw_held >> bit) & 1;
 }
 
 /* Where the action is drawn on the battle menu: its place on the pad (bm_places' index: 0 south, 1 west, 2 north,

@@ -397,6 +397,20 @@ the mod off nothing runs: the dispatch is one `#ifdef PC_PORT` test where the me
 `tests/port/mods.py` (headless): the mod on, each button opens its submenu and nothing else does, a refused action does
 nothing, the mod off gives the original's frame log.
 
+### Field controls
+
+`field_controls`. Options: `dash` and `candy` (enum `none confirm south west north east l1 r1 l2 r2`, defaults `confirm`
+and `none`, `applies: live`), controlled by the launcher's CONTROLS rows WIND DASH and CANDY (cycled with left/right or
+confirm; RESET puts them back). Issue #50.
+
+- **`dash`** is the button held to run once Wind Dash is unlocked (`src/fieldstg/fieldstg_80087DB0.c`, through
+  `port_field_button_held(PORT_FIELD_DASH, ...)`). `confirm` is the confirm bit (0x2000) wherever pad.map put it: the
+  button the dash always ran on, and what runs without the mod (a replay script, an older `settings.json`), so replays
+  are unchanged. A place is read as the battle menu reads one (`port_battle_menu_pressed`), held instead of pressed: the
+  physical button, whatever pad.map and the runtime did to the bits (`dw3_raw_held`, `src/main/pad.c`). A place that is
+  also an action's button does both, as confirm always did. `none` turns running off.
+- **`candy`** is a placeholder: the row and the option exist, nothing in the game reads `PORT_FIELD_CANDY` yet.
+
 ### Button hints
 Every button glyph the game shows (its own texts' symbols, the port's key windows, the ASCII hints, the bestiary's
 mini font, the battle menu's chips) comes from `port/game/port_button.c` (`include/port_button.h`). A screen asks for
