@@ -10317,6 +10317,13 @@ void fightstg_switch_menu_update(FightstgSwitchMenu *obj, FightstgSwitchMenuData
                         }
                     }
                     obj->page_shown = 0;
+                    /* Baton Pass, when it can be paid, opens selected (issue #47): Switch, the first row, spends the
+                     * turn the free swap would have kept, so a hurried confirm there loses it. */
+                    partner = &fightstg_battle.state.members[0][obj->member];
+                    if (def_on() && def_swap_free() && self->mp >= DEF_BATON_PASS_MP && !(self->status & 0x10) &&
+                        !(partner->status & 0x10)) {
+                        obj->page_shown = obj->action != 0 ? 2 : 1;
+                    }
                     fightstg_p4.burst = 0;
                     obj->base.set_step(obj, 1);
                     break;
