@@ -4844,7 +4844,7 @@ SKLINF 98: Magia de Máquina.
 SKLINF 99: Magia de Trevas. Chance de KO.
 SKLINF 100: Chance de reviver aliados (Sab).
 SKLINF 101: Atq Mágico. Chance de Paralisia.
-SKLINF 102: Ataque Mágico.
+SKLINF 102: Ataque físico.
 SKLINF 103: Magia de Trevas. 3 acertos.
 SKLINF 104: Magia de Trevas.
 SKLINF 105: Magia de Fogo.

@@ -189,7 +189,7 @@ SKLINF 98: Magie Machine.
 SKLINF 99: Magie Ténèbres. Chance de KO.
 SKLINF 100: Chance de ranimer alliés (Sag).
 SKLINF 101: Magie. Chance de paralysie.
-SKLINF 102: Attaque magique.
+SKLINF 102: Attaque physique.
 SKLINF 103: Magie Ténèbres. 3 coups.
 SKLINF 104: Magie Ténèbres.
 SKLINF 105: Magie Feu.

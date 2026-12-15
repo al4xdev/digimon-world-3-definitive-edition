@@ -2192,13 +2192,13 @@ static const struct {
 } to_magic[] = {
     { 53, 100 },  { 66, 200 },  { 68, 210 },  { 71, 220 },  { 72, 150 },  { 82, 430 },  { 95, 440 },
     { 98, 630 },  { 88, 590 },  { 103, 400 }, { 69, 230 },  { 73, 200 },  { 77, 230 },  { 79, 310 },  { 86, 590 },
-    { 87, 470 }, { 89, 740 },  { 92, 590 },  { 96, 800 },  { 99, 560 },  { 101, 640 }, { 102, 800 }, { 105, 90 },  { 106, 160 }, { 107, 90 },  { 108, 140 }, { 109, 90 },  { 110, 240 },
+    { 87, 470 }, { 89, 740 },  { 92, 590 },  { 96, 800 },  { 99, 560 },  { 101, 640 }, { 105, 90 },  { 106, 160 }, { 107, 90 },  { 108, 140 }, { 109, 90 },  { 110, 240 },
     { 111, 90 },  { 112, 160 }, { 113, 130 }, { 114, 240 }, { 134, 190 }, { 136, 270 }, { 376, 500 },
 };
 
 /* The elements the signatures given in to_magic with none take (defense_stat 2 Fire .. 8 Dark, the element power by the
  * MP band as the elemental magic has it: 32 below 60 MP, 48 below 100, 56 below 150, 64 above, Dark 72 from 150 MP).
- * 101 and 102 (Omnimon's T-Sword, Imperialdramon Paladin's Omega Blade) become magic with no element, and the
+ * 101 (Omnimon's T-Sword) becomes magic with no element, while 102 (Imperialdramon Paladin's Omega Blade) stays physical, and the
  * counter stance of Final Purification (90, kind 10) stays physical: a counter does not go through the technique's own
  * damage; so does Hookmon's Captain Cannon (62, kind 11): the critical chance it has is a physical blow's (a magic's
  * critical roll does not read it). Their power (to_magic) is each blow's power x hits ranked among the player's signatures of about the same MP,

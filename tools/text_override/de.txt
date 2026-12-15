@@ -189,7 +189,7 @@ SKLINF 98: Maschinenmagie.
 SKLINF 99: Dunkelmagie, K.o.-Chance.
 SKLINF 100: Chance Partner beleben (Weish.).
 SKLINF 101: Magie-Angriff, Lähm-Chance.
-SKLINF 102: Magie-Angriff.
+SKLINF 102: Physischer Angriff.
 SKLINF 103: Dunkelmagie, 3 Treffer.
 SKLINF 104: Dunkelmagie.
 SKLINF 105: Feuermagie.

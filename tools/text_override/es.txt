@@ -189,7 +189,7 @@ SKLINF 98: Magia de máquina.
 SKLINF 99: Magia oscura. Prob. KO.
 SKLINF 100: Prob. de revivir aliados (Sab).
 SKLINF 101: Ataque mágico. Prob. parálisis.
-SKLINF 102: Ataque mágico.
+SKLINF 102: Ataque físico.
 SKLINF 103: Magia oscura. 3 golpes.
 SKLINF 104: Magia oscura.
 SKLINF 105: Magia de fuego.

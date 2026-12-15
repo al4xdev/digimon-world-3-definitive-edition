@@ -211,7 +211,7 @@ SKLINF 98: Machine magic.
 SKLINF 99: Dark magic. KO chance.
 SKLINF 100: Chance to revive allies (Wisdom).
 SKLINF 101: Magic attack. Paralysis chance.
-SKLINF 102: Magic attack.
+SKLINF 102: Physical attack.
 SKLINF 103: Dark magic. 3 hits.
 SKLINF 104: Dark magic.
 SKLINF 105: Fire magic.
