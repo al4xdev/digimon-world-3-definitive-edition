@@ -32,22 +32,6 @@
 #else
 #define FIGHTSTG_MENU_PAD() pad_state.get_pressed(0)
 #endif
-
-#ifdef PC_PORT
-#define FIGHTSTG_TUTORIAL_MENU_GUARD(sel) \
-    if (def_super_tutorial_battle() && (sel) == 5) { break; }
-#define FIGHTSTG_INFO_SHEET_INPUT(pad) fightstg_info_sheet_input(pad)
-#define FIGHTSTG_SHEET_TURN(dir) fightstg_sheet_turn(dir)
-#define FIGHTSTG_SHEET_CUT() fightstg_sheet_cut()
-#define FIGHTSTG_SHEET_CLOSE() fightstg_sheet_close()
-#else
-#define FIGHTSTG_TUTORIAL_MENU_GUARD(sel) ((void)0)
-#define FIGHTSTG_INFO_SHEET_INPUT(pad) ((void)0)
-#define FIGHTSTG_SHEET_TURN(dir) ((void)0)
-#define FIGHTSTG_SHEET_CUT() ((void)0)
-#define FIGHTSTG_SHEET_CLOSE() ((void)0)
-#endif
-
 #ifdef PC_PORT
 /* battle_menu's buffer_input: the command object is in its menu step (a menu is open, so a press is the menu's, not the
  * buffer's); set by fightstg_command_update every frame, cleared with the toast at a battle's start. */
@@ -5161,7 +5145,11 @@ void fightstg_command_menu_update(FightstgCommandMenu *obj, FightstgCommandMenuD
                     if ((member->status & 0x20) && data->cursor->sel == 2) {
                         break;
                     }
-                    FIGHTSTG_TUTORIAL_MENU_GUARD(data->cursor->sel);
+#ifdef PC_PORT
+                    if (def_super_tutorial_battle() && data->cursor->sel == 5) {
+                        break;
+                    }
+#endif
                     *obj->result = data->cursor->sel;
                     obj->base.set_state(obj, OBJECT_STATE_END);
                     data->cursor->locked = 1;
@@ -7736,7 +7724,9 @@ void fightstg_item_menu_update(FightstgItemMenu *obj, FightstgItemMenuData *data
         LOOP_BLOCK(
             fightstg_item_menu_draw(obj);
             pad = FIGHTSTG_MENU_PAD();
-            FIGHTSTG_INFO_SHEET_INPUT(pad);
+#ifdef PC_PORT
+            fightstg_info_sheet_input(pad);
+#endif
             page = obj->page;
             if (obj->pages != 0) {
                 if (pad & 0x400) {
@@ -7752,7 +7742,9 @@ void fightstg_item_menu_update(FightstgItemMenu *obj, FightstgItemMenuData *data
                 }
             }
             if (page != obj->page) {
-            FIGHTSTG_SHEET_TURN(obj->page > page ? 1 : -1);
+#ifdef PC_PORT
+                fightstg_sheet_turn(obj->page > page ? 1 : -1);
+#endif
                 data->cursor->sel = 0;
                 shown = obj->count - obj->page * 7;
                 if (shown >= 8) {
@@ -7766,14 +7758,18 @@ void fightstg_item_menu_update(FightstgItemMenu *obj, FightstgItemMenuData *data
             } else if (pad & 0x2000) {
                 sound_module.play(0x4001C);
                 if (obj->count != 0) {
-            FIGHTSTG_SHEET_CUT();
+#ifdef PC_PORT
+                    fightstg_sheet_cut();
+#endif
                     *obj->result = obj->list[obj->page * 7 + data->cursor->sel];
                     obj->base.set_state(obj, OBJECT_STATE_END);
                     data->cursor->locked = 1;
                     break;
                 }
             } else if (pad & 0x4000) {
-            FIGHTSTG_SHEET_CLOSE();
+#ifdef PC_PORT
+                fightstg_sheet_close();
+#endif
                 sound_module.play(0x800450BD);
                 *obj->result = -2;
                 obj->base.set_state(obj, OBJECT_STATE_END);
@@ -8154,7 +8150,7 @@ static void fightstg_sheet_frame(const FightstgSheetLayout *l, s32 sel, s32 page
   * edge (back), its free edge sweeping across and showing the new page under it, a window once the edge has passed
   * its start. The leaf is blank paper with the ghosts of the old rows' lines. The new page is set at once: a press
   * mid-turn starts the next turn. */
-#define FIGHTSTG_SHEET_TURN_FRAMES 8
+#define FIGHTSTG_SHEET_TURN 8
 #define FIGHTSTG_SHEET_LOST 6          /* frames without a menu holding the sheet: it is cut (the battle moved on) */
 
 static struct {
@@ -8165,7 +8161,7 @@ static struct {
     s16 ox, oy;                   /* the tab's chip, top-left, where the battle menu draws it now */
     s16 plate_x, plate_w;         /* its plate, from ox */
     s16 sel, page, pages;         /* the menu's cursor and pages */
-    s16 turn_t;                   /* the page turn: FIGHTSTG_SHEET_TURN_FRAMES when none */
+    s16 turn_t;                   /* the page turn: FIGHTSTG_SHEET_TURN when none */
     s8 turn_dir;                  /* 1 forwards (R1), -1 back (L1) */
     long seen;                    /* port_frames when a menu last held it */
     u8 icon[4];                   /* the header chip's glyph */
@@ -8268,11 +8264,11 @@ static s32 fightstg_sheet_leaf(s32 *hx, s32 *fx, s32 *a) {
     s32 w = FIGHTSTG_SHEET_W - 4;
     s32 c;
 
-    if (fightstg_sheet.l == NULL || fightstg_sheet.t < FIGHTSTG_SHEET_ENTRANCE || fightstg_sheet.turn_t >= FIGHTSTG_SHEET_TURN_FRAMES) {
+    if (fightstg_sheet.l == NULL || fightstg_sheet.t < FIGHTSTG_SHEET_ENTRANCE || fightstg_sheet.turn_t >= FIGHTSTG_SHEET_TURN) {
         return 0;
     }
     /* slow off the page, fast across, slow at the end: a smoothstep to a quarter turn */
-    *a = fightstg_sheet_ease(fightstg_sheet.turn_t, 0, FIGHTSTG_SHEET_TURN_FRAMES);
+    *a = fightstg_sheet_ease(fightstg_sheet.turn_t, 0, FIGHTSTG_SHEET_TURN);
     *a = fightstg_sheet_lerp(0, 1024, (*a < 2048 ? *a * *a / 2048 : 4096 - (4096 - *a) * (4096 - *a) / 2048));
     c = rsin(*a + 1024);
     if (fightstg_sheet.turn_dir > 0) {
@@ -8404,7 +8400,7 @@ static void fightstg_sheet_begin(s32 action, s32 ox, s32 oy, s32 plate_x, s32 pl
     fightstg_sheet.l = l;
     fightstg_sheet.t = 0;
     fightstg_sheet.dir = 1;
-    fightstg_sheet.turn_t = FIGHTSTG_SHEET_TURN_FRAMES;
+    fightstg_sheet.turn_t = FIGHTSTG_SHEET_TURN;
     fightstg_sheet.sel = -1;
     fightstg_sheet.pages = 0;
     fightstg_sheet.ox = ox;
@@ -8433,7 +8429,7 @@ static void fightstg_sheet_retab(s32 action, s32 ox, s32 oy, s32 plate_x, s32 pl
 static void fightstg_sheet_hold(const FightstgSheetLayout *l, s32 sel, s32 page, s32 pages) {
     if (fightstg_sheet.l != l) {
         fightstg_sheet.l = l;
-        fightstg_sheet.turn_t = FIGHTSTG_SHEET_TURN_FRAMES;
+        fightstg_sheet.turn_t = FIGHTSTG_SHEET_TURN;
         fightstg_sheet.t = 0;
         fightstg_sheet.ox = fightstg_sheet_x() + 4;
         fightstg_sheet.oy = FIGHTSTG_SHEET_Y + 2;
@@ -8689,7 +8685,7 @@ static void fightstg_sheet_tick(MessageWindow *icon) {
             fightstg_p4_keys_hide();
         }
         fightstg_sheet_head(icon, fightstg_sheet.l->action, hx, hy);
-        if (fightstg_sheet.turn_t < FIGHTSTG_SHEET_TURN_FRAMES) {
+        if (fightstg_sheet.turn_t < FIGHTSTG_SHEET_TURN) {
             fightstg_sheet.turn_t += ticks;
         }
         if (p3 >= 2800 && fightstg_sheet.dir > 0) {
@@ -9518,7 +9514,9 @@ void fightstg_tech_menu_update(FightstgTechMenu *obj, FightstgTechMenuData *data
         LOOP_BLOCK(
             fightstg_tech_menu_draw(obj);
             pad = FIGHTSTG_MENU_PAD();
-            FIGHTSTG_INFO_SHEET_INPUT(pad);
+#ifdef PC_PORT
+            fightstg_info_sheet_input(pad);
+#endif
             page = obj->page;
             if (obj->pages != 0) {
                 if (pad & 0x400) {
@@ -9532,7 +9530,9 @@ void fightstg_tech_menu_update(FightstgTechMenu *obj, FightstgTechMenuData *data
                 }
             }
             if (page != obj->page) {
-            FIGHTSTG_SHEET_TURN(obj->page > page ? 1 : -1);
+#ifdef PC_PORT
+                fightstg_sheet_turn(obj->page > page ? 1 : -1);
+#endif
                 data->cursor->sel = 0;
                 shown = obj->count - obj->page * 6;
                 if (shown >= 7) {
@@ -9548,7 +9548,9 @@ void fightstg_tech_menu_update(FightstgTechMenu *obj, FightstgTechMenuData *data
                 if (obj->count != 0) {
                     member = &fightstg_battle.state.members[0][fightstg_battle.state.current[0]];
                     if (member->blasted != 0) {
-            FIGHTSTG_SHEET_CUT();
+#ifdef PC_PORT
+                        fightstg_sheet_cut();
+#endif
                         *obj->result = obj->techniques[obj->page * 6 + data->cursor->sel] & 0x1FFF;
                         obj->base.set_state(obj, OBJECT_STATE_END);
                         data->cursor->locked = 1;
@@ -9557,7 +9559,9 @@ void fightstg_tech_menu_update(FightstgTechMenu *obj, FightstgTechMenuData *data
                     cost = fightstg_rules.get_tech_cost(0, obj->techniques[obj->page * 6 + data->cursor->sel]);
                     if (member->mp >= cost) {
                         member->mp -= cost;
-            FIGHTSTG_SHEET_CUT();
+#ifdef PC_PORT
+                        fightstg_sheet_cut();
+#endif
                         *obj->result = obj->techniques[obj->page * 6 + data->cursor->sel] & 0x1FFF;
                         obj->base.set_state(obj, OBJECT_STATE_END);
                         data->cursor->locked = 1;
@@ -9565,7 +9569,9 @@ void fightstg_tech_menu_update(FightstgTechMenu *obj, FightstgTechMenuData *data
                     }
                 }
             } else if (pad & 0x4000) {
-            FIGHTSTG_SHEET_CLOSE();
+#ifdef PC_PORT
+                fightstg_sheet_close();
+#endif
                 sound_module.play(0x800450BD);
                 *obj->result = -2;
                 obj->base.set_state(obj, OBJECT_STATE_END);
