@@ -308,6 +308,10 @@ void def_gauges_decode(const unsigned char in[DEF_GAUGE_SLOTS * 2], short out[DE
  * (definitive_recolor.c's DEF_RECOLOR_DARK). */
 #define DEF_BLAST_STEPS 5
 #define DEF_BLAST_STEP_LEVELS { 1, 10, 25, 35, 40 }
+/* From this level (the fifth form's) a Blast no longer repeats: it takes a dark form whose species the quest's record
+ * does not hold yet, any partner's, so one Digimon can bring all DEF_BLAST_QUEST_FORMS; with the record full (or every
+ * species there) any form but the last Blast's. Owner, 2026-12-15: a repeat cost DEF_BLAST_PLUG_TP for nothing. */
+#define DEF_BLAST_FREE_LEVEL 40
 /* The DV Plug (item 76), the cursed catalyst: one use fills the acting Digimon's gauge and sets the Blast off at once
  * (the game's gauge-full event). The Plug itself costs no TP: the Blast does. Every non-blessed Blast activation takes
  * this many TP (GamestateStats.values[1]; all it has when it has fewer), and R2 needs that much unless it is blessed. */
@@ -1276,8 +1280,10 @@ void def_finale_savestate(struct PortState *s);
 #define DEF_RECORD3_AT 0x7E00
 #define DEF_RECORD3_VERSION 1
 typedef struct DefBlastEntry {
-    unsigned char partner; /* gamestate_data.digimon index */
+    unsigned char partner; /* the form's: gamestate_data.digimon index whose blast_forms it is */
     unsigned char step;    /* its blast_forms index */
+    unsigned char taker;   /* the partner whose Blast took it (DEF_BLAST_FREE_LEVEL: another's form); the quest's
+                            * buff goes to it */
     short stats[5];        /* the first time: FightstgStats.stats (0..999) */
     short hp;              /* and its max HP */
     unsigned char best;    /* its strongest stat (an index of stats) */

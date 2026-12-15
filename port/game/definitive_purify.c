@@ -433,7 +433,7 @@ static void quest_rewards(void) {
     }
     for (i = 0; i < def_record_blast_count(); i++) {
         const DefBlastEntry *e = def_record_blast_entry(i);
-        GamestateRecord *r = gamestate_data.funcs.get_record(e->partner);
+        GamestateRecord *r = gamestate_data.funcs.get_record(e->taker); /* whose Blast took it, not whose form it is */
         unsigned char used[5] = { 0 };
         int left = e->best_value * DEF_CHOSEN_BUFF_PCT / 100, s = e->best;
 
@@ -452,7 +452,7 @@ static void quest_rewards(void) {
                 }
             }
         }
-        port_log("purify: entry %d leaves digimon %d %d on stat %d", i, e->partner,
+        port_log("purify: entry %d leaves digimon %d %d on stat %d", i, e->taker,
                  e->best_value * DEF_CHOSEN_BUFF_PCT / 100 - left, e->best);
     }
 }

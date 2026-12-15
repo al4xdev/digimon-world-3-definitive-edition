@@ -75,6 +75,8 @@ static unsigned char blast_cursed;
 /* A party member was knocked out this battle: a critical moment, when a full gauge tempts (def_blast_tempt). */
 static unsigned char blast_fallen;
 static unsigned char blast_step_taken = 0xFF; /* def_blast_form's step, for def_blast_started (0xFF: none) */
+static unsigned char blast_form_partner;      /* and whose blast_forms that step is (another's: DEF_BLAST_FREE_LEVEL) */
+static unsigned char blast_last_pair = 0xFF;  /* the last Blast's partner * DEF_BLAST_STEPS + step (0xFF: none) */
 static unsigned char chosen_used;             /* this battle's Chosen Evolution was taken (one a battle) */
 /* The overheat after a Blast or Chosen form: the sealed own turns left live in the partner's record (def_record_heat,
  * by Digimon, so the seal follows it into the next battles until an inn or Gennai cools it); this is only, by party slot,
@@ -1205,6 +1207,8 @@ void def_savestate(struct PortState *s) {
     PORT_STATE_VAR(s, blast_cursed);
     PORT_STATE_VAR(s, blast_fallen);
     PORT_STATE_VAR(s, blast_step_taken);
+    PORT_STATE_VAR(s, blast_form_partner);
+    PORT_STATE_VAR(s, blast_last_pair);
     PORT_STATE_VAR(s, chosen_used);
     PORT_STATE_VAR(s, overheat_sealed);
     PORT_STATE_VAR(s, boost_logged);
@@ -1328,6 +1332,50 @@ int def_blast_top_step(int level) {
     return k;
 }
 
+/* The quest's record holds this species (whichever partner's form it was taken as). */
+static int blast_species_recorded(int row) {
+    int i;
+
+    for (i = 0; i < def_record_blast_count(); i++) {
+        const DefBlastEntry *e = def_record_blast_entry(i);
+
+        if (e != NULL && records_digimon[e->partner].blast_forms[e->step] == row) {
+            return 1;
+        }
+    }
+    return 0;
+}
+
+/* DEF_BLAST_FREE_LEVEL's pick: a partner * DEF_BLAST_STEPS + step, -1 none. While the record has room, a species it does
+ * not hold (one candidate a species: the Megas are shared); else, or when it holds them all, any pair but the last. */
+static int blast_free_pick(void) {
+    int cand[DEF_BLAST_PARTNERS * DEF_BLAST_STEPS];
+    int n = 0, fresh, p, s, j, row, dup;
+
+    for (fresh = def_record_blast_count() < DEF_BLAST_QUEST_FORMS; fresh >= 0 && n == 0; fresh--) {
+        for (p = 0; p < DEF_BLAST_PARTNERS; p++) {
+            for (s = 0; s < DEF_BLAST_STEPS; s++) {
+                row = records_digimon[p].blast_forms[s];
+                if (row == 0) {
+                    continue;
+                }
+                if (fresh) {
+                    for (dup = 0, j = 0; j < n && !dup; j++) {
+                        dup = records_digimon[cand[j] / DEF_BLAST_STEPS].blast_forms[cand[j] % DEF_BLAST_STEPS] == row;
+                    }
+                    if (dup || blast_species_recorded(row)) {
+                        continue;
+                    }
+                } else if (p * DEF_BLAST_STEPS + s == blast_last_pair) {
+                    continue;
+                }
+                cand[n++] = p * DEF_BLAST_STEPS + s;
+            }
+        }
+    }
+    return n > 0 ? cand[(u32)pad_random.next() % (u32)n] : -1;
+}
+
 int def_blast_form(int partner, int band) {
     static const unsigned char megas[DEF_BLAST_PARTNERS] = DEF_CHOSEN_MEGAS;
     const char *force = getenv("DW3_BLAST_STEP"); /* tests: this step for every Blast (the sequence stays) */
@@ -1335,6 +1383,7 @@ int def_blast_form(int partner, int band) {
 
     (void)band;
     blast_step_taken = 0xFF;
+    blast_form_partner = (unsigned char)partner;
     if (!def_on() || partner < 0 || partner >= DEF_BLAST_PARTNERS) {
         return 0;
     }
@@ -1352,17 +1401,23 @@ int def_blast_form(int partner, int band) {
          * sequence is left where it was, so the Gennai quest's forms still come in turn. */
         k = def_blast_top_step(level);
         plug_last_stand_slot = -1;
+    } else if (level >= DEF_BLAST_FREE_LEVEL && (k = blast_free_pick()) >= 0) {
+        /* the sequence is left where it was: under the level again (a Time Room loss) it goes on from there */
+        blast_form_partner = (unsigned char)(k / DEF_BLAST_STEPS);
+        k %= DEF_BLAST_STEPS;
     } else {
         def_record_blast_set_next(partner, advance);
     }
     blast_step_taken = (unsigned char)k;
-    port_log("blast: digimon %d at level %d takes step %d (next %d)", partner, level, k, def_record_blast_next(partner));
-    return records_digimon[partner].blast_forms[k];
+    blast_last_pair = (unsigned char)(blast_form_partner * DEF_BLAST_STEPS + k);
+    port_log("blast: digimon %d at level %d takes digimon %d's step %d (next %d)", partner, level, (int)blast_form_partner,
+             k, def_record_blast_next(partner));
+    return records_digimon[blast_form_partner].blast_forms[k];
 }
 
 /* The form's record: the first time a partner+form pair is taken (while the quest has room) its stats as transformed and
  * its strongest one; any later time, the best that stat reached. */
-static void blast_record(s32 id, int k) {
+static void blast_record(s32 id, int owner, int k) {
     FightstgMember *m = blast_member();
     FightstgStats *st;
     DefBlastEntry e;
@@ -1375,13 +1430,14 @@ static void blast_record(s32 id, int k) {
     if (k < 0 || k >= DEF_BLAST_STEPS || st == NULL) {
         return;
     }
-    i = def_record_blast_find(id, k);
+    i = def_record_blast_find(owner, k);
     if (i >= 0) {
         def_record_blast_raise_best(i, st->stats[def_record_blast_entry(i)->best]);
         return;
     }
     memset(&e, 0, sizeof(e));
-    e.partner = (unsigned char)id;
+    e.partner = (unsigned char)owner;
+    e.taker = (unsigned char)id;
     e.step = (unsigned char)k;
     for (j = 0; j < 5; j++) {
         e.stats[j] = st->stats[j];
@@ -1392,8 +1448,8 @@ static void blast_record(s32 id, int k) {
     e.hp = m->max_hp;
     e.best_value = e.stats[e.best];
     i = def_record_blast_add(&e);
-    port_log("blast: form recorded: entry %d, digimon %d step %d, stats %d %d %d %d %d, HP %d, best %d", i, (int)id, k,
-             e.stats[0], e.stats[1], e.stats[2], e.stats[3], e.stats[4], e.hp, e.best);
+    port_log("blast: form recorded: entry %d, digimon %d's step %d taken by digimon %d, stats %d %d %d %d %d, HP %d, best %d",
+             i, owner, k, (int)id, e.stats[0], e.stats[1], e.stats[2], e.stats[3], e.stats[4], e.hp, e.best);
 }
 
 void def_blast_started(s32 id) {
@@ -1427,7 +1483,7 @@ void def_blast_started(s32 id) {
         }
         blast_cursed |= 1u << id;
     }
-    blast_record(id, blast_step_taken == 0xFF ? -1 : blast_step_taken);
+    blast_record(id, blast_form_partner, blast_step_taken == 0xFF ? -1 : blast_step_taken);
     port_log("blast: digimon %d took its Blast form (step %d, %d forms recorded)", (int)id,
              blast_step_taken == 0xFF ? -1 : blast_step_taken, def_record_blast_count());
 }

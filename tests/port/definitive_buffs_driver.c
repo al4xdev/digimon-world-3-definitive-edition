@@ -110,8 +110,12 @@ int def_record_blast_next(int p) { (void)p; return 0; }
 void def_record_blast_set_next(int p, int k) { (void)p; (void)k; }
 int def_record_blast_find(int p, int k) { (void)p; (void)k; return -1; }
 int def_record_blast_add(const DefBlastEntry *e) { (void)e; return -1; }
-int def_record_blast_count(void) { return 0; }
-const DefBlastEntry *def_record_blast_entry(int i) { (void)i; return 0; }
+static DefBlastEntry blast_entries_stub[DEF_BLAST_QUEST_FORMS];
+static int blast_count_stub;
+int def_record_blast_count(void) { return blast_count_stub; }
+const DefBlastEntry *def_record_blast_entry(int i) { return i >= 0 && i < blast_count_stub ? &blast_entries_stub[i] : 0; }
+static s32 rand_stub;
+static s32 rand_next_stub(void) { return rand_stub++; }
 void def_record_blast_raise_best(int i, int v) { (void)i; (void)v; }
 int def_record_chosen(void) { return -1; }
 int def_record_heat(int p) { (void)p; return 0; }
@@ -119,6 +123,8 @@ void def_record_set_heat(int p, int t) { (void)p; (void)t; }
 /* the story layer, the Time Room and the Super Rare hunt the battle hooks call (definitive_story.c,
  * definitive_time_room.c, definitive_superhunt.c): none of them in this test */
 int def_record_story(int bit) { (void)bit; return 0; }
+int def_story_charisma(void) { return 0; }
+s32 gamestate_party_stat_levels[15]; /* the party's stat thresholds (src/main/gamestate.c): not in this test */ /* the story's hidden charisma (definitive_story.c) */
 void def_record_set_story(int bit) { (void)bit; }
 void def_story_battle_begin(void) {}
 void def_story_battle_end(int r) { (void)r; }
@@ -235,7 +241,7 @@ int main(void) {
             records_digimon[0].blast_forms[k] = (u8)(40 + k);
         }
         records_digimon[0].id = 3;
-        gamestate_data.digimon[0].record.stats.values[0] = 40;
+        gamestate_data.digimon[0].record.stats.values[0] = 39; /* under DEF_BLAST_FREE_LEVEL: the sequence */
         gamestate_data.items[DEF_PLUG_ITEM] = 1;
         super_done_stub = DEF_SUPER_TUTORIAL + 1;
         first = def_blast_form(0, 0); /* before any last stand: the sequence */
@@ -245,10 +251,50 @@ int main(void) {
         m->digimon = 99;
         top = def_blast_form(0, 0);
         again = def_blast_form(0, 0);
-        check("last stand: the Blast takes the level's top form (level 40: the 5th), then the sequence again",
-              first == 40 && m->base_digimon == 3 && top == 44 && again == 40);
+        check("last stand: the Blast takes the level's top form (level 39: the 4th), then the sequence again",
+              first == 40 && m->base_digimon == 3 && top == 43 && again == 40);
         reset_battle();
         super_done_stub = 0;
+    }
+    { /* DEF_BLAST_FREE_LEVEL: no repeat. Partner 0 has rows 40..44, partner 1 rows 50..53 and 44 (a shared Mega) */
+        int k, i, seen[64] = { 0 }, ok = 1, row, last = -1;
+
+        for (k = 0; k < DEF_BLAST_STEPS; k++) {
+            records_digimon[0].blast_forms[k] = (u8)(40 + k);
+            records_digimon[1].blast_forms[k] = (u8)(k < 4 ? 50 + k : 44);
+        }
+        pad_random.next = rand_next_stub;
+        gamestate_data.digimon[0].record.stats.values[0] = DEF_BLAST_FREE_LEVEL;
+        blast_count_stub = 0;
+        /* while the record has room: never a species it holds, so nine Blasts bring nine species, partner 1's too */
+        for (i = 0; i < 9; i++) {
+            row = def_blast_form(0, 0);
+            ok &= row >= 40 && !seen[row];
+            seen[row] = 1;
+            memset(&blast_entries_stub[blast_count_stub], 0, sizeof(DefBlastEntry));
+            for (k = 0; k < 2 * DEF_BLAST_STEPS; k++) {
+                if (records_digimon[k / DEF_BLAST_STEPS].blast_forms[k % DEF_BLAST_STEPS] == row) {
+                    blast_entries_stub[blast_count_stub].partner = (unsigned char)(k / DEF_BLAST_STEPS);
+                    blast_entries_stub[blast_count_stub].step = (unsigned char)(k % DEF_BLAST_STEPS);
+                    break;
+                }
+            }
+            blast_count_stub++;
+        }
+        check("free level: nine Blasts, nine species, another partner's forms among them",
+              ok && seen[50] && seen[53] && seen[40] && seen[44]);
+        /* every species held: any form, never the last Blast's twice in a row */
+        for (ok = 1, i = 0; i < 20; i++) {
+            row = def_blast_form(0, 0);
+            ok &= row != last;
+            last = row;
+        }
+        check("free level: with every species held, never the same form twice in a row", ok);
+        gamestate_data.digimon[0].record.stats.values[0] = DEF_BLAST_FREE_LEVEL - 1;
+        check("free level: under it, the sequence", def_blast_form(0, 0) == 40);
+        blast_count_stub = 0;
+        pad_random.next = 0;
+        reset_battle();
     }
     check("overlevel: DEF_OVERLEVEL_GAP == 3", DEF_OVERLEVEL_GAP == 3);
     gamestate_data.digimon[0].record.stats.values[0] = 20;

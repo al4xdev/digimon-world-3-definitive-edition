@@ -600,7 +600,7 @@ int def_record_blast_add(const DefBlastEntry *e) {
     DefBlastEntry *d;
     int j;
 
-    if (e == NULL || blast_count >= DEF_BLAST_QUEST_FORMS || e->partner >= DEF_BLAST_PARTNERS ||
+    if (e == NULL || blast_count >= DEF_BLAST_QUEST_FORMS || e->partner >= DEF_BLAST_PARTNERS || e->taker >= DEF_BLAST_PARTNERS ||
         e->step >= DEF_BLAST_STEPS || def_record_blast_find(e->partner, e->step) >= 0) {
         return -1;
     }
@@ -663,6 +663,8 @@ void def_record3_write(unsigned char *out) {
         put_bits(out, &at, (unsigned int)e->hp, 14);
         put_bits(out, &at, e->best, 3);
         put_bits(out, &at, (unsigned int)e->best_value, 10);
+        /* the taker in the entry's spare bits: 0 is the form's own partner, so the records written before it read so */
+        put_bits(out, &at, e->taker == e->partner ? 0u : (unsigned int)e->taker + 1, 4);
     }
     out[5] = sum(out + 6, DEF_RECORD3_SIZE - 6);
     port_log("blast: the slot's third record written (%d forms)", blast_count);
@@ -690,6 +692,8 @@ void def_record3_read(const unsigned char *in) {
         e->hp = (short)get_bits(in, &at, 14);
         e->best = (unsigned char)get_bits(in, &at, 3);
         e->best_value = (short)get_bits(in, &at, 10);
+        pair = (int)get_bits(in, &at, 4);
+        e->taker = (unsigned char)(pair > 0 && pair <= DEF_BLAST_PARTNERS ? pair - 1 : e->partner);
         if (e->partner < DEF_BLAST_PARTNERS && e->best < 5) {
             blast_count++;
         }
