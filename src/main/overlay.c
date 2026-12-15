@@ -6,7 +6,6 @@
 #include "gamestate.h"
 #include "main.h"
 #include "object.h"
-#include "psyq/libc2.h"
 #ifdef PC_PORT
 #ifdef PSXSTACK_SDL
 #include "../../psxstack/runtime/render_gpu.h"
