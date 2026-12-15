@@ -3387,6 +3387,7 @@ typedef struct FightstgHudData {
 
 #ifdef PC_PORT
 static void fightstg_hud_draw_mods(FightstgHud *obj, FightstgHudData *data);
+static void fightstg_hud_hide_mods(FightstgHud *obj, FightstgHudData *data, s32 side);
 #endif
 
 void fightstg_hud_update_hp(FightstgHud *obj, FightstgHudData *data);
@@ -4174,7 +4175,13 @@ static void fightstg_p4_fade_draw(s32 fade) {
     gfx_module.funcs.set_packet(tpage + 1);
 }
 
-static void fightstg_p4_hud_vis(FightstgHudData *data, s32 vis) {
+static void fightstg_p4_hud_vis(FightstgHud *obj, FightstgHudData *data, s32 vis) {
+    /* The buff/debuff strip is drawn only by fightstg_hud_draw, which does not run while the scene hides the HUD:
+     * hide it here, and its cleared signs make the next HUD draw lay it out again for the member now out. */
+    if (!vis) {
+        fightstg_hud_hide_mods(obj, data, 0);
+        fightstg_hud_hide_mods(obj, data, 1);
+    }
     if (data->party_name != NULL) {
         data->party_name->set_visible(data->party_name, vis);
     }
@@ -4192,7 +4199,7 @@ static void fightstg_p4_hud_vis(FightstgHudData *data, s32 vis) {
     }
 }
 
-static void fightstg_p4_scene_tick(FightstgHudData *data) {
+static void fightstg_p4_scene_tick(FightstgHud *obj, FightstgHudData *data) {
     s32 ticks = gfx_module.funcs.get_frame_ticks();
     s32 hid;
 
@@ -4304,10 +4311,10 @@ static void fightstg_p4_scene_tick(FightstgHudData *data) {
 
     hid = fightstg_p4_hide_hud();
     if (hid) {
-        fightstg_p4_hud_vis(data, 0);
+        fightstg_p4_hud_vis(obj, data, 0);
         fightstg_p4.hud_was_hid = 1;
     } else if (fightstg_p4.hud_was_hid) {
-        fightstg_p4_hud_vis(data, 1);
+        fightstg_p4_hud_vis(obj, data, 1);
         fightstg_p4.hud_was_hid = 0;
     }
 
@@ -5049,7 +5056,7 @@ void fightstg_hud_update(FightstgHud *obj, FightstgHudData *data) {
         fightstg_hud_move_bar(&obj->bars[0]);
         fightstg_hud_move_bar(&obj->bars[1]);
 #ifdef PC_PORT
-        fightstg_p4_scene_tick(data);
+        fightstg_p4_scene_tick(obj, data);
         if (fightstg_p4_hide_hud()) {
             if (data->hud_notice != NULL) {
                 data->hud_notice->set_visible(data->hud_notice, 0);
