@@ -231,6 +231,10 @@ int dw3_travel_frame(void);
 /* A node of the network (`map`'s spot, in pixels and the direction the game faces the player there); 0 when the map has
  * none. */
 int dw3_travel_node(s32 map, s32 *x, s32 *y, s32 *dir);
+void dw3_travel_guardromon_talk(void *actor);
+void dw3_travel_guardromon_talk_tick(void *actor);
+int dw3_travel_guardromon_animating(void *actor);
+short *dw3_travel_event_script(short *script);
 /* The Velvet Room (port/game/definitive_velvet.c): the Asuka City bar (map 0x20F) as a
  * room of its own, reached through a blue door that stands in each inn of the Guardromon network, a few steps from its
  * Guardromon. dw3_velvet_frame takes the door the player steps onto (FIELDSTG's idle step, after dw3_travel_frame; it owns

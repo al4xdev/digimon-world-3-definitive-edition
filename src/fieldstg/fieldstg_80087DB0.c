@@ -4718,6 +4718,9 @@ void fieldstg_actor_run_state(FieldstgActor *obj, void **data) {
                 obj->dir = (obj->talker->dir + 4) & 7;
             }
 #ifdef PC_PORT
+            if (!special) {
+                dw3_travel_guardromon_talk(obj);
+            }
             if (!special && def_story_npc_talk(obj->base.key1, talk->message)) {
                 break;
             }
@@ -4737,6 +4740,11 @@ void fieldstg_actor_run_state(FieldstgActor *obj, void **data) {
             obj->base.next_substep(obj);
             break;
         case 1:
+#ifdef PC_PORT
+            if (!special) {
+                dw3_travel_guardromon_talk_tick(obj);
+            }
+#endif
             if (data[3] == NULL) {
 #ifdef PC_PORT
                 if (!special) {
@@ -4756,7 +4764,11 @@ void fieldstg_actor_run_state(FieldstgActor *obj, void **data) {
                 }
 #endif
                 if (!special) {
+#ifdef PC_PORT
+                    obj->base.set_step(obj, dw3_travel_guardromon_animating(obj) ? 0 : 1);
+#else
                     obj->base.set_step(obj, 1);
+#endif
                 } else {
                     obj->base.set_state(obj, OBJECT_STATE_END);
                 }
