@@ -5727,23 +5727,28 @@ static void fightstg_battle_menu_show(FightstgBattleMenu *obj, FightstgBattleMen
         s32 tw = obj->plate_w[i];
 
         g = g < 0 ? 0 : g > 1000 ? 1000 : g;
-        if (segments > 1) { /* the Chosen's battery: five cells, always all drawn, each a charge. A cell holding a charge is
-                             * solid (gold when the Chosen can go off, steel blue when something blocks it), a spent one is
-                             * a dark empty slot, so the stock reads at a glance and never as one smeared bar. Queued the
-                             * charges first, the slots after (drawn under them), both before the dark plate. */
-            s32 k, gap = 3, bw = (tw - (segments - 1) * gap) / segments;
+        if (segments > 1) { /* the Chosen's battery. The word and the cells never share pixels: the tab keeps its own look
+                             * (a full-width fill when there is a charge, gold and blinking when it can go off) and the
+                             * five cells sit in a strip above it, one per charge: a charge is solid (gold when the
+                             * Chosen can go off, steel blue when something blocks it), a spent one an empty dark slot
+                             * with a pale rim, so the stock reads at a glance. Queued the charges first, the slots after
+                             * (drawn under them), the rims last. */
+            s32 k, gap = 2, sy = y - 7, sh = 4, bw = (tw - (segments - 1) * gap) / segments;
+            s32 skew = FIGHTSTG_BMENU_SKEW * sh / (h + 2);
 
             for (k = 0; k < segments; k++) {
                 if (g * segments > k * 1000) {
-                    fightstg_battle_menu_plate(tx + k * (bw + gap), y - 1, bw, h + 2, FIGHTSTG_BMENU_SKEW, -1,
-                                               lit ? (blink ? 250 : 232) : 40, lit ? (blink ? 225 : 164) : 104,
-                                               lit ? (blink ? 160 : 36) : 150);
+                    fightstg_battle_menu_plate(tx + k * (bw + gap), sy, bw, sh, skew, -1, lit ? (blink ? 250 : 236) : 60,
+                                               lit ? (blink ? 225 : 170) : 130, lit ? (blink ? 160 : 40) : 190);
                 }
             }
             for (k = 0; k < segments; k++) {
-                fightstg_battle_menu_plate(tx + k * (bw + gap), y - 1, bw, h + 2, FIGHTSTG_BMENU_SKEW, -1, 12, 18, 34);
+                fightstg_battle_menu_plate(tx + k * (bw + gap), sy, bw, sh, skew, -1, 14, 20, 38);
             }
-            g = 0;
+            for (k = 0; k < segments; k++) {
+                fightstg_battle_menu_plate(tx + k * (bw + gap) - 1, sy - 1, bw + 2, sh + 2, skew, -1, 190, 200, 214);
+            }
+            g = enough ? 1000 : 0; /* the tab's own fill: the ordinary full-gauge look */
         }
         /* the fill alone, with no slot of its own behind it: the tab's empty part is the arena, and the
          * charge is what shows over it. Queued after the word and the chip, so drawn under them, and before the dark
