@@ -4716,6 +4716,11 @@ void fieldstg_actor_draw(void *arg0, void *arg1, s32 arg) {
                     if (ghost_renderer_inactive_logs++ < 5) {
                         port_log("ghost GPU unavailable: active renderer is not GPU (check video.renderer)");
                     }
+                } else {
+                    static int ghost_renderer_active_logs;
+                    if (ghost_renderer_active_logs++ < 1) {
+                        port_log("ghost GPU renderer active: %s", render_gpu_describe());
+                    }
                 }
                 render_gpu_ghost_begin();
             }
