@@ -4711,6 +4711,12 @@ void fieldstg_actor_draw(void *arg0, void *arg1, s32 arg) {
 
 #ifdef PSXSTACK_SDL
             if (obj->base.key2 == 0) {
+                if (!render_gpu_active()) {
+                    static int ghost_renderer_inactive_logs;
+                    if (ghost_renderer_inactive_logs++ < 5) {
+                        port_log("ghost GPU unavailable: active renderer is not GPU (check video.renderer)");
+                    }
+                }
                 render_gpu_ghost_begin();
             }
             if (obj->base.key2 == 0 && fieldstg_stage.menu_open == 0 &&

@@ -12,6 +12,10 @@
 #include "psyq/libgpu.h"
 #include "psyq/libgte.h"
 
+#if defined(PC_PORT) && defined(PSXSTACK_SDL)
+#include "../../psxstack/runtime/render_gpu.h"
+#endif
+
 /* message_draw_window's per-character state (on its stack), arg2 of the control-code handlers. */
 typedef struct MessageDrawState {
     /* 0x00 */ union {
@@ -1618,7 +1622,43 @@ void message_dialog_move(MessageDialog *obj, s32 x, s32 y) {
     }
 }
 
+#if defined(PC_PORT) && defined(PSXSTACK_SDL)
+static void message_dialog_update_ghost_occlusion(MessageDialog *obj) {
+    MessageOffset *fill;
+    s32 dx;
+
+    if (obj == NULL) {
+        return;
+    }
+    if (obj->base.state == OBJECT_STATE_END) {
+        render_gpu_ghost_clear_occlusion(obj);
+        return;
+    }
+    if (obj->type < 0 || obj->type >= 4) {
+        return;
+    }
+
+    fill = &message_dialog_layouts[obj->type].fill_pos;
+    dx = (obj->type == 0 || obj->type == 1) ? obj->width : 0;
+
+    /*
+     * The dialog fill is the stable inner rectangle. Extend it over the frame
+     * so the GPU-composited Ghost cannot cover the window border or text.
+     */
+    render_gpu_ghost_occlude_rect(
+        obj,
+        obj->x + fill->x - dx - 12,
+        obj->y + fill->y - 12,
+        obj->width + 24,
+        obj->height + 24
+    );
+}
+#endif
+
 void message_dialog_update(MessageDialog *obj, MessageDialogData *data) {
+#if defined(PC_PORT) && defined(PSXSTACK_SDL)
+    message_dialog_update_ghost_occlusion(obj);
+#endif
     switch (obj->base.state) {
     case OBJECT_STATE_INIT:
     default:
