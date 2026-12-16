@@ -269,6 +269,8 @@ static void eh_fill(void) {
             eh.count[i]->set_palette(eh.count[i], EH_PAL_DIM);
         }
         eh.count[i]->set_text(eh.count[i], eh.count_buf[i], -1);
+        eh.count[i]->measure(eh.count[i], 1); /* placed by its right end, whatever its width ("1/2", "10/12") */
+        eh.count[i]->set_pos(eh.count[i], EH_LIST_X + EH_LIST_W - 8, EH_ROW_Y + i * EH_LINE + 3);
     }
 
     if (eh.n == 0) {
@@ -313,6 +315,8 @@ static void eh_fill(void) {
             p = eh_cat(p, def_str_Slash);
             eh_num(p, q->need);
             eh.val[i]->set_text(eh.val[i], eh.val_buf[i], -1);
+            eh.val[i]->measure(eh.val[i], 1); /* "191/280" is wider than "1/2": keep its right end inside the panel */
+            eh.val[i]->set_pos(eh.val[i], EH_INFO_X + EH_INFO_W - 8, EH_ROW_Y + EH_LINE + 2 + i * 30 + 15);
             eh.val[i]->set_palette(eh.val[i], q->have >= q->need ? EH_PAL_MET : EH_PAL_DIM);
         }
         if (e->met == e->count) {

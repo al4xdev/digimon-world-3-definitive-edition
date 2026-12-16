@@ -1352,7 +1352,7 @@ static void dl_draw(DefLab *obj, DefLabData *data) {
 
 static void dl_draw_mini_partner_card(DefLab *obj, DefLabData *data, s32 x, s32 y, s32 w, s32 h) {
     dl_panel(5, x, y, w, h, 0);
-    dl_draw_partner_sprite(obj, x + 8, y + 6, 4);
+    dl_draw_partner_sprite(obj, x + 8, y + 1, 4); /* higher than the hub's: the card's HP row starts at y + 32 */
     dl_fill_partner_card(obj, data, x, y, 3);
 }
 
