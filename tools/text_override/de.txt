@@ -870,7 +870,15 @@ $SupSkinOwn: Deiner, aus einer gewonnenen Jagd.
 $SupSkinOriginal: Deine eigenen Farben.
 $SupSkinSet: Fertig. Lauf los!
 $SupSkinLocked: Gewinne erst die Jagd.
-$SupKeysSkins: × Taste: Anlegen<1>△ Taste: Gehen   {TAB_PREV}: Jagden
+$SupKeysSkins: × Taste: Anlegen<1>△ Taste: Gehen   {TAB_PREV}: Jagden   {TAB_NEXT}: Läden
+# The Sepikmon's third page: where each rare item the shops and the Black Market ask for is found (definitive_superhunt_screen.c).
+$IlTitle: Fundorte
+$IlWhere: Zu finden in
+$IlHeld: "Besitz: "
+$IlNeeds: "Braucht "
+$IlMore: " weitere"
+$IlNoPlace: Kein Wildgebiet
+$IlKeys: {TAB_PREV}/{TAB_NEXT}: Tab wechseln<1>△ Taste: Gehen
 TALK05 79: <7>????<7>Jemand fand mich in<1>einem Haufen Spielzeug<1>und parkte mich hier.<2,2><3>...Besser als die Box.<2,2><3>Ab 1.000 Bits lege<1>ich 100 Punkte von<1>Wert zu Wert um.<2,2><3>Der Preis steigt jedes<1>Mal, bis 100.000.<2,2>
 TALK05 8: <7>Oikawa<7>Frag nicht, woher<1>ich das habe...<2,2><3>Selbst Weggeworfenes<1>ist etwas wert in der<1>Digitalen Welt...<2,2><3>...für Wissende.<2,2>
 TALK05 9: <7>Oikawa<7>Auch du suchst Macht,<1>die nicht sein sollte?<2,2><3>Dann schau schnell.<1>Kein Aufsehen, bitte.<2,2>

@@ -7,7 +7,10 @@
  * (its target heals); the square sells one of the chosen hunt's crystals for its price. The first time the board opens
  * it gives the tutorial hunt (Ogremon in Central Park) at once. R1 turns the board to the hero's skins (definitive_skins.c:
  * each hunt won unlocks one, so the hunts' master hands them out; no NPC of their own): the
- * confirm button wears an unlocked one, a locked one names the hunt that opens it; L1 turns back.
+ * confirm button wears an unlocked one, a locked one names the hunt that opens it; L1 turns back. R1 on the skins goes on
+ * to the third page, where each rare item the shops' forges and the Black Market ask for is found (definitive_itemloc.c:
+ * a tab per town with L1/R1, the Black Market's last; the list on the right, the region, the places and the count held on
+ * the left, in the bestiary's colours).
  *
  * The story sends the player to him (definitive_story.c): in Seiryu City the Leader is gone
  * and the Guide asks for the Sepikmon, whose tutorial is the hunt that finds him. Meeting him earlier through any inn's
@@ -54,7 +57,8 @@ extern const unsigned char def_str_SupTitle[], def_str_SupNew[], def_str_SupOn[]
     def_str_Skin5[], def_str_Skin6[], def_str_Skin7[], def_str_Skin8[], def_str_Skin9[], def_str_Skin10[], def_str_Skin11[],
     def_str_Skin12[], def_str_Skin13[], def_str_Skin0[], def_str_SupSkinsTitle[], def_str_SupSkinWorn[],
     def_str_SupSkinFrom[], def_str_SupSkinOwn[], def_str_SupSkinOriginal[], def_str_SupSkinSet[], def_str_SupSkinLocked[],
-    def_str_SupKeysSkins[], def_str_SupFledTarget[], def_str_SupFledPlayer[];
+    def_str_SupKeysSkins[], def_str_SupFledTarget[], def_str_SupFledPlayer[], def_str_IlTitle[], def_str_IlWhere[],
+    def_str_IlHeld[], def_str_IlNeeds[], def_str_IlMore[], def_str_IlNoPlace[], def_str_IlKeys[], def_str_BMTitle[];
 
 extern void *fieldstg_dialog_create_talk(FieldstgActor *actor, s32 message);
 
@@ -75,7 +79,12 @@ extern void *fieldstg_dialog_create_talk(FieldstgActor *actor, s32 message);
 #define SH_DEB_H 60
 #define SH_DEB_SKIN_H 82 /* with the skin's line */
 #define SH_TEXT 96
-#define SH_WINDOWS 48
+#define SH_WINDOWS 96
+#define SH_IL_ROWS 9    /* the item page: rare items listed at once */
+#define SH_IL_PLACES 3  /* maps named in its left card, the rest counted */
+#define SH_IL_TOP 50
+#define SH_IL_LINE 15
+#define SH_IL_LIST_X 160 /* the list's panel */
 #define SH_PAL_TEXT 0
 #define SH_PAL_HOT 3    /* the active hunt, a refusal (the bestiary's orange) */
 #define SH_PAL_DONE 4   /* finished, sold (its green) */
@@ -120,6 +129,12 @@ static struct {
     s32 skin;    /* the skin its first win unlocked, 0: none (a hunt won again) */
     s32 skins;   /* the board shows the skins' page */
     s32 ssel, stop; /* its cursor and first row */
+    s32 items;   /* the board shows the item locations' page (il): then skins is 0 */
+    s32 itab, isel, itop; /* its tab (def_il_tab_*), cursor and first row */
+    s32 board_n; /* the board's own windows (sh.wins[0..board_n)); the item page's follow */
+    s32 il_wait; /* the page's map titles are still loading: fill again next frame */
+    MessageWindow *il_name, *il_lv, *il_srv, *il_head, *il_place[SH_IL_PLACES], *il_more, *il_hold, *il_tabname, *il_tabcnt,
+        *il_l, *il_r, *il_row[SH_IL_ROWS], *il_num[SH_IL_ROWS];
     s32 open_anim;
     s32 tab_anim;
     s32 tick;
@@ -147,6 +162,10 @@ const unsigned char *def_super_talk_text(void) {
     flee_talk_text = NULL;
     return t;
 }
+
+static unsigned char il_name_buf[SH_TEXT], il_lv_buf[24], il_place_buf[SH_IL_PLACES][SH_TEXT], il_more_buf[SH_TEXT],
+    il_hold_buf[SH_TEXT], il_tabname_buf[SH_TEXT], il_tabcnt_buf[16], il_row_buf[SH_IL_ROWS][SH_TEXT],
+    il_num_buf[SH_IL_ROWS][16], il_l_buf[8], il_r_buf[8];
 
 static unsigned char row_lv[SH_ROWS][16], info_where[SH_TEXT], info_detail[SH_TEXT], info_note[SH_TEXT],
     deb_line[SH_TEXT], deb_skin[SH_TEXT], dos_lv_buf[24], dos_skin_buf[SH_TEXT], dos_tip_buf[SH_TEXT];
@@ -436,9 +455,216 @@ static void skins_fill(void) {
     sh.cursor->set_pos(sh.cursor, 6, SH_TOP + (sh.ssel - sh.stop) * SH_LINE);
 }
 
+/* ---- The item locations' page: where each rare item a shop's forge or the Black Market asks for is found. The windows
+ * are made with the board's (items_open) and shown only on this page; the data is definitive_itemloc.c's. */
+
+static void dossier_set_visible(int on);
+
+static int il_same(const unsigned char *a, const unsigned char *b) {
+    while (*a != 0 && *a == *b) {
+        a++;
+        b++;
+    }
+    return *a == *b;
+}
+
+static void items_show(int on) {
+    s32 i;
+
+    for (i = 0; i < sh.board_n; i++) {
+        sh.wins[i]->set_visible(sh.wins[i], !on);
+    }
+    for (i = sh.board_n; i < sh.count; i++) {
+        sh.wins[i]->set_visible(sh.wins[i], on);
+    }
+    if (on) { /* the title and the keys' hint are the board's own, shared */
+        sh.title->set_visible(sh.title, 1);
+        sh.hint->set_visible(sh.hint, 1);
+    } else {
+        dossier_set_visible(0);
+    }
+}
+
+static void items_open(void) {
+    s32 r;
+
+    sh.board_n = sh.count;
+    sh_ascii_glyphs("L1", il_l_buf, sizeof(il_l_buf));
+    sh_ascii_glyphs("R1", il_r_buf, sizeof(il_r_buf));
+    sh.il_l = sh_window(1, 8, 26);
+    sh.il_l->set_text(sh.il_l, il_l_buf, -1);
+    sh.il_l->set_palette(sh.il_l, SH_PAL_HOT);
+    sh.il_tabname = sh_window(1, 34, 26);
+    sh.il_tabcnt = sh_window(1, 262, 26);
+    sh.il_tabcnt->set_palette(sh.il_tabcnt, SH_PAL_DIM);
+    sh.il_r = sh_window(1, 296, 26);
+    sh.il_r->set_text(sh.il_r, il_r_buf, -1);
+    sh.il_r->set_palette(sh.il_r, SH_PAL_HOT);
+    sh.il_name = sh_window(1, 10, SH_IL_TOP);
+    sh.il_lv = sh_window(1, 10, SH_IL_TOP + 15);
+    sh.il_srv = sh_window(1, 10, SH_IL_TOP + 29);
+    sh.il_head = sh_window(1, 10, SH_IL_TOP + 47);
+    sh.il_head->set_palette(sh.il_head, SH_PAL_HOT);
+    for (r = 0; r < SH_IL_PLACES; r++) {
+        sh.il_place[r] = sh_window(1, 14, SH_IL_TOP + 61 + r * 14);
+    }
+    sh.il_more = sh_window(1, 14, SH_IL_TOP + 61 + SH_IL_PLACES * 14);
+    sh.il_more->set_palette(sh.il_more, SH_PAL_DIM);
+    sh.il_hold = sh_window(1, 10, SH_IL_TOP + 120);
+    for (r = 0; r < SH_IL_ROWS; r++) {
+        sh.il_row[r] = sh_window(1, SH_IL_LIST_X + 16, SH_IL_TOP + r * SH_IL_LINE);
+        sh.il_num[r] = sh_window(1, SH_IL_LIST_X + 134, SH_IL_TOP + r * SH_IL_LINE);
+    }
+    items_show(0);
+    sh.items = 0;
+    sh.il_wait = 0;
+    def_map_title_queue();
+}
+
+/* The page's texts for the tab and the entry chosen. A map title not loaded yet leaves il_wait: the screen fills again. */
+static void items_fill(void) {
+    static const unsigned char gap[] = { 0x01, 0x01, 0x01, 0x01, 0 }, dash[] = { 0x01, 0x0D, 0 }, times[] = { 0x3F, 0 };
+    unsigned char sector[SH_TEXT], town[SH_TEXT];
+    unsigned short maps[32];
+    unsigned char seen[32][SH_TEXT];
+    int tab = sh.itab, n = def_il_entry_count(tab), r, k, p, rare, held, need, found, shown = 0;
+
+    sh.il_wait = 0;
+    sh.title->set_text(sh.title, (u8 *)def_str_IlTitle, -1);
+    sh.hint->set_text(sh.hint, (u8 *)def_str_IlKeys, -1);
+
+    /* the tab: the town its shops stand in, or the Black Market */
+    p = 0;
+    il_tabname_buf[0] = 0;
+    if (def_il_tab_market(tab)) {
+        def_glyph_put(il_tabname_buf, &p, SH_TEXT, def_str_BMTitle);
+    } else {
+        int got = def_map_title_get(def_il_tab_town(tab), sector, town, sizeof(town));
+
+        if (got == 0) {
+            sh.il_wait = 1;
+        } else if (got > 0) {
+            def_glyph_put(il_tabname_buf, &p, SH_TEXT, town);
+        }
+    }
+    sh.il_tabname->set_text(sh.il_tabname, il_tabname_buf, -1);
+    sh.il_tabname->set_palette(sh.il_tabname, SH_PAL_TEXT);
+    p = 0;
+    il_tabcnt_buf[0] = 0;
+    def_glyph_count(il_tabcnt_buf, &p, sizeof(il_tabcnt_buf), tab + 1);
+    def_glyph_put(il_tabcnt_buf, &p, sizeof(il_tabcnt_buf), dash);
+    def_glyph_count(il_tabcnt_buf, &p, sizeof(il_tabcnt_buf), def_il_tab_count());
+    sh.il_tabcnt->set_text(sh.il_tabcnt, il_tabcnt_buf, -1);
+
+    /* the list: the item, how many are held of how many one purchase asks */
+    for (r = 0; r < SH_IL_ROWS; r++) {
+        k = sh.itop + r;
+        sh.il_row[r]->set_visible(sh.il_row[r], k < n);
+        sh.il_num[r]->set_visible(sh.il_num[r], k < n);
+        if (k >= n) {
+            continue;
+        }
+        rare = def_il_entry_rare(tab, k);
+        held = def_record_rare(rare);
+        need = def_il_entry_need(tab, k);
+        p = 0;
+        il_row_buf[r][0] = 0;
+        def_hunt_target_name(il_row_buf[r], &p, SH_TEXT, rare);
+        sh.il_row[r]->set_text(sh.il_row[r], il_row_buf[r], -1);
+        sh.il_row[r]->set_palette(sh.il_row[r], held >= need ? SH_PAL_DONE : SH_PAL_TEXT);
+        p = 0;
+        il_num_buf[r][0] = 0;
+        /* what one purchase asks ("x2"): the font has no slash for held/needed, the card says what is held */
+        def_glyph_put(il_num_buf[r], &p, sizeof(il_num_buf[r]), times);
+        def_glyph_count(il_num_buf[r], &p, sizeof(il_num_buf[r]), need);
+        sh.il_num[r]->set_text(sh.il_num[r], il_num_buf[r], -1);
+        sh.il_num[r]->set_palette(sh.il_num[r], held >= need ? SH_PAL_DONE : SH_PAL_DIM);
+    }
+
+    /* the card: the item, its target's level and server, the places, what is held */
+    rare = def_il_entry_rare(tab, sh.isel);
+    if (rare < 0) {
+        return;
+    }
+    held = def_record_rare(rare);
+    need = def_il_entry_need(tab, sh.isel);
+    p = 0;
+    il_name_buf[0] = 0;
+    def_hunt_rare_name(il_name_buf, &p, SH_TEXT, rare);
+    sh.il_name->set_text(sh.il_name, il_name_buf, -1);
+    p = 0;
+    il_lv_buf[0] = 0;
+    def_glyph_put(il_lv_buf, &p, sizeof(il_lv_buf), def_str_SupLv);
+    def_glyph_count(il_lv_buf, &p, sizeof(il_lv_buf), def_hunt_targets[rare].level);
+    sh.il_lv->set_text(sh.il_lv, il_lv_buf, -1);
+    sh.il_srv->set_visible(sh.il_srv, def_hunt_targets[rare].region != 0xFF);
+    sh.il_srv->set_text(sh.il_srv, (u8 *)(def_hunt_targets[rare].region & 0x80 ? def_str_SupSrv1 : def_str_SupSrv0), -1);
+    sh.il_srv->set_palette(sh.il_srv, SH_PAL_DIM);
+
+    found = def_il_places(rare, maps, 32);
+    if (found > 32) {
+        found = 32;
+    }
+    for (r = 0; r < SH_IL_PLACES; r++) {
+        il_place_buf[r][0] = 0;
+    }
+    for (k = 0; k < found; k++) {
+        int got = def_map_title_get(maps[k], sector, seen[shown < 32 ? shown : 31], SH_TEXT), j, dup = 0;
+
+        if (got == 0) {
+            sh.il_wait = 1;
+            break;
+        }
+        if (got < 0) {
+            continue;
+        }
+        for (j = 0; j < shown; j++) { /* two maps of one title (a town's two halves) are one place to the player */
+            dup |= il_same(seen[j], seen[shown < 32 ? shown : 31]);
+        }
+        if (dup) {
+            continue;
+        }
+        if (shown < SH_IL_PLACES) {
+            p = 0;
+            def_glyph_put(il_place_buf[shown], &p, SH_TEXT, seen[shown]);
+        }
+        shown++;
+    }
+    sh.il_head->set_text(sh.il_head, (u8 *)def_str_IlWhere, -1);
+    for (r = 0; r < SH_IL_PLACES; r++) {
+        sh.il_place[r]->set_visible(sh.il_place[r], il_place_buf[r][0] != 0);
+        sh.il_place[r]->set_text(sh.il_place[r], il_place_buf[r], -1);
+    }
+    p = 0;
+    il_more_buf[0] = 0;
+    if (shown > SH_IL_PLACES) {
+        def_glyph_count(il_more_buf, &p, SH_TEXT, shown - SH_IL_PLACES);
+        def_glyph_put(il_more_buf, &p, SH_TEXT, def_str_IlMore);
+    } else if (shown == 0 && !sh.il_wait) {
+        def_glyph_put(il_more_buf, &p, SH_TEXT, def_str_IlNoPlace);
+    }
+    sh.il_more->set_visible(sh.il_more, il_more_buf[0] != 0);
+    sh.il_more->set_text(sh.il_more, il_more_buf, -1);
+
+    p = 0;
+    il_hold_buf[0] = 0;
+    def_glyph_put(il_hold_buf, &p, SH_TEXT, def_str_IlHeld);
+    def_glyph_count(il_hold_buf, &p, SH_TEXT, held);
+    def_glyph_put(il_hold_buf, &p, SH_TEXT, gap);
+    def_glyph_put(il_hold_buf, &p, SH_TEXT, def_str_IlNeeds);
+    def_glyph_count(il_hold_buf, &p, SH_TEXT, need);
+    sh.il_hold->set_text(sh.il_hold, il_hold_buf, -1);
+    sh.il_hold->set_palette(sh.il_hold, held >= need ? SH_PAL_DONE : SH_PAL_TEXT);
+    sh.cursor->set_pos(sh.cursor, SH_IL_LIST_X + 2, SH_IL_TOP + (sh.isel - sh.itop) * SH_IL_LINE);
+}
+
 static void board_fill(void) {
     int r, h, p, state, pal;
 
+    if (sh.items) {
+        items_fill();
+        return;
+    }
     if (sh.skins) {
         skins_fill();
         return;
@@ -618,6 +844,10 @@ static void board_open(void) {
     }
     sh.top = sh.sel >= SH_ROWS ? sh.sel - SH_ROWS + 1 : 0;
     sh.skins = 0;
+    sh.items = 0;
+    sh.itab = 0;
+    sh.isel = 0;
+    sh.itop = 0;
     sh.ssel = def_skin_hero();
     sh.stop = sh.ssel >= SH_ROWS ? sh.ssel - SH_ROWS + 1 : 0;
     sh.open_anim = 0;
@@ -661,10 +891,47 @@ static void board_open(void) {
     sh.dos_msg->set_ot_depth(sh.dos_msg, 0);
     sh.dos_hint->set_ot_depth(sh.dos_hint, 0);
     dossier_set_visible(0);
+    items_open();
 
     sh.cursor = message_create_cursor(SH_LAYER, 1, 6, SH_TOP);
     sh.cursor->show(sh.cursor, 0);
     board_fill();
+}
+
+static void items_draw(void) {
+    s32 wide = port_video_widescreen_pad();
+    s32 row = sh.isel - sh.itop;
+    s32 op = sh.open_anim < 10 ? sh.open_anim : 10;
+    s32 n = def_il_entry_count(sh.itab);
+
+    sh.title->set_pos(sh.title, 10 - (10 - op) * (10 - op), 5);
+    if (row >= 0 && row < SH_IL_ROWS) {
+        s32 ry = SH_IL_TOP + row * SH_IL_LINE - 1;
+
+        sh_slant_ot(2, SH_IL_LIST_X + 1, ry, 10, SH_IL_LINE - 1, 2, -1, 52, 168, 232);
+        sh_rect_ot(2, SH_IL_LIST_X + 9, ry, 152 - 8, SH_IL_LINE - 1, 1, 26, 70, 118);
+        sh_rect_ot(2, SH_IL_LIST_X + 9, ry, 152 - 8, 1, -1, 126, 208, 244);
+    }
+    /* a scroll mark on the list's edge when there is more above or below */
+    if (n > SH_IL_ROWS) {
+        s32 track = SH_IL_ROWS * SH_IL_LINE - 2;
+        s32 bar = track * SH_IL_ROWS / n;
+        s32 at = (track - bar) * sh.itop / (n - SH_IL_ROWS);
+
+        sh_rect_ot(2, 314, SH_IL_TOP, 2, track, -1, 28, 40, 66);
+        sh_rect_ot(2, 314, SH_IL_TOP + at, 2, bar, -1, 126, 208, 244);
+    }
+    sh_panel(0, 0, 320, SH_TITLE_H, 1);
+    sh_panel(2, 24, 316, 18, 0);
+    sh_rect_ot(2, 2, 41, 316, 1, -1, 52, 168, 232);
+    sh_panel(2, 46, 146, 146, 0);
+    sh_panel(SH_IL_LIST_X - 8, 46, 316 - (SH_IL_LIST_X - 8) + 2, 146, 0);
+    sh_rect_ot(2, 6, SH_IL_TOP + 44, 138, 1, -1, 52, 118, 168);
+    sh_rect_ot(2, 6, SH_IL_TOP + 114, 138, 1, -1, 52, 118, 168);
+    sh_panel(0, SH_HINT_Y, 320, 240 - SH_HINT_Y, 0);
+    sh_slant_ot(2, 216, 0, 72, 240, -38, -1, 16, 22, 42);
+    sh_slant_ot(2, 74, 0, 44, 240, -38, -1, 12, 17, 34);
+    sh_rect_ot(2, -wide, 0, 320 + wide * 2, 240, -1, 7, 10, 18);
 }
 
 static void board_draw(void) {
@@ -678,6 +945,10 @@ static void board_draw(void) {
     s32 info_h = SH_INFO_H * op / 10;
     s32 r;
 
+    if (sh.items) {
+        items_draw();
+        return;
+    }
     sh.title->set_pos(sh.title, 10 + title_dx, 5);
     for (r = 0; r < SH_ROWS; r++) {
         s32 ry = SH_TOP + r * SH_LINE;
@@ -832,6 +1103,8 @@ static void skins_move(int k) {
     board_fill();
 }
 
+static void items_enter(int on);
+
 static void skins_input(void) {
     int k = sh.ssel;
 
@@ -849,6 +1122,8 @@ static void skins_input(void) {
             say(def_str_SupSkinLocked, SH_PAL_HOT);
         }
         board_fill();
+    } else if (PAD_PRESSED(SH_KEY_SKINS)) {
+        items_enter(1);
     } else if (PAD_PRESSED(SH_KEY_HUNTS)) {
         sh.skins = 0;
         sh.tab_anim = -8;
@@ -861,9 +1136,70 @@ static void skins_input(void) {
     }
 }
 
+/* Into the item page, at its first tab (from the skins' R1) or out of it (its first tab's L1). */
+static void items_enter(int on) {
+    sh.items = on;
+    sh.skins = !on;
+    sh.itab = 0;
+    sh.isel = 0;
+    sh.itop = 0;
+    sh.tab_anim = on ? 8 : -8;
+    sh.msg = NULL;
+    sound_module.play(SH_SND_MOVE);
+    items_show(on);
+    board_fill();
+}
+
+static void items_tab(int tab) {
+    sh.itab = tab;
+    sh.isel = 0;
+    sh.itop = 0;
+    sh.tab_anim = 0;
+    sound_module.play(SH_SND_MOVE);
+    board_fill();
+}
+
+static void items_move(int sel) {
+    sh.isel = sel;
+    if (sh.isel < sh.itop) {
+        sh.itop = sh.isel;
+    } else if (sh.isel >= sh.itop + SH_IL_ROWS) {
+        sh.itop = sh.isel - SH_IL_ROWS + 1;
+    }
+    sound_module.play(SH_SND_MOVE);
+    board_fill();
+}
+
+static void items_input(void) {
+    int n = def_il_entry_count(sh.itab);
+
+    if (PAD_PRESSED(SH_KEY_HUNTS)) {
+        if (sh.itab > 0) {
+            items_tab(sh.itab - 1);
+        } else {
+            items_enter(0);
+        }
+    } else if (PAD_PRESSED(SH_KEY_SKINS)) {
+        if (sh.itab + 1 < def_il_tab_count()) {
+            items_tab(sh.itab + 1);
+        }
+    } else if (n > 0 && (PAD_PRESSED(4) || PAD_REPEAT(4))) {
+        items_move((sh.isel + n - 1) % n);
+    } else if (n > 0 && (PAD_PRESSED(6) || PAD_REPEAT(6))) {
+        items_move((sh.isel + 1) % n);
+    } else if (PAD_PRESSED(12) || PAD_PRESSED(14)) {
+        sound_module.play(SH_SND_BACK);
+        sh.close = 1;
+    }
+}
+
 static void board_input(void) {
     int h = sh.sel, state = def_super_state(h), price;
 
+    if (sh.items) {
+        items_input();
+        return;
+    }
     if (sh.skins) {
         skins_input();
         return;
@@ -1298,6 +1634,9 @@ int def_superhunt_frame(void) {
     if (sh.stamp_anim > 0) {
         sh.stamp_anim--;
     }
+    if (sh.items && sh.il_wait) {
+        board_fill(); /* the map titles' files arrived */
+    }
     sh_run();
     if (sh.mode == SH_BOARD) {
         board_draw();
@@ -1319,4 +1658,15 @@ void def_superhunt_screen_savestate(struct PortState *s) {
     PORT_STATE_VAR(s, dos_lv_buf);
     PORT_STATE_VAR(s, dos_skin_buf);
     PORT_STATE_VAR(s, dos_tip_buf);
+    PORT_STATE_VAR(s, il_name_buf);
+    PORT_STATE_VAR(s, il_lv_buf);
+    PORT_STATE_VAR(s, il_place_buf);
+    PORT_STATE_VAR(s, il_more_buf);
+    PORT_STATE_VAR(s, il_hold_buf);
+    PORT_STATE_VAR(s, il_tabname_buf);
+    PORT_STATE_VAR(s, il_tabcnt_buf);
+    PORT_STATE_VAR(s, il_row_buf);
+    PORT_STATE_VAR(s, il_num_buf);
+    PORT_STATE_VAR(s, il_l_buf);
+    PORT_STATE_VAR(s, il_r_buf);
 }

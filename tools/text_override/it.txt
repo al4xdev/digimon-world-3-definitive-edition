@@ -870,7 +870,15 @@ $SupSkinOwn: Tua, da una caccia vinta.
 $SupSkinOriginal: I tuoi colori.
 $SupSkinSet: Fatto. Cammina per vederlo.
 $SupSkinLocked: Vinci la caccia.
-$SupKeysSkins: × Indossa<1>△ Esci   {TAB_PREV}: Cacce
+$SupKeysSkins: × Indossa<1>△ Esci   {TAB_PREV}: Cacce   {TAB_NEXT}: Negozi
+# The Sepikmon's third page: where each rare item the shops and the Black Market ask for is found (definitive_superhunt_screen.c).
+$IlTitle: Dove trovarli
+$IlWhere: Si trova in
+$IlHeld: "Hai "
+$IlNeeds: "Serve "
+$IlMore: " altri"
+$IlNoPlace: Nessun luogo selvatico
+$IlKeys: {TAB_PREV}/{TAB_NEXT}: Cambia scheda<1>△ Esci
 TALK05 79: <7>????<7>Qualcuno mi ha trovato<1>tra vecchi giochi<1>e mi ha messo qui.<2,2><3>...Meglio della<1>scatola.<2,2><3>Da 1.000 Bits<1>sposto 100 punti<1>tra due valori.<2,2><3>Il prezzo sale ogni<1>volta, fino a 100.000.<2,2>
 TALK05 8: <7>Oikawa<7>Non chiedere come l'ho<1>avuto...<2,2><3>Nel Mondo Digitale<1>anche i dati scartati<1>valgono qualcosa...<2,2><3>...per chi sa come<1>usarli.<2,2>
 TALK05 9: <7>Oikawa<7>Anche tu cerchi potere<1>proibito?<2,2><3>Guarda in fretta.<1>Non mi piace attirare<1>l'attenzione.<2,2>

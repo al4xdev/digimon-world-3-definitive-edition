@@ -870,7 +870,15 @@ $SupSkinOwn: À vous, d'une chasse gagnée.
 $SupSkinOriginal: Vos propres couleurs.
 $SupSkinSet: Fait. Marchez pour la voir.
 $SupSkinLocked: Gagnez sa chasse.
-$SupKeysSkins: × Porter   △ Partir   {TAB_PREV}: Chasses
+$SupKeysSkins: × Porter   △ Partir   {TAB_PREV}: Chasses   {TAB_NEXT}: Boutiques
+# The Sepikmon's third page: where each rare item the shops and the Black Market ask for is found (definitive_superhunt_screen.c).
+$IlTitle: Où le trouver
+$IlWhere: Trouvé dans
+$IlHeld: "Avez "
+$IlNeeds: "Demande "
+$IlMore: " de plus"
+$IlNoPlace: Aucun lieu sauvage
+$IlKeys: {TAB_PREV}/{TAB_NEXT}: Changer d’onglet<1>△ Partir
 TALK05 79: <7>????<7>On m'a trouvé dans un<1>tas de jouets inutiles<1>et l'on m'a mis ici.<2,2><3>...Mieux que la boîte.<2,2><3>Dès 1 000 Bits, je<1>déplace 100 points<1>d'une stat à l'autre.<2,2><3>Le prix monte à chaque<1>fois, jusqu'à 100 000.<2,2>
 TALK05 8: <7>Oikawa<7>Ne demandez pas<1>comment je l'ai eu...<2,2><3>Dans le Monde Digital,<1>même les rebuts<1>ont une valeur...<2,2><3>...pour qui sait<1>s'en servir.<2,2>
 TALK05 9: <7>Oikawa<7>Vous aussi cherchez un<1>pouvoir qui ne devrait<1>pas exister ?<2,2><3>Alors faites vite.<1>Je n'aime pas attirer<1>l'attention.<2,2>

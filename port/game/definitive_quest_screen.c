@@ -159,6 +159,31 @@ static s32 gd_place(s32 map, u8 *out, s32 size) {
     return 1;
 }
 
+/* The map titles' files, queued (idempotent): the Sepikmon's item page reads them too. */
+void def_map_title_queue(void) {
+    cdload_module.queue_file(records_language + GD_SECTORS);
+    cdload_module.queue_file(records_language + GD_MAPS);
+}
+
+int def_map_title_get(int map, unsigned char *sector, unsigned char *name, int size) {
+    void *sectors = gd_file(GD_SECTORS), *maps = gd_file(GD_MAPS);
+    s32 i;
+
+    sector[0] = 0;
+    name[0] = 0;
+    if (sectors == NULL || maps == NULL) {
+        return 0;
+    }
+    for (i = 0; fieldstg_map_titles[i].map != 0; i++) {
+        if (fieldstg_map_titles[i].map == map) {
+            gd_append(sector, 0, size, font_get_entry(sectors, fieldstg_map_titles[i].text_0));
+            gd_append(name, 0, size, font_get_entry(maps, fieldstg_map_titles[i].text_1));
+            return 1;
+        }
+    }
+    return -1;
+}
+
 static MessageWindow *gd_window(s32 font, s32 x, s32 y) {
     MessageWindow *w = message_create_window(GD_LAYER, font, x, y);
 

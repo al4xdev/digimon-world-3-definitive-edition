@@ -718,6 +718,26 @@ void def_glyph_count(unsigned char *buf, int *p, int size, int n);
 void def_glyph_roman(unsigned char *buf, int *p, int size, int n);
 /* Rare item `rare`'s Rare Target as the battle names it, "Datamon IV" (definitive_hunt.c). */
 void def_hunt_target_name(unsigned char *buf, int *p, int size, int rare);
+/* The same with the word between: "Datamon Core IV", rare item `rare`'s own name (definitive_hunt.c). */
+void def_hunt_rare_name(unsigned char *buf, int *p, int size, int rare);
+/* Where each rare item the shops and the Black Market ask for is found (definitive_itemloc.c, the Sepikmon's third page):
+ * a tab per town whose forge asks for rare items, in the order the story reaches them, then the Black Market's (the last
+ * tab). A tab lists rare items (indices of def_hunt_targets), the weakest target first, with how many one recipe asks
+ * (def_il_entry_need). def_il_places: the maps of the item's region that have random encounters, ascending, not the
+ * Magasta's or the Gunslinger's (no way back); the count is the true one, `maps` takes the first `cap`. */
+#define DEF_IL_MAX 80
+#define DEF_IL_TABS_MAX 12
+int def_il_tab_count(void);
+int def_il_tab_market(int tab);
+int def_il_tab_town(int tab); /* the map of the tab's town, 0 for the Black Market */
+int def_il_entry_count(int tab);
+int def_il_entry_rare(int tab, int i);
+int def_il_entry_need(int tab, int i);
+int def_il_places(int rare, unsigned short *maps, int cap);
+/* A map's title in the game's language, from the Guide's files (definitive_quest_screen.c): `sector` and `name` (glyph
+ * bytes, `size` each). 1 done, 0 while its text files load (call def_map_title_queue first), -1 a map with no title. */
+void def_map_title_queue(void);
+int def_map_title_get(int map, unsigned char *sector, unsigned char *name, int size);
 
 /* The DRI Agents' Gauntlet (definitive_dri.c the rules, definitive_dri_screen.c the screen and the
  * battle; the table is definitive_dri_table.c, hand-maintained). A challenge is one ordinary
