@@ -186,7 +186,8 @@ music or video) generated directly by AI models.
 ### Debugging with an agent
 
 The port has a debug channel, and an MCP server on top of it (`psxstack/tools/mcp`, registered for Claude Code by the
-repository's `.mcp.json`): an agent can start the game, press buttons, step frames, read and write memory by symbol name
+repository's tracked `.mcp.json`; set it up with the steps in [`.agents/skills/drive-dw2003/SKILL.md`](../.agents/skills/drive-dw2003/SKILL.md),
+which is written for someone who knows neither this codebase nor agents, and keeps the lessons learned doing this): an agent can start the game, press buttons, step frames, read and write memory by symbol name
 and take screenshots, deterministically (every call lands between two vsyncs). What it cannot do well is *get to* a
 screen: a story state, an inn, the right map takes a person seconds and an agent dozens of blind attempts.
 
