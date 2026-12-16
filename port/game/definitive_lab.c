@@ -653,14 +653,14 @@ static void dl_fill_hub(DefLab *obj, DefLabData *data) {
 
     {
         const char *acts[4];
-        acts[0] = def_pick("\x80 Evolutions / Techs", "\x80 Evolucoes / Techs", "\x80 Evolutions", "\x80 Digitationen",
-                           "\x80 Evoluzioni", "\x80 Evoluciones");
-        acts[1] = def_pick("\x81 Next Forms (Reqs)", "\x81 Proximas Formas", "\x81 Formes Suiv.", "\x81 Naechste Form",
-                           "\x81 Prossime Forme", "\x81 Siguientes Formas");
-        acts[2] = def_pick("\x82 Change Party", "\x82 Trocar Equipe", "\x82 Changer Equipe", "\x82 Team Wechseln",
-                           "\x82 Cambia Squadra", "\x82 Cambiar Equipo");
-        acts[3] = def_pick("SEL Evolution Chart", "SEL Arvore Evolucao", "SEL Arbre Evol.", "SEL Evol. Baum",
-                           "SEL Albero Evol.", "SEL Arbol Evol.");
+        acts[0] = def_pick("Evolutions / Techs", "Evolucoes / Techs", "Evolutions", "Digitationen",
+                           "Evoluzioni", "Evoluciones");
+        acts[1] = def_pick("Next Forms (Reqs)", "Proximas Formas", "Formes Suiv.", "Naechste Form",
+                           "Prossime Forme", "Siguientes Formas");
+        acts[2] = def_pick("Change Party", "Trocar Equipe", "Changer Equipe", "Team Wechseln",
+                           "Cambia Squadra", "Cambiar Equipo");
+        acts[3] = def_pick("Evolution Chart", "Arvore Evolucao", "Arbre Evol.", "Evol. Baum",
+                           "Albero Evol.", "Arbol Evol.");
         for (i = 0; i < 4; i++) {
             s32 disabled = (i == 0 && obj->form_count == 0) || (i == 1 && !def_evohint_enabled());
             dl_ascii_to_glyph(acts[i], obj->hub_act_buf[i], sizeof(obj->hub_act_buf[i]));
@@ -670,9 +670,9 @@ static void dl_fill_hub(DefLab *obj, DefLabData *data) {
         }
     }
 
-    dl_ascii_to_glyph(def_pick("L1/R1:Partner  \x80:Open  Back:Exit", "L1/R1:Parceiro  \x80:Abrir  Voltar:Sair",
-                               "L1/R1:Partenaire \x80:Ouvrir Retour", "L1/R1:Partner \x80:Oeffnen Zurueck",
-                               "L1/R1:Partner \x80:Apri Indietro", "L1/R1:Companero \x80:Abrir Salir"),
+    dl_ascii_to_glyph(def_pick("L1/R1:Partner  Back:Exit", "L1/R1:Parceiro  Voltar:Sair",
+                               "L1/R1:Partenaire  Retour", "L1/R1:Partner  Zurueck",
+                               "L1/R1:Partner  Indietro", "L1/R1:Companero  Salir"),
                       obj->foot_buf, sizeof(obj->foot_buf));
     data->foot->set_pos(data->foot, 8, 220);
     data->foot->set_text(data->foot, obj->foot_buf, -1);
@@ -1124,6 +1124,21 @@ static void dl_draw_partner_sprite(DefLab *obj, s32 x, s32 y, s32 depth) {
     spr.draw(cdload_module.get_subfile_by_id(0x02C50000), stgdglab_funcs.anims[digimon].sprite[obj->spr_frame], x, y);
 }
 
+/* A technique's picture (def_tech_icon) only covers physical and magic; healing and support techniques keep the game's own
+ * class sprite, which the stock Digi-Lab drew itself. The list windows leave it empty, so draw it where the picture goes. */
+static void dl_draw_class_sprite(u16 tech, s32 x, s32 y) {
+    s32 id = tech & 0x1FFF;
+    Sprite spr;
+
+    if (id == 0 || !def_tech_class_sprite(id)) {
+        return;
+    }
+    sprite_init(&spr);
+    spr.set_vram_pos(0x140, 0);
+    spr.set_layer_id(DL_LAYER, 3);
+    spr.draw(cdload_module.get_subfile_by_id(0x02860000), records_techniques[id - 1].element + 0x37, x, y);
+}
+
 static void dl_draw_backdrop(void) {
     s32 wide = port_video_widescreen_pad();
 
@@ -1272,6 +1287,15 @@ static void dl_draw(DefLab *obj, DefLabData *data) {
                 }
             }
             dl_rect_ot(5, 164, 64, 148, 1, -1, 56, 128, 160);
+            if (!obj->right_stats && member >= 0) {
+                GamestateForm sform;
+                s32 fid = obj->ordered_forms[obj->form_sel];
+                if (fid >= 3 && gamestate_data.funcs.get_form(member, fid, &sform) >= 0) {
+                    for (i = 0; i < 6; i++) {
+                        dl_draw_class_sprite((u16)sform.techniques[i], 166, 88 + i * 19);
+                    }
+                }
+            }
         }
     } else if (obj->view == DL_VIEW_TECHS) {
         s32 top_h = 114 * op / 10;
@@ -1293,6 +1317,7 @@ static void dl_draw(DefLab *obj, DefLabData *data) {
             for (i = 0; i < 6; i++) {
                 u16 tech = (u16)obj->tech_rec.techniques[i];
                 s32 by = 49 + i * 15;
+                dl_draw_class_sprite(tech, 20, by);
                 if (tech == 0) {
                     continue;
                 }
@@ -1477,7 +1502,7 @@ static void dl_handle_hub_input(DefLab *obj, DefLabData *data) {
             obj->hub_cursor = 0;
         }
         sound_module.play(DL_SND_MOVE);
-    } else if (PAD_PRESSED(0xF) || (PAD_PRESSED(0xD) && obj->hub_cursor == 1)) {
+    } else if (PAD_PRESSED(0xD) && obj->hub_cursor == 1) {
         if (def_evohint_enabled()) {
             sound_module.play(DL_SND_OK);
             dl_hide_all(obj, data);
@@ -1486,13 +1511,13 @@ static void dl_handle_hub_input(DefLab *obj, DefLabData *data) {
         } else {
             sound_module.play(DL_SND_BACK);
         }
-    } else if (PAD_PRESSED(0xC) || (PAD_PRESSED(0xD) && obj->hub_cursor == 2)) {
+    } else if (PAD_PRESSED(0xD) && obj->hub_cursor == 2) {
         sound_module.play(DL_SND_OK);
         obj->modal = DL_MODAL_PARTY_SLOT;
         obj->modal_cursor = obj->compat.main->member;
         obj->modal_anim = 0;
         obj->dirty = 1;
-    } else if (PAD_PRESSED(0x0) || (PAD_PRESSED(0xD) && obj->hub_cursor == 3)) {
+    } else if (PAD_PRESSED(0xD) && obj->hub_cursor == 3) {
         sound_module.play(DL_SND_OK);
         dl_hide_all(obj, data);
         obj->compat.entry = 2;
