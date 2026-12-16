@@ -645,7 +645,7 @@ void dw3_travel_guardromon_talk(void *actor) {
         dir = a->placed != NULL ? a->placed->dir : a->dir;
     }
     a->dir = dir;
-    a->set_anim(a, 54);
+    ((void (*)(FieldstgActor *, s32))a->set_anim)(a, 54); /* declared without a prototype: C23 rejects arguments (clang -Werror) */
     sound_module.play(NT_SND_GUARDROMON);
 }
 
@@ -653,7 +653,7 @@ void dw3_travel_guardromon_talk_tick(void *actor) {
     FieldstgActor *a = (FieldstgActor *)actor;
 
     if (a != NULL && a->base.key1 == 21 && a->anim == 54 && a->anim_done != 0) {
-        a->set_anim(a, 55);
+        ((void (*)(FieldstgActor *, s32))a->set_anim)(a, 55);
     }
 }
 
