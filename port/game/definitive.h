@@ -716,6 +716,11 @@ const unsigned char *def_recipe_missing_text(void);
 void def_glyph_put(unsigned char *buf, int *p, int size, const unsigned char *s);
 void def_glyph_count(unsigned char *buf, int *p, int size, int n);
 void def_glyph_roman(unsigned char *buf, int *p, int size, int n);
+/* Glyphs in a text (a main glyph is one byte, an extra one two: `01 xx`). */
+int def_glyph_chars(const unsigned char *s);
+/* The slice of `s` a place `max` glyphs wide shows at animation `tick`: all of it when it fits, else it scrolls to the end
+ * and back like an old game's long name (definitive_glyph.c). */
+void def_glyph_marquee(unsigned char *out, int size, const unsigned char *s, int max, int tick);
 /* Rare item `rare`'s Rare Target as the battle names it, "Datamon IV" (definitive_hunt.c). */
 void def_hunt_target_name(unsigned char *buf, int *p, int size, int rare);
 /* The same with the word between: "Datamon Core IV", rare item `rare`'s own name (definitive_hunt.c). */

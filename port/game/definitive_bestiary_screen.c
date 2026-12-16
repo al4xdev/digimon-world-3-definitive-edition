@@ -44,6 +44,8 @@ extern const unsigned char def_str_Unknown[], def_str_Weak[], def_str_Resist[], 
 /* Width of the ID column at the left of each row: the catalog index (0..max), shown even for an entry still "???", so a
  * player who cannot find one can name it to others by its number. */
 #define BS_ID_COL_W   17
+/* Glyphs of a name that fit between the ID and the category tag; a longer one on the chosen row scrolls (old games'). */
+#define BS_NAME_MAX   13
 
 #define BS_VP_X       8
 #define BS_VP_Y       136
@@ -61,6 +63,7 @@ typedef struct BestiaryStage {
     Object base;
     s32 step;
     s32 tick;
+    s32 name_key, name_tick0; /* the scrolling name's entry, and when it began */
     s32 open_anim;
     s32 cat;
     s32 sel;
@@ -352,6 +355,35 @@ static void bs_set_digimon_name(MessageWindow *win, s32 species_id, s32 known, s
     }
 }
 
+/* The chosen row's name, when too long for its column, slides to its end and back instead of running under the tag. */
+static void bs_name_marquee(BestiaryStage *obj) {
+    static u8 shown[BS_LIST_ROWS][48], last[BS_LIST_ROWS][48];
+    const DefBestiaryEntry *e;
+    const u8 *full;
+    s32 row, key;
+
+    if (obj->filtered_count <= 0 || obj->sel < obj->scroll || obj->sel >= obj->scroll + BS_LIST_ROWS) {
+        return;
+    }
+    e = def_bestiary_ext_get(obj->filtered[obj->sel]);
+    full = def_bestiary_ext_seen(e) ? (const u8 *)def_species_name(e->species_id) : NULL;
+    if (full == NULL || def_glyph_chars(full) <= BS_NAME_MAX) {
+        return;
+    }
+    row = obj->sel - obj->scroll;
+    key = obj->filtered[obj->sel] * 8 + obj->cat;
+    if (key != obj->name_key) {
+        obj->name_key = key;
+        obj->name_tick0 = obj->tick;
+        last[row][0] = 0;
+    }
+    def_glyph_marquee(shown[row], sizeof(shown[row]), full, BS_NAME_MAX, obj->tick - obj->name_tick0);
+    if (strcmp((const char *)shown[row], (const char *)last[row]) != 0) { /* a text reflows: only when the slice moved */
+        memcpy(last[row], shown[row], sizeof(last[row]));
+        obj->win_rows[row]->set_text(obj->win_rows[row], shown[row], -1);
+    }
+}
+
 static void bs_refresh_ui(BestiaryStage *obj) {
     static const char *const tab_names[DEF_BS_CAT_COUNT] = {
         "ALL", "WILD", "BOSS", "RARE", "SUPER", "DRI", "DARK",
@@ -470,6 +502,8 @@ static void bs_refresh_ui(BestiaryStage *obj) {
             obj->win_drop->set_text(obj->win_drop, (u8 *)def_str_Unknown, -1);
         }
     }
+    obj->name_key = -1; /* the rows were just set whole: the chosen one's scroll begins again */
+    bs_name_marquee(obj);
 }
 
 static void bs_update_camera(BestiaryStage *obj) {
@@ -856,6 +890,7 @@ static void bs_stage_update(BestiaryStage *obj) {
     }
     case OBJECT_STATE_RUN:
         obj->tick++;
+        bs_name_marquee(obj);
         if (obj->step == 0) {
             s32 a = cdload_module.is_loading(0x1CC);
             s32 b = cdload_module.is_loading(0x1CF);

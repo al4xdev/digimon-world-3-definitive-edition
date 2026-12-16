@@ -86,6 +86,8 @@ extern void *fieldstg_dialog_create_talk(FieldstgActor *actor, s32 message);
 #define SH_IL_LINE 15
 #define SH_IL_LIST_X 160 /* the list's panel */
 #define SH_IL_NAME_MAX 21 /* glyphs of the card's first line (about 6 px each, the card is 136 wide) */
+#define SH_IL_PLACE_MAX 20 /* of a place's line */
+#define SH_IL_ROW_MAX 18   /* of a list row's name, up to its count */
 #define SH_PAL_TEXT 0
 #define SH_PAL_HOT 3    /* the active hunt, a refusal (the bestiary's orange) */
 #define SH_PAL_DONE 4   /* finished, sold (its green) */
@@ -133,6 +135,7 @@ static struct {
     s32 items;   /* the board shows the item locations' page (il): then skins is 0 */
     s32 itab, isel, itop; /* its tab (def_il_tab_*), cursor and first row */
     s32 board_n; /* the board's own windows (sh.wins[0..board_n)); the item page's follow */
+    s32 il_tick0; /* the tick the page's long names began to scroll */
     s32 il_wait; /* the page's map titles are still loading: fill again next frame */
     MessageWindow *il_name, *il_lv, *il_srv, *il_head, *il_place[SH_IL_PLACES], *il_more, *il_hold, *il_tabname, *il_tabcnt,
         *il_l, *il_r, *il_row[SH_IL_ROWS], *il_num[SH_IL_ROWS];
@@ -164,7 +167,8 @@ const unsigned char *def_super_talk_text(void) {
     return t;
 }
 
-static unsigned char il_name_buf[SH_TEXT], il_lv_buf[24], il_place_buf[SH_IL_PLACES][SH_TEXT], il_more_buf[SH_TEXT],
+static unsigned char il_name_show[SH_TEXT], il_place_show[SH_IL_PLACES][SH_TEXT], il_row_show[SH_IL_ROWS][SH_TEXT],
+    il_name_buf[SH_TEXT], il_lv_buf[24], il_place_buf[SH_IL_PLACES][SH_TEXT], il_more_buf[SH_TEXT],
     il_hold_buf[SH_TEXT], il_tabname_buf[SH_TEXT], il_tabcnt_buf[16], il_row_buf[SH_IL_ROWS][SH_TEXT],
     il_num_buf[SH_IL_ROWS][16], il_l_buf[8], il_r_buf[8];
 
@@ -461,17 +465,37 @@ static void skins_fill(void) {
 
 static void dossier_set_visible(int on);
 
-/* Glyphs in a text: a main glyph is one byte, an extra one two (01 xx). */
-static int il_glyphs(const unsigned char *s) {
-    int n = 0;
+/* A text in a window `max` glyphs wide: the head of it (a longer one then scrolls, items_slide). `show` is the window's. */
+static void il_show(MessageWindow *w, unsigned char *show, const unsigned char *full, int max) {
+    def_glyph_marquee(show, SH_TEXT, full, max, 0);
+    w->set_text(w, show, -1);
+}
 
-    for (; *s != 0; s++) {
-        n++;
-        if (*s == 0x01 && s[1] != 0) {
-            s++;
-        }
+static void il_slide(MessageWindow *w, unsigned char *show, const unsigned char *full, int max) {
+    unsigned char now[SH_TEXT];
+
+    if (def_glyph_chars(full) <= max) {
+        return;
     }
-    return n;
+    def_glyph_marquee(now, sizeof(now), full, max, sh.tick - sh.il_tick0);
+    if (strcmp((const char *)now, (const char *)show) != 0) { /* a text reflows: only when the slice moved */
+        memcpy(show, now, sizeof(now));
+        w->set_text(w, show, -1);
+    }
+}
+
+/* The long names scroll: the card's item and places, and the chosen row of the list (the others stay at their head). */
+static void items_slide(void) {
+    s32 r;
+
+    il_slide(sh.il_name, il_name_show, il_name_buf, SH_IL_NAME_MAX);
+    for (r = 0; r < SH_IL_PLACES; r++) {
+        il_slide(sh.il_place[r], il_place_show[r], il_place_buf[r], SH_IL_PLACE_MAX);
+    }
+    r = sh.isel - sh.itop;
+    if (r >= 0 && r < SH_IL_ROWS) {
+        il_slide(sh.il_row[r], il_row_show[r], il_row_buf[r], SH_IL_ROW_MAX);
+    }
 }
 
 static int il_same(const unsigned char *a, const unsigned char *b) {
@@ -544,6 +568,7 @@ static void items_fill(void) {
     int tab = sh.itab, n = def_il_entry_count(tab), r, k, p, rare, held, need, found, shown = 0;
 
     sh.il_wait = 0;
+    sh.il_tick0 = sh.tick;
     sh.title->set_text(sh.title, (u8 *)def_str_IlTitle, -1);
     sh.hint->set_text(sh.hint, (u8 *)def_str_IlKeys, -1);
 
@@ -586,7 +611,7 @@ static void items_fill(void) {
         p = 0;
         il_row_buf[r][0] = 0;
         def_hunt_target_name(il_row_buf[r], &p, SH_TEXT, rare);
-        sh.il_row[r]->set_text(sh.il_row[r], il_row_buf[r], -1);
+        il_show(sh.il_row[r], il_row_show[r], il_row_buf[r], SH_IL_ROW_MAX);
         sh.il_row[r]->set_palette(sh.il_row[r], held >= need ? SH_PAL_DONE : SH_PAL_TEXT);
         p = 0;
         il_num_buf[r][0] = 0;
@@ -607,12 +632,7 @@ static void items_fill(void) {
     p = 0;
     il_name_buf[0] = 0;
     def_hunt_rare_name(il_name_buf, &p, SH_TEXT, rare);
-    if (il_glyphs(il_name_buf) > SH_IL_NAME_MAX) { /* too wide for the card: without the "Core" word, as the list has it */
-        p = 0;
-        il_name_buf[0] = 0;
-        def_hunt_target_name(il_name_buf, &p, SH_TEXT, rare);
-    }
-    sh.il_name->set_text(sh.il_name, il_name_buf, -1);
+    il_show(sh.il_name, il_name_show, il_name_buf, SH_IL_NAME_MAX);
     p = 0;
     il_lv_buf[0] = 0;
     def_glyph_put(il_lv_buf, &p, sizeof(il_lv_buf), def_str_SupLv);
@@ -654,7 +674,7 @@ static void items_fill(void) {
     sh.il_head->set_text(sh.il_head, (u8 *)def_str_IlWhere, -1);
     for (r = 0; r < SH_IL_PLACES; r++) {
         sh.il_place[r]->set_visible(sh.il_place[r], il_place_buf[r][0] != 0);
-        sh.il_place[r]->set_text(sh.il_place[r], il_place_buf[r], -1);
+        il_show(sh.il_place[r], il_place_show[r], il_place_buf[r], SH_IL_PLACE_MAX);
     }
     p = 0;
     il_more_buf[0] = 0;
@@ -1674,6 +1694,9 @@ int def_superhunt_frame(void) {
     if (sh.items && sh.il_wait) {
         board_fill(); /* the map titles' files arrived */
     }
+    if (sh.items) {
+        items_slide();
+    }
     sh_run();
     if (sh.mode == SH_BOARD) {
         board_draw();
@@ -1696,6 +1719,9 @@ void def_superhunt_screen_savestate(struct PortState *s) {
     PORT_STATE_VAR(s, dos_skin_buf);
     PORT_STATE_VAR(s, dos_tip_buf);
     PORT_STATE_VAR(s, il_name_buf);
+    PORT_STATE_VAR(s, il_name_show);
+    PORT_STATE_VAR(s, il_place_show);
+    PORT_STATE_VAR(s, il_row_show);
     PORT_STATE_VAR(s, il_lv_buf);
     PORT_STATE_VAR(s, il_place_buf);
     PORT_STATE_VAR(s, il_more_buf);
