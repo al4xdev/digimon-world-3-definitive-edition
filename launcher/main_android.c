@@ -757,6 +757,7 @@ static void draw_hud(void) {
         if (i < H_COUNT) {
             glyph(c.hud[i], g);
             if (capture && i == sel) snprintf(v, sizeof(v), "%s", S("PRESS A BUTTON..."));
+            else if (i == H_BLAST) snprintf(v, sizeof(v), "%s %s [%s]", S("LOCKED"), place_display(c.hud[i]), g);
             else snprintf(v, sizeof(v), "< %s [%s] >", place_display(c.hud[i]), g);
         } else if (i == H_COUNT) {
             snprintf(v, sizeof(v), "< %s >", S(c.bmem ? "ON" : "OFF"));
@@ -769,7 +770,8 @@ static void draw_hud(void) {
         text(54, y + 3, S(rl[i]), 16, bd ? C_RED : i == sel ? C_GOLD : C_TEXT);
         text_r(W - 54, y + 3, v, 16, bd ? C_RED : i == sel ? C_GOLD : C_NOTE);
     }
-    if (msg[0]) text_c(W / 2, H - 72, S(msg), 13, C_RED);
+    if (msg[0]) text_c(W / 2, H - 72, S(msg), 13, strncmp(msg, "LOCKED", 6) ? C_RED : C_GOLD);
+    else if (c.lock_notice) text_c(W / 2, H - 72, S("BLAST WAS MOVED BACK TO R2: IT IS THE CHOSEN BUTTON AND STAYS THERE"), 13, C_GOLD);
     footer_touch(0, 1, bad ? "RESET" : "CYCLE");
 }
 
@@ -1534,7 +1536,11 @@ static void do_clean_logs(void) {
 }
 
 static void do_hud_step(int row, int dir) {
-    if (row < H_COUNT) c.hud[row] = hud_cycle(c.hud[row], dir);
+    if (row == H_BLAST) { /* fixed on R2: the Chosen's charge cells only fit its tab there */
+        snprintf(msg, sizeof(msg), "LOCKED: THE BLAST / CHOSEN BUTTON STAYS ON R2");
+        return;
+    }
+    if (row < H_COUNT) c.hud[row] = hud_cycle_free(&c, row, dir);
     else if (row == H_COUNT) c.bmem = !c.bmem;
     else if (row == H_COUNT + 1) c.bbuf = (c.bbuf + dir + 3) % 3;
     else cfg_set_fight_place(&c, cfg_fight_place(&c) != 1);
@@ -1694,8 +1700,11 @@ static void on_touch(int code, int x, int y) {
             if (dup_hud(&c, &dm)) {
                 Cfg d; cfg_defaults(&d);
                 memcpy(c.hud, d.hud, sizeof(c.hud));
+            } else if (sel == H_BLAST) {
+                snprintf(msg, sizeof(msg), "LOCKED: THE BLAST / CHOSEN BUTTON STAYS ON R2");
+                return;
             } else if (sel < H_COUNT) {
-                c.hud[sel] = hud_cycle(c.hud[sel], +1);
+                c.hud[sel] = hud_cycle_free(&c, sel, +1);
             }
             cfg_save(&c);
             return;
@@ -1864,7 +1873,7 @@ static void on_back(void) {
     case S_CONFLICT_CONFIRM: conflict_step = 0; go(S_CONFLICT, 0, -1); return;
     case S_HUD:
         if (dup_hud(&c, NULL)) { snprintf(msg, sizeof(msg), "SAME BUTTON ON TWO ROWS - FIX IT BEFORE LEAVING"); return; }
-        cfg_save(&c); go(S_HOME, HI_HUD, -1); return;
+        c.lock_notice = 0; cfg_save(&c); go(S_HOME, HI_HUD, -1); return;
     case S_CONTROLS:
         if (dup_actions(&c, NULL)) { snprintf(msg, sizeof(msg), "SAME BUTTON ON TWO ROWS - FIX IT BEFORE LEAVING"); return; }
         cfg_save(&c); go(S_HOME, HI_CONTROLS, -1); return;

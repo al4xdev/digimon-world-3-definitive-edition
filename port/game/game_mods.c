@@ -330,6 +330,7 @@ int port_mod_bm_buffer; /* frames; 0: off */
 #define BM_ACTIONS (BM_COUNT + 2)
 #define BM_INSPECT BM_COUNT       /* the actions' indexes (fightstg's FIGHTSTG_BMENU_INSPECT, _BLAST) */
 #define BM_BLAST (BM_COUNT + 1)
+#define BM_BLAST_PLACE 7 /* R2: the Blast's place, fixed (bm_places' last) */
 static u8 bm_place[BM_ACTIONS] = { 0, 5, 2, 3, 4, 1, 6, 7 }; /* by action: index into bm_places (bm_default_places) */
 
 /* An extra action (Inspect, Blast) whose option clashes with an action before it takes the first free place: L2, R2,
@@ -386,17 +387,34 @@ static void bm_start(struct PortMod *mod) {
             bm_place[a] = bm_default_places[a];
         }
     }
-    /* Inspect and Blast have their own options; each only falls back to the first free place when it collides with
-     * an action before it (an old settings file has no value, so the defaults l2 and r2 apply, and the launcher refuses
-     * to save duplicates). */
+    /* Inspect has its own option, and falls back to the first free place when it collides with an action before it.
+     * The Blast (the Chosen Evolution after the quest) is fixed on R2 whatever the option says: the strip of cells that
+     * shows its charges sits above its tab and only fits there. An older settings file, or one edited by hand, that put
+     * it elsewhere is read as R2, and the action that was on R2 moves to the first free place (the launcher does the
+     * same on load and tells the player). */
     bm_place[BM_INSPECT] = (u8)mod->values[BM_INSPECT_OPT].number;
-    bm_place[BM_BLAST] = (u8)mod->values[BM_BLAST_OPT].number;
-    for (b = BM_INSPECT; b <= BM_BLAST; b++) {
-        for (a = 0; a < b; a++) {
-            if (bm_place[a] == bm_place[b]) {
-                bm_pick_free(b);
-                break;
+    for (a = 0; a < BM_INSPECT; a++) {
+        if (bm_place[a] == bm_place[BM_INSPECT]) {
+            bm_pick_free(BM_INSPECT);
+            break;
+        }
+    }
+    bm_place[BM_BLAST] = BM_BLAST_PLACE;
+    for (a = 0; a < BM_BLAST; a++) {
+        if (bm_place[a] == BM_BLAST_PLACE) {
+            static const u8 order[BM_PLACE_COUNT] = { 6, 4, 5, 0, 1, 2, 3, 7 };
+            int i, taken;
+
+            for (i = 0; i < BM_PLACE_COUNT; i++) {
+                for (taken = 0, b = 0; b < BM_ACTIONS; b++) {
+                    taken |= b != a && bm_place[b] == order[i];
+                }
+                if (!taken) {
+                    bm_place[a] = order[i];
+                    break;
+                }
             }
+            port_log("battle menu: action %d was on R2, the Blast's: moved to place %d", a, bm_place[a]);
         }
     }
     port_mod_battle_menu = 1;

@@ -348,8 +348,7 @@ enabled and otherwise hold their defaults. The one exception is a replay script 
 list. A seventh button, **Inspect** (L2, or R2 and then the free places when the player put an action there), opens a
 panel with the enemy's five element families (weak, neutral or resisted once found out, `???` otherwise; combat.md
 "Knowing your enemy") and spends no turn; what kind of enemy it is (its traits and their legend) and the next turns
-(enemy twice before us: two red chips before the blue one). An eighth button, **Blast** (R2, the right tab above Tech;
-the free places when it clashes), sets the acting Digimon's Blast off once its gauge is full and spends the turn (see
+(enemy twice before us: two red chips before the blue one). An eighth button, **Blast** (R2, the right tab above Tech; **fixed on R2**: the launcher shows the row as LOCKED, no other action can take R2, and a settings file that moved it is put back on load with a one-time note, the action that sat on R2 going to the first free place; the game enforces the same), sets the acting Digimon's Blast off once its gauge is full and spends the turn (see
 [`definitive-edition/blast.md`](definitive-edition/blast.md#the-gauge) "The gauge"); the tab **is** the gauge's bar (a
 dark slot that fills from its left end as the gauge charges), so with the gauge not full it is grey and refused; full,
 it is lit and the acting Digimon may Blast; at a critical moment (a partner fell, or the acting Digimon is at a quarter
@@ -377,7 +376,7 @@ the mod off nothing runs: the dispatch is one `#ifdef PC_PORT` test where the me
 | `item` | L1 | |
 | `run` | left button | |
 | `inspect` | L2 | |
-| `blast` | R2 | |
+| `blast` | R2 | fixed: any other value is read as R2 |
 | `remember_cursor` | `true` | the technique and item menus open on what that Digimon used last (by member ID and kind); the command menu keeps its cursor between turns |
 | `buffer_input` | `short` | `off`, `short` (1.0 s) or `long` (1.5 s): presses made in the window right before the command menu opens are given to it as it opens (up to 2). An action's press is given without the command menu being drawn, and with a confirm behind it the remembered technique or item (see `remember_cursor`) is executed at once, without drawing that menu either; a refused press still just leaves the menu open |
 

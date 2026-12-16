@@ -49,6 +49,7 @@ typedef struct Cfg {
     int update_check;        /* 1: the Android launcher asks GitHub for a newer release (update.h) */
     char notice_ver[64];     /* version stamp whose community notice was dismissed */
     int hud[H_COUNT];        /* evdev code of each battle action's button */
+    int lock_notice;         /* 1: cfg_lock_blast moved buttons on load; the BATTLE HUD screen says so once */
     Bind pad[A_COUNT];
     int dash;                /* WIND DASH: the FB_* held to run (FB_CONFIRM, as the game always had it) */
     int candy;               /* CANDY: the FB_* for the candy action (FB_NONE until the game has it) */
@@ -98,6 +99,11 @@ const char *code_name(int code);      /* the kernel's name for it (settings.json
 int dup_actions(const Cfg *c, unsigned *mask_out);   /* pad rows sharing a button: count; mask of the rows */
 int dup_hud(const Cfg *c, unsigned *mask_out);       /* battle actions sharing a button */
 int hud_cycle(int code, int dir);     /* the next place in the HUD's cycle */
+/* The Blast (the Chosen Evolution once the quest is done) is fixed on R2: the cells that show its charges sit above its
+ * tab and only fit there. Puts it on R2 and any other action that was on R2 on the first free place; 1 if it moved
+ * anything (an older settings file, or a hand edit). */
+int cfg_lock_blast(Cfg *c);
+int hud_cycle_free(const Cfg *c, int action, int dir); /* hud_cycle that never lands on R2 (the Blast's) */
 /* The keyboard (KEYBOARD screen, keys.map). kb_button: the PS1 button names of pad.map and settings.json's input. */
 extern const char *const kb_button[KB_COUNT];
 const char *kb_default(int key);      /* the runtime's default key (psxstack runtime/input.c input_map_defaults) */
