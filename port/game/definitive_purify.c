@@ -704,7 +704,7 @@ static void story_open(void) {
 
         t_line[0] = 0;
         def_glyph_put(t_line, &p, PF_TEXT, def_str_PfTpBack);
-        def_glyph_count(t_line, &p, PF_TEXT, pf_run.tp_back);
+        def_glyph_number(t_line, &p, PF_TEXT, pf_run.tp_back); /* up to 999 */
         pf_text(1, 128, t_line, PF_PAL_DONE, 1);
     }
     pf_text(1, 148, def_str_PfKeysNext, PF_PAL_TEXT, 1);
