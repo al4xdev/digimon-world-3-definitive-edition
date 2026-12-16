@@ -3497,6 +3497,35 @@ extern DVECTOR fightstg_hud_gauge[4];
 extern CVECTOR fightstg_hud_gauge_colors[4];
 
 #ifdef PC_PORT
+/* A Limit Break (a stat past 999: def_limit_break_active) sets the HP bar on fire: a row of tongues along its top edge,
+ * each an outer red-orange flame with a shorter yellow core, opaque (the blend the quad's `semi` selects subtracts: gold
+ * would turn the pale sky blue). The sway comes from the frame counter alone (no state); the game's own fire (0x3EF) is a
+ * full-screen sprite and cannot sit on a bar. `bar` is the HP bar's corners as drawn, x0..x1 its filled span. */
+static void fightstg_hud_flames(const DVECTOR *bar, s32 x0, s32 x1) {
+    s32 t = gfx_module.funcs.get_time() >> 1;
+    s32 n, x;
+
+    if (x1 < x0) {
+        s32 tmp = x0;
+        x0 = x1;
+        x1 = tmp;
+    }
+    for (x = x0, n = 0; x + 6 <= x1; x += 6, n++) {
+        s32 h = 4 + ((n * 7 + t * 3 + ((n * n + t) % 3) * 2) % 4); /* 4..7: the name's plate sits just above the bar */
+        s32 sway = ((n + t) % 4) - 1;
+        s16 y = bar[0].vy + 3; /* the base inside the bar: the bar itself burns */
+        DVECTOR outer[4] = { { (s16)(x + 2 + sway), (s16)(y - h) }, { (s16)(x + 4 + sway), (s16)(y - h) },
+                             { (s16)x, y }, { (s16)(x + 6), y } };
+        DVECTOR core[4] = { { (s16)(x + 3 + sway / 2), (s16)(y - h * 2 / 3) }, { (s16)(x + 3 + sway / 2), (s16)(y - h * 2 / 3) },
+                            { (s16)(x + 1), y }, { (s16)(x + 5), y } };
+        CVECTOR co[4] = { { 200, 40, 0, 0 }, { 200, 40, 0, 0 }, { 255, 150, 20, 0 }, { 255, 150, 20, 0 } };
+        CVECTOR cc[4] = { { 255, 190, 40, 0 }, { 255, 190, 40, 0 }, { 255, 240, 120, 0 }, { 255, 240, 120, 0 } };
+
+        fightstg_battle_draw_quad_opaque(0x1005, 0, outer, co);
+        fightstg_battle_draw_quad_opaque(0x1005, 0, core, cc);
+    }
+}
+
 /* The classic HUD's gauge value: the Blast's, or the Chosen's charges as a share of a full bar. */
 static s32 fightstg_hud_gauge_value(s32 idx) {
     s32 segments, enough;
@@ -3771,6 +3800,9 @@ void fightstg_hud_draw(FightstgHud *obj, FightstgHudData *data) {
             bar[k].vx += side == 0 ? wide_pad : -wide_pad;
         }
         fightstg_battle.draw_quad(0x1005, 1, bar, colors);
+        if (obj->bars[side].hp > 0 && def_limit_break_active(side)) {
+            fightstg_hud_flames(bar, bar[0].vx, bar[1].vx);
+        }
 #else
         fightstg_battle.draw_quad(0x1005, 1, fightstg_hud_bars[side], colors);
 #endif
@@ -5197,7 +5229,6 @@ typedef struct FightstgBattleMenuData {
     MessageWindow *icons[FIGHTSTG_BMENU_ACTIONS];
     MessageWindow *labels[FIGHTSTG_BMENU_ACTIONS];
     MessageWindow *tempt;             /* the Blast's temptation (def_blast_tempt), above the cross; empty otherwise */
-    MessageWindow *limit_break;       /* "LIMIT BREAK" badge when Chosen Evolution or Dark Galacticmon exceeds 999 */
     MessageWindow *notice;            /* why the grey Blast refuses the Chosen Evolution (def_chosen_refusal); empty */
 } FightstgBattleMenuData; /* only pointers: the block is run and scanned as objects */
 
@@ -5696,15 +5727,21 @@ static void fightstg_battle_menu_show(FightstgBattleMenu *obj, FightstgBattleMen
         s32 tw = obj->plate_w[i];
 
         g = g < 0 ? 0 : g > 1000 ? 1000 : g;
-        if (segments > 1) { /* the Chosen's battery: one block a charge left, each gap 2 px, gone as the charges are spent */
-            s32 k, bw = (tw - (segments - 1) * 2) / segments;
+        if (segments > 1) { /* the Chosen's battery: five cells, always all drawn, each a charge. A cell holding a charge is
+                             * solid (gold when the Chosen can go off, steel blue when something blocks it), a spent one is
+                             * a dark empty slot, so the stock reads at a glance and never as one smeared bar. Queued the
+                             * charges first, the slots after (drawn under them), both before the dark plate. */
+            s32 k, gap = 3, bw = (tw - (segments - 1) * gap) / segments;
 
             for (k = 0; k < segments; k++) {
                 if (g * segments > k * 1000) {
-                    fightstg_battle_menu_plate(tx + k * (bw + 2), y - 1, bw, h + 2, FIGHTSTG_BMENU_SKEW, 0,
-                                               lit ? (blink ? 250 : 230) : 80, lit ? (blink ? 225 : 160) : 230,
-                                               lit ? (blink ? 160 : 40) : 255);
+                    fightstg_battle_menu_plate(tx + k * (bw + gap), y - 1, bw, h + 2, FIGHTSTG_BMENU_SKEW, -1,
+                                               lit ? (blink ? 250 : 232) : 40, lit ? (blink ? 225 : 164) : 104,
+                                               lit ? (blink ? 160 : 36) : 150);
                 }
+            }
+            for (k = 0; k < segments; k++) {
+                fightstg_battle_menu_plate(tx + k * (bw + gap), y - 1, bw, h + 2, FIGHTSTG_BMENU_SKEW, -1, 12, 18, 34);
             }
             g = 0;
         }
@@ -6596,13 +6633,6 @@ void fightstg_battle_menu_update(FightstgBattleMenu *obj, FightstgBattleMenuData
         if (fightstg_info.inspect) { /* open in Tech / Item, back from them: it stays, read again */
             fightstg_info_set(1);
         }
-        data->limit_break = message_create_window(0x1005, 3, FIGHTSTG_TWICE_X - wide_pad, FIGHTSTG_TWICE_Y + 11);
-        data->limit_break->set_palette(data->limit_break, 2);
-        data->limit_break->set_text(
-            data->limit_break,
-            (u8 *)((def_limit_break_active(0) || def_limit_break_active(1)) ? def_limit_break_label()
-                                                                            : fightstg_inspect_empty),
-            -1);
         obj->tempt = def_blast_tempt() || def_finale_blast_only();
         data->notice = message_create_window(0x1005, 1, FIGHTSTG_NOTICE_X + wide_pad, FIGHTSTG_NOTICE_Y);
         data->notice->set_page_lines(data->notice, FIGHTSTG_NOTICE_LINES); /* a window pages two lines by default */
