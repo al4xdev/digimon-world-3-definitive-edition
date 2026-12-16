@@ -17,6 +17,13 @@
 #include "port.h"
 #include "port_runtime.h"
 
+/* gamestate.h declares these function pointers without a prototype (the decomp's); calling them with arguments is an error
+ * for clang under C23 (-Wdeprecated-non-prototype, -Werror: the Windows and Android builds). Called through their real types. */
+#define DL_PARTY_DIGIMON(m) (((s32(*)(s32))gamestate_data.funcs.get_party_digimon)(m))
+#define DL_LIST_FORMS(m, out) (((s32(*)(s32, s16 *))gamestate_data.funcs.list_forms)((m), (out)))
+#define DL_SET_CHOSEN(m, forms) (((void (*)(s32, s16 *))gamestate_data.funcs.set_chosen_forms)((m), (forms)))
+#define DL_PUT_FORM(m, id, rec) (((s32(*)(s32, s32, GamestateForm *))gamestate_data.funcs.put_form)((m), (id), (rec)))
+
 #define DL_LAYER 0x1000
 #define DL_SND_MOVE 0x8004513E
 #define DL_SND_OK 0x8004503C
@@ -379,7 +386,7 @@ static void dl_rebuild_forms(DefLab *obj) {
             obj->ordered_forms[n++] = obj->set_forms[i];
         }
     }
-    gamestate_data.funcs.list_forms(member, all);
+    DL_LIST_FORMS(member, all);
     for (i = 0; i < DL_MAX_FORMS; i++) {
         if (all[i] >= 3 && dl_find_deck_slot(obj, all[i]) < 0 && n < DL_MAX_FORMS) {
             obj->ordered_forms[n++] = all[i];
@@ -416,7 +423,7 @@ static void dl_save_tech_record(DefLab *obj) {
     s32 member = gamestate_data.funcs.get_party_member(obj->compat.main->member);
 
     if (member >= 0 && obj->tech_rec.id >= 3) {
-        gamestate_data.funcs.put_form(member, obj->tech_rec.id, &obj->tech_rec);
+        DL_PUT_FORM(member, obj->tech_rec.id, &obj->tech_rec);
     }
 }
 
@@ -1098,7 +1105,7 @@ static void dl_open_equip_modal(DefLab *obj, s32 return_view) {
 }
 
 static void dl_update_partner_sprite(DefLab *obj) {
-    s32 digimon = gamestate_data.funcs.get_party_digimon(obj->compat.main->member);
+    s32 digimon = DL_PARTY_DIGIMON(obj->compat.main->member);
 
     if (gfx_module.funcs.get_time() - obj->spr_time >= 12) {
         obj->spr_time = gfx_module.funcs.get_time();
@@ -1112,7 +1119,7 @@ static void dl_update_partner_sprite(DefLab *obj) {
 }
 
 static void dl_draw_partner_sprite(DefLab *obj, s32 x, s32 y, s32 depth) {
-    s32 digimon = gamestate_data.funcs.get_party_digimon(obj->compat.main->member);
+    s32 digimon = DL_PARTY_DIGIMON(obj->compat.main->member);
     Sprite spr;
 
     if (digimon < 0) {
@@ -1393,7 +1400,7 @@ static void dl_handle_modal_input(DefLab *obj) {
                 dl_save_tech_record(obj);
             }
             obj->set_forms[obj->modal_cursor] = (s16)fid;
-            gamestate_data.funcs.set_chosen_forms(member, obj->set_forms);
+            DL_SET_CHOSEN(member, obj->set_forms);
             if (dg != NULL) {
                 if (obj->modal_lead_on) {
                     dg->shown_form = fid;
@@ -1436,7 +1443,7 @@ static void dl_handle_modal_input(DefLab *obj) {
                 }
                 obj->set_forms[slot] = obj->set_forms[other];
                 obj->set_forms[other] = tmp;
-                gamestate_data.funcs.set_chosen_forms(member, obj->set_forms);
+                DL_SET_CHOSEN(member, obj->set_forms);
                 dl_rebuild_forms(obj);
                 for (i = 0; i < obj->form_count; i++) {
                     if (obj->ordered_forms[i] == fid) {
@@ -1536,7 +1543,7 @@ static void dl_handle_hub_input(DefLab *obj, DefLabData *data) {
         sound_module.play(DL_SND_BACK);
         dl_hide_all(obj, data);
         obj->compat.main->fade_out(obj->compat.main);
-        obj->compat.base.set_state(obj, OBJECT_STATE_END);
+        ((void (*)(Object *, s32))obj->compat.base.set_state)((Object *)obj, OBJECT_STATE_END);
     }
 }
 
@@ -1712,7 +1719,7 @@ static void def_lab_update(DefLab *obj, DefLabData *data) {
     switch (obj->compat.base.state) {
     case OBJECT_STATE_INIT:
     default:
-        obj->compat.base.next_state(obj);
+        ((void (*)(Object *))obj->compat.base.next_state)((Object *)obj);
         dl_create_windows(obj, data);
         dl_clamp_member(obj);
         dl_rebuild_forms(obj);
