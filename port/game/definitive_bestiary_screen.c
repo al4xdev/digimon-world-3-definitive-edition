@@ -361,8 +361,8 @@ static void bs_refresh_ui(BestiaryStage *obj) {
         obj->scroll = obj->sel - BS_LIST_ROWS + 1;
     }
 
-    snprintf(tmp, sizeof(tmp), "%s %s %s", port_button_label(PORT_BUTTON_L1), tab_names[obj->cat],
-             port_button_label(PORT_BUTTON_R1));
+    snprintf(tmp, sizeof(tmp), "%s %s %s", port_button_label(PORT_BUTTON_TAB_PREV), tab_names[obj->cat],
+             port_button_label(PORT_BUTTON_TAB_NEXT));
     bs_ascii_to_glyphs(tmp, buf, sizeof(buf));
     obj->win_tabs->set_palette(obj->win_tabs, 1);
     obj->win_tabs->set_text(obj->win_tabs, buf, -1);
@@ -851,12 +851,12 @@ static void bs_stage_update(BestiaryStage *obj) {
                 obj->step = 2;
                 break;
             }
-            if (PAD_PRESSED(10)) {
+            if (PAD_PRESSED(port_button_game_bit(PORT_BUTTON_TAB_PREV))) {
                 sound_module.play(BS_SND_TAB);
                 obj->cat = (obj->cat + DEF_BS_CAT_COUNT - 1) % DEF_BS_CAT_COUNT;
                 bs_rebuild_filter(obj);
                 bs_refresh_ui(obj);
-            } else if (PAD_PRESSED(11)) {
+            } else if (PAD_PRESSED(port_button_game_bit(PORT_BUTTON_TAB_NEXT))) {
                 sound_module.play(BS_SND_TAB);
                 obj->cat = (obj->cat + 1) % DEF_BS_CAT_COUNT;
                 bs_rebuild_filter(obj);

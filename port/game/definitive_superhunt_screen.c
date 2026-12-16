@@ -82,8 +82,8 @@ extern void *fieldstg_dialog_create_talk(FieldstgActor *actor, s32 message);
 #define SH_PAL_DIM 7    /* locked */
 #define SH_KEYS ((1 << 10) | (1 << 11) | (1 << 12) | (1 << 13) | (1 << 14) | (1 << 15))
 #define SH_KEY_SELL 15  /* the square */
-#define SH_KEY_HUNTS 10 /* L1: the hunts' page */
-#define SH_KEY_SKINS 11 /* R1: the skins' page */
+#define SH_KEY_HUNTS (port_button_game_bit(PORT_BUTTON_TAB_PREV))
+#define SH_KEY_SKINS (port_button_game_bit(PORT_BUTTON_TAB_NEXT))
 #define SH_SKIN_ROWS (DEF_SKIN_COUNT + 1) /* the own colours, then a skin per hunt */
 #define SH_SND_MOVE 0x8004513E
 #define SH_SND_OK 0x8004503C
@@ -428,7 +428,11 @@ static void skins_fill(void) {
         sh.note->set_text(sh.note, (u8 *)sh.msg, -1);
         sh.note->set_palette(sh.note, sh.msg_pal);
     }
-    sh.hint->set_text(sh.hint, (u8 *)def_str_SupKeysSkins, -1);
+    {
+        static unsigned char hint_buf[160];
+        port_button_expand(def_str_SupKeysSkins, hint_buf, sizeof(hint_buf));
+        sh.hint->set_text(sh.hint, hint_buf, -1);
+    }
     sh.cursor->set_pos(sh.cursor, 6, SH_TOP + (sh.ssel - sh.stop) * SH_LINE);
 }
 
@@ -513,11 +517,15 @@ static void board_fill(void) {
         sh.note->set_palette(sh.note, sh.msg_pal);
     }
     state = def_super_state(h);
-    sh.hint->set_text(sh.hint, (u8 *)(sh.armed == h               ? def_str_SupKeysConfirm
-                                      : state == DEF_SUPER_ACTIVE ? def_str_SupKeysCancel
-                                      : state == DEF_SUPER_LOCKED ? def_str_SupKeysLocked
-                                                                  : def_str_SupKeysStart),
-                      -1);
+    {
+        static unsigned char hint_buf[160];
+        const unsigned char *raw = sh.armed == h               ? def_str_SupKeysConfirm
+                                 : state == DEF_SUPER_ACTIVE ? def_str_SupKeysCancel
+                                 : state == DEF_SUPER_LOCKED ? def_str_SupKeysLocked
+                                                             : def_str_SupKeysStart;
+        port_button_expand(raw, hint_buf, sizeof(hint_buf));
+        sh.hint->set_text(sh.hint, hint_buf, -1);
+    }
     sh.cursor->set_pos(sh.cursor, 6, SH_TOP + (sh.sel - sh.top) * SH_LINE);
 }
 
@@ -578,12 +586,15 @@ static void dossier_fill(void) {
         sh.dos_msg->set_text(sh.dos_msg, (u8 *)sh.msg, -1);
         sh.dos_msg->set_palette(sh.dos_msg, sh.msg_pal);
     }
-    sh.dos_hint->set_text(sh.dos_hint,
-                          (u8 *)(sh.armed == h               ? def_str_SupKeysConfirm
+    {
+        static unsigned char dos_hint_buf[160];
+        const unsigned char *raw = sh.armed == h               ? def_str_SupKeysConfirm
                                  : state == DEF_SUPER_ACTIVE ? def_str_SupKeysCancel
                                  : state == DEF_SUPER_LOCKED ? def_str_SupKeysLocked
-                                                             : def_str_SupKeysStart),
-                          -1);
+                                                             : def_str_SupKeysStart;
+        port_button_expand(raw, dos_hint_buf, sizeof(dos_hint_buf));
+        sh.dos_hint->set_text(sh.dos_hint, dos_hint_buf, -1);
+    }
     dossier_set_visible(1);
 }
 

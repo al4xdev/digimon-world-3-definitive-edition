@@ -224,7 +224,11 @@ static void gd_fill_quest(void) {
         gd.q_goto->set_palette(gd.q_goto, GD_PAL_GOOD);
     }
     gd.q_title->set_palette(gd.q_title, GD_PAL_HOT);
-    gd.hint->set_text(gd.hint, (u8 *)def_str_GuideKeysQuest, -1);
+    {
+        static unsigned char hint_buf[160];
+        port_button_expand(def_str_GuideKeysQuest, hint_buf, sizeof(hint_buf));
+        gd.hint->set_text(gd.hint, hint_buf, -1);
+    }
     gd.cursor->set_pos(gd.cursor, GD_ROW_X - 12 + gd.sel / GD_QL_ROWS * GD_COL_DX,
                        GD_QL_Y + 6 + gd.sel % GD_QL_ROWS * GD_LINE);
 }
@@ -264,10 +268,14 @@ static void gd_fill_auctions(void) {
     gd.a_hint->set_text(gd.a_hint,
                         (u8 *)(state == DEF_AUCTION_OPEN ? def_str_AucOpenHint : state == DEF_AUCTION_DONE ? def_str_AucDoneHint
                                : state == DEF_AUCTION_MISSED ? def_str_AucMissedHint : def_auctions[gd.asel].when), -1);
-    gd.hint->set_text(gd.hint,
-                      (u8 *)(gd.armed >= 0 ? def_str_GuideKeysTravel2
-                             : def_guide_can_travel(gd.asel, gamestate_data.funcs.get_map()) ? def_str_GuideKeysTravel
-                             : def_str_GuideKeysAuctions), -1);
+    {
+        static unsigned char hint_buf[160];
+        const unsigned char *raw = gd.armed >= 0 ? def_str_GuideKeysTravel2
+                                 : def_guide_can_travel(gd.asel, gamestate_data.funcs.get_map()) ? def_str_GuideKeysTravel
+                                 : def_str_GuideKeysAuctions;
+        port_button_expand(raw, hint_buf, sizeof(hint_buf));
+        gd.hint->set_text(gd.hint, hint_buf, -1);
+    }
     gd.cursor->set_pos(gd.cursor, GD_ROW_X - 12 + gd.asel / GD_A_ROWS * GD_COL_DX, GD_A_Y + 5 + gd.asel % GD_A_ROWS * GD_LINE);
 }
 
@@ -443,7 +451,8 @@ static void gd_quest_input(void) {
         sel = (sel + gd.row_count - 1) % gd.row_count;
     } else if (PAD_PRESSED(6) || PAD_REPEAT(6)) {
         sel = (sel + 1) % gd.row_count;
-    } else if (PAD_PRESSED(10) || PAD_PRESSED(11) || PAD_PRESSED(5) || PAD_PRESSED(7)) {
+    } else if (PAD_PRESSED(port_button_game_bit(PORT_BUTTON_TAB_PREV)) ||
+               PAD_PRESSED(port_button_game_bit(PORT_BUTTON_TAB_NEXT)) || PAD_PRESSED(5) || PAD_PRESSED(7)) {
         sound_module.play(GD_SND_MOVE);
         gd_show(GD_AUCTIONS);
         return;
@@ -468,7 +477,8 @@ static void gd_auction_input(void) {
         sel = sel / GD_A_ROWS * GD_A_ROWS + (sel % GD_A_ROWS + 1) % GD_A_ROWS;
     } else if (PAD_PRESSED(5) || PAD_PRESSED(7)) {
         sel = (sel + GD_A_ROWS) % DEF_QUEST_AUCTIONS;
-    } else if (PAD_PRESSED(10) || PAD_PRESSED(11)) {
+    } else if (PAD_PRESSED(port_button_game_bit(PORT_BUTTON_TAB_PREV)) ||
+               PAD_PRESSED(port_button_game_bit(PORT_BUTTON_TAB_NEXT))) {
         sound_module.play(GD_SND_MOVE);
         gd_show(GD_QUEST);
         return;
