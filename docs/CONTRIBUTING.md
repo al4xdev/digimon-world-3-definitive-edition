@@ -192,17 +192,14 @@ screen: a story state, an inn, the right map takes a person seconds and an agent
 
 So let the agent start from a play session of yours instead of guessing:
 
-1. Play to the problem once, with a **copy** of your card (never the live one) and `--record`:
-   ```sh
-   mkdir -p .dumps/rec
-   cp ~/.local/share/dw2003/card1.mcd .dumps/rec/c1.mcd
-   cp ~/.local/share/dw2003/card1.def.json .dumps/rec/c1.def.json
-   build/port-sdl/dw2003 --disc iso/dw2003.cue --window --memcard1 .dumps/rec/c1.mcd --record .dumps/rec/run.json
-   ```
-   The record, written when the window closes, holds every button change by frame.
-2. Give the agent `.dumps/rec/`. It replays the session headless with `tools/replay_record.py`, which saves a state at
-   the end (`--state`); from there the MCP's `state_load`, `mem_write`, `pad_press` and `screenshot` work on the exact
-   screen you saw, and the agent can build its own debug script on top of it.
+1. Play to the problem once with `scripts/play-session.sh` (extra environment variables before it reach the game; a
+   name is optional). It copies your own settings and saves into `.dumps/session/<name>/` **without the cloud-sync
+   file** (nothing syncs, your live card is never touched), runs the windowed port on the copy, and writes the
+   record (`run.json`, every button change by frame) and a live frame log next to it when you close the window.
+2. Give the agent that folder (`.dumps/session/latest` is a link to the newest). It runs
+   `python3 tools/replay_record.py .dumps/session/latest`, which replays your session headless on a fresh copy of the
+   starting saves and saves a state at the end; from there the MCP's `state_load`, `mem_write`, `pad_press` and
+   `screenshot` work on the exact screen you saw, and the agent builds its own debug script on top of it.
 
 An agent that cannot reach a screen should say so and ask the person for such a session, not keep guessing inputs. A
-savestate belongs to one binary (rebuilding invalidates it); the record and the card do not, so keep those.
+savestate belongs to one binary (rebuilding invalidates it, replay again); the session folder does not.
