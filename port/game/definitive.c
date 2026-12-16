@@ -79,7 +79,6 @@ static unsigned char blast_fallen;
 static unsigned char blast_step_taken = 0xFF; /* def_blast_form's step, for def_blast_started (0xFF: none) */
 static unsigned char blast_form_partner;      /* and whose blast_forms that step is (another's: DEF_BLAST_FREE_LEVEL) */
 static unsigned char blast_last_pair = 0xFF;  /* the last Blast's partner * DEF_BLAST_STEPS + step (0xFF: none) */
-static unsigned char chosen_used;             /* this battle's Chosen Evolution was taken (one a battle) */
 /* The overheat after a Blast or Chosen form: the sealed own turns left live in the partner's record (def_record_heat,
  * by Digimon, so the seal follows it into the next battles until an inn or Gennai cools it); this is only, by party slot,
  * whether the seal (status 0x20, the game's own digivolve seal) is ours to lift. */
@@ -111,7 +110,6 @@ void def_log_begin(void) {
     def_chain_reset(&chain);
     blast_cursed = 0;
     blast_fallen = 0;
-    chosen_used = 0;
     memset(overheat_sealed, 0, sizeof(overheat_sealed));
     boost_logged = 0;
     blessed_now = 0;
@@ -1199,7 +1197,6 @@ void def_savestate(struct PortState *s) {
     PORT_STATE_VAR(s, blast_step_taken);
     PORT_STATE_VAR(s, blast_form_partner);
     PORT_STATE_VAR(s, blast_last_pair);
-    PORT_STATE_VAR(s, chosen_used);
     PORT_STATE_VAR(s, overheat_sealed);
     PORT_STATE_VAR(s, boost_logged);
     PORT_STATE_VAR(s, plug_last_stand_used);
@@ -1296,6 +1293,19 @@ static void blast_add(int amount, const char *why) {
 
 int def_blast_chosen_mode(void) {
     return def_on() && def_record_blast_quest() == DEF_BLAST_QUEST_DONE;
+}
+
+int def_command_bar(s32 id, s32 *segments, s32 *enough) {
+    if (def_blast_chosen_mode()) {
+        s32 charges = def_record_chosen_charge();
+
+        *segments = DEF_CHOSEN_CHARGES;
+        *enough = charges > 0;
+        return charges * DEF_GAUGE_MAX / DEF_CHOSEN_CHARGES;
+    }
+    *segments = 1;
+    *enough = id >= 0 && id < DEF_GAUGE_SLOTS && records_state.gauges[id] >= DEF_GAUGE_MAX;
+    return id >= 0 && id < DEF_GAUGE_SLOTS ? records_state.gauges[id] : 0;
 }
 
 int def_blast_step(int next, int level, int *advance) {
@@ -1447,8 +1457,7 @@ void def_blast_started(s32 id) {
         return;
     }
     if (def_blast_chosen_mode()) { /* the Chosen Evolution: no curse; it spends the charge and restores all */
-        chosen_used = 1;
-        def_record_set_chosen_charge(0);
+        def_record_set_chosen_charge(def_record_chosen_charge() - 1);
         m->mp = m->max_mp; /* the scene restores the HP (wfightmn_blast) */
         port_log("blast: digimon %d took its Chosen Evolution", (int)id);
         return;
@@ -1581,9 +1590,14 @@ int def_blast_heated(s32 id) {
     return def_on() && def_record_heat(id) != 0;
 }
 
-/* The inn's rest (Gatomon) cools the whole party; Gennai cools the Chosen Digimon (definitive_purify.c). */
+/* The inn's rest (Gatomon) cools the whole party and, once the Chosen Evolution has replaced the Blast, fills its
+ * battery again like Gennai does (definitive_purify.c, which also cools the Chosen Digimon). */
 void def_blast_cool_party(void) {
     int slot;
+
+    if (def_blast_chosen_mode() && def_record_chosen() >= 0) {
+        def_record_set_chosen_charge(DEF_CHOSEN_CHARGES);
+    }
 
     for (slot = 0; slot < 3; slot++) {
         s32 id = gamestate_data.funcs.get_party_member(slot);
@@ -1753,8 +1767,8 @@ static int chosen_could(void) {
     s32 id = gamestate_data.funcs.get_party_member(fightstg_battle.state.current[0]);
 
     return def_blast_chosen_mode() && id >= 0 && id == def_record_chosen() &&
-           gamestate_data.funcs.get_record(id)->stats.values[0] >= DEF_CHOSEN_LEVEL && def_record_chosen_charge() &&
-           !chosen_used && !m->blasted && m->hp > 0 && !(m->status & (8 | 0x20)) && !def_purify_fighting();
+           gamestate_data.funcs.get_record(id)->stats.values[0] >= DEF_CHOSEN_LEVEL && def_record_chosen_charge() > 0 &&
+           !m->blasted && m->hp > 0 && !(m->status & (8 | 0x20)) && !def_purify_fighting();
 }
 
 int def_blast_ready(void) {
@@ -1817,10 +1831,10 @@ const unsigned char *def_chosen_refusal(void) {
     if (id != def_record_chosen()) {
         return def_str_ChosenNoPartner;
     }
-    if (chosen_used || m->blasted) {
+    if (m->blasted) {
         return def_str_ChosenUsed;
     }
-    if (!def_record_chosen_charge()) {
+    if (def_record_chosen_charge() <= 0) {
         return def_str_ChosenNoCharge;
     }
     if (gamestate_data.funcs.get_record(id)->stats.values[0] < DEF_CHOSEN_LEVEL) {

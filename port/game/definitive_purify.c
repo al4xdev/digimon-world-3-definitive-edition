@@ -740,7 +740,7 @@ static void chosen_open(void) {
     static const unsigned char megas[DEF_BLAST_PARTNERS] = DEF_CHOSEN_MEGAS;
     int i;
 
-    def_record_set_chosen_charge(1); /* talking to him restores the charge */
+    def_record_set_chosen_charge(DEF_CHOSEN_CHARGES); /* talking to him fills the battery */
     if (def_record_chosen() >= 0) {
         def_record_set_heat(def_record_chosen(), 0); /* ...and cools the Chosen Digimon's overheat */
     }

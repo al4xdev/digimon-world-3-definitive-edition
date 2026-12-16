@@ -383,6 +383,10 @@ int def_story_npc_after_dialog(s32 actor_id, s32 *msg_out);
 void def_story_npc_indicator_draw(s32 actor_id, void *layer, s32 x, s32 y);
 void def_blast_started(s32 id);      /* the Digimon `id` took its Blast form (wfightmn_blast) */
 int def_blast_dark(void);            /* the acting party member's model is to be painted dark (a Blast form) */
+/* The command button's bar, whatever the button is now (the Blast's gauge, or the Chosen Evolution's battery): its fill
+ * 0..1000 for partner `id`, the blocks it is cut into (1: one bar, DEF_CHOSEN_CHARGES: one block per charge), and in
+ * *enough whether the fill alone lets the command go off (a full gauge, or one charge or more). */
+int def_command_bar(s32 id, s32 *segments, s32 *enough);
 int def_blast_chosen_mode(void);     /* the quest is done: the Blast button is the Chosen Evolution */
 void def_blast_price(void);          /* the battle is over and its HP and MP went back to the records: the price */
 #define DEF_BLAST_COMMAND_ID 7 /* the battle menu's Blast: its result and FightstgCommand.command (the game's: 0..6) */

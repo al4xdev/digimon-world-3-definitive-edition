@@ -1311,6 +1311,7 @@ unsigned char *def_record3_buffer(void);
 /* The Chosen Evolution: the partner's Mega (records_digimon rows), Kumamon's Beelzemon. */
 #define DEF_CHOSEN_MEGAS { 33, 51, 34, 36, 37, 38, 39, 40 } /* GuardiAngemon, Beelzemon, Cannondramon, WarGreymon,
                                                              * Imperialdramon, Gallantmon, Sakuyamon, Seraphimon */
+#define DEF_CHOSEN_CHARGES 5 /* the Chosen Evolution's battery: Gennai or an inn's rest fills it, each Chosen takes one */
 #define DEF_CHOSEN_LEVEL 45  /* the level it takes */
 #define DEF_CHOSEN_BUFF_PCT 10 /* the quest's buff: per form purified, this share of its best stat, for good */
 /* The purification (definitive_purify.c): Gennai's quest and simulator. */

@@ -3495,6 +3495,17 @@ extern DVECTOR fightstg_hud_bars[2][4]; /* per side; the bar's right (party) or 
 extern CVECTOR fightstg_hud_bar_colors[2][2]; /* above a quarter of max HP, else below */
 extern DVECTOR fightstg_hud_gauge[4];
 extern CVECTOR fightstg_hud_gauge_colors[4];
+
+#ifdef PC_PORT
+/* The classic HUD's gauge value: the Blast's, or the Chosen's charges as a share of a full bar. */
+static s32 fightstg_hud_gauge_value(s32 idx) {
+    s32 segments, enough;
+
+    return def_command_bar(idx, &segments, &enough);
+}
+#else
+#define fightstg_hud_gauge_value(idx) records_state.gauges[idx]
+#endif
 extern s16 fightstg_hud_icon_x[2][3]; /* per side and member: x of its icon */
 
 #ifdef PC_PORT
@@ -3771,15 +3782,15 @@ void fightstg_hud_draw(FightstgHud *obj, FightstgHudData *data) {
         goto blast_bar_done;
     }
     sprite.draw(bank, 0x1E, 0x104 + wide_pad, 0x3D);
-    if (records_state.gauges[idx] < 1000) {
-        fightstg_hud_gauge[2].vx = fightstg_hud_gauge[0].vx = records_state.gauges[idx] / 25 + 0x109;
+    if (fightstg_hud_gauge_value(idx) < 1000) {
+        fightstg_hud_gauge[2].vx = fightstg_hud_gauge[0].vx = fightstg_hud_gauge_value(idx) / 25 + 0x109;
         for (k = 0; k < 4; k++) {
             gauge[k] = fightstg_hud_gauge[k];
             gauge[k].vx += wide_pad;
         }
         fightstg_battle.draw_quad(0x1005, 1, gauge, fightstg_hud_gauge_colors);
     }
-    if (records_state.gauges[idx] < 1000) {
+    if (fightstg_hud_gauge_value(idx) < 1000) {
         sprite.draw(bank, frame + 0x33, 0x109 + wide_pad, 0x3E);
     } else {
         sprite.draw(bank, frame + 0x37, 0x109 + wide_pad, 0x3E);
@@ -3788,11 +3799,11 @@ void fightstg_hud_draw(FightstgHud *obj, FightstgHudData *data) {
 blast_bar_done:
 #else
     sprite.draw(bank, 0x1E, 0x104, 0x3D);
-    if (records_state.gauges[idx] < 1000) {
-        fightstg_hud_gauge[2].vx = fightstg_hud_gauge[0].vx = records_state.gauges[idx] / 25 + 0x109;
+    if (fightstg_hud_gauge_value(idx) < 1000) {
+        fightstg_hud_gauge[2].vx = fightstg_hud_gauge[0].vx = fightstg_hud_gauge_value(idx) / 25 + 0x109;
         fightstg_battle.draw_quad(0x1005, 1, fightstg_hud_gauge, fightstg_hud_gauge_colors);
     }
-    if (records_state.gauges[idx] < 1000) {
+    if (fightstg_hud_gauge_value(idx) < 1000) {
         sprite.draw(bank, frame + 0x33, 0x109, 0x3E);
     } else {
         sprite.draw(bank, frame + 0x37, 0x109, 0x3E);
@@ -5303,6 +5314,9 @@ static const char *fightstg_bmenu_word(s32 action) {
     static const char *const words[FIGHTSTG_BMENU_ACTIONS] = {"FIGHT", "TECH",   "DIGIVOLVE", "TAG",
                                                               "BAG",   "RUN",    "INFO",      "BLAST"};
 
+    if (action == FIGHTSTG_BMENU_BLAST && def_blast_chosen_mode()) { /* the Blast is gone: the same button is the Chosen */
+        return "CHOSEN";
+    }
     return action >= 0 && action < FIGHTSTG_BMENU_ACTIONS ? words[action] : "BLAST";
 }
 
@@ -5600,11 +5614,11 @@ static void fightstg_battle_menu_layout(FightstgBattleMenu *obj, s32 i, s32 sym_
     obj->plate_w[i] = chip_w + FIGHTSTG_BMENU_GAP + w + 7;
 }
 
-/* The acting Digimon's Blast Gauge, 0..1000 (the HUD's bar at the top right shows the same). */
-static s32 fightstg_battle_menu_gauge(void) {
+/* The command button's bar, 0..1000 (the Blast's gauge, or the Chosen's charges), see def_command_bar. */
+static s32 fightstg_battle_menu_gauge(s32 *segments, s32 *enough) {
     s32 id = gamestate_data.funcs.get_party_member(fightstg_battle.state.current[0]);
 
-    return id >= 0 && id < 8 ? records_state.gauges[id] : 0;
+    return def_command_bar(id, segments, enough);
 }
 
 /* Action i at its rest place moved by (dx, dy): its word, its chip and glyph, its plate, and `glow` (0 none, 1
@@ -5624,8 +5638,9 @@ static void fightstg_battle_menu_show(FightstgBattleMenu *obj, FightstgBattleMen
     s32 dim = obj->grey[i] || (obj->press >= 0 && obj->press != i);
     /* the Blast's gauge: the tab is its bar (below), and a full tab inks its word and chip dark, as the temptation
      * does, because the bright cyan leaves a light word nothing to stand on */
-    s32 gauge = i == FIGHTSTG_BMENU_BLAST ? fightstg_battle_menu_gauge() : 0;
-    s32 full = i == FIGHTSTG_BMENU_BLAST && gauge >= 1000;
+    s32 segments = 1, enough = 0;
+    s32 gauge = i == FIGHTSTG_BMENU_BLAST ? fightstg_battle_menu_gauge(&segments, &enough) : 0;
+    s32 full = i == FIGHTSTG_BMENU_BLAST && enough;
     /* lit: full AND spendable. A full gauge the battle refuses (no TP, a status, a purification) keeps the charging
      * blue and only turns its word white: the amber and the buzz mean "you can spend it now" */
     s32 lit = full && !obj->grey[i];
@@ -5647,6 +5662,9 @@ static void fightstg_battle_menu_show(FightstgBattleMenu *obj, FightstgBattleMen
     const char *word = fightstg_bmenu_word(i);
     if (layer == NULL) {
         return;
+    }
+    if (i == FIGHTSTG_BMENU_BLAST && segments > 1) { /* the Chosen's word is struck twice, a heavier stroke than the others' */
+        def_poly_text(layer, 0, x + obj->word_x[i] + 1, wy, size, word, rgb);
     }
     def_poly_text(layer, 0, x + obj->word_x[i], wy, size, word, rgb);
     def_poly_text(layer, 0, x + obj->word_x[i] + 1, wy + 1, size, word, glow == 4 ? white : shadow);
@@ -5678,6 +5696,18 @@ static void fightstg_battle_menu_show(FightstgBattleMenu *obj, FightstgBattleMen
         s32 tw = obj->plate_w[i];
 
         g = g < 0 ? 0 : g > 1000 ? 1000 : g;
+        if (segments > 1) { /* the Chosen's battery: one block a charge left, each gap 2 px, gone as the charges are spent */
+            s32 k, bw = (tw - (segments - 1) * 2) / segments;
+
+            for (k = 0; k < segments; k++) {
+                if (g * segments > k * 1000) {
+                    fightstg_battle_menu_plate(tx + k * (bw + 2), y - 1, bw, h + 2, FIGHTSTG_BMENU_SKEW, 0,
+                                               lit ? (blink ? 250 : 230) : 80, lit ? (blink ? 225 : 160) : 230,
+                                               lit ? (blink ? 160 : 40) : 255);
+                }
+            }
+            g = 0;
+        }
         /* the fill alone, with no slot of its own behind it: the tab's empty part is the arena, and the
          * charge is what shows over it. Queued after the word and the chip, so drawn under them, and before the dark
          * plate, so over it. */
