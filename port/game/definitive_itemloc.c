@@ -14,6 +14,7 @@
 #include "definitive.h"
 
 extern unsigned char ststatus_map_areas[];
+extern void port_log(const char *fmt, ...);
 
 #define IL_SHOPS 32
 #define IL_FIRST_STORY_MAP 0x2D7
@@ -55,6 +56,8 @@ static void tab_add(IlTab *t, int rare, int need) {
         t->rare[t->count] = (short)rare;
         t->need[t->count] = (unsigned char)need;
         t->count++;
+    } else {
+        port_log("itemloc: a tab is full (%d): rare item %d is not listed", DEF_IL_MAX, rare);
     }
 }
 
@@ -97,6 +100,7 @@ static IlTab *shop_tab(int shop) {
         }
     }
     if (tab_count >= DEF_IL_TABS_MAX - 1) {
+        port_log("itemloc: no tab left for shop %d (town 0x%X): its rare items are not listed", shop, town);
         return NULL; /* the last slot is the Black Market's */
     }
     tabs[tab_count].town = (unsigned short)town;
@@ -149,6 +153,10 @@ static void build(void) {
     tab_add(m, DEF_HUNT_MARK_CORE_B, 1);
     tab_sort(m);
     tab_count++;
+}
+
+int def_il_shop_town(int shop) {
+    return shop >= 0 && shop < IL_SHOPS ? SHOP_TOWN[shop] : 0;
 }
 
 int def_il_tab_count(void) {

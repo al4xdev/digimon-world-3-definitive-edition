@@ -2864,11 +2864,13 @@ static int self_test(const char *root) {
         cfg_load(&r);
         check(r.hud[H_BLAST] == K_R2 && r.hud[H_INSPECT] == K_L2 && !dup_hud(&r, NULL) && r.lock_notice,
               "battle hud: a Blast moved off R2 is put back on load, what sat on R2 moves, the player is told");
-        for (int a = 0; a < H_BLAST; a++)
-            for (int n = 0, code = r.hud[a]; n < 20; n++) {
-                code = hud_cycle(code, 1);
-                if (hud_cycle_free(&r, a, 1) == K_R2) cycled_r2 = 1;
+        for (int a = 0; a < H_BLAST; a++) {
+            Cfg w = r; /* walk the action's whole cycle: each step is taken, so each place is the one tested */
+            for (int n = 0; n < 20; n++) {
+                w.hud[a] = hud_cycle_free(&w, a, 1);
+                if (w.hud[a] == K_R2) cycled_r2 = 1;
             }
+        }
         check(!cycled_r2, "battle hud: no other action's cycle lands on R2");
     }
     {

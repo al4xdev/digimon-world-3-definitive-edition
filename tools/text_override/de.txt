@@ -870,7 +870,7 @@ $SupSkinOwn: Deiner, aus einer gewonnenen Jagd.
 $SupSkinOriginal: Deine eigenen Farben.
 $SupSkinSet: Fertig. Lauf los!
 $SupSkinLocked: Gewinne erst die Jagd.
-$SupKeysSkins: × Taste: Anlegen<1>△ Taste: Gehen   {TAB_PREV}: Jagden   {TAB_NEXT}: Läden
+$SupKeysSkins: × Taste: Anlegen   △ Taste: Gehen<1>{TAB_PREV}: Jagden   {TAB_NEXT}: Läden
 # The Sepikmon's third page: where each rare item the shops and the Black Market ask for is found (definitive_superhunt_screen.c).
 $IlTitle: Fundorte
 $IlWhere: Zu finden in

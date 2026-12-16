@@ -727,6 +727,7 @@ void def_hunt_rare_name(unsigned char *buf, int *p, int size, int rare);
  * Magasta's or the Gunslinger's (no way back); the count is the true one, `maps` takes the first `cap`. */
 #define DEF_IL_MAX 80
 #define DEF_IL_TABS_MAX 12
+int def_il_shop_town(int shop); /* the map of a shop's town (the table the tabs are made from) */
 int def_il_tab_count(void);
 int def_il_tab_market(int tab);
 int def_il_tab_town(int tab); /* the map of the tab's town, 0 for the Black Market */

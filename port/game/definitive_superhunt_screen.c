@@ -85,6 +85,7 @@ extern void *fieldstg_dialog_create_talk(FieldstgActor *actor, s32 message);
 #define SH_IL_TOP 50
 #define SH_IL_LINE 15
 #define SH_IL_LIST_X 160 /* the list's panel */
+#define SH_IL_NAME_MAX 21 /* glyphs of the card's first line (about 6 px each, the card is 136 wide) */
 #define SH_PAL_TEXT 0
 #define SH_PAL_HOT 3    /* the active hunt, a refusal (the bestiary's orange) */
 #define SH_PAL_DONE 4   /* finished, sold (its green) */
@@ -460,6 +461,19 @@ static void skins_fill(void) {
 
 static void dossier_set_visible(int on);
 
+/* Glyphs in a text: a main glyph is one byte, an extra one two (01 xx). */
+static int il_glyphs(const unsigned char *s) {
+    int n = 0;
+
+    for (; *s != 0; s++) {
+        n++;
+        if (*s == 0x01 && s[1] != 0) {
+            s++;
+        }
+    }
+    return n;
+}
+
 static int il_same(const unsigned char *a, const unsigned char *b) {
     while (*a != 0 && *a == *b) {
         a++;
@@ -526,7 +540,7 @@ static void items_fill(void) {
     static const unsigned char gap[] = { 0x01, 0x01, 0x01, 0x01, 0 }, dash[] = { 0x01, 0x0D, 0 }, times[] = { 0x3F, 0 };
     unsigned char sector[SH_TEXT], town[SH_TEXT];
     unsigned short maps[32];
-    unsigned char seen[32][SH_TEXT];
+    unsigned char seen[33][SH_TEXT]; /* one spare row to read a title into */
     int tab = sh.itab, n = def_il_entry_count(tab), r, k, p, rare, held, need, found, shown = 0;
 
     sh.il_wait = 0;
@@ -545,6 +559,8 @@ static void items_fill(void) {
             sh.il_wait = 1;
         } else if (got > 0) {
             def_glyph_put(il_tabname_buf, &p, SH_TEXT, town);
+        } else {
+            def_glyph_put(il_tabname_buf, &p, SH_TEXT, def_str_Unknown); /* a town the title table does not know */
         }
     }
     sh.il_tabname->set_text(sh.il_tabname, il_tabname_buf, -1);
@@ -591,6 +607,11 @@ static void items_fill(void) {
     p = 0;
     il_name_buf[0] = 0;
     def_hunt_rare_name(il_name_buf, &p, SH_TEXT, rare);
+    if (il_glyphs(il_name_buf) > SH_IL_NAME_MAX) { /* too wide for the card: without the "Core" word, as the list has it */
+        p = 0;
+        il_name_buf[0] = 0;
+        def_hunt_target_name(il_name_buf, &p, SH_TEXT, rare);
+    }
     sh.il_name->set_text(sh.il_name, il_name_buf, -1);
     p = 0;
     il_lv_buf[0] = 0;
@@ -609,7 +630,7 @@ static void items_fill(void) {
         il_place_buf[r][0] = 0;
     }
     for (k = 0; k < found; k++) {
-        int got = def_map_title_get(maps[k], sector, seen[shown < 32 ? shown : 31], SH_TEXT), j, dup = 0;
+        int got = def_map_title_get(maps[k], sector, seen[shown], SH_TEXT), j, dup = 0;
 
         if (got == 0) {
             sh.il_wait = 1;
@@ -619,7 +640,7 @@ static void items_fill(void) {
             continue;
         }
         for (j = 0; j < shown; j++) { /* two maps of one title (a town's two halves) are one place to the player */
-            dup |= il_same(seen[j], seen[shown < 32 ? shown : 31]);
+            dup |= il_same(seen[j], seen[shown]);
         }
         if (dup) {
             continue;
@@ -903,14 +924,30 @@ static void items_draw(void) {
     s32 row = sh.isel - sh.itop;
     s32 op = sh.open_anim < 10 ? sh.open_anim : 10;
     s32 n = def_il_entry_count(sh.itab);
+    s32 dx = sh.tab_anim * 3; /* a tab change: the texts and the highlight slide in (the panels stay) */
+    s32 r;
 
     sh.title->set_pos(sh.title, 10 - (10 - op) * (10 - op), 5);
+    sh.il_tabname->set_pos(sh.il_tabname, 34 + dx, 26);
+    sh.il_name->set_pos(sh.il_name, 10 + dx, SH_IL_TOP);
+    sh.il_lv->set_pos(sh.il_lv, 10 + dx, SH_IL_TOP + 15);
+    sh.il_srv->set_pos(sh.il_srv, 10 + dx, SH_IL_TOP + 29);
+    sh.il_head->set_pos(sh.il_head, 10 + dx, SH_IL_TOP + 47);
+    for (r = 0; r < SH_IL_PLACES; r++) {
+        sh.il_place[r]->set_pos(sh.il_place[r], 14 + dx, SH_IL_TOP + 61 + r * 14);
+    }
+    sh.il_more->set_pos(sh.il_more, 14 + dx, SH_IL_TOP + 61 + SH_IL_PLACES * 14);
+    sh.il_hold->set_pos(sh.il_hold, 10 + dx, SH_IL_TOP + 120);
+    for (r = 0; r < SH_IL_ROWS; r++) {
+        sh.il_row[r]->set_pos(sh.il_row[r], SH_IL_LIST_X + 16 + dx, SH_IL_TOP + r * SH_IL_LINE);
+        sh.il_num[r]->set_pos(sh.il_num[r], SH_IL_LIST_X + 134 + dx, SH_IL_TOP + r * SH_IL_LINE);
+    }
     if (row >= 0 && row < SH_IL_ROWS) {
         s32 ry = SH_IL_TOP + row * SH_IL_LINE - 1;
 
-        sh_slant_ot(2, SH_IL_LIST_X + 1, ry, 10, SH_IL_LINE - 1, 2, -1, 52, 168, 232);
-        sh_rect_ot(2, SH_IL_LIST_X + 9, ry, 152 - 8, SH_IL_LINE - 1, 1, 26, 70, 118);
-        sh_rect_ot(2, SH_IL_LIST_X + 9, ry, 152 - 8, 1, -1, 126, 208, 244);
+        sh_slant_ot(2, SH_IL_LIST_X + 1 + dx, ry, 10, SH_IL_LINE - 1, 2, -1, 52, 168, 232);
+        sh_rect_ot(2, SH_IL_LIST_X + 9 + dx, ry, 152 - 8, SH_IL_LINE - 1, 1, 26, 70, 118);
+        sh_rect_ot(2, SH_IL_LIST_X + 9 + dx, ry, 152 - 8, 1, -1, 126, 208, 244);
     }
     /* a scroll mark on the list's edge when there is more above or below */
     if (n > SH_IL_ROWS) {
@@ -1151,10 +1188,10 @@ static void items_enter(int on) {
 }
 
 static void items_tab(int tab) {
+    sh.tab_anim = tab > sh.itab ? 8 : -8; /* the page slides in from the side the tab lies on, as the board's pages do */
     sh.itab = tab;
     sh.isel = 0;
     sh.itop = 0;
-    sh.tab_anim = 0;
     sound_module.play(SH_SND_MOVE);
     board_fill();
 }

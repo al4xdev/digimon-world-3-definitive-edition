@@ -17,8 +17,19 @@ def areas_inc():
     return "static const unsigned char itemloc_areas[0xF0] = {" + body + "};\n"
 
 
+def shops_inc():
+    """The shop -> town table of the generator the C table is copied from: a shop that opens in several stages takes its
+    first (the lowest) map, as the tabs do; 0 for a shop no stage file opens."""
+    sys.path.insert(0, str(ROOT / "tools"))
+    import gen_equipment
+    towns = gen_equipment.shop_towns()
+    return "static const int il_shop_town_gen[32] = {" + ",".join(
+        str(min(towns[s])) if towns.get(s) else "0" for s in range(32)) + "};\n"
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
+    (OUT / "itemloc_shops.inc").write_text(shops_inc())
     (OUT / "itemloc_areas.inc").write_text(areas_inc())
     exe = OUT / "definitive_itemloc_driver"
     g = ROOT / "port/game"

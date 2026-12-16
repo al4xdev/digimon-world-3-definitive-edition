@@ -870,7 +870,7 @@ $SupSkinOwn: Tua, da una caccia vinta.
 $SupSkinOriginal: I tuoi colori.
 $SupSkinSet: Fatto. Cammina per vederlo.
 $SupSkinLocked: Vinci la caccia.
-$SupKeysSkins: × Indossa<1>△ Esci   {TAB_PREV}: Cacce   {TAB_NEXT}: Negozi
+$SupKeysSkins: × Indossa   △ Esci<1>{TAB_PREV}: Cacce   {TAB_NEXT}: Negozi
 # The Sepikmon's third page: where each rare item the shops and the Black Market ask for is found (definitive_superhunt_screen.c).
 $IlTitle: Dove trovarli
 $IlWhere: Si trova in

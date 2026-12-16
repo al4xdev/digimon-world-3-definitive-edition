@@ -4686,7 +4686,7 @@ $SupSkinOwn: Conquistado em uma caçada.
 $SupSkinOriginal: Cores originais.
 $SupSkinSet: Pronto. Ande para ver.
 $SupSkinLocked: Vença a caçada antes.
-$SupKeysSkins: Botão ×: Usar<1>Botão △: Sair   {TAB_PREV}: Caçadas   {TAB_NEXT}: Lojas
+$SupKeysSkins: Botão ×: Usar   Botão △: Sair<1>{TAB_PREV}: Caçadas   {TAB_NEXT}: Lojas
 # The Sepikmon's third page: where each rare item the shops and the Black Market ask for is found (definitive_superhunt_screen.c).
 $IlTitle: Onde achar
 $IlWhere: Encontrado em

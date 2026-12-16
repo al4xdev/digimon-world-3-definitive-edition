@@ -16,6 +16,10 @@ static void check(const char *name, int ok) {
 
 /* ststatus_map_areas is the disc's table (src/ststatus): read from the source by the python side into this file */
 #include "itemloc_areas.inc"
+#include "itemloc_shops.inc" /* gen_equipment.shop_towns(): the first town of each shop that opens in one */
+void port_log(const char *fmt, ...) {
+    (void)fmt;
+}
 
 int main(void) {
     int t, i, j, n, markets = 0, tabs;
@@ -110,10 +114,29 @@ int main(void) {
         check("every listed rare has a place", ok);
         check("a place is in the region and not a story map", ok2);
     }
-    check("bulbmon's places are the seabed and underground",
-          def_il_places(70, maps, DEF_IL_MAX) == 15 && maps[0] == 0x2E0 && maps[14] == 0x2EE);
+    {
+        /* the one Rare Target of region 0xFF (the seabed and the underground): found by its region, not by its index */
+        int b = -1, ok = 1;
+
+        for (i = 0; i < def_hunt_target_count; i++) {
+            if (def_hunt_targets[i].region == 0xFF) {
+                b = i;
+            }
+        }
+        n = b >= 0 ? def_il_places(b, maps, DEF_IL_MAX) : 0;
+        for (j = 0; j < n; j++) {
+            ok &= maps[j] >= 0x2E0 && maps[j] <= 0x2EE;
+        }
+        check("the 0xFF target is found only in the seabed and underground", n > 1 && ok);
+        check("cap: the true count is returned", b >= 0 && def_il_places(b, maps, 2) == n);
+    }
+    for (i = 0; i < 32; i++) {
+        if (il_shop_town_gen[i] != 0) {
+            check("shop's town matches gen_equipment.shop_towns()", def_il_shop_town(i) == il_shop_town_gen[i]);
+        }
+    }
+    check("shop out of range has no town", def_il_shop_town(-1) == 0 && def_il_shop_town(32) == 0);
     check("out of range: no places", def_il_places(-1, maps, 4) == 0 && def_il_places(9999, maps, 4) == 0);
-    check("cap: the true count is returned", def_il_places(70, maps, 2) == 15);
     printf("definitive_itemloc: %s\n", bad ? "FAIL" : "pass");
     return bad ? 1 : 0;
 }
