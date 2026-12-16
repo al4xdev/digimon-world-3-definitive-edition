@@ -41,6 +41,9 @@ extern const unsigned char def_str_Unknown[], def_str_Weak[], def_str_Resist[], 
 #define BS_LIST_ROWS  11
 #define BS_ROW_H      16
 #define BS_ROW_Y0     34
+/* Width of the ID column at the left of each row: the catalog index (0..max), shown even for an entry still "???", so a
+ * player who cannot find one can name it to others by its number. */
+#define BS_ID_COL_W   17
 
 #define BS_VP_X       8
 #define BS_VP_Y       136
@@ -224,7 +227,11 @@ static void bs_draw_mini_glyph(u32 *ot, s32 x, s32 y, char ch, u8 r, u8 g, u8 b)
         { 'Q', { 0x6, 0x9, 0x9, 0xA, 0x5 } }, { 'U', { 0x9, 0x9, 0x9, 0x9, 0x6 } },
         { 'V', { 0x9, 0x9, 0x9, 0x6, 0x6 } }, { 'W', { 0x9, 0x9, 0xF, 0xF, 0x9 } },
         { 'F', { 0xF, 0x8, 0xE, 0x8, 0x8 } }, { 'J', { 0x1, 0x1, 0x1, 0x9, 0x6 } },
-        { '3', { 0xE, 0x1, 0x6, 0x1, 0xE } },
+        { '3', { 0xE, 0x1, 0x6, 0x1, 0xE } }, { '0', { 0x6, 0x9, 0x9, 0x9, 0x6 } },
+        { '4', { 0x9, 0x9, 0xF, 0x1, 0x1 } }, { '5', { 0xF, 0x8, 0xE, 0x1, 0xE } },
+        { '6', { 0x6, 0x8, 0xE, 0x9, 0x6 } }, { '7', { 0xF, 0x1, 0x2, 0x4, 0x4 } },
+        { '8', { 0x6, 0x9, 0x6, 0x9, 0x6 } }, { '9', { 0x6, 0x9, 0x7, 0x1, 0x6 } },
+        { '/', { 0x1, 0x2, 0x2, 0x4, 0x8 } },
     };
     s32 i, row, col;
 
@@ -724,6 +731,28 @@ static void bs_draw_chrome(BestiaryStage *obj) {
         bs_rect(ot_ui1, 312, thumb_y, 2, thumb_h, -1, 56, 224, 255);
     }
 
+    /* The catalog index of each visible row, and the selected one's of the whole range in the top bar */
+    {
+        char idbuf[24];
+
+        for (i = 0; i < BS_LIST_ROWS; i++) {
+            s32 idx = obj->scroll + i;
+            if (idx >= obj->filtered_count) {
+                break;
+            }
+            snprintf(idbuf, sizeof(idbuf), "%03d", obj->filtered[idx]);
+            if (idx == obj->sel) {
+                bs_draw_mini_str(ot_ui0, 165, BS_ROW_Y0 + i * BS_ROW_H + 4, idbuf, 255, 248, 200);
+            } else {
+                bs_draw_mini_str(ot_ui0, 165, BS_ROW_Y0 + i * BS_ROW_H + 4, idbuf, 110, 160, 215);
+            }
+        }
+        if (obj->filtered_count > 0) {
+            snprintf(idbuf, sizeof(idbuf), "ID %03d/%03d", obj->filtered[obj->sel], def_bestiary_ext_count() - 1);
+            bs_draw_mini_str(ot_ui0, 192, 9, idbuf, 255, 248, 200);
+        }
+    }
+
     /* Bottom-right red BACK sticker, with the back button's character */
     bs_draw_mini_glyph(ot_ui0, 260, 225, port_button_mini(PORT_BUTTON_BACK), 255, 248, 248);
     bs_draw_mini_str(ot_ui0, 272, 225, "BACK", 240, 248, 255);
@@ -762,7 +791,7 @@ static void bs_create_windows(BestiaryStage *obj) {
     obj->win_drop = message_create_window(BS_LAYER_UI, 1, 14, 116);
     for (i = 0; i < BS_LIST_ROWS; i++) {
         s32 y = BS_ROW_Y0 + i * BS_ROW_H;
-        obj->win_rows[i] = message_create_window(BS_LAYER_UI, 1, 168, y);
+        obj->win_rows[i] = message_create_window(BS_LAYER_UI, 1, BS_ID_COL_W + 164, y);
         obj->win_row_tags[i] = message_create_window(BS_LAYER_UI, 1, 308, y);
     }
 }
