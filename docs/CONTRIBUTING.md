@@ -18,6 +18,7 @@ This page covers what you need before you open a pull request. Background on the
 - [Opening a pull request](#opening-a-pull-request)
 - [Reporting issues](#reporting-issues)
 - [AI-assisted contributions](#ai-assisted-contributions)
+  - [Debugging with an agent](#debugging-with-an-agent)
 
 ## Ground rules
 
@@ -181,3 +182,27 @@ any other: you are responsible for the change, you have run the checks above, an
 declare AI tool usage for code (even [the Linux kernel dropped obligatory AI confessions](https://www.theregister.com/ai-and-ml/2026/10/14/linux-kernel-devs-drop-obligatory-confession-of-ai-tool-usage/5303140)).
 Whether it was AI-assisted or typed by hand doesn't matter. Only mention it if you are submitting media assets (images,
 music or video) generated directly by AI models.
+
+### Debugging with an agent
+
+The port has a debug channel, and an MCP server on top of it (`psxstack/tools/mcp`, registered for Claude Code by the
+repository's `.mcp.json`): an agent can start the game, press buttons, step frames, read and write memory by symbol name
+and take screenshots, deterministically (every call lands between two vsyncs). What it cannot do well is *get to* a
+screen: a story state, an inn, the right map takes a person seconds and an agent dozens of blind attempts.
+
+So let the agent start from a play session of yours instead of guessing:
+
+1. Play to the problem once, with a **copy** of your card (never the live one) and `--record`:
+   ```sh
+   mkdir -p .dumps/rec
+   cp ~/.local/share/dw2003/card1.mcd .dumps/rec/c1.mcd
+   cp ~/.local/share/dw2003/card1.def.json .dumps/rec/c1.def.json
+   build/port-sdl/dw2003 --disc iso/dw2003.cue --window --memcard1 .dumps/rec/c1.mcd --record .dumps/rec/run.json
+   ```
+   The record, written when the window closes, holds every button change by frame.
+2. Give the agent `.dumps/rec/`. It replays the session headless with `tools/replay_record.py`, which saves a state at
+   the end (`--state`); from there the MCP's `state_load`, `mem_write`, `pad_press` and `screenshot` work on the exact
+   screen you saw, and the agent can build its own debug script on top of it.
+
+An agent that cannot reach a screen should say so and ask the person for such a session, not keep guessing inputs. A
+savestate belongs to one binary (rebuilding invalidates it); the record and the card do not, so keep those.
