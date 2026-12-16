@@ -441,6 +441,7 @@ void fightstg_item_menu_update();
 void fightstg_tech_menu_update();
 void fightstg_cursor_update();
 void fightstg_battle_draw_quad(s32 layer_id, s32 depth, DVECTOR *pos, CVECTOR *colors, s32 semi);
+void fightstg_battle_draw_quad_opaque(s32 layer_id, s32 depth, void *pos, void *colors);
 void *fightstg_models_get(s32 id);
 
 /* An action's script parameters (fightstg_item_run_script's default case): -1 ends the table. */
