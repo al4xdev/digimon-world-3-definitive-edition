@@ -170,7 +170,7 @@ const unsigned char *def_super_talk_text(void) {
 static unsigned char il_name_show[SH_TEXT], il_place_show[SH_IL_PLACES][SH_TEXT], il_row_show[SH_IL_ROWS][SH_TEXT],
     il_name_buf[SH_TEXT], il_lv_buf[24], il_place_buf[SH_IL_PLACES][SH_TEXT], il_more_buf[SH_TEXT],
     il_hold_buf[SH_TEXT], il_tabname_buf[SH_TEXT], il_tabcnt_buf[16], il_row_buf[SH_IL_ROWS][SH_TEXT],
-    il_num_buf[SH_IL_ROWS][16], il_l_buf[8], il_r_buf[8];
+    il_num_buf[SH_IL_ROWS][16], il_l_buf[16], il_r_buf[16], il_hint_buf[160];
 
 static unsigned char row_lv[SH_ROWS][16], info_where[SH_TEXT], info_detail[SH_TEXT], info_note[SH_TEXT],
     deb_line[SH_TEXT], deb_skin[SH_TEXT], dos_lv_buf[24], dos_skin_buf[SH_TEXT], dos_tip_buf[SH_TEXT];
@@ -527,8 +527,8 @@ static void items_open(void) {
     s32 r;
 
     sh.board_n = sh.count;
-    sh_ascii_glyphs("L1", il_l_buf, sizeof(il_l_buf));
-    sh_ascii_glyphs("R1", il_r_buf, sizeof(il_r_buf));
+    sh_ascii_glyphs(port_button_label(PORT_BUTTON_TAB_PREV), il_l_buf, sizeof(il_l_buf)); /* the player's own buttons */
+    sh_ascii_glyphs(port_button_label(PORT_BUTTON_TAB_NEXT), il_r_buf, sizeof(il_r_buf));
     sh.il_l = sh_window(1, 8, 26);
     sh.il_l->set_text(sh.il_l, il_l_buf, -1);
     sh.il_l->set_palette(sh.il_l, SH_PAL_HOT);
@@ -570,7 +570,8 @@ static void items_fill(void) {
     sh.il_wait = 0;
     sh.il_tick0 = sh.tick;
     sh.title->set_text(sh.title, (u8 *)def_str_IlTitle, -1);
-    sh.hint->set_text(sh.hint, (u8 *)def_str_IlKeys, -1);
+    port_button_expand(def_str_IlKeys, il_hint_buf, sizeof(il_hint_buf));
+    sh.hint->set_text(sh.hint, il_hint_buf, -1);
 
     /* the tab: the town its shops stand in, or the Black Market */
     p = 0;
@@ -1732,4 +1733,5 @@ void def_superhunt_screen_savestate(struct PortState *s) {
     PORT_STATE_VAR(s, il_num_buf);
     PORT_STATE_VAR(s, il_l_buf);
     PORT_STATE_VAR(s, il_r_buf);
+    PORT_STATE_VAR(s, il_hint_buf);
 }
