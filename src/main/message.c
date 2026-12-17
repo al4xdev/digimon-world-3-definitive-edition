@@ -12,6 +12,10 @@
 #include "psyq/libgpu.h"
 #include "psyq/libgte.h"
 
+#if defined(PC_PORT) && defined(PSXSTACK_SDL)
+#include "../../psxstack/runtime/render_gpu_ghost.h"
+#endif
+
 /* message_draw_window's per-character state (on its stack), arg2 of the control-code handlers. */
 typedef struct MessageDrawState {
     /* 0x00 */ union {
@@ -1618,7 +1622,43 @@ void message_dialog_move(MessageDialog *obj, s32 x, s32 y) {
     }
 }
 
+#if defined(PC_PORT) && defined(PSXSTACK_SDL)
+static void message_dialog_update_ghost_occlusion(MessageDialog *obj) {
+    MessageOffset *fill;
+    s32 dx;
+
+    if (obj == NULL) {
+        return;
+    }
+    if (obj->base.state == OBJECT_STATE_END) {
+        render_gpu_ghost_clear_occlusion(obj);
+        return;
+    }
+    if (obj->type < 0 || obj->type >= 4) {
+        return;
+    }
+
+    fill = &message_dialog_layouts[obj->type].fill_pos;
+    dx = (obj->type == 0 || obj->type == 1) ? obj->width : 0;
+
+    /*
+     * The dialog fill is the stable inner rectangle. Extend it over the frame
+     * so the GPU-composited Ghost cannot cover the window border or text.
+     */
+    render_gpu_ghost_occlude_rect(
+        obj,
+        obj->x + fill->x - dx - 12,
+        obj->y + fill->y - 12,
+        obj->width + 24,
+        obj->height + 24
+    );
+}
+#endif
+
 void message_dialog_update(MessageDialog *obj, MessageDialogData *data) {
+#if defined(PC_PORT) && defined(PSXSTACK_SDL)
+    message_dialog_update_ghost_occlusion(obj);
+#endif
     switch (obj->base.state) {
     case OBJECT_STATE_INIT:
     default:
@@ -1873,8 +1913,12 @@ s32 message_code_lengths[] = { 1, 2, 3, 2, 5, 3, 3, 2, 3, 2, 0 };
 
 /* Read through a word-returning slot: a bare 8/16-bit return leaves the register's upper bits undefined on the host (the
  * PS1 sign-extended them), so the slot gets this word-returning wrapper (the title's black screen was one such). */
+#ifdef PC_PORT
 static s32 message_decode_char_word(u8 *text, u8 arg1, MessageFont *font) {
     return message_decode_char(text, arg1, font);
 }
 
 MessageModule message_module = { message_fonts, message_code_lengths, message_load_font, message_decode_char_word };
+#else
+MessageModule message_module = { message_fonts, message_code_lengths, message_load_font, (s32 (*)(u8 *, u8, MessageFont *))message_decode_char };
+#endif
