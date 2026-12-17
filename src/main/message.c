@@ -13,7 +13,7 @@
 #include "psyq/libgte.h"
 
 #if defined(PC_PORT) && defined(PSXSTACK_SDL)
-#include "../../psxstack/runtime/render_gpu.h"
+#include "../../psxstack/runtime/render_gpu_ghost.h"
 #endif
 
 /* message_draw_window's per-character state (on its stack), arg2 of the control-code handlers. */
