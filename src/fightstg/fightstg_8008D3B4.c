@@ -4020,8 +4020,7 @@ static void fightstg_p4_preview_tick(void) {
             slots->add(slots, 1, fightstg_p4.preview_pending_id, 1);
             p1 = slots->get_params(slots, 1);
             if (p0 != NULL && p1 != NULL) {
-                p1->pos = p0->pos;
-                p1->rot = p0->rot;
+                slots->reset_pos(slots, 1);
                 p0->layers[0].shown = 0;
                 p1->layers[0].shown = 1;
                 fightstg_p4.preview_active = 1;
