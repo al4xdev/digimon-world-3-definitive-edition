@@ -52,6 +52,22 @@
 #define fieldstg_ghost_last_sprite_file (fieldstg_ghost_state_get()->last_sprite_file)
 #define fieldstg_ghost_last_anim_scripts (fieldstg_ghost_state_get()->last_anim_scripts)
 #define fieldstg_ghost_has_last_sample (fieldstg_ghost_state_get()->has_last_sample)
+#define fieldstg_ghost_playback_rng (fieldstg_ghost_state_get()->playback_rng)
+
+/* Ghost playback must not consume the game's RNG: doing so changes encounters, drops and
+ * replay state hashes. This stream is deliberately local and reset with the Ghost state. */
+static u32 fieldstg_ghost_random(void) {
+    u32 value = fieldstg_ghost_playback_rng;
+
+    if (value == 0) {
+        value = 0x6D2B79F5;
+    }
+    value ^= value << 13;
+    value ^= value >> 17;
+    value ^= value << 5;
+    fieldstg_ghost_playback_rng = value;
+    return value;
+}
 
 static FieldstgGhostMapStorage *fieldstg_ghost_find_map(s32 map_id, s32 create) {
     FieldstgGhostMapStorage *free_slot = NULL;
@@ -232,17 +248,11 @@ static void fieldstg_ghost_record_local_sample(FieldstgActor *player) {
     sample->frame_file = (u32)player->frame_file;
     sample->frame_x = player->frame_x;
     sample->frame_y = player->frame_y;
-    sample->anim = player->anim;
-    sample->step =
-        (player->base.step == 0x4D || player->base.step == 0x4E) ? 1 : 0;
-    sample->sprite_file = (u32)player->sprite_file;
-    memcpy(sample->anim_scripts, player->anim_scripts,
-           sizeof(sample->anim_scripts));
 
     if ((fieldstg_ghost_recording_count % 60) == 1) {
-        port_log("ghost record: map=%d sample=%d dir=%d anim=%d frame=%08X pos=(%d,%d) time=%u",
+        port_log("ghost record: map=%d sample=%d dir=%d frame=%08X pos=(%d,%d) time=%u",
                  map_id, fieldstg_ghost_recording_count,
-                 sample->dir, sample->anim, sample->frame_file,
+                 sample->dir, sample->frame_file,
                  sample->x, sample->y, sample->timestamp);
     }
 
@@ -250,7 +260,8 @@ static void fieldstg_ghost_record_local_sample(FieldstgActor *player) {
     fieldstg_ghost_last_y = player->pixel_pos.y << 8;
     fieldstg_ghost_last_dir = player->dir;
     fieldstg_ghost_last_anim = player->anim;
-    fieldstg_ghost_last_anim_slow = sample->step;
+    fieldstg_ghost_last_anim_slow =
+        (player->base.step == 0x4D || player->base.step == 0x4E) ? 1 : 0;
     fieldstg_ghost_last_sprite_file = (u32)player->sprite_file;
     memcpy(fieldstg_ghost_last_anim_scripts, player->anim_scripts,
            sizeof(fieldstg_ghost_last_anim_scripts));
@@ -288,6 +299,7 @@ void fieldstg_ghost_reset(void) {
     memset(fieldstg_ghost_last_anim_scripts, 0,
            sizeof(fieldstg_ghost_last_anim_scripts));
     fieldstg_ghost_has_last_sample = 0;
+    fieldstg_ghost_playback_rng = 0x6D2B79F5;
 
     fieldstg_ghost_config.enabled = 0;
     fieldstg_ghost_config.actor_id = 0;
@@ -408,7 +420,7 @@ void fieldstg_ghost_playback_update(void) {
 
             if (map->playback_elapsed[i] >= map->track_duration[i]) {
                 map->playback_active[i] = 0;
-                map->playback_wait_frames[i] = 300 + (pad_random.next() % 301);
+                map->playback_wait_frames[i] = 300 + (fieldstg_ghost_random() % 301);
             }
         } else if (map->playback_wait_frames[i] > 0) {
             map->playback_wait_frames[i]--;

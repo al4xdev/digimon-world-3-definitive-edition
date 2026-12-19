@@ -15,6 +15,7 @@
 #include "psyq/libmcrd.h"
 #ifdef PC_PORT
 #include "port/game/definitive.h"
+extern void fieldstg_ghost_reset(void);
 #endif
 #include "stgmcard.h"
 
@@ -1279,6 +1280,11 @@ void stgmcard_screen_run(StgmcardScreen *obj, StgmcardScreenData *data) {
                 obj->status = 8;
                 stgmcard_screen_report_after_slots(obj, data);
             } else {
+#ifdef PC_PORT
+                /* A loaded card is a new Local Ghost session; do not retain tracks from the
+                 * save that was active before the load. */
+                fieldstg_ghost_reset();
+#endif
                 *(StgmcardSaveData *)&gamestate_data = *(StgmcardSaveData *)stgmcard_module.save;
 #ifdef PC_PORT
                 def_playclock_anchor();
