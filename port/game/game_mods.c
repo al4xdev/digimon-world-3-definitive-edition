@@ -551,7 +551,7 @@ static void bt_frame(struct PortMod *mod) {
 int port_mod_ai_raider;
 
 static const PortModOption ai_raider_options[] = {
-    { .id = "enabled", .type = PORT_MOD_BOOL, .def = "true", .applies = "restart" },
+    { .id = "enabled", .type = PORT_MOD_BOOL, .def = "false", .applies = "restart" },
 };
 
 static void ai_raider_start(struct PortMod *mod) {
@@ -600,16 +600,6 @@ void port_battle_text_log(const u8 *text) {
     }
     out[n] = '\0';
     port_log("battle text: frame %ld: %s", port_frames, out);
-}
-
-int port_mod_ai_raider;
-
-static const PortModOption ai_raider_options[] = {
-    { .id = "enabled", .type = PORT_MOD_BOOL, .def = "true", .applies = "restart" },
-};
-
-static void ai_raider_start(struct PortMod *mod) {
-    port_mod_ai_raider = mod->values[0].number != 0;
 }
 
 static PortMod game_mod_table[] = {
