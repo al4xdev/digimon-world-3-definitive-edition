@@ -27,11 +27,7 @@ extern int port_audio_music_start(const char *path);
 #endif
 
 #define RAIDER_MAP_UNUSED (-1)
-#ifdef __ANDROID__
-#define RAIDER_INTERVAL_SECONDS 600 /* Android test cadence: 10 minutes */
-#else
-#define RAIDER_INTERVAL_SECONDS 1200 /* Windows/default global 20-minute invasion cadence */
-#endif
+#define RAIDER_INTERVAL_SECONDS 300 /* Red Phantom spawn cadence on Windows and Android: 5 minutes */
 #define RAIDER_PATH_SIDE 64
 #define RAIDER_PATH_CELLS (RAIDER_PATH_SIDE * RAIDER_PATH_SIDE)
 #define RAIDER_PATH_CELL_PIXELS 8
@@ -793,7 +789,7 @@ void def_raider_frame(void) {
         || fieldstg_stage.title_shown || fieldstg_stage.actor_busy || gamestate_data.funcs.get_map == NULL) {
         return;
     }
-    /* Pause the global three-minute clock through a normal battle and any
+    /* Pause the global five-minute clock through a normal battle and any
      * floating Rush results panel. Resume only after the field is interactive. */
     if (raider.battle_paused) {
         if (def_rush_panel_up()) {
@@ -892,7 +888,7 @@ void def_raider_frame(void) {
         return;
     }
     /* Leaving an inn does not force an encounter. The interval clock continued
-     * while inside, so spawn immediately only if the 10/20-minute cooldown has
+     * while inside, so spawn immediately only if the five-minute cooldown has
      * already completed; otherwise wait for its remaining time. */
     if (raider.inn_suppressed) {
         raider.inn_suppressed = 0;
