@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-19
 
-This note records the verified state and local work in `/home/nanda/projects/dw3`. It is a continuity note, not a replacement for `AGENTS.md` or the repository's Git safety rules.
+This note records the verified state and local work in `<workspace>/dw3`. It is a continuity note, not a replacement for `AGENTS.md` or the repository's Git safety rules.
 
 ## Build output preference
 
@@ -40,7 +40,7 @@ This note records the verified state and local work in `/home/nanda/projects/dw3
 
 - Repository-local effective Git author and committer are `mostdeep123 <faziletfazilet61@gmail.com>`; both `git var GIT_AUTHOR_IDENT` and `git var GIT_COMMITTER_IDENT` confirmed this. No global identity change was needed.
 - `gh auth login --hostname github.com --git-protocol https --web` completed via GitHub's device login after WSL could not launch a browser (`xdg-open`/`wslview` unavailable). A read-only check then confirmed `gh auth status` is authenticated as `mostdeep123`, with `gist`, `read:org`, `repo`, and `workflow` scopes. Do not store or repeat the token.
-- `gh` reported that no secure credential store was available and saved its credential in plain text in `/home/nanda/.config/gh/hosts.yml`. The token was not read or copied; consider configuring a credential helper if desired.
+- `gh` reported that no secure credential store was available and saved its credential in plain text in `$XDG_CONFIG_HOME/gh/hosts.yml`. The token was not read or copied; consider configuring a credential helper if desired.
 - GitHub connector confirmed main PR #51 and PSXStack PR #3 are both open and not merged; both PR heads match the recorded SHAs above.
 
 ## Memory Card Import implementation
@@ -114,7 +114,7 @@ ca5af64804a3c84c740b1d399e36e49dc675ac07e0c50ffb4bba7a5f22b996be  dist/dw2003-0.
 
 ## Android Ghost viewport clipping fix (2026-12-17)
 
-- Screenshot `/mnt/c/Users/Nanda/Downloads/dw3bug.png` shows a Local Ghost sprite bleeding into the Android touch controls in the letterboxed margin. The GPU Ghost pass used a full-swapchain scissor, so a Ghost sample outside the game viewport could draw over that margin.
+- Screenshot `<downloads>/dw3bug.png` shows a Local Ghost sprite bleeding into the Android touch controls in the letterboxed margin. The GPU Ghost pass used a full-swapchain scissor, so a Ghost sample outside the game viewport could draw over that margin.
 - In `psxstack/runtime/render_gpu.c`, the Ghost pass now uses the computed game viewport rectangle as its scissor under `__ANDROID__`. The non-Android branch retains the prior full-swapchain scissor; Windows rendering code path is unchanged.
 - Android release builds succeeded for arm64-v8a and armeabi-v7a at version 0.0.4 / versionCode 4. Both APKs pass `apksigner verify`, have the expected ABI library, and use the same signer certificate as the existing 0.0.2 APKs.
 - The Windows `dw2003.exe` target also rebuilt successfully from `build/port-win-import`; the `__ANDROID__` guard leaves its prior scissor branch intact.
@@ -182,7 +182,7 @@ ca5af64804a3c84c740b1d399e36e49dc675ac07e0c50ffb4bba7a5f22b996be  dist/dw2003-0.
 - Removed the UI-layer silhouette overlay. The current approach uses the game's normal textured actor draw packet, with a bright red semi-transparent tint; the actor sprite is no longer suppressed. This avoids allocating custom ghost polygons on the UI layer and keeps the alert's OT ordering intact.
 - Found a likely root cause in actor setup: Raider creation hard-coded `vram_place = 0`, which aliases `fieldstg_stage.vram_places[2]`, the same sprite VRAM place used by the player actor. This can overwrite/flicker the player and Raider textures and make the Raider invisible. Raider spawn now scans active field actors for used VRAM places and selects a free, valid slot before creating the actor.
 - Nanda then confirmed that the Raider still did not render after the unique-VRAM change. A second likely cause is instantiating the player's special field ID as a placed NPC. Raider now uses actor ID 2, which is the game's known-good base character sprite ID, and logs its sprite file and chosen VRAM slot when it spawns.
-- Read the newest Windows log at `/mnt/c/Users/Nanda/AppData/Roaming/dw2003/logs/game.log`. It records Raider spawn on map `0x2AB` at `(280,382)` with sprite file `0x01870070` and VRAM place 3, followed by a successful contact battle. It has no per-frame sprite-update or actor-draw evidence, so it cannot yet explain why the actor is invisible.
+- Read the newest Windows log at `<app-data>/dw2003/logs/game.log`. It records Raider spawn on map `0x2AB` at `(280,382)` with sprite file `0x01870070` and VRAM place 3, followed by a successful contact battle. It has no per-frame sprite-update or actor-draw evidence, so it cannot yet explain why the actor is invisible.
 - Nanda ran the diagnostic build. The log still records Raider spawn/contact, but contains none of the `raider sprite update` or `raider draw callback` messages. This narrows the fault to the actor not reaching the normal update/draw path, or the Raider identity predicate not matching there.
 - The next log showed the actor repeatedly in state 0 (INIT), with `loading=0`, zero frame dimensions, and its spawn position unchanged. FIELDSTG's manager normally runs actors from its `party`/`actors` child arrays; the independently created Raider was never registered there. This is the confirmed reason it never reached sprite loading or its draw callback.
 - `def_raider_frame()` now calls `heap_objects.try_run()` exactly once per frame for the standalone Raider object, then observes/removes it if it ends. The Windows target rebuilt and `build/import-artifacts/` executable/PDB were refreshed; checksum verification and `git diff --check` passed. Nanda later confirmed the Raider is visible.
@@ -267,7 +267,7 @@ ca5af64804a3c84c740b1d399e36e49dc675ac07e0c50ffb4bba7a5f22b996be  dist/dw2003-0.
 - Ghost follow-up items from Alex: use a local PRNG during playback so encounters/drops and `state_hash` remain deterministic; reset Ghost state when switching saves or returning to title; reduce `FieldstgGhostSample` memory; fix GPU occlusion-copy parity, software alpha/widescreen padding, and PC viewport scissoring. These are follow-up tasks, not automatic changes.
 - Alex supports a separate launcher save import/export and game-log export PR against `main`. This aligns with Memory Card Import, but must not be mixed into Ghost or Raider changes without direction.
 - Alex described multiplayer as a later staged system: server-authoritative presence/movement/map transitions first, safe zones and cooldowns, then battles. An early PvP milestone may use a local AI-controlled battle snapshot instead of real-time PS1 lockstep; this is design guidance only.
-- Alex shared `C:\Users\Nanda\Downloads\DW3-Definitive-Zona-Fractal-v4-Maintainer-Brief.md`, branch `1.0-new-mode`, HEAD `7281c6e`. Treat it as upstream design/reference context, not proof that those commits exist in this checkout.
+- Alex shared `<downloads>\\DW3-Definitive-Zona-Fractal-v4-Maintainer-Brief.md`, branch `1.0-new-mode`, HEAD `7281c6e`. Treat it as upstream design/reference context, not proof that those commits exist in this checkout.
 - Zona Fractal (`LIMIT BREAK`) is a modular Tarkov-style roguelite endgame. Its persistent state belongs in the extended `.def.json` save and must stay isolated from vanilla `.mcd` saves. The brief defines 10 Sephiroth Paths (`Malkuth` through `Keter`), a Hub, Endless Tower, and hidden `Da'at` unlocked by 100% Bestiary coverage.
 - The brief reports Waves 1A, 1B and 2 complete at `7281c6e`: stabilized 15 minigames, 239/239 Bestiary coverage, schema 5→6 launcher sync, economy, 24-node upgrade tree, six-level cards, atomic expansion commits, weather/title/audio foundations, and initial Cabala/Extraction UI. This checkout has not been verified against that branch; do not claim these features exist here without source checks.
 - Before Waves 3–7, Zona Fractal is planned to pivot to an SDL3 GPU-exclusive frontend: entry gate, unified canvas, animated Cabala Hub/transition map, pure-geometry Tetris artifact backpack, hybrid step/time Encounter Compass, card UI/fusion, Da'at, Dev Boss, BlackGuilmon, and full E2E QA.
