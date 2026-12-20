@@ -11,9 +11,8 @@
 #include "fightstg.h"
 
 #ifdef PC_PORT
-extern int port_audio_music_active(void);
-extern void port_audio_music_stop(void);
 extern int def_raider_battle_active(void);
+extern void def_raider_battle_end(void);
 #endif
 
 /* WFIGHTMN: the battle overlay FIGHTSTG loads (file 0x208) for a normal battle. Its main object
@@ -342,9 +341,7 @@ void wfightmn_main_update(WfightmnMain *obj, WfightmnMainData *data) {
             case 1:
                 if (sound_module.is_loading() == 0) {
 #ifdef PC_PORT
-                    if (!port_audio_music_active() && !def_raider_battle_active()) {
-                        sound_module.play(records_state.music);
-                    }
+                    sound_module.play(records_state.music);
 #else
                     sound_module.play(records_state.music);
 #endif
@@ -508,18 +505,13 @@ void wfightmn_main_update(WfightmnMain *obj, WfightmnMainData *data) {
                 }
             }
             if (!found) {
-                if (!port_audio_music_active() && !def_raider_battle_active()) {
-                    sound_module.play(records_state.music);
-                }
+                sound_module.play(records_state.music);
                 obj->status_sound = 0;
             }
         }
         break;
     case OBJECT_STATE_DONE:
     case OBJECT_STATE_END:
-#ifdef PC_PORT
-        port_audio_music_stop();
-#endif
         break;
     }
 }
@@ -890,9 +882,7 @@ void wfightmn_battle_end(WfightmnMain *obj, WfightmnMainData *data) {
         /* The host-side Red Phantom track must be stopped before any result
          * transition, especially Game Over, because the battle heap may be
          * reclaimed before OBJECT_STATE_END gets another update. */
-        port_audio_music_stop();
         if (def_raider_battle_active()) {
-            /* Also clear the internal boss SEP before the Game Over map starts its own music. */
             sound_module.stop_all();
         }
 #endif
@@ -942,6 +932,7 @@ void wfightmn_battle_end(WfightmnMain *obj, WfightmnMainData *data) {
             gamestate_data.funcs.set_next_map(0xE00, 0);
             break;
         }
+        def_raider_battle_end();
         break;
     }
 }

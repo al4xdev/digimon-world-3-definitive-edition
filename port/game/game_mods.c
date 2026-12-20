@@ -1,5 +1,5 @@
 /* The game's built-in mods (docs/LAUNCHER.md "Built-in mods"; psxstack/game.h game_mods): skip_dialogues,
- * battle_animations, preset_language, widescreen, led_bar, battle_menu and battle_text
+ * battle_animations, preset_language, widescreen, led_bar, battle_menu, battle_text and ai_raider
  * (and, after them, the handheld's features and the player's pad.map), as PortMod records the
  * runtime's engine (psxstack/runtime/mods.c) reads the settings of, gives hotkeys to and runs every vsync. Each reaches the game's C through
  * the port_mod_* flags and functions of include/port.h, read inside `#ifdef PC_PORT` blocks. The runtime's own mod,
@@ -591,6 +591,16 @@ void port_battle_text_log(const u8 *text) {
     port_log("battle text: frame %ld: %s", port_frames, out);
 }
 
+int port_mod_ai_raider;
+
+static const PortModOption ai_raider_options[] = {
+    { .id = "enabled", .type = PORT_MOD_BOOL, .def = "true", .applies = "restart" },
+};
+
+static void ai_raider_start(struct PortMod *mod) {
+    port_mod_ai_raider = mod->values[0].number != 0;
+}
+
 static PortMod game_mod_table[] = {
     { .id = "skip_dialogues", .version = "0.1", .options = sd_options,
       .option_count = (int)(sizeof(sd_options) / sizeof(sd_options[0])), .start = sd_start, .frame = sd_frame,
@@ -606,6 +616,8 @@ static PortMod game_mod_table[] = {
     { .id = "battle_menu", .version = "0.1", .options = bm_options, .option_count = BM_OPTIONS, .start = bm_start },
     { .id = "battle_text", .version = "0.1", .options = bt_options,
       .option_count = (int)(sizeof(bt_options) / sizeof(bt_options[0])), .start = bt_frame, .frame = bt_frame },
+    { .id = "ai_raider", .version = "0.1", .options = ai_raider_options,
+      .option_count = (int)(sizeof(ai_raider_options) / sizeof(ai_raider_options[0])), .start = ai_raider_start },
 };
 
 /* The data mods the runtime hands over (psxstack docs/LAUNCHER.md "Data mods"): sprite packs, "sprites". */

@@ -1635,9 +1635,6 @@ FightstgEffect *fightstg_effect_create(s32 id, SVECTOR *pos) {
 }
 
 #ifdef PC_PORT
-extern int port_audio_music_active(void);
-extern void port_audio_music_stop(void);
-
 static s32 def_digivolve_hold;
 static s32 def_digivolve_skipped;
 
@@ -1743,12 +1740,6 @@ void fightstg_digivolve_update(FightstgDigivolve *obj, FightstgDigivolveData *da
 #ifdef PC_PORT
                 def_digivolve_hold = 0;
                 def_digivolve_skipped = 0;
-                /* Host-side Red Phantom music is outside LIBSND. Stop it before the
-                 * evolution scene so the normal battle track can resume once the
-                 * scene reaches its final step without mixing two music sources. */
-                if (port_audio_music_active()) {
-                    port_audio_music_stop();
-                }
 #endif
                 sound_module.load_extra_bank(0x45);
                 obj->base.next_substep(obj);

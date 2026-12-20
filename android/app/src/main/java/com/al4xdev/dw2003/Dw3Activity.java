@@ -45,32 +45,11 @@ public class Dw3Activity extends SDLActivity {
             dir.mkdirs();
             new File(dir, "game").mkdirs();
             new File(dir, "logs").mkdirs();
-            installBundledAudio(dir);
             try {
                 nativeSetFilesDir(dir.getAbsolutePath());
             } catch (Throwable ignored) {}
         }
         enableImmersiveMode();
-    }
-
-    /* Keep the Ghost battle track beside the native runtime. The native port changes its working directory to this
-     * app-files directory before the game starts, so the same audio/red-ghost-battle.mp3 path works on Android and PC. */
-    private void installBundledAudio(File dir) {
-        File audioDir = new File(dir, "audio");
-        File target = new File(audioDir, "red-ghost-battle.mp3");
-        try {
-            audioDir.mkdirs();
-            if (target.isFile() && target.length() > 1000000) return;
-            File part = new File(target.getAbsolutePath() + ".part");
-            try (InputStream in = getAssets().open("audio/red-ghost-battle.mp3");
-                 OutputStream out = new FileOutputStream(part)) {
-                byte[] buffer = new byte[32768];
-                int n;
-                while ((n = in.read(buffer)) != -1) out.write(buffer, 0, n);
-                out.flush();
-            }
-            if (!part.renameTo(target)) part.delete();
-        } catch (Throwable ignored) {}
     }
 
     @Override

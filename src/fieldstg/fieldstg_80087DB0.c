@@ -3595,7 +3595,9 @@ void fieldstg_rush_frame(void);
 int def_raider_is_actor(const void *actor);
 void def_raider_collision_log(FieldstgActor *actor, s32 attempted_x, s32 attempted_y);
 #endif
+#ifdef PC_PORT
 void def_raider_frame(void);
+#endif
 
 void fieldstg_camera_update(FieldstgCamera *obj) {
     FieldstgPos dist;
@@ -3617,7 +3619,9 @@ void fieldstg_camera_update(FieldstgCamera *obj) {
     case OBJECT_STATE_DONE:
         break;
     case OBJECT_STATE_RUN:
-        def_raider_frame(); /* opt-in AI Raider; separate from passive Local Ghosts on all supported ports */
+#ifdef PC_PORT
+        def_raider_frame(); /* opt-in AI Raider; separate from passive Local Ghosts on the host ports */
+#endif
         switch (obj->base.step) {
         case 0:
 #ifdef PC_PORT
