@@ -1,5 +1,6 @@
 #include "../../src/fieldstg/fieldstg_ghost_state.h"
 #include "../../src/fieldstg/fieldstg_ghost.h"
+#include "savestate.h"
 
 /*
  * Keep Local Ghost data outside the replaceable FIELDSTG overlay. The map
@@ -15,4 +16,13 @@ FieldstgGhostState *fieldstg_ghost_state_get(void) {
  * overlay continues to own the actual reset implementation. */
 void def_fieldstg_ghost_reset(void) {
     fieldstg_ghost_reset();
+}
+
+/* Tracks and decoded textures are heap allocations outside the savestate stream. A loaded
+ * state must not reuse those allocations as if their contents had been restored. Start a
+ * fresh Ghost session; normal field frames will record/rebuild it from the resumed player. */
+void def_fieldstg_ghost_savestate(struct PortState *s) {
+    if (port_state_loading(s)) {
+        fieldstg_ghost_reset();
+    }
 }

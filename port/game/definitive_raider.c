@@ -42,6 +42,8 @@ extern s32 fieldstg_actor_box_count;
 #define RAIDER_TARGET_REPATH_PIXELS 32
 #define RAIDER_ROUTE_TRAIL_SIZE 64
 #define RAIDER_BLOCKED_CELLS 8
+/* Battle 1 is only the engine bootstrap record; raider_battle_flag is the real
+ * discriminator and the sentinel below is used after setup. */
 #define RAIDER_BATTLE 1
 #define RAIDER_BATTLE_SENTINEL 0x7FFE
 #define RAIDER_BATTLE_STAGE 17
@@ -950,6 +952,13 @@ void def_raider_savestate(struct PortState *s) {
     PORT_STATE_VAR(s, raider_cached_route);
     PORT_STATE_VAR(s, raider_cached_route_count);
     PORT_STATE_VAR(s, raider_cached_route_index);
+    /* Raider actors/notices and their pursuit caches belong to the replaceable field heap.
+     * They are not independently serialized, so discard a field invasion after a load rather
+     * than allowing a stale heap pointer to run. A savestate captured in the Raider battle is
+     * safe to retain: the battle transition has already disarmed the field actor. */
+    if (port_state_loading(s) && !raider_battle_flag) {
+        def_raider_reset();
+    }
 }
 
 static void raider_remove_actor(void) {

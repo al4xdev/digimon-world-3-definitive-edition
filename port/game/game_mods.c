@@ -547,6 +547,17 @@ static void bt_frame(struct PortMod *mod) {
     port_mod_battle_text = (int)mod->values[BT_MODE].number + 1; /* 1 skip, 2 async */
 }
 
+/* ---- ai_raider: opt-in Red Ghost invasion. */
+int port_mod_ai_raider;
+
+static const PortModOption ai_raider_options[] = {
+    { .id = "enabled", .type = PORT_MOD_BOOL, .def = "true", .applies = "restart" },
+};
+
+static void ai_raider_start(struct PortMod *mod) {
+    port_mod_ai_raider = mod->values[0].number != 0;
+}
+
 void port_battle_text_log(const u8 *text) {
     char out[256];
     size_t n = 0;
@@ -643,6 +654,7 @@ void game_savestate(struct PortState *s) {
     PORT_STATE_VAR(s, bm_memory);
     PORT_STATE_VAR(s, port_field_slots); /* widescreen's field tile slots and the width in force: the next vsync reads them */
     PORT_STATE_VAR(s, port_field_wide);
+    def_fieldstg_ghost_savestate(s);
     def_savestate(s); /* the definitive combat's battle state (port/game/definitive.c) */
 }
 

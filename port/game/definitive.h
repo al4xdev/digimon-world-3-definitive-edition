@@ -969,6 +969,8 @@ void def_map_banner_frame(void);
 void def_map_banner_reset(void);
 int def_map_banner_up(void);
 void def_map_banner_savestate(struct PortState *s);
+void def_fieldstg_ghost_reset(void);
+void def_fieldstg_ghost_savestate(struct PortState *s);
 /* Windows AI-raider prototype: called once per field camera frame; ghosts remain passive. */
 void def_raider_frame(void);
 int def_raider_is_actor(const void *actor);

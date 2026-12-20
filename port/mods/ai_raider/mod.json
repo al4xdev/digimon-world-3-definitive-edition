@@ -10,6 +10,6 @@
   "options": [
     { "id": "enabled", "name": "Enable AI Raider",
       "description": "Allow the Red Ghost to appear after its cooldown.",
-      "type": "bool", "default": true, "applies": "restart" }
+      "type": "bool", "default": false, "applies": "restart" }
   ]
 }
