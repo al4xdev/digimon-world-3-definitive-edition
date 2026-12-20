@@ -7,12 +7,12 @@ typedef struct FieldstgGhostSample {
     int x;
     int y;
     int dir;
-    int map_id;
     unsigned int timestamp;
     unsigned int frame_file;
     int frame_x;
     int frame_y;
 } FieldstgGhostSample;
+typedef char FieldstgGhostSampleMustBe28Bytes[(sizeof(FieldstgGhostSample) == 28) ? 1 : -1];
 typedef struct FieldstgGhostConfig {
     int enabled;
     int actor_id;

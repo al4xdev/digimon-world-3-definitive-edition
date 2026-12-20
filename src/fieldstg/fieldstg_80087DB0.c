@@ -243,7 +243,6 @@ static void fieldstg_ghost_record_local_sample(FieldstgActor *player) {
     sample->x = player->pixel_pos.x << 8;
     sample->y = player->pixel_pos.y << 8;
     sample->dir = player->dir;
-    sample->map_id = map_id;
     sample->timestamp = fieldstg_ghost_recording_elapsed;
     sample->frame_file = (u32)player->frame_file;
     sample->frame_x = player->frame_x;
@@ -854,6 +853,7 @@ void fieldstg_manager_update();
 void fieldstg_start_battle(s32 battle);
 #ifdef PC_PORT
 void def_raider_battle_prepare(int battle);
+void def_raider_submarimon_warp(void);
 void def_raider_rush_float_begin(void);
 void def_raider_rush_float_end(void);
 #endif
@@ -4402,6 +4402,11 @@ void fieldstg_actor_start_meter(FieldstgActor *obj, s32 dir, FieldstgPos offset)
 }
 
 void fieldstg_actor_warp(FieldstgActor *obj, u16 *params, s32 type) {
+#ifdef PC_PORT
+    if (obj->base.key2 == 0 && obj->base.key1 == 0x147) {
+        def_raider_submarimon_warp();
+    }
+#endif
     obj->control = NULL;
     obj->base.set_step(obj, 1);
     obj->dir = 0;

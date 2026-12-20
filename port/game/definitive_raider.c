@@ -976,6 +976,27 @@ static void raider_end(void) {
     raider.battle_paused = 0;
 }
 
+/* Submarimon starts a field warp while the camera is still running. Do not call
+ * heap_objects.stop() from that callback: the warp will end the field heap a
+ * moment later, and mutating the object list here can leave Android stuck in
+ * the transition. The pointers are deliberately dropped; the warp owns the
+ * heap teardown. */
+void def_raider_submarimon_warp(void) {
+    int had_raider = raider.active || raider.actor != NULL || raider_notice != NULL;
+
+    raider.actor = NULL;
+    raider_notice = NULL;
+    raider_notice_ticks = 0;
+    raider.active = 0;
+    raider.target = NULL;
+    raider.waypoint_valid = 0;
+    raider.map_rejoin_pending = 0;
+    raider.battle_paused = 0;
+    if (had_raider) {
+        port_log("raider: suppressed for Submarimon warp");
+    }
+}
+
 /* Battle setup tears down the field manager immediately. Do not stop the standalone actor
  * from inside that same field callback: let the battle/map heap transition reclaim it. */
 static void raider_disarm_for_battle(void) {
@@ -1202,7 +1223,7 @@ void def_raider_frame(void) {
     /* Actor 0x147 is the Submarimon riding form. Do not spawn or pursue on the
      * vehicle; the next normal field actor frame may resume the timer safely. */
     if (player->base.key1 == 0x147) {
-        if (raider.active) raider_end();
+        def_raider_submarimon_warp();
         return;
     }
     raider.target = player;
