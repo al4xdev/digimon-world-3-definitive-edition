@@ -83,8 +83,8 @@ static int raider_is_galacticmon(s32 id) {
 /* A compact dark-focused encounter pool. 381 is the dark Imperialdramon Paladin
  * reskin; its battle record is synthesized from 382 by def_raider_record(). */
 static const s16 raider_dark_roster[] = {
-    381, 383, 444, 312, 382, 37, 223, 217,
-    170, 244, 302, 364, 365, 236, 247,
+    381, 382, 383, 444, 312, 37, 223, 217,
+    170, 244, 302, 365, 236, 247,
 };
 
 static void raider_pool_add(s32 id) {
@@ -118,7 +118,7 @@ static void raider_pool_build(void) {
         }
         if (available) raider_pool_add(id);
     }
-    port_log("raider: built dark roster %d/15 (dark Imperialdramon, Diaboromon, Black forms, Ghoulmon)",
+    port_log("raider: built dark roster %d entries (Armageddemon, Diaboromon, Black forms, Ghoulmon; Mummymon excluded)",
              raider_pool_count);
 }
 
