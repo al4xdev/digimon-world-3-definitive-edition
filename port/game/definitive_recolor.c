@@ -89,6 +89,12 @@ void def_recolor_model_added(const void *model, int id) {
     if (id < RC_ENEMY_SLOT_ID) {
         return;
     }
+    if (def_raider_battle_active()) {
+        rc_model = model;
+        rc_kind = DEF_RECOLOR_DARK;
+        port_log("recolor: Ghost battle enemy, dark");
+        return;
+    }
     if (def_finale_enemy_dark()) { /* Extended Final Act: Dark / Mega Galacticmon painted black */
         rc_model = model;
         rc_kind = DEF_RECOLOR_BLACK;
@@ -153,12 +159,12 @@ static unsigned short rotate(unsigned short c, const double m[3][3]) {
     return (unsigned short)(o | (c & 0x8000));
 }
 
-/* The Blast Gauge's dark forms ("paint them black"): the colour's luminance, dimmed to
- * RC_DARK_PCT and tinted RC_DARK_TINT (a little purple), so the shapes still read. 0 stays 0, the STP bit stays, and a
+/* Ghost forms: a fully red palette. Dark source colours become dark red while
+ * bright source colours become bright red; no opaque colour is left black or blue.
+ * The original model and texture shapes remain readable. 0 stays 0, the STP bit stays, and a
  * colour never becomes 0 (transparent). */
-#define RC_DARK_PCT 40
+#define RC_DARK_PCT 100
 static unsigned short darken(unsigned short c) {
-    static const int tint[3] = { 95, 70, 120 }; /* per cent of the dimmed grey for red, green and blue */
     int r = c & 31, g = (c >> 5) & 31, b = (c >> 10) & 31, l, v[3], i;
     unsigned short o;
 
@@ -166,10 +172,10 @@ static unsigned short darken(unsigned short c) {
         return c;
     }
     l = (r * 299 + g * 587 + b * 114) / 1000 * RC_DARK_PCT / 100;
-    for (i = 0; i < 3; i++) {
-        v[i] = l * tint[i] / 100;
-        v[i] = v[i] > 31 ? 31 : v[i];
-    }
+    v[0] = l + 4;                                                /* red body/highlight */
+    v[1] = l / 4;                                                /* restrained red-orange edge */
+    v[2] = l / 5;                                                /* restrained red-violet edge */
+    for (i = 0; i < 3; i++) v[i] = v[i] > 31 ? 31 : v[i];
     o = (unsigned short)(v[0] | v[1] << 5 | v[2] << 10);
     if (o == 0) {
         o = 1 | 1 << 5 | 1 << 10;

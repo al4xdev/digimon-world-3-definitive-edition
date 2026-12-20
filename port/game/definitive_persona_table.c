@@ -210,5 +210,7 @@ const DefPersona def_personas[] = {
       B_WEAK(WIND | DARK), B_RESIST(THUNDER | FIRE), HUES(190, 100) }, /* Zanbamon, Lv67 (Time Room, Gennai): camaleao */
     { CAMPAIGN(303, 228), KEEP(116), WEAK(WATER | THUNDER), RESIST(FIRE | WIND), PHASES(2),
       B_WEAK(FIRE | WIND), B_RESIST(WATER | DARK), HUES(190, 320) }, /* Piedmon, Lv67 (Time Room, Myotismon): camaleao */
+    { CAMPAIGN(1, 381), HUE(250) }, /* Imperialdramon Paladin Mode: the Windows AI-raider's dark palette */
+    { CAMPAIGN(1, 312), POW_PCT(150), SPI_PCT(130) }, /* Ghoulmon: the Windows AI-raider's boosted stats */
 };
 const int def_persona_count = sizeof(def_personas) / sizeof(def_personas[0]);

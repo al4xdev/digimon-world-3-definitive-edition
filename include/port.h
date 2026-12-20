@@ -548,6 +548,8 @@ int def_dri_defeat(void);
 struct FightstgEnemyRecord *def_purify_record(s32 id);
 /* The DRI Gauntlet's stages that are player forms: their enemy records, made from a base species' (definitive_dri_screen.c). */
 struct FightstgEnemyRecord *def_dri_record(s32 id);
+struct FightstgEnemyRecord *def_raider_record(s32 id);
+s32 def_raider_camera_model(s32 id);
 /* The model whose cameras an enemy slot reads (type B records only): a DRI stage's player form, its base species'. */
 s32 def_enemy_camera_model(s32 model_id);
 /* A player form fighting as an enemy (a DRI simulator, the Blast's purification) plays animations authored for the
