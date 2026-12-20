@@ -122,34 +122,25 @@ static void raider_pool_build(void) {
              raider_pool_count);
 }
 
-/* Black Imperialdramon PM reskin (444) is a signature Raider encounter. Give it
- * four tickets while ordinary forms get one, without allowing duplicate slots. */
-static s32 raider_pick_weighted(const s16 *rolled, s32 rolled_count) {
-    s32 i, j, total = 0, ticket;
+/* Pick uniformly from unused roster entries so every Red Ghost species has the same chance. */
+static s32 raider_pick_random(const s16 *rolled, s32 rolled_count) {
+    s32 i, j, available = 0, pick;
     for (i = 0; i < raider_pool_count; i++) {
         int used = 0;
         for (j = 0; j < rolled_count; j++) {
             if (rolled[j] == raider_pool[i]) { used = 1; break; }
         }
-        if (!used) {
-            total += (raider_pool[i] == 381 || raider_pool[i] == 383 || raider_pool[i] == 444 ||
-                      raider_pool[i] == 312) ? 4 : (raider_pool[i] == 382 ? 2 : 1);
-        }
+        if (!used) available++;
     }
-    if (total <= 0) return 0;
-    ticket = pad_random.next() % total;
+    if (available <= 0) return 0;
+    pick = pad_random.next() % available;
     for (i = 0; i < raider_pool_count; i++) {
         int used = 0;
         for (j = 0; j < rolled_count; j++) {
             if (rolled[j] == raider_pool[i]) { used = 1; break; }
         }
         if (used) continue;
-        {
-            s32 weight = (raider_pool[i] == 381 || raider_pool[i] == 383 || raider_pool[i] == 444 ||
-                          raider_pool[i] == 312) ? 4 : (raider_pool[i] == 382 ? 2 : 1);
-            if (ticket < weight) return i;
-            ticket -= weight;
-        }
+        if (pick-- == 0) return i;
     }
     return 0;
 }
@@ -779,7 +770,7 @@ static void raider_start_battle(void) {
             rolled[i] = (s16)(i == 0 ? 381 : 382);
             continue;
         }
-        pick = raider_pick_weighted(rolled, i);
+        pick = raider_pick_random(rolled, i);
         rolled[i] = raider_pool_count > 0 ? raider_pool[pick] : (s16)(i == 0 ? 381 : 382);
         records_state.enemies[i].digimon = rolled[i];
         records_state.enemies[i].level = (s16)(45 + (pad_random.next() % 8));
