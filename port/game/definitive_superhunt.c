@@ -693,6 +693,12 @@ void def_super_reset(void) {
     memset(&run, 0, sizeof(run));
 }
 
+static int valid_target_map(int hunt, int map) {
+    int node = def_map_node(map);
+
+    return node >= 0 && def_map_wild[node] && hunt_map(hunt, map);
+}
+
 void def_super_record_read(const unsigned char *in) {
     int i;
 
@@ -712,10 +718,16 @@ void def_super_record_read(const unsigned char *in) {
     if (st.active >= 0 && (st.lost >= def_super_rares[st.active].hp || !hunt_map(st.active, st.map))) {
         st.lost = 0; /* a record from another table: the target heals and moves */
         st.map = (unsigned short)draw_map(st.active, -1, -1);
+    } else if (st.active >= 0 && !valid_target_map(st.active, st.map)) {
+        st.map = (unsigned short)draw_map(st.active, st.map, -1);
     }
 }
 
 void def_super_savestate(struct PortState *s) {
     PORT_STATE_VAR(s, st);
     PORT_STATE_VAR(s, run);
+    if (port_state_loading(s) && st.active >= 0 && !valid_target_map(st.active, st.map)) {
+        st.map = (unsigned short)draw_map(st.active, st.map, -1);
+        run.set = 0;
+    }
 }
