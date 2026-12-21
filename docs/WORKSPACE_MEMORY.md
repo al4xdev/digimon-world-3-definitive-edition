@@ -386,3 +386,11 @@ This design keeps the Raider separate from passive Local Ghost playback, uses th
 - All failing targets shared the same root cause: the PR removed `port/third_party/dr_libs/dr_mp3.h`, but the pinned PSXStack gitlink still pointed to `a1c2219`, whose `psxstack/runtime/audio.c` and `include/psxstack/port_harness.h` still referenced that header.
 - The selected fix is the review-approved option two: keep the MP3 header and asset removed, and repin the PSXStack submodule to `b10c389` (`fix(renderer): isolate Local Ghost occlusion and viewport`), where the standalone dr_mp3 audio implementation and include were removed.
 - The PR must be rebuilt after this gitlink update. Restoring `dr_mp3.h` is intentionally not used because it would reintroduce the standalone MP3 architecture rejected in Alex's review.
+
+## Red Ghost Android GPU and Submarimon freeze follow-up (2026-12-21)
+
+- Android GPU hitch when the Red Ghost appeared was optimized in `src/fieldstg/fieldstg_80087DB0.c`: the Raider's small textured quad now uses an opaque red tint instead of semi-transparency, avoiding the expensive GPU blending path. Local Ghost rendering remains unchanged.
+- Raider BFS route searches now cache terrain/NPC footprint results per cell for the duration of each search. This avoids repeating the same collision probes during the initial Raider appearance and route reconstruction.
+- The Submarimon transition already uses the PR's safe `def_raider_submarimon_warp()` disarm path, which avoids calling `heap_objects.stop()` while FIELDSTG replaces its actor heap. The cherry-picked change preserves that safer implementation.
+- Windows `dw2003.exe` rebuilt successfully after the fix. Android `0.0.30` arm64-v8a and armeabi-v7a APKs both built successfully and were copied to `build/import-artifacts/`. APK ABI contents were checked and `git diff --check` passed. Device-side Submarimon verification remains pending.
+- Current artifact SHA256: Windows `dw2003.exe` `0b7b041806c8122db9ad846a0a2c203986f22e8648464a2cc479feb1a935856b`; Android arm64 `5bd3582dfd64ed0ecfc69afd5d9864e2acc800b3490de69601c513f93b4c0d0e`; Android armeabi `35139fddb75f0f49c35bcf660a94a085853430089bb9030a3251e440dfe61052`.

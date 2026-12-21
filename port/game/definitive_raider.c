@@ -261,6 +261,16 @@ static int raider_force_repath;
 static s32 raider_blocked_x[RAIDER_BLOCKED_CELLS];
 static s32 raider_blocked_y[RAIDER_BLOCKED_CELLS];
 static s32 raider_blocked_count;
+/* A route search probes the same cells repeatedly (four neighbours, then the
+ * reconstruction/fallback checks). Cache the expensive terrain/NPC footprint
+ * result for the duration of each search. This is especially important on
+ * Android, where the first search used to cause a noticeable frame spike. */
+static u8 raider_path_cell_cache[RAIDER_PATH_CELLS];
+static s32 raider_path_cache_origin_x;
+static s32 raider_path_cache_origin_y;
+static s32 raider_path_cache_width;
+static s32 raider_path_cache_height;
+static int raider_path_cache_valid;
 static FieldstgPos raider_route_trail[RAIDER_ROUTE_TRAIL_SIZE];
 static u8 raider_route_dirs[RAIDER_ROUTE_TRAIL_SIZE];
 static s32 raider_route_head;
@@ -395,6 +405,19 @@ static int raider_path_cell_open(s32 origin_x, s32 origin_y, s32 width, s32 heig
     };
     s32 i;
     if (x < 0 || y < 0 || x >= width || y >= height) return 0;
+    if (!raider_path_cache_valid ||
+        raider_path_cache_origin_x != origin_x || raider_path_cache_origin_y != origin_y ||
+        raider_path_cache_width != width || raider_path_cache_height != height) {
+        memset(raider_path_cell_cache, 0, sizeof(raider_path_cell_cache));
+        raider_path_cache_origin_x = origin_x;
+        raider_path_cache_origin_y = origin_y;
+        raider_path_cache_width = width;
+        raider_path_cache_height = height;
+        raider_path_cache_valid = 1;
+    }
+    if (raider_path_cell_cache[y * width + x] != 0) {
+        return raider_path_cell_cache[y * width + x] == 1;
+    }
     p.x = (origin_x + x) * RAIDER_PATH_CELL_PIXELS + RAIDER_PATH_CELL_PIXELS / 2;
     p.y = (origin_y + y) * RAIDER_PATH_CELL_PIXELS + RAIDER_PATH_CELL_PIXELS / 2;
     /* Keep route clearance slightly inside the game's probe ring. The runtime collision
@@ -406,12 +429,16 @@ static int raider_path_cell_open(s32 origin_x, s32 origin_y, s32 width, s32 heig
             sample.x >= fieldstg_attr.width * 128 || sample.y >= fieldstg_attr.height * 128 ||
             fieldstg_attr.get(gamestate_data.attr_layer, &sample) == 0 ||
             (fieldstg_attr.is_free != NULL && fieldstg_attr.is_free(&sample) == 0)) {
+            raider_path_cell_cache[y * width + x] = 2;
             return 0;
         }
         /* Check NPC boxes at the same footprint points as terrain. Checking only the
          * candidate center lets the Raider enter the edge of an NPC and then oscillate
          * while FIELDSTG's runtime collision pushes it back out. */
-        if (!raider_npc_cell_open(&sample)) return 0;
+        if (!raider_npc_cell_open(&sample)) {
+            raider_path_cell_cache[y * width + x] = 2;
+            return 0;
+        }
     }
     /* Remember only the exact collision cell. A one-cell margin here can seal a
      * narrow passage beside a rock/wall and make the flood falsely report that
@@ -419,9 +446,16 @@ static int raider_path_cell_open(s32 origin_x, s32 origin_y, s32 width, s32 heig
      * the real clearance; this list is only a short-lived anti-repeat hint. */
     for (i = 0; i < raider_blocked_count; i++) {
         if (p.x == raider_blocked_x[i] + RAIDER_PATH_CELL_PIXELS / 2 &&
-            p.y == raider_blocked_y[i] + RAIDER_PATH_CELL_PIXELS / 2) return 0;
+            p.y == raider_blocked_y[i] + RAIDER_PATH_CELL_PIXELS / 2) {
+            raider_path_cell_cache[y * width + x] = 2;
+            return 0;
+        }
     }
-    if (!raider_npc_cell_open(&p)) return 0;
+    if (!raider_npc_cell_open(&p)) {
+        raider_path_cell_cache[y * width + x] = 2;
+        return 0;
+    }
+    raider_path_cell_cache[y * width + x] = 1;
     return 1;
 }
 
@@ -516,6 +550,7 @@ static int raider_find_waypoint(FieldstgActor *actor, FieldstgActor *target, s32
     s32 width, height, origin_x, origin_y, sx, sy, gx, gy;
     s32 start, goal, head = 0, tail = 0, i;
 
+    raider_path_cache_valid = 0;
     raider_cached_route_clear();
     if (map_w <= 0 || map_h <= 0) return 0;
     raider_npc_cache_prepare();
