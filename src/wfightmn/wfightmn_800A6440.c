@@ -340,11 +340,7 @@ void wfightmn_main_update(WfightmnMain *obj, WfightmnMainData *data) {
                 /* fallthrough */
             case 1:
                 if (sound_module.is_loading() == 0) {
-#ifdef PC_PORT
                     sound_module.play(records_state.music);
-#else
-                    sound_module.play(records_state.music);
-#endif
                     obj->base.next_step(obj);
                 }
                 break;
@@ -932,7 +928,9 @@ void wfightmn_battle_end(WfightmnMain *obj, WfightmnMainData *data) {
             gamestate_data.funcs.set_next_map(0xE00, 0);
             break;
         }
+#ifdef PC_PORT
         def_raider_battle_end();
+#endif
         break;
     }
 }
