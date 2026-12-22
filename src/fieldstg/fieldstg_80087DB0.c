@@ -1862,6 +1862,7 @@ static inline void fieldstg_manager_start(FieldstgManager *obj, FieldstgManagerD
         data->stage = OVERLAY_FN(2, fieldstg_stage.entry)(obj);
     }
 #ifdef PC_PORT
+    def_postgame_fix_music();
     dw3_velvet_field_loaded(); /* the Velvet Room's prompt went with the last stage's objects */
     def_time_stage_setup(); /* the Time Room's trial areas: the stage as the trial has it (definitive_time_room.c) */
     def_story_stage_setup(); /* the Oikawa's arc: he waits in the Bug Maze Pit's hall (definitive_story.c) */
@@ -2468,7 +2469,16 @@ void fieldstg_start_battle(s32 battle) {
 }
 
 Object *fieldstg_start_battle_5(void) {
+#ifdef PC_PORT
+    FieldstgListedBattle *event;
+
+    if (fieldstg_stage.battle_lists == NULL) {
+        return NULL;
+    }
+    event = fieldstg_stage.battle_lists->scripted->events[5];
+#else
     FieldstgListedBattle *event = fieldstg_stage.battle_lists->scripted->events[5];
+#endif
 
     records_state.stage = event->stage;
     records_state.music = event->music;
@@ -5334,7 +5344,10 @@ void fieldstg_find_stage(void) {
     s32 id;
 
 #ifdef PC_PORT
-    if (gamestate_data.progress != 0x2D || dw3_velvet_in_room()) {
+    id = gamestate_data.funcs.get_map();
+    if (def_on()) {
+        entry = def_postgame_pick_extra(id) ? fieldstg_stages_2d : fieldstg_stages;
+    } else if (gamestate_data.progress != 0x2D || dw3_velvet_in_room()) {
         entry = fieldstg_stages;
     } else {
         entry = fieldstg_stages_2d;
@@ -5345,8 +5358,8 @@ void fieldstg_find_stage(void) {
     } else {
         entry = fieldstg_stages_2d;
     }
-#endif
     id = gamestate_data.funcs.get_map();
+#endif
     heap_funcs.bzero(&fieldstg_stage, OFFSETOF(FieldstgStageState, return_pos)); /* the fields before return_pos */
     while (1) {
         if (entry->id == id) {
@@ -5368,8 +5381,14 @@ void fieldstg_find_stage(void) {
 
 FieldstgBattleLists *fieldstg_find_battle_lists(FieldstgBattleLists *entries, s32 id) {
     s32 i;
+#ifdef PC_PORT
+    s32 count = def_postgame_battle_lists_count();
+
+    for (i = 0; i < count; i++, entries++) {
+#else
 
     for (i = 0; i < 30; i++, entries++) {
+#endif
         if (entries->id == id) {
             return entries;
         }

@@ -1222,6 +1222,7 @@ void def_savestate(struct PortState *s) {
     def_time_savestate(s);  /* the Time Room's run */
     PORT_STATE_VAR(s, plug_last_stand_slot); /* appended at tail so 0.8.5 savestates keep earlier layout */
     PORT_STATE_VAR(s, guard_hit);
+    def_postgame_savestate(s);
 }
 
 static int target_slot(void) {

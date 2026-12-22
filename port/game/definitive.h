@@ -1402,3 +1402,10 @@ void dw3_velvet_reset(void);
 int def_bestiary_active(void);
 /* The record's buffer for the card transfers (a static one: the slot's 0x2700 buffer has no room). */
 unsigned char *def_bestiary_buffer(void);
+void def_postgame_reset(void);
+int def_postgame_pick_extra(int map);
+int def_postgame_extra_now(int map);
+int def_postgame_story_progress(void);
+void def_postgame_fix_music(void);
+int def_postgame_battle_lists_count(void);
+void def_postgame_savestate(struct PortState *s);

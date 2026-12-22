@@ -589,6 +589,10 @@ int def_purify_queued_enemies(void);
  * trial's battle won (no results screen) or lost (no game over: back to the field). */
 void def_time_stage_setup(void);
 void def_story_stage_setup(void); /* the Oikawa's arc: map 0x245's figures while he waits (definitive_story.c) */
+int def_postgame_pick_extra(int map);
+int def_postgame_story_progress(void);
+void def_postgame_fix_music(void);
+int def_postgame_battle_lists_count(void);
 int def_story_defeat(void);       /* his battle lost: no game over */
 int def_time_won(void);
 int def_time_defeat(void);
