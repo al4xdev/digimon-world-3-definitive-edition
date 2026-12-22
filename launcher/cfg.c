@@ -224,6 +224,14 @@ void cfg_defaults(Cfg *c) {
     c->filter = 1;      /* sharp */
     c->iscale = is_pc ? 3 : is_android ? 2 : 1; /* 3X on PC, 2X on Android, 1X on handheld */
     c->subpixel = 1;
+    c->depth_buffer = is_pc ? 1 : 0;
+    c->soft_shadows = 0;
+    c->smooth_3d = 0;
+    c->sharpen = 0;
+    c->brightness = 0;
+    c->gamma = 0;
+    c->saturation = 0;
+    c->audio_limiter = 1;
     c->backup_max = 10;
     c->update_check = 1;
     c->notice_ver[0] = '\0';
@@ -518,6 +526,18 @@ static void cfg_read_settings(Cfg *c, const char *j) {
     c->iscale = j_int(j, "video/internal_scale", c->iscale);
     c->iscale = c->iscale < 1 ? 1 : c->iscale > 8 ? 8 : c->iscale;
     if (j_str(j, "video/subpixel", s, sizeof(s))) c->subpixel = idx_of(subpixel_names, 3, s, c->subpixel);
+    c->depth_buffer = j_bool(j, "video/depth_buffer", c->depth_buffer);
+    c->soft_shadows = j_bool(j, "video/soft_shadows", c->soft_shadows);
+    c->smooth_3d = j_bool(j, "video/smooth_3d", c->smooth_3d);
+    c->sharpen = j_int(j, "video/sharpen", c->sharpen);
+    if (c->sharpen < 0) c->sharpen = 0; else if (c->sharpen > 10) c->sharpen = 10;
+    c->brightness = j_int(j, "video/brightness", c->brightness);
+    if (c->brightness < -10) c->brightness = -10; else if (c->brightness > 10) c->brightness = 10;
+    c->gamma = j_int(j, "video/gamma", c->gamma);
+    if (c->gamma < -10) c->gamma = -10; else if (c->gamma > 10) c->gamma = 10;
+    c->saturation = j_int(j, "video/saturation", c->saturation);
+    if (c->saturation < -10) c->saturation = -10; else if (c->saturation > 10) c->saturation = 10;
+    c->audio_limiter = j_bool(j, "audio/limiter", c->audio_limiter);
     c->widescreen = j_bool(j, "mods/widescreen/enabled", c->widescreen) && !c->renderer_pc;
     /* the window scale: AUTO stays AUTO while the file holds what AUTO gives on this monitor */
     int sc = j_int(j, "video/scale", 0);
@@ -618,6 +638,14 @@ void cfg_load(Cfg *c) {
         else if (!strcmp(line, "filter")) c->filter = n < 0 ? 0 : n > 4 ? 4 : n;
         else if (!strcmp(line, "iscale")) c->iscale = n < 1 ? 1 : n > 8 ? 8 : n;
         else if (!strcmp(line, "subpixel")) c->subpixel = n < 0 ? 0 : n > 2 ? 2 : n;
+        else if (!strcmp(line, "depth_buffer")) c->depth_buffer = n != 0;
+        else if (!strcmp(line, "soft_shadows")) c->soft_shadows = n != 0;
+        else if (!strcmp(line, "smooth_3d")) c->smooth_3d = n != 0;
+        else if (!strcmp(line, "sharpen")) c->sharpen = n < 0 ? 0 : n > 10 ? 10 : n;
+        else if (!strcmp(line, "brightness")) c->brightness = n < -10 ? -10 : n > 10 ? 10 : n;
+        else if (!strcmp(line, "gamma")) c->gamma = n < -10 ? -10 : n > 10 ? 10 : n;
+        else if (!strcmp(line, "saturation")) c->saturation = n < -10 ? -10 : n > 10 ? 10 : n;
+        else if (!strcmp(line, "audio_limiter")) c->audio_limiter = n != 0;
         else if (!strcmp(line, "backup_max")) c->backup_max = n < 1 ? 1 : n > 100 ? 100 : n;
         else if (!strcmp(line, "sync_enabled")) c->sync_enabled = n != 0;
         else if (!strcmp(line, "update_check")) c->update_check = n != 0;
@@ -773,9 +801,14 @@ static int write_settings(const Cfg *c) {
     int vfill = (is_pc || is_android) && c->fill;
     int vw = (is_pc || is_android) ? (c->widescreen && c->renderer_pc == 0) : 0;
     const char *vfilt = (is_pc || is_android) && c->renderer_pc == 0 ? filter_names[c->filter] : "none";
-    char vres[64] = "";
+    char vres[256] = "";
     if ((is_pc || is_android) && c->renderer_pc == 0)
-        snprintf(vres, sizeof(vres), ", \"internal_scale\": %d, \"subpixel\": \"%s\"", c->iscale, subpixel_names[c->subpixel]);
+        snprintf(vres, sizeof(vres),
+                 ", \"internal_scale\": %d, \"subpixel\": \"%s\", \"depth_buffer\": %s, \"soft_shadows\": %s, "
+                 "\"smooth_3d\": %s, \"sharpen\": %d, \"brightness\": %d, \"gamma\": %d, \"saturation\": %d",
+                 c->iscale, subpixel_names[c->subpixel], c->depth_buffer ? "true" : "false",
+                 c->soft_shadows ? "true" : "false", c->smooth_3d ? "true" : "false",
+                 c->sharpen, c->brightness, c->gamma, c->saturation);
     char ff_pads[96] = "", ff_toggle[160] = "";
     if (c->ff_n == 1) snprintf(ff_pads, sizeof(ff_pads), "\"pad:%s\"", code_name(c->ff_btns[0]));
     else if (c->ff_n == 2)
@@ -786,7 +819,7 @@ static int write_settings(const Cfg *c) {
     snprintf(text, sizeof(text),
         "{\n  \"schema\": 1,\n  \"disc\": { \"path\": \"%s\" },\n"
         "  \"video\": { \"window\": true, \"scale\": %d, \"fullscreen\": %s, \"fill\": %s,%s%s \"refresh\": %d, \"renderer\": \"%s\", \"filter\": \"%s\"%s },\n"
-        "  \"audio\": { \"mute\": false },\n  \"memcard1\": \"card1.mcd\",\n  \"memcard2\": \"card2.mcd\",\n"
+        "  \"audio\": { \"mute\": false, \"limiter\": %s },\n  \"memcard1\": \"card1.mcd\",\n  \"memcard2\": \"card2.mcd\",\n"
         "  \"watchdog\": 0,\n  \"debug\": { \"logs\": \"%s\" },\n  \"mods\": {\n"
         "    \"fast_forward\": { \"enabled\": %s, \"speed\": \"%s\", \"mute\": true, \"hold\": \"\", "
         "\"toggle\": [%s] },\n"
@@ -803,6 +836,7 @@ static int write_settings(const Cfg *c) {
         disc_esc, vscale, vfull ? "true" : "false", vfill ? "true" : "false",
         (is_pc || is_android) && c->fmv_autocrop ? " \"fmv_autocrop\": true," : "",
         is_pc && c->hide_cursor ? " \"hide_cursor\": true," : "", c->hz, renderer, vfilt, vres,
+        c->audio_limiter ? "true" : "false",
         log_names[c->logs], c->ff ? "true" : "false", ff_names[c->ff ? c->ff : 3],
         /* Hold Tab on a PC keyboard; the pad's turbo buttons (CONTROLS) toggle it, or hold it, on every build. Both are
          * the runtime's bindings: a chord of two buttons, so neither reaches the game once both are down. */
@@ -859,9 +893,11 @@ int cfg_save(const Cfg *c) {
     if (c->ff_n == 1) snprintf(ff_pad_str, sizeof(ff_pad_str), "%s", code_name(c->ff_btns[0]));
     else if (c->ff_n == 2) snprintf(ff_pad_str, sizeof(ff_pad_str), "%s+%s", code_name(c->ff_btns[0]), code_name(c->ff_btns[1]));
     snprintf(text, sizeof(text), "hz=%d\nff=%d\nff_speed=%s\nff_pad=%s\nload=%d\nskip=%d\nbattles=%d\nhit=%d\nbtext=%d\nsaveany=1\nbmenu=1\nschema=%d\n"
-             "bmem=%d\nbbuf=%d\nwidescreen=%d\nfullscreen=%d\ntouch_pad=%d\nfill=%d\nhh_video=%d\nfmv_autocrop=%d\nscale=%d\nrenderer_pc=%d\nfilter=%d\niscale=%d\nsubpixel=%d\n",
+             "bmem=%d\nbbuf=%d\nwidescreen=%d\nfullscreen=%d\ntouch_pad=%d\nfill=%d\nhh_video=%d\nfmv_autocrop=%d\nscale=%d\nrenderer_pc=%d\nfilter=%d\niscale=%d\nsubpixel=%d\n"
+             "depth_buffer=%d\nsoft_shadows=%d\nsmooth_3d=%d\nsharpen=%d\nbrightness=%d\ngamma=%d\nsaturation=%d\naudio_limiter=%d\n",
              c->hz, c->ff ? 1 : 0, ff_names[c->ff ? c->ff : 3], ff_pad_str, c->load, c->skip, c->battles, c->hit, c->btext, SCHEMA_TUI_STATE,
-             c->bmem, c->bbuf, c->widescreen, c->fullscreen, c->touch_pad, c->fill, c->hh_video, c->fmv_autocrop, c->scale, c->renderer_pc, c->filter, c->iscale, c->subpixel);
+             c->bmem, c->bbuf, c->widescreen, c->fullscreen, c->touch_pad, c->fill, c->hh_video, c->fmv_autocrop, c->scale, c->renderer_pc, c->filter, c->iscale, c->subpixel,
+             c->depth_buffer, c->soft_shadows, c->smooth_3d, c->sharpen, c->brightness, c->gamma, c->saturation, c->audio_limiter);
     if (disc_path[0]) {
         snprintf(line, sizeof(line), "disc=%s\n", disc_path);
         strcat(text, line);

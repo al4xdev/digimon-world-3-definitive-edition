@@ -4068,6 +4068,10 @@ void fieldstg_actor_draw(void *arg0, void *arg1, s32 arg) {
         poly++;
 #endif
         if (obj->has_shadow != 0) {
+#ifdef PC_PORT
+            extern int port_video_soft_shadows(void);
+            int soft_sh = port_video_soft_shadows();
+#endif
             ot = layer->get_ot_entry(layer, obj->depth + 1);
             shadow = obj->shadow_vram;
             sprt = (SPRT *)poly;
@@ -4079,11 +4083,21 @@ void fieldstg_actor_draw(void *arg0, void *arg1, s32 arg) {
             sprt->v0 = shadow->v;
             sprt->w = 32;
             sprt->h = 16;
+#ifdef PC_PORT
+            if (soft_sh) {
+                setSemiTrans(sprt, 1);
+                sprt->h |= 0x8000;
+            }
+#endif
             sprt->clut = getClut(shadow->clut_x, shadow->clut_y);
             addPrim(ot, sprt);
             poly = (POLY_FT4 *)(sprt + 1);
             tpage = (DR_TPAGE *)poly;
+#ifdef PC_PORT
+            SetDrawTPage(tpage, 0, 1, GetTPage(0, soft_sh ? 2 : 0, shadow->tpage_x, shadow->tpage_y));
+#else
             SetDrawTPage(tpage, 0, 1, GetTPage(0, 0, shadow->tpage_x, shadow->tpage_y));
+#endif
             addPrim(ot, tpage);
             poly = (POLY_FT4 *)(tpage + 1);
         }

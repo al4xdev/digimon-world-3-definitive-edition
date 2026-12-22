@@ -43,6 +43,14 @@ typedef struct Cfg {
     int filter;              /* 0 none, 1 sharp, 2 scanlines, 3 crt, 4 smooth (PC GPU) */
     int iscale;              /* video.internal_scale: 1..8 times the PS1's resolution (PC GPU) */
     int subpixel;            /* video.subpixel: 0 off, 1 on, 2 perspective (PC GPU, above iscale 1) */
+    int depth_buffer;        /* video.depth_buffer: 0 off, 1 on (default 1) */
+    int soft_shadows;        /* video.soft_shadows: 0 off, 1 on (default 0) */
+    int smooth_3d;           /* video.smooth_3d: 0 off, 1 on (default 0) */
+    int sharpen;             /* video.sharpen: 0..10 (default 0) */
+    int brightness;          /* video.brightness: -10..10 (default 0) */
+    int gamma;               /* video.gamma: -10..10 (default 0) */
+    int saturation;          /* video.saturation: -10..10 (default 0) */
+    int audio_limiter;       /* audio.limiter: 0 off, 1 on (default 1) */
     int backup_max;          /* 1..100 local rotating card1.mcd snapshots */
     int sync_enabled;        /* 0 off, 1 cloud cross-play sync active */
     int sync_interval_min;   /* 0 = start/exit only, else 5, 10, 15, 20, 30 min */

@@ -94,6 +94,7 @@ static float confirm_pos = 0.0f;
 static BrowseItem b_items[BROWSE_MAX];
 static int b_count, b_scroll;
 static char b_dir[1200];
+static int video_scroll;
 
 /* Smooth cursor glide + Xbox-style zoom transition state */
 static float cur_y = -1.0f;
@@ -221,8 +222,9 @@ static void foot_back(const char *lb) {
     footer(k, w, 1);
 }
 
-#define VIDEO_STEP 25 /* the PC's ten rows */
-static int video_step(void) { return is_pc ? VIDEO_STEP : 44; } /* a handheld has three */
+#define VIDEO_VIS 8
+#define VIDEO_STEP 30
+static int video_step(void) { return is_pc ? VIDEO_STEP : 44; }
 #define CTRL_STEP 25 /* the glyph row, eight buttons, TURBO, WIND DASH and CANDY: twelve rows above the footer */
 /* The KEYBOARD rows: HINTS, HIDE CURSOR, the fourteen keys in two columns of seven (sel 2 + KB_*), RESET KEYS. */
 #define KB_ROWS (2 + KB_COUNT + 1)
@@ -242,7 +244,7 @@ static int row_target_y(int s, int idx) {
     switch (s) {
     case S_HOME: return 92 + idx * home_step() - 4;
     case S_GAME: return 90 + idx * game_step() - 4;
-    case S_VIDEO: return 90 + idx * video_step() - 4;
+    case S_VIDEO: return 90 + (idx - video_scroll) * video_step() - 4;
     case S_DEBUG: return 92 + idx * 48 - 4;
     case S_COMMUNITY: return 112 + idx * 54 - 4;
     case S_SAVES: return 86 + idx * 46 - 4;
@@ -427,15 +429,27 @@ static void draw_home(void) {
     footer(k, w, 3);
 }
 
-/* The VIDEO rows, in the order of the PC's screen; the last one is the handheld's. A handheld shows three of them. */
-enum { V_WIDE, V_FULL, V_SCALING, V_WSCALE, V_HZ, V_REND, V_FILTER, V_RES, V_VERT, V_FMV, V_PATH, VIDEO_N };
+/* The VIDEO rows, in the order of the PC's screen; the last one is the handheld's. */
+enum {
+    V_WIDE, V_FULL, V_SCALING, V_WSCALE, V_HZ, V_REND, V_FILTER, V_RES, V_VERT,
+    V_DEPTH, V_SHADOWS, V_SMOOTH3D, V_SHARPEN, V_BRIGHT, V_GAMMA, V_SAT, V_LIMITER,
+    V_FMV, V_PATH, VIDEO_N
+};
 static int video_rows(int *out) {
-    static const int pc[] = {V_WIDE, V_FULL, V_SCALING, V_WSCALE, V_HZ, V_REND, V_FILTER, V_RES, V_VERT, V_FMV};
-    static const int hh[] = {V_HZ, V_REND, V_PATH};
+    static const int pc[] = {
+        V_WIDE, V_FULL, V_SCALING, V_WSCALE, V_HZ, V_REND, V_FILTER, V_RES, V_VERT,
+        V_DEPTH, V_SHADOWS, V_SMOOTH3D, V_SHARPEN, V_BRIGHT, V_GAMMA, V_SAT, V_LIMITER, V_FMV
+    };
+    static const int hh[] = {V_HZ, V_REND, V_PATH, V_LIMITER};
     const int *r = is_pc ? pc : hh;
     int n = is_pc ? (int)(sizeof(pc) / sizeof(pc[0])) : (int)(sizeof(hh) / sizeof(hh[0]));
     if (out) for (int i = 0; i < n; i++) out[i] = r[i];
     return n;
+}
+
+static void fmt_signed_opt(int val, char *out, size_t n) {
+    if (val == 0) snprintf(out, n, "0");
+    else snprintf(out, n, "%+d", val);
 }
 
 static void draw_video(void) {
@@ -447,8 +461,13 @@ static void draw_video(void) {
     char sc_val[48], mon[48];
     if (c.scale == 0) snprintf(sc_val, sizeof(sc_val), "AUTO (%dx%d)", gw, gh);
     else snprintf(sc_val, sizeof(sc_val), "%dX (%dx%d)", c.scale, gw, gh);
-    char res_val[48];
+    char res_val[48], sharp_val[16], br_val[16], ga_val[16], sat_val[16];
     app_fmt_vram(&c, res_val, sizeof(res_val));
+    if (c.sharpen == 0) snprintf(sharp_val, sizeof(sharp_val), "OFF");
+    else snprintf(sharp_val, sizeof(sharp_val), "%d", c.sharpen);
+    fmt_signed_opt(c.brightness, br_val, sizeof(br_val));
+    fmt_signed_opt(c.gamma, ga_val, sizeof(ga_val));
+    fmt_signed_opt(c.saturation, sat_val, sizeof(sat_val));
     /* renderer_pc: 0 gpu (a handheld: auto), 1 software, 2 gles (handhelds only) */
     static const char *const hh_rend[] = {"AUTO", "SOFTWARE", "GLES"}, *const hh_path[] = {"AUTO", "FBDEV", "SDL2"};
     const char *v[VIDEO_N] = {
@@ -461,19 +480,47 @@ static void draw_video(void) {
         c.renderer_pc ? "-" : filt_label[c.filter],
         c.renderer_pc ? "-" : res_val,
         (c.renderer_pc || c.iscale == 1) ? "-" : vert_label[c.subpixel],
+        (c.renderer_pc || c.iscale == 1) ? "-" : (c.depth_buffer ? "ON" : "OFF"),
+        (c.renderer_pc || c.iscale == 1) ? "-" : (c.soft_shadows ? "ON" : "OFF"),
+        (c.renderer_pc || c.iscale == 1) ? "-" : (c.smooth_3d ? "ON" : "OFF"),
+        (c.renderer_pc || c.filter == 3 || c.filter == 4) ? "-" : sharp_val,
+        c.renderer_pc ? "-" : br_val,
+        c.renderer_pc ? "-" : ga_val,
+        c.renderer_pc ? "-" : sat_val,
+        c.audio_limiter ? "ON" : "OFF",
         c.fmv_autocrop ? "ON" : "OFF",
         hh_path[c.hh_video],
     };
-    const char *lab[VIDEO_N] = {"WIDESCREEN", "FULLSCREEN", "SCALING", "WINDOW SCALE", "REFRESH RATE", "RENDERER", "FILTER",
-                                "RESOLUTION", "3D VERTICES", "FMV AUTOCROP", "VIDEO PATH"};
+    const char *lab[VIDEO_N] = {
+        "WIDESCREEN", "FULLSCREEN", "SCALING", "WINDOW SCALE", "REFRESH RATE", "RENDERER", "FILTER",
+        "RESOLUTION", "3D VERTICES", "3D DEPTH BUFFER", "SOFT SHADOWS", "SMOOTH 3D",
+        "SHARPEN", "BRIGHTNESS", "GAMMA", "SATURATION", "AUDIO LIMITER", "FMV AUTOCROP", "VIDEO PATH"
+    };
     int rows[VIDEO_N], n = video_rows(rows), st = video_step();
+    int vis = is_pc && n > VIDEO_VIS ? VIDEO_VIS : n;
+    if (video_scroll > n - vis) video_scroll = n - vis;
+    if (video_scroll < 0) video_scroll = 0;
+    if (sel < video_scroll) video_scroll = sel;
+    if (sel >= video_scroll + vis) video_scroll = sel - vis + 1;
     int gy = (int)(cur_y >= 0 && cur_screen == S_VIDEO ? cur_y : row_target_y(S_VIDEO, sel));
-    draw_focus(40, gy, W - 80, st < 30 ? st + 1 : 34, 8, 0);
-    for (int k = 0; k < n; k++) {
+    draw_focus(40, gy, W - 80, st < 30 ? st + 1 : 32, 8, 0);
+    for (int k = video_scroll; k < video_scroll + vis && k < n; k++) {
         int i = rows[k];
         /* Green means "changed from the PS1's picture": 1X and the PS1 vertices are the console's own. */
-        int on = i == V_HZ ? c.hz == 60 : i == V_RES ? c.iscale > 1 : i == V_VERT ? c.subpixel > 0 : (strcmp(v[i], "OFF") && strcmp(v[i], "-"));
-        row(90 + k * st, lab[i], v[i], k == sel, 0, on && strcmp(v[i], "-"), 0);
+        int on = i == V_HZ ? c.hz == 60
+                 : i == V_RES ? c.iscale > 1
+                 : i == V_VERT ? c.subpixel > 0
+                 : (i == V_BRIGHT || i == V_GAMMA || i == V_SAT) ? (strcmp(v[i], "0") != 0)
+                 : (strcmp(v[i], "OFF") && strcmp(v[i], "-"));
+        row(90 + (k - video_scroll) * st, lab[i], v[i], k == sel, 0, on && strcmp(v[i], "-"), 0);
+    }
+    if (n > vis) {
+        int tr_y = 90, tr_h = vis * st - 6;
+        int th_h = (tr_h * vis) / n;
+        if (th_h < 18) th_h = 18;
+        int th_y = tr_y + ((tr_h - th_h) * video_scroll) / (n - vis);
+        rrect(W - 28, tr_y, 6, tr_h, 3, C_EDGE, 180);
+        rrect(W - 28, th_y, 6, th_h, 3, C_CYAN, 240);
     }
     static const char *desc[VIDEO_N] = {
         "Battles and field follow the screen's shape, up to 16:9 (auto-selects GPU). Menus stay 4:3.",
@@ -485,6 +532,14 @@ static void draw_video(void) {
         "GPU screen filter (SHARP keeps crisp pixels).",
         "Scales full PS1 VRAM (1024x512, 1536x512 in 16:9), not just 320x240.",
         "Above 1X: PS1 wobbles; SMOOTH steadies 3D; + TEXTURES fixes warping.",
+        "Z-buffer for 3D battle models above 1X (fixes overlapping polygons).",
+        "Smooth elliptical character shadows on the field instead of a grey disc.",
+        "Bilinear filtering on 3D model textures only (keeps 2D sprites and text sharp).",
+        "Contrast-adaptive sharpening (CAS) for NONE, SHARP or SCANLINES (0 = off).",
+        "Adjust GPU output brightness (-10 to +10).",
+        "Adjust GPU output gamma (-10 to +10).",
+        "Adjust GPU output colour saturation (-10 to +10).",
+        "Soft lookahead limiter to stop audio crackling in loud battle moments.",
         "Trims the black bars off videos while they play (off by default).",
         "How the game reaches the screen. AUTO follows the system. The menu keeps its own path.",
     };
@@ -2058,7 +2113,7 @@ static void home_enter(void) {
     switch (home_items[sel]) {
     case HI_PLAY: start_game(); return;
     case HI_GAME: go(S_GAME, 0, 1, fy); return;
-    case HI_VIDEO: go(S_VIDEO, 0, 1, fy); return;
+    case HI_VIDEO: video_scroll = 0; go(S_VIDEO, 0, 1, fy); return;
     case HI_HUD: go(S_HUD, 0, 1, fy); return;
     case HI_CONTROLS: go(S_CONTROLS, 0, 1, fy); return;
     case HI_KEYBOARD: kb_note[0] = 0; kb_col = 0; go(S_KEYBOARD, 0, 1, fy); return;
@@ -2185,6 +2240,10 @@ static void on_press(int code) {
     }
     if (n && code == K_UP) sel = (sel + n - 1) % n;
     if (n && code == K_DOWN) sel = (sel + 1) % n;
+    if (screen == S_VIDEO && is_pc && n > VIDEO_VIS) {
+        if (sel < video_scroll) video_scroll = sel;
+        if (sel >= video_scroll + VIDEO_VIS) video_scroll = sel - VIDEO_VIS + 1;
+    }
     if (screen == S_BROWSE && b_count > 0) {
         if (sel < b_scroll) b_scroll = sel;
         if (sel >= b_scroll + BROWSE_VIS) b_scroll = sel - BROWSE_VIS + 1;
@@ -2250,6 +2309,14 @@ static void on_press(int code) {
             case V_FILTER: if (!c.renderer_pc) c.filter = (c.filter + s + 5) % 5; break;
             case V_RES: if (!c.renderer_pc) c.iscale = (c.iscale - 1 + s + 8) % 8 + 1; break;
             case V_VERT: if (!c.renderer_pc && c.iscale > 1) c.subpixel = (c.subpixel + s + 3) % 3; break;
+            case V_DEPTH: if (!c.renderer_pc && c.iscale > 1) c.depth_buffer = !c.depth_buffer; break;
+            case V_SHADOWS: if (!c.renderer_pc && c.iscale > 1) c.soft_shadows = !c.soft_shadows; break;
+            case V_SMOOTH3D: if (!c.renderer_pc && c.iscale > 1) c.smooth_3d = !c.smooth_3d; break;
+            case V_SHARPEN: if (!c.renderer_pc && c.filter != 3 && c.filter != 4) c.sharpen = (c.sharpen + s + 11) % 11; break;
+            case V_BRIGHT: if (!c.renderer_pc) c.brightness = ((c.brightness + 10 + s + 21) % 21) - 10; break;
+            case V_GAMMA: if (!c.renderer_pc) c.gamma = ((c.gamma + 10 + s + 21) % 21) - 10; break;
+            case V_SAT: if (!c.renderer_pc) c.saturation = ((c.saturation + 10 + s + 21) % 21) - 10; break;
+            case V_LIMITER: c.audio_limiter = !c.audio_limiter; break;
             case V_FMV: c.fmv_autocrop = !c.fmv_autocrop; break;
             case V_PATH: c.hh_video = (c.hh_video + s + 3) % 3; break;
             }
