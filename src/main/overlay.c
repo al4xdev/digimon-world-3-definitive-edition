@@ -8,7 +8,7 @@
 #include "object.h"
 #ifdef PC_PORT
 #ifdef PSXSTACK_SDL
-#include "../../psxstack/runtime/render_gpu.h"
+#include "../../psxstack/runtime/render_gpu_ghost.h"
 #endif
 #endif
 
