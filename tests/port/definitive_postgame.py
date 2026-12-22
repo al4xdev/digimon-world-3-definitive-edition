@@ -53,9 +53,19 @@ def tables_ok():
             ok = False
 
     # 3. Verify every non-2d stage with progress != 0x26 -> music = 0x1F is in pg_music with its default music
+    fsrc = (ROOT / "src/fieldstg/fieldstg_80087DB0.c").read_text()
+    m2d = re.search(r"fieldstg_stages_2d\[\d+\] = \{(.*?)\n\};", fsrc, re.S)
+    assert m2d, "missing fieldstg_stages_2d"
+    stages_2d = {int(x) for x in re.findall(r"\{ (\d+), \d+, WSTAG_ENTRY", m2d.group(1))}
+    assert len(stages_2d) == 55
+
     m = re.search(r"pg_music\[\] = \{(.*?)\n\};", src, re.S)
     assert m, "missing pg_music"
-    music_map = {int(a, 0): int(b, 0) for a, b in re.findall(r"\{ (0x[0-9A-Fa-f]+), (0x[0-9A-Fa-f]+) \}", m.group(1))}
+    music_pairs = [(int(a, 0), int(b, 0)) for a, b in re.findall(r"\{ (0x[0-9A-Fa-f]+), (0x[0-9A-Fa-f]+) \}", m.group(1))]
+    music_map = dict(music_pairs)
+    if len(music_map) != len(music_pairs):
+        print("FAIL pg_music has duplicate map entries")
+        ok = False
     expected_music = {}
     for p in sorted((ROOT / "src/wstag").glob("wstag*.c")):
         text = p.read_text()
@@ -64,9 +74,12 @@ def tables_ok():
         hm = re.search(r"stage (0x[0-9A-F]+) \(", text)
         setup = text.split("_setup(void)")[1].split("\n}")[0]
         ms = re.findall(r"fieldstg_stage\.music = (0x[0-9A-Fa-f]+|\d+);", setup)
-        stage_id, default_m = int(hm.group(1), 16), int(ms[0], 0)
-        is_2d = (624 <= stage_id <= 642 and stage_id != 628) or (650 <= stage_id <= 671) or (736 <= stage_id <= 750)
-        if not is_2d:
+        ss = re.findall(r"fieldstg_stage\.sound = (0x[0-9A-Fa-f]+|\d+);", setup)
+        stage_id, default_m, default_s = int(hm.group(1), 16), int(ms[0], 0), int(ss[0], 0)
+        if stage_id not in stages_2d:
+            if default_s != (0x60000000 | (default_m << 18)):
+                print(f"FAIL {p.name} sound bank {default_s:#x} != expected {(0x60000000 | (default_m << 18)):#x}")
+                ok = False
             expected_music[stage_id] = default_m
     if music_map != expected_music:
         print(f"FAIL pg_music mismatch: table={music_map} expected={expected_music}")
