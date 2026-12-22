@@ -52,10 +52,11 @@ def tables_ok():
             print(f"FAIL underground places wstag{n}: table={rows[i]} actual={actual}")
             ok = False
 
-    # 3. Verify every stage with progress != 0x26 -> music = 0x1F is in pg_music with its default music
+    # 3. Verify every non-2d stage with progress != 0x26 -> music = 0x1F is in pg_music with its default music
     m = re.search(r"pg_music\[\] = \{(.*?)\n\};", src, re.S)
     assert m, "missing pg_music"
     music_map = {int(a, 0): int(b, 0) for a, b in re.findall(r"\{ (0x[0-9A-Fa-f]+), (0x[0-9A-Fa-f]+) \}", m.group(1))}
+    expected_music = {}
     for p in sorted((ROOT / "src/wstag").glob("wstag*.c")):
         text = p.read_text()
         if "music = 0x1F" not in text or "progress != 0x26" not in text:
@@ -64,9 +65,12 @@ def tables_ok():
         setup = text.split("_setup(void)")[1].split("\n}")[0]
         ms = re.findall(r"fieldstg_stage\.music = (0x[0-9A-Fa-f]+|\d+);", setup)
         stage_id, default_m = int(hm.group(1), 16), int(ms[0], 0)
-        if music_map.get(stage_id) != default_m:
-            print(f"FAIL pg_music {p.name} ({stage_id:#x}): table={music_map.get(stage_id)} actual={default_m:#x}")
-            ok = False
+        is_2d = (624 <= stage_id <= 642 and stage_id != 628) or (650 <= stage_id <= 671) or (736 <= stage_id <= 750)
+        if not is_2d:
+            expected_music[stage_id] = default_m
+    if music_map != expected_music:
+        print(f"FAIL pg_music mismatch: table={music_map} expected={expected_music}")
+        ok = False
 
     print(f"{'ok' if ok else 'FAIL'} postgame tables verified against src/wstag/*.c")
     return ok

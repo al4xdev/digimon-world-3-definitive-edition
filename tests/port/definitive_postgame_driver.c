@@ -1,9 +1,11 @@
+#include <stddef.h>
 #include <stdio.h>
 #include <string.h>
 
 #include "common.h"
 #include "fieldstg.h"
 #include "gamestate.h"
+#include "psxstack/savestate.h"
 #include "definitive.h"
 
 GamestateData gamestate_data;
@@ -24,10 +26,15 @@ static s32 stub_get_map(void) {
     return gamestate_data.map;
 }
 
-void port_state_bytes(struct PortState *s, void *p, unsigned long n) {
+static int state_calls;
+static size_t state_bytes_total;
+
+void port_state_bytes(PortState *s, const char *tag, void *data, size_t size) {
     (void)s;
-    (void)p;
-    (void)n;
+    (void)tag;
+    (void)data;
+    state_calls++;
+    state_bytes_total += size;
 }
 
 static int failed;
@@ -149,6 +156,27 @@ int main(void) {
     fieldstg_stage.music = 0x1F;
     def_postgame_fix_music();
     check(fieldstg_stage.music == 0x1F, "def_on=0 skips music fix");
+    gamestate_data.map = 0x2E0;
+    check(def_postgame_battle_lists_count() == 3, "def_on=0 uses 2d battle count at 0x2D");
+    gamestate_data.progress = 0x2B;
+    check(def_postgame_battle_lists_count() == 8, "def_on=0 uses normal battle count before 0x2D");
+
+    /* Reset clears stale state when loading a save in an extra underground map after visiting a normal map */
+    stub_def_on = 1;
+    gamestate_data.progress = 0x2D;
+    gamestate_data.map = 0x22E;
+    def_postgame_pick_extra(0x22E);
+    def_postgame_reset();
+    gamestate_data.map = 0x2E0;
+    gamestate_data.route = 2;
+    gamestate_data.room = 1;
+    check(def_postgame_pick_extra(0x2E0) == 1, "after reset, extra underground is picked for valid route/room");
+
+    /* Savestate records both s32 state fields */
+    state_calls = 0;
+    state_bytes_total = 0;
+    def_postgame_savestate(NULL);
+    check(state_calls == 2 && state_bytes_total == 2 * sizeof(s32), "savestate writes 2 s32 fields");
 
     if (failed) {
         fprintf(stderr, "%d checks failed\n", failed);

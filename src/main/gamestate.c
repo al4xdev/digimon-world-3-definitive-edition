@@ -771,6 +771,7 @@ void gamestate_init_records(void) {
 #ifdef PC_PORT
     def_mp_hook(); /* definitive combat: a new game starts with the rookies' new MP */
     def_bestiary_reset(); /* the bestiary: and with nothing learnt of the enemies */
+    def_postgame_reset();
     def_new_game_apply(); /* Hard Mode, when New Game chose it */
 #endif
     font_init(&funcs);

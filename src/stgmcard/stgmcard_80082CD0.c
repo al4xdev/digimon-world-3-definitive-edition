@@ -1307,6 +1307,7 @@ void stgmcard_screen_run(StgmcardScreen *obj, StgmcardScreenData *data) {
                                           DEF_BESTIARY_PART | (stgmcard_module.slot << 8));
         if (ret != 0) {
             def_bestiary_record_read(ret == 1 ? def_bestiary_buffer() : NULL);
+            def_postgame_reset();
             def_expansion_load(obj->port, stgmcard_module.slot);
             port_girls_refresh(); /* the save's hero (DEF_SAVE_KAIL) came with the record */
             obj->base.step = 0x49; /* the second record next */
