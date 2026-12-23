@@ -616,6 +616,10 @@ s32 fightstg_item_run_script(FightstgItem *obj, FightstgScript **data) {
             }
             if (obj->item >= 0x2B && obj->item < 0x2F) {
                 wfightmn_update_idle_anim(0, -((RecordsUsable *)records_funcs.get_item(obj->item)->data)->amount);
+#ifdef PC_PORT
+            } else if (obj->item == 0x47 && def_on()) {
+                wfightmn_update_idle_anim(0, 0); /* the Life Plug restores MP only (def_life_plug_mp): no HP change to predict */
+#endif
             } else if (obj->item == 0x47) {
                 wfightmn_update_idle_anim(0, -((fightstg_battle.state.members[0] + fightstg_battle.state.current[0])->max_hp >> 1));
             }
@@ -821,6 +825,27 @@ void fightstg_item_update(FightstgItem *obj, FightstgMessage **data) {
                 FightstgMember *member = &fightstg_battle.state.members[0][fightstg_battle.state.current[0]];
 
                 *data = fightstg_message_create();
+#ifdef PC_PORT
+                if (def_on()) { /* the Life Plug restores MP only (def_life_plug_mp): the disc item healed half HP too */
+                    if (member->mp != member->max_mp) {
+                        s32 b = def_life_plug_mp(member->max_mp);
+
+                        if (member->max_mp <= member->mp + b) {
+                            member->mp = member->max_mp;
+                        } else {
+                            member->mp += b;
+                        }
+                        obj->args[0] = 0x3B;
+                        obj->args[1] = 0;
+                        (*data)->show(*data, 2, obj->args);
+                    } else {
+                        obj->args[0] = 0x2F;
+                        (*data)->show(*data, 1, obj->args);
+                    }
+                    obj->base.next_step(obj);
+                    break;
+                }
+#endif
                 if (member->hp != member->max_hp || member->mp != member->max_mp) {
                     s32 a = member->max_hp / 2;
                     s32 b = member->max_mp / 2;

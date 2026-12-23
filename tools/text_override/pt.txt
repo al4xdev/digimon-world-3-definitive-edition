@@ -586,7 +586,7 @@ ITMINF 65: Aumenta TP em 5.
 ITMINF 66: Cura Veneno durante a batalha.
 ITMINF 68: Cura Confusão durante a batalha.
 ITMINF 69: Cura todos os males na batalha.
-ITMINF 71: Recupera metade do HP e MP.
+ITMINF 71: Recupera metade do MP.
 ITMINF 72: Temp: aumenta Velocidade
 ITMINF 73: Temp: aumenta Força, diminui Defesa.
 ITMINF 74: Temp: aumenta Defesa, diminui Força.
@@ -1347,7 +1347,7 @@ MFIGHT 55: Digivolved! <5,1>!
 MFIGHT 56: Volte!
 MFIGHT 57: Vamos lá!
 MFIGHT 58: DNA DV!
-MFIGHT 59: HP & MP restaurados!
+MFIGHT 59: MP restaurados!
 MFIGHT 60: Foco no ataque!
 MFIGHT 61: Foco na defesa!
 MFIGHT 62: Efeito especial aumentado!

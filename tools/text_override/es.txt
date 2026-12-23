@@ -884,9 +884,11 @@ TALK05 8: <7>Oikawa<7>No preguntes cómo lo<1>conseguí...<2,2><3>En el Mundo Di
 TALK05 9: <7>Oikawa<7>¿Tú también buscas<1>un poder que no<1>debería existir?<2,2><3>Pues mira rápido.<1>No me gusta llamar<1>la atención.<2,2>
 TALK05 12: <7>Oikawa<7>Úsalo con cuidado.<1>Ese poder cobra<1>un precio...<2,2><3>...a quien lo carga.<1>Lo sé bien.<2,2>
 TALK05 13: <7>Oikawa<7>Quizá sea mejor<1>así.<2,2><3>No todos están listos<1>para cruzar esa línea.<2,2>
-ITMINF 67: Revive caídos: 60%, 30% PV.
-ITMINF 70: Revive caídos: 85%, 60% PV.
+ITMINF 67: Revive caídos: 40%, 30% PV.
+ITMINF 70: Revive caídos: 65%, 60% PV.
 ITMINF 46: En batalla: revive, 100%, PV máx.
+ITMINF 71: Restaura la mitad de PM.
+MFIGHT 59: ¡PM recuperados!
 TALK05 77: <7>Guilmon<7>Toma la Campana<1>Demoníaca. Los rivales<1>se hacen más duros...<2,2><3>...y rápidos, pero<1>dan más Bits y<1>materiales.<2,2>
 TALK05 78: <7>Guilmon<7>¿Dejas la Campana?<1>Bien. Todo vuelve<1>a la normalidad.<2,2>
 ITMNAM 26: Campana Demonio

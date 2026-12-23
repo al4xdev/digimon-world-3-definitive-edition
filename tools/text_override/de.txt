@@ -884,9 +884,11 @@ TALK05 8: <7>Oikawa<7>Frag nicht, woher<1>ich das habe...<2,2><3>Selbst Weggewor
 TALK05 9: <7>Oikawa<7>Auch du suchst Macht,<1>die nicht sein sollte?<2,2><3>Dann schau schnell.<1>Kein Aufsehen, bitte.<2,2>
 TALK05 12: <7>Oikawa<7>Nutze sie mit Bedacht.<1>Solche Macht hat<1>ihren Preis...<2,2><3>...vom Träger.<1>Ich weiß es gut.<2,2>
 TALK05 13: <7>Oikawa<7>Vielleicht besser so.<2,2><3>Nicht jeder ist bereit<1>für diese Grenze.<2,2>
-ITMINF 67: Belebt Gefallene: 60%, 30% HP.
-ITMINF 70: Belebt Gefallene: 85%, 60% HP.
+ITMINF 67: Belebt Gefallene: 40%, 30% HP.
+ITMINF 70: Belebt Gefallene: 65%, 60% HP.
 ITMINF 46: Im Kampf: belebt, 100%, volle HP.
+ITMINF 71: MP um die Hälfte auffüllen.
+MFIGHT 59: MP erholt!
 TALK05 77: <7>Guilmon<7>Nimm die Glocke.<1>Feinde werden stärker<1>und schneller...<2,2><3>...dafür: mehr Bits<1>und mehr Material.<2,2>
 TALK05 78: <7>Guilmon<7>Glocke abgeben? Gut.<1>Alles wird wieder<1>normal.<2,2>
 ITMNAM 26: Dämonenglocke

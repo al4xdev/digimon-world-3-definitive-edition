@@ -549,6 +549,13 @@ The chance scales down by rated max HP / the target's max HP when its max HP is 
 Max Charge is 100% at any max HP. On a 3000 max HP ally a success costs about 10,000 Bits in Revive Disks (5 of them)
 or 15,400 in Life Disks (1.5).
 
+### Life Plug
+
+The Life Plug (item 71, `DEF_LIFE_PLUG_ITEM`) is a battle item: on the disc it heals half the target's max HP and half
+its max MP. The port restores **half the max MP only** (`def_life_plug_mp`, `DEF_LIFE_PLUG_MP_PCT` 50; 0 if there is
+no MP to restore), leaving HP alone and consuming the item only when the member's MP is not full. The item description
+(ITMINF 71) and its battle message (MFIGHT 59) say so in every language.
+
 ### Revive techniques
 
 Revive techniques (`0x64` Phoenixmon and `0x177` DNA Digivolution, both 200 MP) roll per fallen ally using

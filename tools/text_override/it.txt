@@ -884,9 +884,11 @@ TALK05 8: <7>Oikawa<7>Non chiedere come l'ho<1>avuto...<2,2><3>Nel Mondo Digital
 TALK05 9: <7>Oikawa<7>Anche tu cerchi potere<1>proibito?<2,2><3>Guarda in fretta.<1>Non mi piace attirare<1>l'attenzione.<2,2>
 TALK05 12: <7>Oikawa<7>Usalo con cura.<1>Quel tipo di potere<1>esige un prezzo...<2,2><3>...da chi lo porta.<1>Lo so bene.<2,2>
 TALK05 13: <7>Oikawa<7>Forse è meglio<1>così.<2,2><3>Non tutti sono pronti<1>a varcare quella<1>linea.<2,2>
-ITMINF 67: Rianima i caduti: 60%, 30% HP.
-ITMINF 70: Rianima i caduti: 85%, 60% HP.
+ITMINF 67: Rianima i caduti: 40%, 30% HP.
+ITMINF 70: Rianima i caduti: 65%, 60% HP.
 ITMINF 46: In lotta: rianima 100%, HP pieni.
+ITMINF 71: Ripristina metà dei PM.
+MFIGHT 59: PM recuperati!
 TALK05 77: <7>Guilmon<7>Prendi la Campana<1>Demone. I nemici<1>diventano più forti<2,2><3>e più veloci...<2,2><3>...ma pagano di più<1>in Bits e materiali.<2,2>
 TALK05 78: <7>Guilmon<7>Rinunci alla Campana?<1>Va bene.<1>Tutto torna com'era.<2,2>
 ITMNAM 26: Campana Demone

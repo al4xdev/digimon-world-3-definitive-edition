@@ -104,6 +104,8 @@
 #define DEF_REVIVE_TECH_WIS_DIV 20 /* caster Wisdom divided by this adds to the revive technique's % chance */
 #define DEF_REVIVE_TECH_MAX_CHANCE 95 /* percent ceiling for revive techniques */
 #define DEF_REVIVE_TECH_HP_PCT 100 /* percent of max HP restored by a revive technique on success */
+#define DEF_LIFE_PLUG_ITEM 71     /* Life Plug (0x47): in battle restores MP only (the disc item healed half HP too) */
+#define DEF_LIFE_PLUG_MP_PCT 50   /* percent of the target's max MP it restores */
 #define DEF_MOD_TURNS_SHORT 6    /* Duration (turns) of secondary-effect stat debuffs on attacks */
 #define DEF_MOD_TURNS_BASE 9     /* Standard duration (turns) of dedicated stat buff/debuff skills & items */
 #define DEF_MOD_TURNS_LONG 12    /* Extended duration (turns) for single-target specialist buff/debuff skills */
@@ -136,6 +138,7 @@ int def_poison_cap(int amount, int max_hp);
 int def_revive_tier(int item, int *chance, int *hp_pct, int *rated);
 int def_revive_chance(int chance, int rated, int max_hp);
 int def_revive_tech_chance(int mp_cost, int wisdom);
+int def_life_plug_mp(int max_mp);
 int def_multiplier(int weak, int open, int resisted, int affinity);
 int def_enemy_elem_mult(int enemy_lv, int player_stat_sum, int player_fire, int mp_cost, int power);
 int def_enemy_elem_resist(int mult);

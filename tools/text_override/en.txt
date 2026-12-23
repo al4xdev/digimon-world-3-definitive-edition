@@ -1012,6 +1012,9 @@ TALK05 13: <7>Oikawa<7>Perhaps it is better<1>that way.<2,2><3>Not everyone is r
 ITMINF 67: Revive 40%, 30%HP (nerf: heal)
 ITMINF 70: Revive 65%, 60%HP (nerf: heal)
 ITMINF 46: In battle: revives, 100%, full HP.
+# Life Plug (DEF_LIFE_PLUG_ITEM): restores half MP and no HP (the disc item healed half HP too).
+ITMINF 71: Restore half of MP.
+MFIGHT 59: MP restored!
 # The Demon Bell's keeper (Super Hard Mode, port/game/definitive_super.c): entries 77 and 78 of the same file (also the
 # letter "a" on the disc), and the Bell itself, item 26 (a Japanese tag slot the US disc never gives).
 TALK05 77: <7>Guilmon<7>Take the Demon Bell.<1>Foes grow stronger, faster,<1>and direct hits do half!<2,2><3>Master Weak, One More,<1>and Baton Pass...<2,2><3>...for 3x materials,<1>2x XP/Bits, and<1>2x hunt bonus.<2,2>

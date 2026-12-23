@@ -884,9 +884,11 @@ TALK05 8: <7>Oikawa<7>Ne demandez pas<1>comment je l'ai eu...<2,2><3>Dans le Mon
 TALK05 9: <7>Oikawa<7>Vous aussi cherchez un<1>pouvoir qui ne devrait<1>pas exister ?<2,2><3>Alors faites vite.<1>Je n'aime pas attirer<1>l'attention.<2,2>
 TALK05 12: <7>Oikawa<7>Usez-en avec prudence.<1>Ce genre de pouvoir<1>exige un prix...<2,2><3>...payé par celui<1>qui le porte.<2,2><3>Je le sais bien assez.<2,2>
 TALK05 13: <7>Oikawa<7>Peut-être est-ce mieux<1>ainsi.<2,2><3>Tous ne sont pas prêts<1>à franchir la ligne.<2,2>
-ITMINF 67: Ranime : 60%, 30% de HP.
-ITMINF 70: Ranime : 85%, 60% de HP.
+ITMINF 67: Ranime : 40%, 30% de HP.
+ITMINF 70: Ranime : 65%, 60% de HP.
 ITMINF 46: En combat : ranime, 100%, HP max.
+ITMINF 71: Restaure la moitié des PM.
+MFIGHT 59: PM rétablis !
 TALK05 77: <7>Guilmon<7>Prenez la Cloche<1>Démon. Ennemis plus<1>forts...<2,2><3>...et plus rapides.<1>Ils rapportent plus<1>de Bits, de matériaux.<2,2>
 TALK05 78: <7>Guilmon<7>Renoncer à la Cloche ?<1>Très bien.<1>Tout redevient normal.<2,2>
 ITMNAM 26: Cloche Démon
