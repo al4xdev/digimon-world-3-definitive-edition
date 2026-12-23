@@ -34,6 +34,10 @@ void fieldstg_ghost_playback_update(void);
 int fieldstg_ghost_get_playback_count(void);
 int fieldstg_ghost_get_playback_sample_at(int ghost_index, FieldstgGhostSample *sample, int *track_slot);
 int fieldstg_ghost_get_playback_sample(FieldstgGhostSample *sample);
+#ifdef PSXSTACK_SDL
+int render_gpu_active(void);
+const char *render_gpu_describe(void);
+#endif
 #endif
 
 #endif
