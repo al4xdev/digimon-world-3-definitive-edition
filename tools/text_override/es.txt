@@ -929,6 +929,8 @@ $GrNode9: No se entra así como así<1>en las montañas. Primero,<1>se guarda en
 $GrNode10: Antes era un domador como<1>tú. Luego me llevé un troyano<1>en la rodilla.
 $GrNode11: Esta es la Matrix, domador.<1>Píldora azul: guardas y<1>te quedas. Roja: sigues.
 $GrNode12: Despacio gana la carrera.<1>Salvo un caparazón azul.<1>Guarda primero.
+$GrSouthA: <7>Guardromon<7>Soy un Guardromon<1>de debug. ¡Los<1>devs me olvidaron!<2,2><3>Solo salvo a Tamers<1>guays. Tú no eres<1>guay. Así que...<2,2><3>¡NO PASARÁS!<1>Vuelve cuando<1>seas guay.
+$GrSouthB: <7>Guardromon<7>Este no es el<1>Guardromon que<1>buscas.<2,2><3>Soy un bug que los<1>devs nunca borraron.<1>No hay save para ti:<2,2><3>no eres lo bastante<1>guay. Solo salvan<1>los guays. ¡Chao!
 TALK01 3: <7>Guardromon<7>Oficial de guardado<1>Guardromon, en línea.<2,2><3>¿Guardar, o viajar a<1>un nodo conocido?<1>Háblame.<2,2>
 TALK05 395: <7>Guardromon<7>Red Guardián: todo<1>en verde. ¿Guardar<1>o teletransportarte?<2,2><3>Acércate a cualquiera<1>de nosotros.<1>Compartimos nodos.<2,2>
 TALK06 361: <7>Guardromon<7>¡Otro domador! Mi<1>búfer está listo.<2,2><3>Guarda aquí, o viaja<1>a cualquier nodo que<1>conozcas.<2,2>

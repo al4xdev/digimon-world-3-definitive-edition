@@ -772,6 +772,13 @@ void *def_text_override(void *data, s32 i) {
         if (def_story_line(match_file, i) != NULL) {
             return (void *)def_story_line(match_file, i); /* the story rewrite in the language shown (the English for an entry not translated yet) */
         }
+        {
+            const unsigned char *pg = def_postgame_text(match_file, i);
+
+            if (pg != NULL) {
+                return (void *)pg; /* the South Badlands Guardromon */
+            }
+        }
         if (match_file == 0x63 && i == 76 && def_blast_chosen_mode()) {
             extern unsigned char def_str_PlugRevive[];
             return def_str_PlugRevive; /* ITMINF 76: after the Blast quest the DV Plug is a revive item */

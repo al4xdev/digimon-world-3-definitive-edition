@@ -1572,9 +1572,20 @@ static const DefNpcArc npc_arcs[] = {
     { 76, 0x2C5, 45, 37, 38, 1 },  /* Kenny Corajoso — Stage 1 (prog 37..38: TALK07 340) */
 };
 
+/* The Definitive Edition's NPC mini-arcs are the normal story's; the post-game (0x2D) keeps them off. Their
+ * post-game versions, when they exist, should read the normal story's saved inputs (flags/choices), not progress
+ * alone. The 2D stages already changed the cast and talk files; this also stops the arcs on the normal maps that
+ * stay reachable through the Guardromon network. */
+static int npc_arcs_on(void) {
+    return gamestate_data.progress != 0x2D;
+}
+
 static const DefNpcArc *npc_arc_active(int map, int actor_id) {
     int i, prog = gamestate_data.progress;
 
+    if (!npc_arcs_on()) {
+        return NULL;
+    }
     for (i = 0; i < (int)(sizeof(npc_arcs) / sizeof(npc_arcs[0])); i++) {
         const DefNpcArc *a = &npc_arcs[i];
         if (a->map == map && a->actor_id == actor_id && prog >= a->min_progress && prog <= a->max_progress) {
@@ -1590,7 +1601,7 @@ int def_story_npc_talk(s32 actor_id, s32 msg) {
     const unsigned char *const *labels;
     const DefNpcArc *arc;
 
-    if (!story_layer_on()) {
+    if (!story_layer_on() || !npc_arcs_on()) {
         return 0;
     }
     arc = npc_arc_active(gamestate_data.funcs.get_map(), actor_id);

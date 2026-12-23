@@ -929,6 +929,8 @@ $GrNode9: On ne marche pas simplement<1>dans les montagnes. D'abord,<1>on sauveg
 $GrNode10: J'étais un dresseur comme vous.<1>Puis j'ai pris un Trojan<1>dans le genou.
 $GrNode11: C'est la Matrice.<1>Pilule bleue : sauvegarder.<1>Pilule rouge : continuer.
 $GrNode12: Lent et régulier gagne la course.<1>Sauf si une carapace bleue<1>apparaît. Sauvegardez d'abord.
+$GrSouthA: <7>Guardromon<7>Je suis un vieux<1>bug de debug que<1>les devs ont oublié.<2,2><3>Je ne sauve que les<1>Tamers cool. Toi, tu<1>n'es pas cool. Donc...<2,2><3>TU NE PASSERAS<1>PAS ! Reviens<1>quand tu es cool.
+$GrSouthB: <7>Guardromon<7>Ce n'est pas le<1>Guardromon que<1>tu cherches.<2,2><3>Je suis un bug que<1>les devs ont laissé.<1>Pas de save pour toi :<2,2><3>tu n'es pas assez<1>cool. Seuls les cool<1>sauvegardent. Bye !
 TALK01 3: <7>Guardromon<7>Officier Guardromon<1>de secours, en ligne.<2,2><3>Sauvegarder, ou<1>téléporter vers un<1>noeud déjà vu ?<2,2><3>Parlez-moi.<2,2>
 TALK05 395: <7>Guardromon<7>Réseau Guardian : tout<1>est vert. Besoin de<1>sauver ou téléporter ?<2,2><3>Approchez-vous.<2,2><3>Nous partageons nos<1>noeuds avec les<1>dresseurs.<2,2>
 TALK06 361: <7>Guardromon<7>Un autre dresseur !<1>Mon tampon est prêt.<2,2><3>Sauvegardez ici, ou<1>téléportez-vous<1>vers un noeud déjà vu.<2,2>

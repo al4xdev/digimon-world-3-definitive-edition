@@ -594,6 +594,7 @@ int def_postgame_pick_extra(int map);
 int def_postgame_story_progress(void);
 void def_postgame_fix_music(void);
 int def_postgame_battle_lists_count(void);
+const unsigned char *def_postgame_text(int file, int index); /* the South Badlands Guardromon's lines */
 int def_story_defeat(void);       /* his battle lost: no game over */
 int def_time_won(void);
 int def_time_defeat(void);

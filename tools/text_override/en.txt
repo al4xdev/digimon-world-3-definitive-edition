@@ -1066,6 +1066,8 @@ $GrNode9: One does not simply walk<1>into the mountains. First,<1>one saves at t
 $GrNode10: I used to be a tamer like<1>you. Then I took a Trojan<1>to the knee.
 $GrNode11: This is the Matrix, tamer.<1>Blue pill: you save and<1>stay. Red pill: you go on.
 $GrNode12: Slow and steady wins the<1>race. Unless a blue shell<1>shows up. Save first.
+$GrSouthA: <7>Guardromon<7>I'm a leftover debug<1>Guardromon. The devs<1>forgot to delete me.<2,2><3>I only save cool<1>tamers. You're not<1>cool enough. So...<2,2><3>YOU SHALL NOT<1>PASS! Come back<1>when you're cool.
+$GrSouthB: <7>Guardromon<7>This is not the<1>Guardromon you are<1>looking for.<2,2><3>I'm a bug the devs<1>forgot to remove.<1>No save for you:<2,2><3>you're not cool<1>enough. Only cool<1>guys save. Bye, tamer.
 
 # The standing Guardromon's line (one per region's talk file)
 TALK01 3: <7>Guardromon<7>Save officer<1>Guardromon, online.<2,2><3>Save, or warp to a<1>node you've met?<1>Talk to me.<2,2>

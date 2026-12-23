@@ -16,6 +16,7 @@
 
 extern int def_on(void);
 extern int dw3_velvet_in_room(void);
+extern const unsigned char def_str_GrSouthA[], def_str_GrSouthB[];
 
 static const u16 pg_underground_places[15][7] = {
     { 0x0, 0x0, 0x2, 0x2, 0x0, 0x2, 0x0 },
@@ -137,4 +138,24 @@ int def_postgame_battle_lists_count(void) {
 void def_postgame_savestate(struct PortState *s) {
     PORT_STATE_VAR(s, pg_picked_map);
     PORT_STATE_VAR(s, pg_picked_extra);
+}
+
+/* The two South Badlands Guardromon (WSTAG550 map 0x247, WSTAG551 map 0x2B1): leftover debug actors that only show
+ * at progress 0x2B (and so in the post-game, where normal maps read as 0x2B). Their talk message (TALK06 360 /
+ * TALK07 719) is shared with every inn's Guardromon, so the text is chosen here by map; their talk action starts an
+ * indexed event their stages do not define, which is why no save screen opens. The lines explain the bug. */
+const unsigned char *def_postgame_text(int file, int index) {
+    s32 map;
+
+    if (!def_on()) {
+        return NULL;
+    }
+    map = gamestate_data.funcs.get_map();
+    if (map == 0x247 && file == 0xEF && index == 360) {
+        return def_str_GrSouthA;
+    }
+    if (map == 0x2B1 && file == 0xF6 && index == 719) {
+        return def_str_GrSouthB;
+    }
+    return NULL;
 }

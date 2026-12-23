@@ -5026,6 +5026,8 @@ $GrNode9: Não se entra simplesmente<1>nas montanhas. Primeiro<1>se salva na est
 $GrNode10: Eu já fui Tamer igual a<1>você. Aí levei um Trojan<1>bem no joelho.
 $GrNode11: Isso é a Matrix, Tamer.<1>Pílula azul: salva e fica.<1>Vermelha: segue em frente.
 $GrNode12: Devagar se vai ao longe.<1>Até aparecer um casco<1>azul. Salve antes.
+$GrSouthA: <7>Guardromon<7>Sou um Guardromon<1>de debug. Os devs<1>me deixaram aqui.<2,2><3>Só salvo Tamer legal.<1>Você não é legal<1>o bastante. Então...<2,2><3>VOCÊ NÃO<1>PASSARÁ! Volte<1>quando for legal.
+$GrSouthB: <7>Guardromon<7>Este não é o<1>Guardromon que<1>você procura.<2,2><3>Sou um bug que os<1>devs nunca apagaram.<1>Nada de save: você<2,2><3>não é legal o<1>bastante. Só caras<1>legais salvam. Tchau!
 TALK01 3: <7>Guardromon<7>Oficial de save<1>Guardromon, online.<2,2><3>Quer salvar ou viajar<1>a um ponto conhecido?<1>Fala comigo.<2,2>
 TALK05 395: <7>Guardromon<7>Rede Guardiã: tudo<1>certo. Quer salvar ou<1>usar o teleporte?<2,2><3>Fale com qualquer um<1>de nós. Compartilhamos<1>nossos pontos.<2,2>
 TALK06 361: <7>Guardromon<7>Outro Tamer! Meu<1>buffer tá pronto.<2,2><3>Salve aqui ou viaje a<1>qualquer ponto que<1>você já visitou.<2,2>

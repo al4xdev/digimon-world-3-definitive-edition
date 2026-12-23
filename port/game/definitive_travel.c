@@ -159,7 +159,16 @@ static int nt_active(void) {
 }
 
 static int nt_unlocked(int node) {
-    return node >= 0 && node < NT_NODES && ((def_network_mask() >> nodes[node].bit) & 1) != 0;
+    if (node < 0 || node >= NT_NODES) {
+        return 0;
+    }
+    /* Post-game: the whole network answers. The extra chapter has no exits to the normal maps (0x200-0x26F and
+     * 0x2A0-0x2D6), so its Guardromon is the way back to the restored towns; the saved mask is untouched (loaded
+     * before the ending still has its own registrations). */
+    if (def_on() && gamestate_data.progress == 0x2D) {
+        return 1;
+    }
+    return ((def_network_mask() >> nodes[node].bit) & 1) != 0;
 }
 
 /* The place's name in ?SHPNAM: STGMCARD's own entry for the inn's 0xC.. save screen (stgmcard_map_names). */

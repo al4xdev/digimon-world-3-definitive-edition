@@ -1412,3 +1412,4 @@ int def_postgame_story_progress(void);
 void def_postgame_fix_music(void);
 int def_postgame_battle_lists_count(void);
 void def_postgame_savestate(struct PortState *s);
+const unsigned char *def_postgame_text(int file, int index); /* the South Badlands Guardromon's lines */

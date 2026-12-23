@@ -929,6 +929,8 @@ $GrNode9: Man geht nicht einfach in die<1>Berge. Zuerst speichert man<1>im Inn.
 $GrNode10: Früher war ich ein Tamer wie du.<1>Dann bekam ich einen Trojaner<1>ins Knie.
 $GrNode11: Das ist die Matrix, Tamer.<1>Blaue Pille: du speicherst<1>und bleibst. Rote: du gehst weiter.
 $GrNode12: Langsam und stetig gewinnt das<1>Rennen. Außer, eine blaue<1>Schale kommt. Erst speichern.
+$GrSouthA: <7>Guardromon<7>Ich bin ein<1>Debug-Guardromon.<1>Die Devs ließen mich.<2,2><3>Ich speichere nur<1>coole Tamer. Du bist<1>nicht cool genug.<2,2><3>Also... DU KOMMST<1>NICHT VORBEI!<1>Komm cool zurück.
+$GrSouthB: <7>Guardromon<7>Dies ist nicht der<1>Guardromon, den du<1>suchst.<2,2><3>Ich bin ein Bug, den<1>die Devs nie löschten.<1>Kein Save für dich:<2,2><3>du bist nicht cool<1>genug. Nur coole<1>Leute speichern. Bye!
 TALK01 3: <7>Guardromon<7>Speicher-Officer<1>Guardromon, online.<2,2><3>Speichern? Teleport?<1>Such dir einen Knoten.<1>Sprich mit mir.<2,2>
 TALK05 395: <7>Guardromon<7>Netz: alles grün.<1>Speichern oder warpen?<2,2><3>Tritt an uns heran.<1>Wir teilen unsere<1>Knoten mit Tamern.<2,2>
 TALK06 361: <7>Guardromon<7>Noch ein Tamer! Mein<1>Puffer ist bereit.<2,2><3>Hier speichern oder zu<1>jedem Knoten warpen,<1>den du kennst.<2,2>

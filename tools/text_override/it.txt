@@ -929,6 +929,8 @@ $GrNode9: Non si entra semplicemente<1>tra le montagne. Prima<1>si salva alla lo
 $GrNode10: Ero un tamer come te.<1>Poi un Trojan mi ha<1>colpito al ginocchio.
 $GrNode11: Questa è la Matrix, tamer.<1>Pillola blu: salvi e<1>resti. Pillola rossa: vai avanti.
 $GrNode12: Chi va piano va sano<1>e lontano. A meno che<1>un guscio blu... Salva.
+$GrSouthA: <7>Guardromon<7>Sono un debug<1>Guardromon. I devs<1>mi hanno lasciato.<2,2><3>Salvo solo Tamer<1>fighi. Tu non sei<1>abbastanza figo.<2,2><3>NON PASSERAI!<1>Torna quando sarai<1>davvero figo.
+$GrSouthB: <7>Guardromon<7>Questo non è il<1>Guardromon che<1>stai cercando.<2,2><3>Sono un bug che i<1>devs non hanno mai<1>tolto. Niente save:<2,2><3>non sei abbastanza<1>figo. Salvano solo<1>i fighi. Ciao!
 TALK01 3: <7>Guardromon<7>Agente di salvataggio<1>Guardromon, online.<2,2><3>Salvo o teleporto<1>verso un nodo visto?<1>Parlami.<2,2>
 TALK05 395: <7>Guardromon<7>Rete Guardiani: tutto<1>verde. Serve salvare<1>o teletrasportarsi?<2,2><3>Avvicinati a uno<1>di noi. Condividiamo<1>i nodi con i tamer.<2,2>
 TALK06 361: <7>Guardromon<7>Un altro tamer! Il mio<1>buffer è pronto.<2,2><3>Salva qui, o vai con<1>il teletrasporto<1>verso un nodo visto.<2,2>
