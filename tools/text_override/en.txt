@@ -1009,8 +1009,8 @@ TALK05 12: <7>Oikawa<7>Use it with care.<1>That kind of power<1>charges a price.
 TALK05 13: <7>Oikawa<7>Perhaps it is better<1>that way.<2,2><3>Not everyone is ready<1>to cross that line.<2,2>
 
 # Revive tiers (DEF_REVIVE_*): the chance and the HP returned are in the description; high max HP lowers the chance.
-ITMINF 67: Revive 40%, 30%HP (nerf: heal)
-ITMINF 70: Revive 65%, 60%HP (nerf: heal)
+ITMINF 67: Revives the fallen: 40%, 30% HP.
+ITMINF 70: Revives the fallen: 65%, 60% HP.
 ITMINF 46: In battle: revives, 100%, full HP.
 # Life Plug (DEF_LIFE_PLUG_ITEM): restores half MP and no HP (the disc item healed half HP too).
 ITMINF 71: Restore half of MP.

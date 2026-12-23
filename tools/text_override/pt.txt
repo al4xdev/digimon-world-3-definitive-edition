@@ -4757,8 +4757,8 @@ ITMINF 298: Mais Sabedoria, menos Vel.
 ITMINF 295: Muito mais Força, menos Defesa.
 ITMINF 297: Muito mais Sabedoria, menos Vel.
 ITMINF 76: Enche Blast; revive último caído.
-ITMINF 67: Revive 40%, 30%HP (nerf: cura)
-ITMINF 70: Revive 65%, 60%HP (nerf: cura)
+ITMINF 67: Revive caídos: 40%, 30% de HP.
+ITMINF 70: Revive caídos: 65%, 60% de HP.
 ITMINF 46: Em batalha: revive, 100%, HP cheio
 ITMINF 26: Super Hard: inim. +fortes, 2x drop
 ITMNAM 167: Lança da Brisa
