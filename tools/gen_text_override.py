@@ -458,7 +458,7 @@ def parse_choice_fx(label):
     return label, ally, bdelta, rdelta, cdelta
 
 
-MAX_QUESTIONS = 512
+MAX_QUESTIONS = 1024
 
 
 def load_choices(path):
@@ -514,7 +514,8 @@ def load_echoes(choices, path):
         if any(k > asked.get(q, 3) for k in ks):
             sys.exit(f"{path.name}:{n}: Q{q} has {asked.get(q, 3)} options")
         if (name, idx) in choices:
-            sys.exit(f"{path.name}:{n}: {name} {idx} is itself a choice")
+            if not name.startswith("TALK") or choices[(name, idx)][0] == q:
+                sys.exit(f"{path.name}:{n}: {name} {idx} is itself a choice")
         if text.startswith(">hero "):
             sys.exit(f"{path.name}:{n}: an echo keeps the entry's speaker (en_kail.txt moves a balloon to the hero)")
         out.append((name, idx, q, sum(1 << k for k in ks), bool(m[3]), text))

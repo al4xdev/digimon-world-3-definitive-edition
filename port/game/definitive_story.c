@@ -1119,6 +1119,9 @@ const unsigned char *def_story_line(int file, int index) {
     }
     if (npc_choice.phase == 1 && file == npc_choice.file && index == npc_choice.msg &&
         (c = choice_find(file, index)) != NULL) {
+        if ((e = echo_find(file, index)) != NULL) {
+            return e;
+        }
         const unsigned char *first = choice_line(c, 0);
         const unsigned char *sep = find_hero_reply_sep(first);
 

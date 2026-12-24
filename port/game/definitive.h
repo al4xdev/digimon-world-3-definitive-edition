@@ -1219,7 +1219,7 @@ void def_record_set_story(int bit);
 /* The story's answers, in the order it asks them (Igor's dreams): 0 not asked yet, else the option taken (1..). */
 #define DEF_STORY_ANSWERS 160 /* legacy memory-card slot count (0..159), mirrored with expansion save */
 #define DEF_STORY_ANSWER_BYTES (DEF_STORY_ANSWERS / 4) /* two bits an answer: what the record has room for */
-#define DEF_STORY_EXT_ANSWERS 512 /* expanded narrative save: 0..511 questions (0 = ignored/unspoken, 1..3 = choice) */
+#define DEF_STORY_EXT_ANSWERS 1024 /* expanded narrative save: 0..1023 questions (0 = ignored/unspoken, 1..3 = choice) */
 #define DEF_STORY_BONDS 5         /* 0 Teddy, 1 Ivy, 2 Lisa, 3 Keith, 4 Kurt */
 #define DEF_STORY_NPC_SLOTS 128
 enum {
