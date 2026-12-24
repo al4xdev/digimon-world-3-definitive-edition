@@ -4664,10 +4664,10 @@ $SupFled: "   Fugiu "
 $SupHeld: "Cristais atuais "
 $SupPrice: "   Vende por "
 $SupBits: " Bits"
-$SupKeysStart: Botão ×: Caçar   Botão □: Vender cristal<1>Botão △: Sair   {TAB_NEXT}: Visuais
-$SupKeysCancel: Botão ×: Cancelar caçada<1>Botão △: Sair   {TAB_NEXT}: Visuais
+$SupKeysStart: Botão ×: Caçar   Botão □: Vender cristal<1>Botão △: Sair   {TAB_PREV}: Onde achar   {TAB_NEXT}: Visuais
+$SupKeysCancel: Botão ×: Cancelar caçada<1>Botão △: Sair   {TAB_PREV}: Onde achar   {TAB_NEXT}: Visuais
 $SupKeysConfirm: Botão ×: Cancelar (ele se cura)<1>Botão △: Voltar
-$SupKeysLocked: Botão □: Vender cristal<1>Botão △: Sair   {TAB_NEXT}: Visuais
+$SupKeysLocked: Botão □: Vender cristal<1>Botão △: Sair   {TAB_PREV}: Onde achar   {TAB_NEXT}: Visuais
 $SupBusy: Termine ou cancele a caçada antes.
 $SupStarted: A caçada começou. Siga a bússola!
 $SupTutGiven: Sua primeira caçada começou. Siga a bússola!
@@ -4686,7 +4686,7 @@ $SupSkinOwn: Conquistado em uma caçada.
 $SupSkinOriginal: Cores originais.
 $SupSkinSet: Pronto. Ande para ver.
 $SupSkinLocked: Vença a caçada antes.
-$SupKeysSkins: Botão ×: Usar   Botão △: Sair<1>{TAB_PREV}: Caçadas   {TAB_NEXT}: Lojas
+$SupKeysSkins: Botão ×: Usar   Botão △: Sair<1>{TAB_PREV}: Caçadas   {TAB_NEXT}: Onde achar
 # The Sepikmon's third page: where each rare item the shops and the Black Market ask for is found (definitive_superhunt_screen.c).
 $IlTitle: Onde achar
 $IlWhere: Encontrado em
@@ -4694,7 +4694,7 @@ $IlHeld: "Tem "
 $IlNeeds: "Pede "
 $IlMore: " mais"
 $IlNoPlace: Nenhum lugar selvagem
-$IlKeys: {TAB_PREV}/{TAB_NEXT}: Trocar aba<1>Botão △: Sair
+$IlKeys: ←→: Cidade   ↑↓: Item<1>{TAB_PREV}: Visuais   {TAB_NEXT}: Caçadas   Botão △: Sair
 $MaterialsMenu: MATERIAIS
 $Materials: Materiais
 $MatCommon: Material de Caça

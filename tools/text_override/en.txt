@@ -961,10 +961,10 @@ $SupFled: "   Fled "
 $SupHeld: "Crystals held "
 $SupPrice: "   Sells for "
 $SupBits: " Bits"
-$SupKeysStart: × button: Hunt   □ button: Sell a crystal<1>△ button: Leave   {TAB_NEXT}: Skins
-$SupKeysCancel: × button: Cancel the hunt<1>△ button: Leave   {TAB_NEXT}: Skins
+$SupKeysStart: × button: Hunt   □ button: Sell a crystal<1>△: Leave   {TAB_PREV}: Where to find it   {TAB_NEXT}: Skins
+$SupKeysCancel: × button: Cancel the hunt<1>△: Leave   {TAB_PREV}: Where to find it   {TAB_NEXT}: Skins
 $SupKeysConfirm: × button: Cancel it (it heals)<1>△ button: Back
-$SupKeysLocked: □ button: Sell a crystal<1>△ button: Leave   {TAB_NEXT}: Skins
+$SupKeysLocked: □ button: Sell a crystal<1>△: Leave   {TAB_PREV}: Where to find it   {TAB_NEXT}: Skins
 $SupBusy: Finish or cancel your hunt first.
 $SupStarted: The hunt is on. Follow the compass!
 $SupTutGiven: Your first hunt is on. Follow the compass!
@@ -988,7 +988,7 @@ $SupSkinOwn: Yours, from a hunt you won.
 $SupSkinOriginal: Your own colours.
 $SupSkinSet: Done. Walk to see it.
 $SupSkinLocked: Win its hunt first.
-$SupKeysSkins: × button: Wear it   △ button: Leave<1>{TAB_PREV}: Hunts   {TAB_NEXT}: Shops
+$SupKeysSkins: × button: Wear it   △ button: Leave<1>{TAB_PREV}: Hunts   {TAB_NEXT}: Where to find it
 # The Sepikmon's third page: where each rare item the shops and the Black Market ask for is found (definitive_superhunt_screen.c).
 $IlTitle: Where to find it
 $IlWhere: Found in
@@ -996,7 +996,7 @@ $IlHeld: "Held "
 $IlNeeds: "Needs "
 $IlMore: " more"
 $IlNoPlace: No wild place found
-$IlKeys: {TAB_PREV}/{TAB_NEXT}: Switch tab<1>△ button: Leave
+$IlKeys: ←→: Town   ↑↓: Item<1>{TAB_PREV}: Skins   {TAB_NEXT}: Hunts   △ button: Leave
 # The Velvet Room's pig (port/game/definitive_velvet.c): actor 318, the one figure whose art no stage of the game uses.
 TALK05 79: <7>????<7>Someone found me in a<1>pile of unused toys<1>and put me here.<2,2><3>...It beats the box.<2,2><3>From 1,000 Bits, I<1>move 100 points from<1>one stat to another.<2,2><3>The price climbs each<1>time, up to 100,000.<2,2>
 # A talk box holds 3 lines (<1>); a longer line is split into boxes (<2,2><3>), or its first lines scroll away unread.

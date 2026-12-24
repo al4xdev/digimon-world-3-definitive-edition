@@ -5,12 +5,13 @@
  * try, tries"), and for the one under the cursor where it roams, the HP it has left or the crystals held and their
  * price. The confirm button starts an open or finished hunt (one at a time) or, pressed twice, cancels the active one
  * (its target heals); the square sells one of the chosen hunt's crystals for its price. The first time the board opens
- * it gives the tutorial hunt (Ogremon in Central Park) at once. R1 turns the board to the hero's skins (definitive_skins.c:
- * each hunt won unlocks one, so the hunts' master hands them out; no NPC of their own): the
- * confirm button wears an unlocked one, a locked one names the hunt that opens it; L1 turns back. R1 on the skins goes on
- * to the third page, where each rare item the shops' forges and the Black Market ask for is found (definitive_itemloc.c:
- * a tab per town with L1/R1, the Black Market's last; the list on the right, the region, the places and the count held on
- * the left, in the bestiary's colours).
+ * it gives the tutorial hunt (Ogremon in Central Park) at once. R1 and L1 turn the board's three pages in a loop: the
+ * hunts, the hero's skins (definitive_skins.c: each hunt won unlocks one, so the hunts' master hands them out; no NPC
+ * of their own: the confirm button wears an unlocked one, a locked one names the hunt that opens it) and where each rare
+ * item the shops' forges and the Black Market ask for is found (definitive_itemloc.c: a tab per town and the Black
+ * Market's last, switched with the left and right arrows; the list on the right, the region, the places and the count
+ * held on the left, in the bestiary's colours). R1 goes forward and L1 back, both wrapping around: L1 on the hunts
+ * opens the item page at its last tab, R1 on it comes around to the hunts.
  *
  * The story sends the player to him (definitive_story.c): in Seiryu City the Leader is gone
  * and the Guide asks for the Sepikmon, whose tutorial is the hunt that finds him. Meeting him earlier through any inn's
@@ -527,8 +528,13 @@ static void items_open(void) {
     s32 r;
 
     sh.board_n = sh.count;
-    sh_ascii_glyphs(port_button_label(PORT_BUTTON_TAB_PREV), il_l_buf, sizeof(il_l_buf)); /* the player's own buttons */
-    sh_ascii_glyphs(port_button_label(PORT_BUTTON_TAB_NEXT), il_r_buf, sizeof(il_r_buf));
+    /* the arrows flanking the tab name switch the town; the hint line names the buttons that turn the page */
+    il_l_buf[0] = 0x01;
+    il_l_buf[1] = 0x38; /* ← */
+    il_l_buf[2] = 0;
+    il_r_buf[0] = 0x01;
+    il_r_buf[1] = 0x37; /* → */
+    il_r_buf[2] = 0;
     sh.il_l = sh_window(1, 8, 26);
     sh.il_l->set_text(sh.il_l, il_l_buf, -1);
     sh.il_l->set_palette(sh.il_l, SH_PAL_HOT);
@@ -1032,17 +1038,6 @@ static void board_draw(void) {
                 sh_slant_ot(2, SH_STATE_X - 4 + tab_dx, ry, 44, SH_LINE - 1, -2, -1, 168, 26, 44);
             }
         }
-        /* Mini HP bar cleanly placed on the right of row 2 in the info card */
-        if (def_super_state(sh.sel) == DEF_SUPER_ACTIVE && def_super_rares[sh.sel].hp > 0) {
-            s32 bw = 96;
-            s32 fill = def_super_hp_left() * bw / def_super_rares[sh.sel].hp;
-            if (fill < 1 && def_super_hp_left() > 0) {
-                fill = 1;
-            }
-            sh_rect_ot(2, 214, SH_INFO_Y + 21, fill, 6, -1, 232, 64, 72);
-            sh_rect_ot(2, 214, SH_INFO_Y + 21, bw, 6, -1, 34, 22, 16);
-            sh_rect_ot(2, 213, SH_INFO_Y + 20, bw + 2, 8, -1, 214, 160, 80);
-        }
     }
 
     if (op >= 10 && !sh.skins && sh.armed >= sh.top && sh.armed < sh.top + SH_ROWS) {
@@ -1161,7 +1156,7 @@ static void skins_move(int k) {
     board_fill();
 }
 
-static void items_enter(int on);
+static void items_enter(int tab, int dir);
 
 static void skins_input(void) {
     int k = sh.ssel;
@@ -1181,7 +1176,7 @@ static void skins_input(void) {
         }
         board_fill();
     } else if (PAD_PRESSED(SH_KEY_SKINS)) {
-        items_enter(1);
+        items_enter(0, 8);
     } else if (PAD_PRESSED(SH_KEY_HUNTS)) {
         sh.skins = 0;
         sh.tab_anim = -8;
@@ -1194,22 +1189,41 @@ static void skins_input(void) {
     }
 }
 
-/* Into the item page, at its first tab (from the skins' R1) or out of it (its first tab's L1). */
-static void items_enter(int on) {
-    sh.items = on;
-    sh.skins = !on;
-    sh.itab = 0;
+/* The pages turn in a loop (hunts, skins, item locations): R1 goes forward and L1 back, so L1 on the hunts opens the
+ * item page at its last tab (its right-hand end) and R1 on the skins opens it at its first. */
+static void items_enter(int tab, int dir) {
+    int tabs = def_il_tab_count();
+
+    if (tabs > 0 && tab >= tabs) {
+        tab = tabs - 1;
+    }
+    sh.items = 1;
+    sh.skins = 0;
+    sh.itab = tab < 0 ? 0 : tab;
     sh.isel = 0;
     sh.itop = 0;
-    sh.tab_anim = on ? 8 : -8;
+    sh.tab_anim = dir;
+    sh.armed = -1;
     sh.msg = NULL;
     sound_module.play(SH_SND_MOVE);
-    items_show(on);
+    items_show(1);
     board_fill();
 }
 
-static void items_tab(int tab) {
-    sh.tab_anim = tab > sh.itab ? 8 : -8; /* the page slides in from the side the tab lies on, as the board's pages do */
+/* Out of the item page: L1 back to the skins, R1 around to the hunts. */
+static void items_leave(int to_skins, int dir) {
+    sh.items = 0;
+    sh.skins = to_skins;
+    sh.tab_anim = dir;
+    sh.armed = -1;
+    sh.msg = NULL;
+    sound_module.play(SH_SND_MOVE);
+    items_show(0);
+    board_fill();
+}
+
+static void items_tab(int tab, int dir) {
+    sh.tab_anim = dir; /* the page slides in from the side taken, as the board's pages do */
     sh.itab = tab;
     sh.isel = 0;
     sh.itop = 0;
@@ -1230,17 +1244,16 @@ static void items_move(int sel) {
 
 static void items_input(void) {
     int n = def_il_entry_count(sh.itab);
+    int tabs = def_il_tab_count();
 
     if (PAD_PRESSED(SH_KEY_HUNTS)) {
-        if (sh.itab > 0) {
-            items_tab(sh.itab - 1);
-        } else {
-            items_enter(0);
-        }
+        items_leave(1, -8);
     } else if (PAD_PRESSED(SH_KEY_SKINS)) {
-        if (sh.itab + 1 < def_il_tab_count()) {
-            items_tab(sh.itab + 1);
-        }
+        items_leave(0, 8);
+    } else if (tabs > 1 && PAD_PRESSED(7)) {
+        items_tab((sh.itab + tabs - 1) % tabs, -8);
+    } else if (tabs > 1 && PAD_PRESSED(5)) {
+        items_tab((sh.itab + 1) % tabs, 8);
     } else if (n > 0 && (PAD_PRESSED(4) || PAD_REPEAT(4))) {
         items_move((sh.isel + n - 1) % n);
     } else if (n > 0 && (PAD_PRESSED(6) || PAD_REPEAT(6))) {
@@ -1329,6 +1342,10 @@ static void board_input(void) {
         sh.msg = NULL;
         sound_module.play(SH_SND_MOVE);
         board_fill();
+        return;
+    }
+    if (PAD_PRESSED(SH_KEY_HUNTS)) {
+        items_enter(def_il_tab_count() - 1, -8);
         return;
     }
 
