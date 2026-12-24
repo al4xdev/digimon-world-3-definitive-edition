@@ -29,6 +29,11 @@ static struct {
     s32 x[2];
     s32 y[2];
 } fieldstg_sprint_trail;
+/* Submarimon (key1 0x147) runs its original tank model's movement and buoyancy at 5x: five original ticks per
+ * rendered frame. Its turning keeps the original cadence (one 45-degree step every 8 frames held), with the first
+ * frame of a press turning at once so a tap is exactly one step instead of spinning with the fast clock. */
+static s32 fieldstg_tank_turn_phase;
+static s32 fieldstg_tank_turn_dir;
 #endif
 
 /* A frame of a sprite animation (fieldstg_actor_effect_anims, fieldstg_spots_open_anim, fieldstg_spots_effect_anims):
@@ -3509,10 +3514,43 @@ void fieldstg_player_control_height(FieldstgActor *obj) {
             }
         }
 #ifdef PC_PORT
-        if ((gfx_module.funcs.get_frames() & (def_on() && obj->base.key1 == 0x147 ? 1 : 7)) == 0) {
+        if (def_on() && obj->base.key1 == 0x147) {
+            /* Turning is not part of the 5x clock: a tap turns exactly one 45-degree step, and holding repeats it every
+             * 8 frames as the original's get_frames() & 7 did. Spinning at 5x made a short press swing almost a full
+             * turn and sent the sub in circles. */
+            s32 turn = obj->base.key2 == 0 ? ((held & 0x20) ? 1 : (held & 0x80) ? -1 : 0) : 0;
+
+            if (turn == 0) {
+                fieldstg_tank_turn_phase = 0;
+                fieldstg_tank_turn_dir = 0;
+            } else {
+                if (turn != fieldstg_tank_turn_dir) {
+                    fieldstg_tank_turn_phase = 0;
+                    fieldstg_tank_turn_dir = turn;
+                }
+                if (fieldstg_tank_turn_phase == 0 || fieldstg_tank_turn_phase >= 8) {
+                    fieldstg_tank_turn_phase = 1;
+                    obj->reload = 1;
+                    obj->dir = (obj->dir + turn) & 7;
+                } else {
+                    fieldstg_tank_turn_phase++;
+                }
+            }
+        } else {
+            fieldstg_tank_turn_phase = 0;
+            fieldstg_tank_turn_dir = 0;
+            if ((gfx_module.funcs.get_frames() & 7) == 0) {
+                if (held & 0x20) {
+                    obj->reload = 1;
+                    obj->dir = (obj->dir + 1) & 7;
+                } else if (held & 0x80) {
+                    obj->reload = 1;
+                    obj->dir = (obj->dir - 1) & 7;
+                }
+            }
+        }
 #else
         if ((gfx_module.funcs.get_frames() & 7) == 0) {
-#endif
             if (held & 0x20) {
                 obj->reload = 1;
                 obj->dir = (obj->dir + 1) & 7;
@@ -3521,6 +3559,15 @@ void fieldstg_player_control_height(FieldstgActor *obj) {
                 obj->dir = (obj->dir - 1) & 7;
             }
         }
+#endif
+#ifdef PC_PORT
+        {
+            /* Same 5x clock for climb/descent: five original ticks of the vertical ramp and its collision checks. */
+            s32 ticks = (def_on() && obj->base.key2 == 0 && obj->base.key1 == 0x147) ? 5 : 1;
+            s32 ti;
+
+            for (ti = 0; ti < ticks; ti++) {
+#endif
         if (obj->base.step == 0x4B) {
             if (obj->vertical_speed > -0xC0) {
                 obj->vertical_speed -= 4;
@@ -3614,6 +3661,10 @@ void fieldstg_player_control_height(FieldstgActor *obj) {
         if (obj->height <= 0x1800) {
             obj->height = 0x1800;
         }
+#ifdef PC_PORT
+            }
+        }
+#endif
     }
 }
 
@@ -4296,10 +4347,29 @@ void fieldstg_actor_play_climb(FieldstgActor *obj) {
     }
 }
 
+#ifdef PC_PORT
+/* One original tick of the Submarimon's horizontal tank model (the 5x clock in fieldstg_tank_turn_phase): move by
+ * its current speed and resolve collisions, as the original's single per-frame step did. */
+static void fieldstg_tank_move(FieldstgActor *obj) {
+    FieldstgPos slide;
+
+    fieldstg_attr.get_flat_step(&obj->pixel_pos, obj->speed, obj->dir, &slide);
+    obj->pos.x += slide.x;
+    obj->pos.y += slide.y;
+    obj->pixel_pos.x = obj->pos.x >> 8;
+    obj->pixel_pos.y = (obj->pos.y - obj->climb_height) >> 8;
+    fieldstg_actor_collide(obj);
+    obj->pixel_pos.x = obj->pos.x >> 8;
+    obj->pixel_pos.y = (obj->pos.y - obj->climb_height) >> 8;
+}
+#endif
+
 void fieldstg_actor_run_state(FieldstgActor *obj, void **data) {
     GamestatePos walk;
     GamestatePos run;
+#ifndef PC_PORT
     GamestatePos slide;
+#endif
     GamestatePos push;
     GamestatePos carry;
     FieldstgTalk *talk;
@@ -4409,33 +4479,35 @@ void fieldstg_actor_run_state(FieldstgActor *obj, void **data) {
         case 1:
             break;
         }
+#ifdef PC_PORT
+        {
+            /* Submarimon's 5x clock: five original ticks of the braking ramp, one move and collision each. */
+            s32 ticks = (def_on() && obj->base.key2 == 0 && obj->base.key1 == 0x147) ? 5 : 1;
+            s32 si;
+
+            for (si = 0; si < ticks; si++) {
+                if (obj->speed == 0) {
+                    break;
+                }
+                obj->speed -= 8;
+                if (obj->speed < 0) {
+                    obj->speed = 0;
+                }
+                fieldstg_tank_move(obj);
+            }
+        }
+#else
         if (obj->speed != 0) {
             obj->speed -= 8;
             if (obj->speed < 0) {
                 obj->speed = 0;
             }
-#ifdef PC_PORT
-            {
-                s32 substeps = (def_on() && obj->base.key2 == 0 && obj->base.key1 == 0x147) ? 5 : 1;
-                s32 si;
-                for (si = 0; si < substeps; si++) {
-                    fieldstg_attr.get_flat_step(&obj->pixel_pos, obj->speed, obj->dir, &slide);
-                    obj->pos.x += slide.x;
-                    obj->pos.y += slide.y;
-                    obj->pixel_pos.x = obj->pos.x >> 8;
-                    obj->pixel_pos.y = (obj->pos.y - obj->climb_height) >> 8;
-                    fieldstg_actor_collide(obj);
-                    obj->pixel_pos.x = obj->pos.x >> 8;
-                    obj->pixel_pos.y = (obj->pos.y - obj->climb_height) >> 8;
-                }
-            }
-#else
             fieldstg_attr.get_flat_step(&obj->pixel_pos, obj->speed, obj->dir, &slide);
             obj->pos.x += slide.x;
             obj->pos.y += slide.y;
             fieldstg_actor_collide(obj);
-#endif
         }
+#endif
         break;
     case 0x4B:
         switch (obj->base.substep) {
@@ -4448,6 +4520,26 @@ void fieldstg_actor_run_state(FieldstgActor *obj, void **data) {
         case 1:
             break;
         }
+#ifdef PC_PORT
+        {
+            /* Submarimon's 5x clock: five original ticks of the thrust ramp, one move and collision each. */
+            s32 ticks = (def_on() && obj->base.key2 == 0 && obj->base.key1 == 0x147) ? 5 : 1;
+            s32 si;
+
+            for (si = 0; si < ticks; si++) {
+                obj->speed += 8;
+                if (records_60hz != 0) {
+                    if (obj->speed > 0x200) {
+                        obj->speed = 0x200;
+                    }
+                } else if (obj->speed > 0x266) {
+                    obj->speed = 0x266;
+                }
+                fieldstg_tank_move(obj);
+            }
+        }
+        fieldstg_actor_play_steps(obj, 1, 1);
+#else
         obj->speed += 8;
         if (records_60hz != 0) {
             if (obj->speed > 0x200) {
@@ -4456,23 +4548,6 @@ void fieldstg_actor_run_state(FieldstgActor *obj, void **data) {
         } else if (obj->speed > 0x266) {
             obj->speed = 0x266;
         }
-#ifdef PC_PORT
-        {
-            s32 substeps = (def_on() && obj->base.key2 == 0 && obj->base.key1 == 0x147) ? 5 : 1;
-            s32 si;
-            for (si = 0; si < substeps; si++) {
-                fieldstg_attr.get_flat_step(&obj->pixel_pos, obj->speed, obj->dir, &slide);
-                obj->pos.x += slide.x;
-                obj->pos.y += slide.y;
-                obj->pixel_pos.x = obj->pos.x >> 8;
-                obj->pixel_pos.y = (obj->pos.y - obj->climb_height) >> 8;
-                fieldstg_actor_collide(obj);
-                obj->pixel_pos.x = obj->pos.x >> 8;
-                obj->pixel_pos.y = (obj->pos.y - obj->climb_height) >> 8;
-            }
-        }
-        fieldstg_actor_play_steps(obj, 1, 1);
-#else
         fieldstg_attr.get_flat_step(&obj->pixel_pos, obj->speed, obj->dir, &slide);
         obj->pos.x += slide.x;
         obj->pos.y += slide.y;
