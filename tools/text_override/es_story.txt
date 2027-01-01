@@ -81,7 +81,7 @@ DMG200:24 4: <7>Kail<7>...Espera. ¿Qué pasa<1>ahora?<2,2>
 DMG200:24 5: <7>Alan Vago.<7>Es la Maestra de<1>Juego. Será un<1>comunicado.<2,2>
 DMG200:24 6: <7>Trabajador Jeff<7>¿Es ella? ¿Una mujer?<1>¡Juraba que era un<1>tío!<2,2>
 DMG200:24 7: <7>Srta. Misha.<7>Parece tan serena...<1>Quiero ser así algún<1>día.<2,2>
-DMG200:24 8: <7>Maestro de Juego<7>Atención, jugadores.<1>Disculpad las<1>molestias.<2,2><3>El mantenimiento de la<1>Cámara Matriz está<1>tardando más.<2,2><3>Permaneced donde<1>estáis.<2,2><3>Gracias por vuestra<1>paciencia mientras se<1>restaura todo.<2,2>
+DMG200:24 8: <7>Maestra de Juego<7>Atención, jugadores.<1>Disculpad las<1>molestias.<2,2><3>El mantenimiento de la<1>Cámara Matriz está<1>tardando más.<2,2><3>Permaneced donde<1>estáis.<2,2><3>Gracias por vuestra<1>paciencia mientras se<1>restaura todo.<2,2>
 DMG200:24 9: <7>Alan Vago.<7>¿Eso es todo? ¿Y el<1>plazo, ni idea?<2,2>
 DMG200:24 10: <7>Trabajador Jeff<7>No hay nada que hacer.<1>Toca esperar.<2,2>
 DMG200:24 11: <7>Yuki Energético.<7>¡Por mí, genial!<1>¡Más tiempo de juego!<2,2>
@@ -153,25 +153,25 @@ DMG200:35 3: <7>Knightmon<7>Virus confirmado.<1>Virus confirmado.<2,2><3>Elimina
 DMG200:35 4: <7><9><7>No sirve de nada.<1>La A.o.A ha<1>reprogramado a<2,2><3>Knightmon. Buscaré<1>otro camino en las<1>otras ciudades.<2,2>
 DMG200:36 1: <7><9><7>Lisa... ¿Te refieres a<1>la Maestra de Juego?<2,2>
 DMG200:36 2: <7>Lisa<7>Exacto.<2,2><3>Es la única persona a<1>la que podemos acudir.<2,2>
-DMG200:36 3: <7>Maestro de Juego<7>¿Hablar?<1>Me niego.<2,2><3>No tengo ninguna<1>intención de<1>ayudaros.<2,2>
+DMG200:36 3: <7>Maestra de Juego<7>¿Hablar?<1>Me niego.<2,2><3>No tengo ninguna<1>intención de<1>ayudaros.<2,2>
 DMG200:36 4: <7>Lisa<7>¿Ah, sí? Qué pena.<2,2><3>Yo ya estaba tirando<1>la toalla.<2,2>
 DMG200:36 5: <7><9><7>¿Lisa? ¿Qué estás<1>diciendo?<2,2>
 DMG200:36 6: <7>Lisa<7>Tienen el Juggernaut.<1>No podemos hacer nada.<2,2><3>Y yo todavía no quiero<1>morir.<2,2>
 DMG200:36 7: <7><9><7>¿Qué? Hemos llegado<1>hasta aquí.<2,2><3>No lo acepto.<1>No me voy a rendir.<2,2>
 DMG200:36 8: <7>Lisa<7><8,1><5,1>, tienes<1>demasiada rectitud.<2,2><3>Eso solo te llevará<1>a la muerte.<2,2>
-DMG200:36 9: <7>Maestro de Juego<7>Eres más lista de lo<1>que pareces.<2,2><3>Muy bien. Lo<1>reconsideraré.<2,2>
-DMG200:36 10: <7>Maestro de Juego<7>Sí. El Juggernaut<1>pertenece a la A.o.A.<2,2><3>Solo el Presidente en<1>Ciudad Amaterasu puede<1>detenerlo.<2,2>
+DMG200:36 9: <7>Maestra de Juego<7>Eres más lista de lo<1>que pareces.<2,2><3>Muy bien. Lo<1>reconsideraré.<2,2>
+DMG200:36 10: <7>Maestra de Juego<7>Sí. El Juggernaut<1>pertenece a la A.o.A.<2,2><3>Solo el Presidente en<1>Ciudad Amaterasu puede<1>detenerlo.<2,2>
 DMG200:36 11: <7>Lisa<7>...Entiendo.<1>¿Has oído eso,<1><8,1><5,1>?<2,2>
 DMG200:36 12: <7><9><7>Sí, señora...<2,2><3>Así que a eso te<1>referías.<2,2>
-DMG200:36 13: <7>Maestro de Juego<7>¿Qué he dicho?<1>Era un secreto.<1>Qué torpe he sido.<2,2>
+DMG200:36 13: <7>Maestra de Juego<7>¿Qué he dicho?<1>Era un secreto.<1>Qué torpe he sido.<2,2>
 DMG200:36 14: <7>Lisa<7>Primero se engaña a<1>los aliados, ¿no?<2,2><3>¿Qué? ¿Merezco o no un<1>premio de actriz?<2,2>
 DMG200:36 15: <7>Teddy<7>¡Eh, artistas!<1>¿Podéis daros prisa?!<2,2>
 DMG200:36 16: <7>Teddy<7>Han transferido a<1>Vemmon al Juggernaut.<2,2>
 DMG200:36 17: <7>Lisa<7>¿¡En serio?!<2,2>
 DMG200:36 18: <7><9><7>...¿Qué ha pasado?<2,2>
-DMG200:37 1: <7>Maestro de Juego<7>...Entonces Destromon<1>debe de estar<1>naciendo ahora.<2,2>
+DMG200:37 1: <7>Maestra de Juego<7>...Entonces Destromon<1>debe de estar<1>naciendo ahora.<2,2>
 DMG200:37 2: <7><9><7>¿Destromon?<1>¿Qué es eso?<2,2>
-DMG200:37 3: <7>Maestro de Juego<7>Un Digimon nacido de<1>la fusión de Vemmon y<1>el Juggernaut.<2,2><3>Destromon es el más<1>fuerte. Ningún arma<1>puede destruirlo.<2,2>
+DMG200:37 3: <7>Maestra de Juego<7>Un Digimon nacido de<1>la fusión de Vemmon y<1>el Juggernaut.<2,2><3>Destromon es el más<1>fuerte. Ningún arma<1>puede destruirlo.<2,2>
 DMG200:37 4: <7>Lisa<7>No hay tiempo que<1>perder.<2,2><3>Convenzamos al<1>presidente de MAGAMI<1>de que lo detenga.<2,2>
 DMG200:37 5: <7><9><7>Sí, señora.<2,2>
 DMG200:37 6: <7>Teddy<7>...S-sí.<2,2>
@@ -274,28 +274,28 @@ DMG300:9 3: <7><9><7>Un Novato, por lo<1>que parece...<2,2><3>No desaparece. Igu
 DMG300:9 4: <7><9><7>¡Espera! ¿Adónde vas?<2,2>
 DMG300:10 1: <7><9><7>¿Qué... sala es esta?<2,2>
 DMG300:10 2: <7><9><7>Espera. Hay alguien<1>ahí.<2,2>
-DMG300:10 3: <7><9><7>Maestro de Juego. No<1>dejaré que escape.<2,2>
+DMG300:10 3: <7><9><7>Maestra de Juego. No<1>dejaré que escape.<2,2>
 DMG300:10 4: <7>Guardia A<7>Tú... Eres de la otra<1>vez.<2,2>
 DMG300:10 5: <7>Guardia B<7>No pasarás por<1>encima de nosotros.<2,2>
 DMG300:10 6: <7>Guardia C<7>¡Baja los humos y<1>entrégate sin<1>rechistar!<2,2>
 DMG300:11 1: Ja, ja, ja... Éxito.<1>El experimento de fusión funcionó.<2,2>
-DMG300:11 2: <7>Maestro de Juego<7>Enhorabuena, señor.<1>¿Y ahora... es la<1>hora?<2,2>
+DMG300:11 2: <7>Maestra de Juego<7>Enhorabuena, señor.<1>¿Y ahora... es la<1>hora?<2,2>
 DMG300:11 3: Sí. Ratón Suerte alteró un poco<1>nuestros planes...<2,2><3>Pero no importa. La Operación Sigma<1>comienza ahora.<2,2>
-DMG300:11 4: <7>Maestro de Juego<7>Sí, señor.<2,2>
+DMG300:11 4: <7>Maestra de Juego<7>Sí, señor.<2,2>
 DMG300:11 5: Ahora, Vemmon. Ven a mí.<2,2>
-DMG300:11 6: <7><9><7>¡Maestro de Juego!<1>¿Con quién hablas?<1>¿El líder de A.o.A?<2,2>
-DMG300:11 7: <7>Maestro de Juego<7>Ah. Eres quien vino<1>de...<2,2><3>Esta zona está<1>cerrada a jugadores.<1>¿Qué haces aquí?<2,2>
+DMG300:11 6: <7><9><7>¡Maestra de Juego!<1>¿Con quién hablas?<1>¿El líder de A.o.A?<2,2>
+DMG300:11 7: <7>Maestra de Juego<7>Ah. Eres quien vino<1>de...<2,2><3>Esta zona está<1>cerrada a jugadores.<1>¿Qué haces aquí?<2,2>
 DMG300:11 8: <7><9><7>¡Vengo a pasar<1>facturas!<2,2><3>¡Y suelta ya cuál es<1>el plan de la A.o.A!<2,2>
-DMG300:11 9: <7>Maestro de Juego<7>¿Quieres enfrentarte<1>a mí? Qué gracia,<1>criatura.<2,2><3>¡Que empiece el show,<1>mi querido Digimon!<2,2>
-DMG300:11 10: <7><9><7>Tus guardias ya han<1>caído.<2,2><3>¡Ahora te toca a ti,<1>Maestro de Juego!<2,2>
-DMG300:12 1: <7>Maestro de Juego<7>¡No... imposible!<2,2><3>Mi Persiamon no<1>puede perder así...<2,2>
+DMG300:11 9: <7>Maestra de Juego<7>¿Quieres enfrentarte<1>a mí? Qué gracia,<1>criatura.<2,2><3>¡Que empiece el show,<1>mi querido Digimon!<2,2>
+DMG300:11 10: <7><9><7>Tus guardias ya han<1>caído.<2,2><3>¡Ahora te toca a ti,<1>Maestra de Juego!<2,2>
+DMG300:12 1: <7>Maestra de Juego<7>¡No... imposible!<2,2><3>Mi Persiamon no<1>puede perder así...<2,2>
 DMG300:12 2: <7>Lisa<7>Vaya, vaya. Llegamos<1>tarde a la función.<2,2><3>¡Se cerró el telón!<2,2>
 DMG300:12 3: <7>Teddy<7>¡<8,1><5,1>!<1>¡Estás bien!<1>¡Menos mal!<2,2>
 DMG300:12 4: <7>Nick<7>Ahora tenemos pruebas.<1>Ríndete, Maestro de<1>Juego.<2,2><3>Estás detenida por<1>la Policía<1>Internacional, S.A.P.<2,2>
 DMG300:12 5: <7><9><7>¿Qué? ¿Lisa y Nick<1>sois agentes de la<1>S.A.P?<2,2>
 DMG300:12 6: <7>Nick<7>Correcto. Keith<1>también.<2,2>
 DMG300:12 7: <7>Lisa<7>Perdona que te lo<1>ocultáramos. Era<1>parte del trabajo.<2,2><3>Pero gracias a ti,<1>el caso está casi<1>cerrado.<2,2>
-DMG300:12 8: <7>Lisa<7>Interrogaremos al<1>Maestro de Juego y<1>salvaremos a Kurt.<2,2>
+DMG300:12 8: <7>Lisa<7>Interrogaremos a la<1>Maestra de Juego y<1>salvaremos a Kurt.<2,2>
 DMG300:13 1: <7>Chico<7>¿Quién...? ¿Eres de<1>la A.o.A?<2,2><3>No me rendiré.<2,2><3>Lucharé con mi<1>Digimon si hace<1>falta...<2,2>
 DMG300:13 2: <7><9><7>¡Espera! ¡No soy de<1>la A.o.A!<2,2><3>Soy <8,1><5,1>.<1>Vengo del Servidor<1>Asuka.<2,2>
 DMG300:13 3: <7>Chico<7>...¿De verdad? Perdón.<1>Creí que ibas con<1>ellos.<2,2><3>Soy Kenny. ¿Pero cómo<1>llegaste a Amaterasu?<2,2><3>Nadie consigue<1>entrar ahí.<2,2>
@@ -365,7 +365,7 @@ DMG300:19 5: <7><9><7>...¿En serio? Una<1>parte estuvo guay.<2,2>
 DMG300:19 6: <7>Teddy<7>Vamos a la Sala<1>de Registro.<2,2><3>Seguro que todos y la<1>Cámara Matriz ya están<1>bien.<2,2>
 DMG300:19 7: <7><9><7>...Sí.<1>Volvamos al Mundo<1>Real.<2,2>
 DMG300:19 8: <7>Teddy<7>¡Destromon petó y se<1>apagó del todo!<2,2><3>¡La A.o.A cayó!<2,2>
-DMG300:20 1: <7><9><7>El Sistema Matriz<1>debe de estar por<1>aquí.<2,2><3>Pero no sé cómo<1>hacerlo funcionar.<2,2><3>Maestro de Juego<1>envió a los Vemmon<1>desde aquí...<2,2>
+DMG300:20 1: <7><9><7>El Sistema Matriz<1>debe de estar por<1>aquí.<2,2><3>Pero no sé cómo<1>hacerlo funcionar.<2,2><3>Maestra de Juego<1>envió a los Vemmon<1>desde aquí...<2,2>
 DMG300:20 2: <7><9><7>...¿Qué?<2,2>
 DMG300:20 3: <7><9><7>¿Por qué hay un<1>Vemmon aquí?<2,2><3>...¿Será que...<2,2><3>No hay tiempo. Debo<1>seguirlo.<2,2>
 DMG300:21 1: <7><9><7>Vale. Sigamos<1>adelante.<2,2>
@@ -405,7 +405,7 @@ DMG300:25 4: <7><9><7>¿Qué?<1>No. No os dejaré<1>hacer eso.<2,2>
 DMG300:25 5: Entonces ven a Gunslinger<1>y derrótame.<2,2><3>No hay nada que temer.<1>Cruza la Puerta de salto<1>y llegarás a Gunslinger.<2,2><3>Y allí libraremos nuestra<1>batalla final.<2,2><3>Con el destino de toda la<1>humanidad en juego...<2,2>
 DMG300:25 6: <7><9><7>Vale, Lord Megadeath.<1>Allá voy.<2,2><3>Y voy a derrotarte.<2,2>
 DMG305:0 1: <7>Kail<7>Es el Maestro de<1>Juego. ¡Agáchate!<2,2>
-DMG305:0 2: <7>Maestro de Juego<7>¿Alguien me explica<1>qué estáis haciendo?<2,2><3>Hasta entonces, el<1>plan no puede seguir.<2,2>
+DMG305:0 2: <7>Maestra de Juego<7>¿Alguien me explica<1>qué estáis haciendo?<2,2><3>Hasta entonces, el<1>plan no puede seguir.<2,2>
 DMG305:0 3: <7>???<7>...Lo sentimos.<1>Intensificaremos la<1>búsqueda.<2,2>
 DMG305:0 4: <7>Guarda DO<7>Lo encontraremos. Es<1>solo cuestión de<1>tiempo.<2,2>
 DMG305:0 5: <7><9><7>Una búsqueda...<1>planes... ¿De qué<1>estarán hablando?<2,2>
@@ -413,33 +413,33 @@ DMG305:0 6: <7>Guarda DO<7>¡Eh! ¿Por qué hay<1>Digimon aquí dentro?!<2,2>
 DMG305:0 7: <7>Guarda DO<7>¡Aquí hay gato<1>encerrado! ¡A por ese!<2,2>
 DMG305:0 8: <7>Guarda DO<7>¡No escaparéis!<2,2>
 DMG305:0 9: <7><9><7>...Nos han visto.<2,2>
-DMG305:1 1: <7>Maestro de Juego<7>...¿Y qué hacéis<1>vosotros dos aquí<1>dentro?<2,2>
+DMG305:1 1: <7>Maestra de Juego<7>...¿Y qué hacéis<1>vosotros dos aquí<1>dentro?<2,2>
 DMG305:1 2: <7><9><7>Eh... buscamos a un<1>amigo. A Teddy.<2,2>
-DMG305:1 3: <7>Maestro de Juego<7>...Ah. Entiendo.<1>Perdonad el susto.<2,2><3>Vuestro amigo también<1>me preocupa.<2,2><3>Me temo que Ratón<1>Suerte lo tiene de<1>rehén.<2,2>
+DMG305:1 3: <7>Maestra de Juego<7>...Ah. Entiendo.<1>Perdonad el susto.<2,2><3>Vuestro amigo también<1>me preocupa.<2,2><3>Me temo que Ratón<1>Suerte lo tiene de<1>rehén.<2,2>
 DMG305:1 4: <7><9><7>¿Ratón Suerte?!<2,2>
-DMG305:1 5: <7>Maestro de Juego<7>Un hombre peligroso,<1>me temo.<2,2><3>Pretende destruir<1>Digimon Online.<2,2><3>Cada fallo, cada<1>Cámara bloqueada: es<1>obra suya.<2,2><3>Intentamos arreglarlo,<1>pero solos no<1>podemos.<2,2>
+DMG305:1 5: <7>Maestra de Juego<7>Un hombre peligroso,<1>me temo.<2,2><3>Pretende destruir<1>Digimon Online.<2,2><3>Cada fallo, cada<1>Cámara bloqueada: es<1>obra suya.<2,2><3>Intentamos arreglarlo,<1>pero solos no<1>podemos.<2,2>
 DMG305:1 6: <7><9><7>Pero todos aquí se lo<1>pasan genial...<2,2><3>¿Por qué alguien iba<1>a querer estropearlo?<2,2>
 DMG305:1 7: <7><9><7>Ratón Suerte... No<1>puedo creerlo.<2,2>
 DMG305:1 8: <7>Kail<7>.........<2,2>
-DMG305:1 9: <7>Maestro de Juego<7>Todo el equipo busca<1>a Ratón Suerte ahora.<2,2><3>...Ah. ¿Tal vez podáis<1>ayudarnos?<2,2><3>Sabéis apañároslas.<1>Justo lo que<1>necesitamos.<2,2>
+DMG305:1 9: <7>Maestra de Juego<7>Todo el equipo busca<1>a Ratón Suerte ahora.<2,2><3>...Ah. ¿Tal vez podáis<1>ayudarnos?<2,2><3>Sabéis apañároslas.<1>Justo lo que<1>necesitamos.<2,2>
 DMG305:1 10: <7><9><7>¡Hecho! ¡Déjalo en<1>nuestras manos!<2,2>
-DMG305:1 11: <7>Maestro de Juego<7>Gracias. Cuento con<1>vosotros.<2,2><3>Creemos que huyó al<1>Sector Oeste.<2,2><3>Tened cuidado. No es<1>lo que parece.<2,2>
+DMG305:1 11: <7>Maestra de Juego<7>Gracias. Cuento con<1>vosotros.<2,2><3>Creemos que huyó al<1>Sector Oeste.<2,2><3>Tened cuidado. No es<1>lo que parece.<2,2>
 DMG305:2 1: <7><9><7>...¿Eh, falló? Seguro<1>que los pulsé en mal<1>orden.<2,2>
-DMG305:3 1: <7><9><7>Al final sí había una<1>puerta secreta.<2,2><3>El Maestro de Juego<1>estará más adelante.<2,2>
+DMG305:3 1: <7><9><7>Al final sí había una<1>puerta secreta.<2,2><3>La Maestra de Juego<1>estará más adelante.<2,2>
 DMG305:4 1: <7>Lisa<7>...Ahora. Habla.<2,2><3>¿Qué planeaba la<1>A.o.A exactamente?<2,2>
-DMG305:4 2: <7>Maestro de Juego<7>...Je. Es demasiado<1>tarde.<2,2><3>Nuestro plan no se<1>detuvo. Solo acaba de<1>empezar.<2,2>
+DMG305:4 2: <7>Maestra de Juego<7>...Je. Es demasiado<1>tarde.<2,2><3>Nuestro plan no se<1>detuvo. Solo acaba de<1>empezar.<2,2>
 DMG305:4 3: <7>Teddy<7>...¡Mala pinta! ¡La<1>Red Óptica está<1>cayendo!<2,2>
 DMG305:4 4: <7>Nick<7>¿Q-qué?!<2,2>
-DMG305:4 5: <7>Maestro de Juego<7>Je... Tal y como os<1>dije.<2,2>
+DMG305:4 5: <7>Maestra de Juego<7>Je... Tal y como os<1>dije.<2,2>
 DMG305:4 6: <7><9><7>Vemmon... Ese Digimon<1>otra vez.<2,2>
-DMG305:4 7: <7>Maestro de Juego<7>Por la Red Óptica,<1>puede fusionarse con<1>cualquier máquina.<2,2><3>Ratón Suerte robó el<1>Digitama. Casi lo<1>destruye, pero...<2,2>
+DMG305:4 7: <7>Maestra de Juego<7>Por la Red Óptica,<1>puede fusionarse con<1>cualquier máquina.<2,2><3>Ratón Suerte robó el<1>Digitama. Casi lo<1>destruye, pero...<2,2>
 DMG305:4 8: <7>Nick<7>¿Qué hacemos? La<1>A.o.A tiene la<1>ventaja.<2,2>
 DMG305:4 9: <7>Lisa<7>Primero, avisamos al<1>Mundo Real.<2,2>
 DMG305:4 10: <7><9><7>¿Cómo hablamos con<1>ellos desde aquí?<2,2>
 DMG305:4 11: <7>Lisa<7>Oí hablar una vez...<2,2><3>Hay una cámara de<1>emergencia en el<1>Sector Norte.<2,2>
 DMG305:4 12: <7>Nick<7>Entonces, si la<1>usamos, quizá<1>podamos...<2,2>
 DMG305:4 13: <7>Lisa<7>Quizá. Creo que sí.<2,2>
-DMG305:4 14: <7>Maestro de Juego<7>Je... Ni en sueños os<1>saldrá bien.<2,2>
+DMG305:4 14: <7>Maestra de Juego<7>Je... Ni en sueños os<1>saldrá bien.<2,2>
 DMG305:4 15: <7>Lisa<7>Solo lo sabremos si<1>lo intentamos.<1>¿Verdad, <8,1><5,1>?<2,2>
 DMG305:4 16: <7><9><7>¡Claro que sí!<2,2><3>¡Aquí reiremos los<1>últimos!<2,2>
 DMG305:4 17: <7><9><7>No dejaremos que la<1>A.o.A ría la última.<2,2>
@@ -448,9 +448,9 @@ DMG305:4 19: <7>Nick<7>Por aquí, por favor.<2,2>
 DMG305:4 20: <7>Teddy<7>¡Esto ha dejado de<1>tener gracia!<2,2>
 DMG305:4 21: <7><9><7>No te preocupes.<1>Todo saldrá bien.<2,2>
 DMG305:4 22: <7>Kail<7>...Eso espero.<2,2>
-DMG305:4 25: <7>Maestro de Juego<7>Todas las redes serán<1>de la A.o.A.<2,2>
-DMG305:4 26: <7>Maestro de Juego<7>Y Vemmon destruirá<1>el mundo.<2,2>
-DMG305:4 27: <7>Maestro de Juego<7>Y ese será vuestro<1>fin.<2,2><3>La victoria... es<1>nuestra.<2,2>
+DMG305:4 25: <7>Maestra de Juego<7>Todas las redes serán<1>de la A.o.A.<2,2>
+DMG305:4 26: <7>Maestra de Juego<7>Y Vemmon destruirá<1>el mundo.<2,2>
+DMG305:4 27: <7>Maestra de Juego<7>Y ese será vuestro<1>fin.<2,2><3>La victoria... es<1>nuestra.<2,2>
 DMG305:4 28: <7>Lisa<7>Si cortamos la Red<1>Óptica, su plan<1>fracasará.<2,2>
 DMG305:4 29: <7>Lisa<7>Esperarás aquí.<1>Hasta entonces.<2,2>
 DMG305:4 30: <7>Kail<7>Me pregunto qué está<1>pasando en el Mundo<1>Real.<2,2>
@@ -521,7 +521,7 @@ DMG305:8 21: <7>Teddy<7>Buena suerte ahí<1>fuera, <8,1><5,1>.<2,2>
 DMG305:8 22: <7><9><7>Puedo con ello.<1>¡Déjamelo a mí!<2,2>
 DMG305:8 23: <7>Lisa<7>Keith. Ven conmigo.<2,2>
 DMG305:8 24: <7>Lisa<7>Nick, tú quédate aquí.<2,2>
-DMG305:9 1: <7><9><7>El Maestro de Juego<1>enviaba Vemmon a<1>algún sitio.<2,2><3>Quizá haya una pista.<1>Entremos más.<2,2>
+DMG305:9 1: <7><9><7>La Maestra de Juego<1>enviaba Vemmon a<1>algún sitio.<2,2><3>Quizá haya una pista.<1>Entremos más.<2,2>
 DMG305:9 2: <7><9><7>...¿Qué?<2,2>
 DMG305:9 3: <7><9><7>Oinkmon. ¿Aquí, en el<1>Servidor Asuka?<2,2>
 DMG305:10 2: <7><9><7>Mmm... aquí no es.<1>La Sala Master está en<1>la ciudad Amaterasu.<2,2> # Asuka's Master Room door (event 965) from step 0x27: the hint; entry 1 is the disc's line
@@ -1146,7 +1146,7 @@ TALK00 11: <7>Jack el Maníaco<7>Dale un arma a tu<1>Digimon y su ataque<1>subir
 TALK00 13: <7>Alan Vago.<7>Eso sobre tu cabeza<1>es un satélite.<1>Guarda tus datos.<2,2><3>Yo también tengo uno.<1>Pero nadie puede ver<1>el suyo.<2,2>
 TALK00 14: <7>Yuki Energético.<7>¡Vengo aquí cada día<1>y no me canso!<1>¡Esto engancha mucho!<2,2>
 TALK00 15: <7>Masato<7>Tu primer objetivo es<1>Ciudad Seiryu.<1>Vence a su Líder.<2,2><3>La ciudad queda justo<1>al este de aquí.<2,2>
-TALK00 16: <7>Jugador Takashi .<7>El Lab. Digimon de<1>ahí delante es donde<1>estudian Digimon.<2,2><3>Merece una visita.<2,2>
+TALK00 16: <7>Jugador Takashi.<7>El Lab. Digimon de<1>ahí delante es donde<1>estudian Digimon.<2,2><3>Merece una visita.<2,2>
 TALK00 17: <7>Shiro Novato.<7>La Cámara Matriz es<1>menuda máquina.<2,2><3>Aún no me creo que<1>estemos en la red.<2,2>
 TALK00 18: <7>Masahiro<7>Dicen que atraparon a<1>los jefes de la A.o.A.<2,2><3>Quisiera saber qué<1>pretendían.<2,2>
 TALK00 19: <7>Mika<7>Patamon, ¿por qué no<1>digievolucionas en<1>Angemon?<2,2>
@@ -1175,13 +1175,13 @@ TALK00 104: <7>Domador Genji.<7>Jo, jo, jo. Eh, tú.<1>Vas muy bien.<2,2>
 TALK00 186: <7>Etemon<7>¡Je, je! ¡Hoy me<1>levanté de un humor<1>estupendo!<2,2>
 TALK00 239: <7>Digimon Fan Mary.<7>Quiero digievolucionar<1>mi Digimon en<1>Gallantmon.<2,2>
 TALK00 240: <7>Phillip el maníaco.<7>Las luchas Digimon no<1>lo son todo.<2,2><3>También puedes luchar<1>con cartas.<2,2><3>Para el título mundial<1>hacen falta ambos.<2,2>
-TALK00 327: <7>Jugador Takashi .<7>¡Las chicas del Lab.<1>Digimon son un<1>espectáculo!<2,2><3>¡Soy el fan número<1>uno de esas bellezas!<2,2>
+TALK00 327: <7>Jugador Takashi.<7>¡Las chicas del Lab.<1>Digimon son un<1>espectáculo!<2,2><3>¡Soy el fan número<1>uno de esas bellezas!<2,2>
 TALK00 328: <7>Yuki Energético.<7>Vengo aquí cada día y<1>nunca me aburro.<2,2>
 TALK00 329: <7>Shiro Novato.<7>¡Ay! ¡Me pellizqué la<1>mejilla y me dolió!<2,2><3>¡No es ningún sueño!<2,2>
 TALK00 330: <7>Digimon Fan Mary.<7>¿En qué debería<1>evolucionar mi<1>Digimon?<2,2><3>¿Gallantmon o<1>Beelzemon?<2,2>
 TALK00 331: <7>Alan Vago.<7>Cada Digimon tiene su<1>propio atributo.<2,2><3>Un buen domador se<1>los aprende todos.<2,2>
 TALK00 332: <7>Phillip el maníaco.<7>Las luchas Digimon no<1>lo son todo.<2,2><3>También puedes luchar<1>con cartas.<2,2><3>Para el título mundial<1>hacen falta ambos.<2,2>
-TALK00 398: <7>Jugador Takashi .<7>Las chicas del Lab.<1>Digimon son preciosas.<2,2><3>Mi corazón no para<1>quieto.<2,2>
+TALK00 398: <7>Jugador Takashi.<7>Las chicas del Lab.<1>Digimon son preciosas.<2,2><3>Mi corazón no para<1>quieto.<2,2>
 TALK00 409: <7>Yuki Energético.<7>¿Sabías? Los Digimon<1>que no venían en tu<1>Paquete Inicial<2,2><3>también pueden ser<1>compañeros.<2,2>
 TALK00 420: <7>Shiro Novato.<7>¿Mantenimiento? ¿Qué<1>se ha roto?<2,2><3>Y si no tiene arreglo,<1>¿cómo volvemos a casa?<2,2>
 TALK00 421: <7>Shiro Novato.<7>¿Entrar al Centro de<1>Administración?<2,2><3>Soy nuevo aquí. No<1>sabría decirte.<2,2>
@@ -1189,7 +1189,7 @@ TALK00 422: <7>Shiro Novato.<7>¡Socorro! ¡Me va a<1>comer vivo!<2,2>
 TALK00 423: <7>Shiro Novato.<7>¡¿Cuándo volvemos a<1>casa?!<2,2><3>¡Mi madre me va a dar<1>una bronca tremenda!<2,2>
 TALK00 424: <7>Shiro Novato.<7>Hoy me cae una bronca<1>de mi madre, seguro.<2,2>
 TALK00 425: <7>Shiro Novato.<7>¡Creí que acabaría<1>hecho polvo digital!<2,2><3>¡Aún me tiemblan las<1>piernas!<2,2>
-TALK00 426: <7>Shiro Novato.<7>Quien venció al<1>Maestro de Juego es<1>de otro nivel.<2,2><3>Quiero ser así de<1>fuerte algún día.<2,2>
+TALK00 426: <7>Shiro Novato.<7>Quien venció a la<1>Maestra de Juego es<1>de otro nivel.<2,2><3>Quiero ser así de<1>fuerte algún día.<2,2>
 TALK00 427: <7>Shiro Novato.<7>Entré a escondidas de<1>mis padres.<2,2><3>¡Mi padre me va a<1>matar!<2,2>
 TALK00 428: <7>Shiro Novato.<7>La A.o.A. cayó.<1>Podemos volver al<1>Mundo Real.<2,2><3>Se acabó de verdad.<2,2>
 TALK00 431: <7>Digimon Fan Mary.<7>Sukamon o Vegiemon,<1>¿cuál prefieres?<2,2><3>¡Me molan ambos! ¡El<1>que ponga mala cara<1>es un soso!<2,2>
@@ -1322,7 +1322,7 @@ TALK00 1142: <7>Jugador Hiroshi<7>MAGAMI mejoró mucho<1>con el nuevo<1>Presiden
 TALK00 1143: <7>Jugador Hiroshi<7>MAGAMI mejoró mucho<1>con el nuevo<1>Presidente.<2,2><3>Nadie sabe mucho de<1>él. No recibe a nadie.<2,2><3>Todo esto es un<1>misterio.<2,2>
 TALK00 1144: <7>Jugador Hiroshi<7>MAGAMI mejoró mucho<1>con el nuevo<1>Presidente.<2,2><3>Nadie sabe mucho de<1>él. No recibe a nadie.<2,2><3>Todo esto es un<1>misterio.<2,2>
 TALK00 1145: <7>Jugador Hiroshi<7>MAGAMI gastó una<1>fortuna en Digimon<1>Online.<2,2><3>Nadie sabe de dónde<1>salió el dinero.<2,2>
-TALK00 1146: <7>Jugador Hiroshi<7>El Maestro de Juego<1>estaba con la A.o.A.<2,2><3>MAGAMI era la A.o.A.<1>Esto es enorme.<2,2>
+TALK00 1146: <7>Jugador Hiroshi<7>La Maestra de Juego<1>estaba con la A.o.A.<2,2><3>MAGAMI era la A.o.A.<1>Esto es enorme.<2,2>
 TALK00 1147: <7>Jugador Hiroshi<7>Esto no deja de<1>crecer.<2,2><3>¿Qué pasó con el<1>Presidente de MAGAMI?<2,2>
 TALK00 1148: <7>Jugador Hiroshi<7>El Presidente de<1>MAGAMI también estaba<1>con la A.o.A.<2,2><3>Me olí algo podrido<1>desde el principio.<2,2>
 TALK00 1160: <7>Kail<7>...¿Por qué volviste?<2,2><3>Ve a preguntar por<1>los trajes Digimon.<2,2>
@@ -1810,7 +1810,7 @@ TALK03 267: <7>Mayumi Perd.<7>¿Dónde estoy? ¿No es<1>Ciudad Xuan Wu?<2,2><3>�
 TALK03 269: <7>Guarda DO<7>Tú venciste al Oficial<1>Jefe.<2,2><3>Pasa. Descansa, por<1>favor.<2,2>
 TALK03 271: <7>Guarda DO<7>Viendo esta escena tan<1>tranquila...<2,2><3>el lío con la A.o.A.<1>parece una pesadilla.<2,2>
 TALK03 278: <7>Keith<7>Fue increíble. Vino<1>Airdramon hasta aquí.<2,2><3>Hizo girar el molino<1>y listo.<2,2><3>Si ahora logramos<1>volver, será un final<1>feliz.<2,2>
-TALK03 280: <7>Mr. Suzuki<7>¿Dónde está la Srta.<1>Olivia?<2,2><3>Primero desaparece y<1>luego me vuelvo<1>Oinkmon.<2,2><3>¡Merezco un aumento!<2,2>
+TALK03 280: <7>Sr. Suzuki<7>¿Dónde está la Srta.<1>Olivia?<2,2><3>Primero desaparece y<1>luego me vuelvo<1>Oinkmon.<2,2><3>¡Merezco un aumento!<2,2>
 TALK03 283: <7>Jugueto. Toy Ami<7>¿Venderán muñecos de<1>Oinkmon?<2,2><3>Compraré uno como<1>recuerdo de hoy.<2,2>
 TALK03 285: <7>Jefe Zhu Que<7>¿Eh? ¿Quién eres?<2,2>
 TALK03 287: <7>Amable Claudia<7>El Abuelo Lear solo<1>está ahí parado.<2,2><3>Me aburrí y vine aquí<1>a jugar.<2,2>
@@ -2041,7 +2041,7 @@ TALK05 42: <7>Srta. Asami<7>Si pudiste entrar<1>aquí, tienes madera<1>de verdad
 TALK05 43: <7>Riggs de LA<7>¿Tampoco hay Barrera<1>Divina aquí?<2,2><3>Qué raro. Me dijeron<1>que había en Ciudad<1>Asuka.<2,2>
 TALK05 44: <7>Maestro John<7>Aquí tienes Chuleta<1>de Cordero.<2,2><3>Todo el mundo acaba<1>aquí, tarde o<1>temprano.<2,2>
 TALK05 45: <7>Camarera Debbie<7>El Sr. Alexei está<1>hecho polvo otra vez.<2,2><3>El Mundo Real debe de<1>ser duro para él.<1>Nunca dice por qué.<2,2>
-TALK05 46: <7>Mr. Alexei<7>Al diablo con mi<1>trabajo.<2,2><3>Al diablo con mi jefe.<2,2>
+TALK05 46: <7>Sr. Alexei<7>Al diablo con mi<1>trabajo.<2,2><3>Al diablo con mi jefe.<2,2>
 TALK05 76: <7>Maestro John<7>Solo personal y<1>Digimon perdidos<1>entran en el Centro.<2,2><3>Tú te quedas fuera.<1>Pero tus Digimon...<2,2><3>quizá puedan pasar<1>directamente.<2,2>
 TALK05 80: <7>Sepikmon<7>¡Oh! Mi máscara.<1>Encontré mi máscara.<2,2><3>¿Cómo vencer a<1>Zanbamon? Ni idea.<1>De verdad.<2,2><3>Ya tengo mi máscara,<1>así que los secretos<1>me los guardo.<2,2>
 TALK05 83: <7>Etemon<7>Je, je, je...<1>Hoy estoy que me<1>salgo.<2,2><3>Hasta el espejo tiene<1>que darme la razón.<2,2>
@@ -2097,7 +2097,7 @@ TALK05 501: <7>Tío Carlos<7>Blue Agumon, entonces.<2,2><3>Acabarás con un Blue
 TALK05 502: <7>Tío Carlos<7>Han cancelado el<1>torneo.<2,2><3>Me quitaron lo único<1>que esperaba con<1>ganas.<2,2>
 TALK05 503: <7>Tío Carlos<7>Han cancelado el<1>torneo.<2,2><3>Me quitaron lo único<1>que esperaba con<1>ganas.<2,2>
 TALK05 504: <7>Tío Carlos<7>La A.o.A pagará por<1>esto.<2,2><3>Yo quería mi torneo.<2,2>
-TALK05 505: <7>Tío Carlos<7>He oído que venciste<1>al Maestro de Juego.<2,2><3>No tengas duda: todo<1>el mundo sabrá tu<1>nombre.<2,2>
+TALK05 505: <7>Tío Carlos<7>He oído que venciste<1>a la Maestra de Juego.<2,2><3>No tengas duda: todo<1>el mundo sabrá tu<1>nombre.<2,2>
 TALK05 506: <7>Tío Carlos<7>¡Me han dicho que le<1>plantas cara a A.o.A.!<2,2><3>¡Reparte unos golpes<1>de mi parte!<2,2>
 TALK05 507: <7>Tío Carlos<7>Vas a ser la estrella<1>de la ciudad.<2,2><3>Ojalá estuviera en tu<1>lugar.<2,2>
 TALK05 510: <7>Limpia Freda<7>No podemos volver al<1>Mundo Real.<2,2><3>Bueno, hay mucho que<1>limpiar por aquí.<2,2>
@@ -2116,7 +2116,7 @@ TALK05 524: <7>Sandy<7>Menos mal que la A.o.A<1>no me encontró.<2,2><3>Si se ll
 TALK05 525: <7>Sandy<7>¿Conoces el Digihuevo<1>de Sabiduría?<2,2><3>Con él llamas a Digmon<1>y excavas bajo tierra.<2,2>
 TALK05 526: <7>Sandy<7>Algunas armaduras<1>tienen el mismo<1>nombre.<2,2><3>Reúne el conjunto y tu<1>Digimon será más<1>fuerte.<2,2>
 TALK05 527: <7>Sandy<7>¿Quién venció a la<1>A.o.A.?<2,2><3>Sea quien sea, apuesto<1>a que tiene objetos<1>maravillosos.<2,2>
-TALK05 552: <7>Mr. Alexei<7>...glup... haaa.<2,2><3>Justo lo que<1>necesitaba.<2,2>
+TALK05 552: <7>Sr. Alexei<7>...glup... haaa.<2,2><3>Justo lo que<1>necesitaba.<2,2>
 TALK05 553: <7>Camarera Debbie<7>Mantenimiento, justo<1>en un momento así.<2,2><3>El Sr. Alexei volverá<1>a quejarse otra vez.<2,2>
 TALK05 554: <7>Camarera Debbie<7>El Sr. Alexei está<1>tranquilo hoy.<2,2><3>Y ya viene a tirarme<1>los tejos. Qué<1>paciencia.<2,2>
 TALK05 555: <7>Camarera Debbie<7>¿Qué le verá John a<1>esa? Francamente.<2,2><3>Me encantaría saberlo.<2,2>
@@ -2125,17 +2125,17 @@ TALK05 557: <7>Camarera Debbie<7>Nos escondimos en el<1>almacén.<2,2><3>Arrastr
 TALK05 558: <7>Camarera Debbie<7>Así que el Maestro de<1>Juego era el enemigo.<2,2><3>Siempre pensé que<1>ocultaba algo.<2,2>
 TALK05 559: <7>Camarera Debbie<7>John tiene que dejar<1>de suspirar por ella.<2,2><3>Podría mirar un poco<1>más cerca. Aquí mismo.<2,2>
 TALK05 560: <7>Camarera Debbie<7>John me ha pedido<1>matrimonio.<2,2><3>Le dije que sí, claro.<2,2><3>Seremos felices.<1>Ya lo he decidido.<2,2>
-TALK05 563: <7>Mr. Alexei<7>Eh, tú. ¿Te diviertes?<2,2><3>Bien por ti. Yo no.<2,2>
-TALK05 566: <7>Mr. Alexei<7>¿La A.o.A.? Que<1>vengan.<2,2><3>Ya no tengo nada que<1>perder.<2,2>
-TALK05 567: <7>Mr. Alexei<7>Mi úlcera...<2,2><3>Antiácido, Debbie.<1>Por favor.<2,2>
-TALK05 568: <7>Mr. Alexei<7>¡Ya me lo olía yo!<2,2><3>¡Prometo no volver a<1>refunfuñar nunca más!<2,2><3>...Hasta mañana.<2,2>
-TALK05 569: <7>Mr. Alexei<7>Mi empleo, mi coche,<1>mi casa...<2,2><3>Todo esto me está<1>matando.<2,2><3>...Ah. Hola. ¿Qué tal?<2,2>
+TALK05 563: <7>Sr. Alexei<7>Eh, tú. ¿Te diviertes?<2,2><3>Bien por ti. Yo no.<2,2>
+TALK05 566: <7>Sr. Alexei<7>¿La A.o.A.? Que<1>vengan.<2,2><3>Ya no tengo nada que<1>perder.<2,2>
+TALK05 567: <7>Sr. Alexei<7>Mi úlcera...<2,2><3>Antiácido, Debbie.<1>Por favor.<2,2>
+TALK05 568: <7>Sr. Alexei<7>¡Ya me lo olía yo!<2,2><3>¡Prometo no volver a<1>refunfuñar nunca más!<2,2><3>...Hasta mañana.<2,2>
+TALK05 569: <7>Sr. Alexei<7>Mi empleo, mi coche,<1>mi casa...<2,2><3>Todo esto me está<1>matando.<2,2><3>...Ah. Hola. ¿Qué tal?<2,2>
 TALK05 572: <7>Maestro John<7>El mantenimiento pasa.<2,2><3>¿Bebida? Leche, claro.<1>Este es un bar serio.<2,2>
 TALK05 573: <7>Maestro John<7>Solo el personal entra<1>en el Centro.<2,2><3>Y los Digimon<1>perdidos, los que no<1>tienen compañero.<2,2>
-TALK05 574: <7>Maestro John<7>¿No es increíble el<1>Maestro de Juego?<2,2><3>Es exactamente mi<1>tipo.<2,2>
-TALK05 575: <7>Maestro John<7>¿No es increíble el<1>Maestro de Juego?<2,2><3>Es exactamente mi<1>tipo.<2,2>
+TALK05 574: <7>Maestro John<7>¿No es increíble la<1>Maestra de Juego?<2,2><3>Es exactamente mi<1>tipo.<2,2>
+TALK05 575: <7>Maestro John<7>¿No es increíble la<1>Maestra de Juego?<2,2><3>Es exactamente mi<1>tipo.<2,2>
 TALK05 576: <7>Maestro John<7>Cuando vino la A.o.A.,<1>pensé que era nuestro<1>fin.<2,2>
-TALK05 577: <7>Maestro John<7>El Maestro de Juego<1>con la A.o.A....<2,2><3>Aún no lo asimilo.<2,2>
+TALK05 577: <7>Maestro John<7>La Maestra de Juego<1>con la A.o.A....<2,2><3>Aún no lo asimilo.<2,2>
 TALK05 578: <7>Maestro John<7>Esa Lisa, de la<1>S.A.P....<2,2><3>Serena. Perspicaz.<2,2><3>La admiro.<2,2>
 TALK05 579: <7>Maestro John<7>Tengo ganas de cantar<1>esta noche.<2,2><3>Ya canté antes, ¿eh?<1>Cantaba en una banda.<2,2>
 TALK05 731: <7>Guarda DO<7>Ciudad Asuka.<1>El Centro de<1>Administración de<2,2><3>MAGAMI está aquí.<2,2>
@@ -2190,7 +2190,7 @@ TALK05 1109: <7>Travieso Mat<7>Je, je, je... ¡Sitio<1>perfecto para liarla!<2,2
 TALK05 1110: <7>Travieso Mat<7>No se puede entrar a<1>Ciudad Asuka por aquí.<2,2><3>Me quedé fuera<1>también. Qué rollo.<2,2>
 TALK05 1111: <7>Travieso Mat<7>¿Qué está pasando?<2,2><3>No tiene ninguna<1>gracia aquí fuera de<1>Ciudad Asuka.<2,2>
 TALK05 1112: <7>Travieso Mat<7>La A.o.A estaba justo<1>aquí.<2,2><3>No es momento de<1>liarla ahora.<2,2>
-TALK05 1113: <7>Travieso Mat<7>El Maestro de Juego<1>era de la A.o.A.<2,2><3>Nunca sabes cómo es<1>la gente.<2,2><3>Je, je, je.<2,2>
+TALK05 1113: <7>Travieso Mat<7>La Maestra de Juego<1>era de la A.o.A.<2,2><3>Nunca sabes cómo es<1>la gente.<2,2><3>Je, je, je.<2,2>
 TALK05 1114: <7>Travieso Mat<7>No sé dónde está la<1>A.o.A.<2,2><3>Me quedaré quieto<1>aquí un rato.<2,2><3>Más seguro.<2,2>
 TALK05 1115: <7>Travieso Mat<7>Je, je, je... Pillaron<1>a la A.o.A.<2,2><3>O sea que puedo<1>volver a las andadas.<2,2>
 TALK05 1151: <7>Jefe Milly<7>Por poco.<2,2><3>Me llevaré el<1>próximo.<2,2>
@@ -2230,7 +2230,7 @@ TALK06 243: <7>Grupi de Andy<7>Andy es el mejor que<1>existe.<2,2><3>Ningún dom
 TALK06 244: <7>Grupi de Andy<7>Esa mirada helada de<1>Andy...<2,2><3>¡Ay, abanícame que me<1>desmayo!<2,2>
 TALK06 245: <7>Grupi de Andy<7>Esa mirada fría de<1>Andy...<2,2><3>Creo que me voy a<1>desmayar.<2,2>
 TALK06 246: <7>Grupi de Andy<7>Esa mirada fría de<1>Andy...<2,2><3>Con estar a su lado<1>ya me basta.<2,2>
-TALK06 247: <7>Grupi de Andy<7>Alguien derrotó al<1>Maestro de Juego.<2,2><3>Andy también podía,<1>pero no se molestó.<2,2>
+TALK06 247: <7>Grupi de Andy<7>Alguien derrotó a la<1>Maestra de Juego.<2,2><3>Andy también podía,<1>pero no se molestó.<2,2>
 TALK06 248: <7>Grupi de Andy<7>Fue el peor terremoto<1>que he sentido.<2,2><3>No tuve miedo. Andy<1>estaba conmigo.<2,2>
 TALK06 249: <7>Grupi de Andy<7>¿Qué pensará Andy de<1>mí?<2,2><3>...Quizá debería<1>preguntárselo.<2,2><3>...O mejor no.<2,2>
 TALK06 250: <7>Grupi de Andy<7>Andy me dio calabazas.<2,2><3>¡No pasa nada! ¡Sigue<1>siendo guapísimo!<2,2>

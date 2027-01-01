@@ -83,8 +83,8 @@ Q101 DMG300:8 7@3: Tajante: la A.o.A | <7><9><7>Bueno... En resumen,<1>malo es l
 Q24 DMG300:11 8@1: Furia | <7><9><7>Vengo a acabar<1>contigo y tu plan.<2,2><3>Habla. Rápido. ¿Qué<1>está tramando la<1>A.o.A?<2,2>
 Q24 DMG300:11 8@2: Calma y frialdad | <7><9><7>Vengo a terminar con<1>esto. Sin ruido, si<1>se puede.<2,2><3>Dime qué trama la<1>A.o.A. Todo.<2,2>
 Q24 DMG300:11 8@3: Tajante: empieza a hablar | <7><9><7>Empieza a hablar y<1>así acabamos con<1>esto.<2,2><3>¿Qué trama la A.o.A?<1>Dilo o haré que lo<1>digas.<2,2>
-Q104 DMG300:11 10@1: Frialdad: estás sola | <7><9><7>Los guardias cayeron.<1>Ahora estás sola,<1>Maestro de Juego.<2,2>
-Q104 DMG300:11 10@2: Justicia: última opción | <7><9><7>Los guardias cayeron.<2,2><3>Retira a tus Digimon,<1>Maestro de Juego.<1>Última oportunidad.<2,2>
+Q104 DMG300:11 10@1: Frialdad: estás sola | <7><9><7>Los guardias cayeron.<1>Ahora estás sola,<1>Maestra de Juego.<2,2>
+Q104 DMG300:11 10@2: Justicia: última opción | <7><9><7>Los guardias cayeron.<2,2><3>Retira a tus Digimon,<1>Maestra de Juego.<1>Última oportunidad.<2,2>
 Q104 DMG300:11 10@3: Ganas: enséñamelo | <7><9><7>Los guardias cayeron.<2,2><3>A ver ese querido<1>Digimon tuyo.<2,2>
 Q105 DMG300:12 5@1: Enfado: lo ocultasteis | <7><9><7>¿Agentes de la S.A.P?<1>¿Y yo pensando que<1>erais normales?<2,2>
 Q105 DMG300:12 5@2: Admiración | <7><9><7>¿Lisa, Nick... agentes<1>de la S.A.P?<2,2><3>Lo hicisteis genial.<1>De verdad.<2,2>

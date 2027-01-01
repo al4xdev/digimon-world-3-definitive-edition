@@ -20,12 +20,12 @@ $ChosenNoLevel: La Evolución Elegida<1>requiere NV 45.
 $ChosenUsed: La Evolución Elegida ya<1>se usó en esta batalla.
 $PlugRevive: Revive: forma Rookie, 1 PV y 1 PM
 $PlugLastStand: ¡DV Plug activado! Revivido<1>con 1 PV / 1 PM y barra<1>Blast llena.
-$TomNews: <7>Repeating Tom<7>¿Lo has oído? ¿Lo has<1>oído? ¡El Líder de<1>Seiryu se ha ido!<2,2><3>Salió anoche de la<1>ciudad y nunca<1>volvió.<2,2><3>Nadie sabe adónde.<1>¡Nadie! ¿Lo has oído?<2,2>
+$TomNews: <7>Tom Repetitivo<7>¿Lo has oído? ¿Lo has<1>oído? ¡El Líder de<1>Seiryu se ha ido!<2,2><3>Salió anoche de la<1>ciudad y nunca<1>volvió.<2,2><3>Nadie sabe adónde.<1>¡Nadie! ¿Lo has oído?<2,2>
 TALK01 178: <7><9><7>¿Se fue...?<2,2><3>Mi compañero<1>tiembla. Algo va<1>mal aquí.<2,2><3>Como un viento frío<1>tras una puerta que<1>nunca abrí...<2,2><3>...¡Ahí! En las<1>escaleras. Una puerta<1>azul que no estaba.<2,2>
-$TomGone: <7>Repeating Tom<7>¡El Líder de Seiryu<1>se ha ido! ¡Se fue,<1>os digo!<2,2><3>¿Y esa puerta azul<1>de las escaleras?<1>¡Antes no estaba!<2,2>
+$TomGone: <7>Tom Repetitivo<7>¡El Líder de Seiryu<1>se ha ido! ¡Se fue,<1>os digo!<2,2><3>¿Y esa puerta azul<1>de las escaleras?<1>¡Antes no estaba!<2,2>
 TALK05 17: <7>Sepikmon<7>Así que, Domador.<1>También lo sentiste:<1>el frío del viento.<2,2><3>Soy Sepikmon, el<1>maestro de caza.<1>Los sectores vibran.<2,2><3>Tu Líder salió tras<1>una sombra. Empezó<1>pequeña.<2,2><3>Ogremon acosa el<1>Central Park, en la<1>ciudad Asuka. Cázalo.<2,2><3>La brújula indica lo<1>caliente que está el<1>rastro. Luego vuelve.<2,2>
 TALK05 16: <7>Sepikmon<7>Ogremon está domado.<1>El frío del viento<1>se fue.<2,2><3>¿Y tu Líder? Mis<1>rastreadores en las<1>Ruinas del Protocolo.<2,2><3>Persiguió la misma<1>sombra y se quedó a<1>entrenar. ¡Ve con él!<2,2>
-TALK05 18: <7>Igor<7>Ah... bienvenido,<1>invitado. No temas.<1>Tu cuerpo te espera.<2,2><3>Esta es la Velvet<1>Room, entre el hilo<1>y un sueño.<2,2><3>Soy Igor. Atiendo a<1>quien llega a una<1>encrucijada. Como tú.<2,2><3>Tres paquetes, y amas<1>a cada Digimon de<1>ellos. Bello dilema.<2,2><3>Sabe esto: ningún lazo<1>se pierde jamás.<1>Dos formas se funden.<2,2><3>Toma esta llave.<2,2><3>Cuando llegue la hora<1>se abrirá una puerta<1>azul.<2,2><3>Ahora ve. Tus amigos<1>se impacientan. Nos<1>veremos de nuevo...<2,2>
+TALK05 18: <7>Igor<7>Ah... bienvenido,<1>invitado. No temas.<1>Tu cuerpo te espera.<2,2><3>Esta es la Sala<1>Azul, entre el hilo<1>y un sueño.<2,2><3>Soy Igor. Atiendo a<1>quien llega a una<1>encrucijada. Como tú.<2,2><3>Tres paquetes, y amas<1>a cada Digimon de<1>ellos. Bello dilema.<2,2><3>Sabe esto: ningún lazo<1>se pierde jamás.<1>Dos formas se funden.<2,2><3>Toma esta llave.<2,2><3>Cuando llegue la hora<1>se abrirá una puerta<1>azul.<2,2><3>Ahora ve. Tus amigos<1>se impacientan. Nos<1>veremos de nuevo...<2,2>
 TALK05 19: <7>Igor<7>Bienvenido de nuevo,<1>invitado. Tus lazos<1>aún son débiles.<2,2>
 TALK05 20: <7>Igor<7>Bienvenido de nuevo,<1>invitado. Sí, también<1>sentiste el frío.<2,2><3>La llave que te di<1>ha hallado su puerta.<1>La sala es tuya.<2,2><3>De ahora en adelante<1>crecerá con tu camino.<1>Vendrán invitados.<2,2><3>Un regalo más: un DV<1>Plug. Ahí fuera es un<1>catalizador maldito.<2,2><3>Este está limpio. No<1>te cuesta TP, y arde<1>con más fuerza.<2,2><3>Úsalo en el Ogremon<1>cuando se te haga<1>demasiado.<2,2><3>Cada invitado llega<1>cuando tu historia lo<1>pide. Uno ya espera.<2,2><3>Sabe adónde fue tu<1>Líder. Escúchalo<1>bien...<2,2>
 $OpenIvy1: <7>Ivy:<7>¿Junior? ¡Junior!<1>¿Hay alguien?<1>¡Junior!<2,2>
@@ -33,7 +33,7 @@ $OpenTeddy: <7>Teddy<7>Se quedó de pie ahí,<1>con los ojos abiertos,<1>¡un mi
 $OpenJunior: <7>Junior:<7>¿Eh? Estaba... en una<1>sala azul. Había un<1>hombre de traje.<2,2><3>Me dio una llave...<2,2>
 $OpenIvy2: <7>Ivy:<7>¿Una llave? ¡Estabas<1>soñando de pie!<2,2>
 $IgorMeet: <7>Igor<7>Ah... un invitado que<1>halló mi puerta sin<1>ayuda.<2,2><3>Soy Igor. En esta<1>sala leo los lazos<1>entre compañeros.<2,2>
-$IgorBack: <7>Igor<7>De vuelta a la Velvet<1>Room. Leamos tus<1>lazos.<2,2>
+$IgorBack: <7>Igor<7>De vuelta a la Sala<1>Azul. Leamos tus<1>lazos.<2,2>
 $IgorPage: <3>
 $IgorCould: " puede ser<1>"
 $IgorBorn: , nacido de<1>dos formas:<2,2><3>
@@ -45,7 +45,7 @@ $IgorNone: Ninguno está listo.
 $IgorEnd: <2,2>
 $IgorBye: <3>El resto del camino<1>es tuyo, mi invitado.<2,2>
 $DrIgor: <7>Igor<7>
-$Dr1Ask: Ah... el Game Master<1>señaló a un culpable,<1>y todos aplaudieron.<2,2><3>Los ojos ven a menudo<1>solo la sombra en la<1>pared.<2,2><3>No toda máscara<1>pertenece al verdadero<1>culpable.<2,2><3>Mira más allá de lo<1>que te mandan odiar.<2,2><3>...Aun así veo que<1>seguirás igual.<1>Dime.<2,2>
+$Dr1Ask: Ah... la Game Master<1>señaló a un culpable,<1>y todos aplaudieron.<2,2><3>Los ojos ven a menudo<1>solo la sombra en la<1>pared.<2,2><3>No toda máscara<1>pertenece al verdadero<1>culpable.<2,2><3>Mira más allá de lo<1>que te mandan odiar.<2,2><3>...Aun así veo que<1>seguirás igual.<1>Dime.<2,2>
 $Dr1Op1: Iré tras Lucky Mouse.
 $Dr1Op2: Que demuestre que es limpio.
 $Dr1Op3: ...(Callar y seguir.)
@@ -636,7 +636,7 @@ $Q3T: Sal del vestíbulo. El Tamer Genji quiere<1>una batalla Digimon afuera.
 $Q4: La Insignia de Seiryu
 $Q4T: Entrena cerca de Asuka, luego ve al este por<1>el Bosque Cable y la Pradera Viento hasta<1>Seiryu. Su Líder entrena en las Ruinas del<1>Protocolo y solo lucha contra quien venció<1>a MasterTyrannomon (Valle Tyranno).
 $Q4s: El Líder desaparecido
-$Q4sT: Tom Repetitivo dice que el Líder de Seiryu<1>se fue, y una puerta azul apareció en las<1>escaleras de la posada. Atraviésala a la<1>Velvet Room y pregunta al Sepikmon. Caza<1>lo que nombre y vuelve con él.
+$Q4sT: Tom Repetitivo dice que el Líder de Seiryu<1>se fue, y una puerta azul apareció en las<1>escaleras de la posada. Atraviésala a la<1>Sala Azul y pregunta al Sepikmon. Caza<1>lo que nombre y vuelve con él.
 $Q4a: El Líder de Seiryu
 $Q4aT: Entrena cerca de Asuka, luego ve al este<1>por el Bosque Cable y la Pradera Viento<1>hasta Seiryu. Pregunta por el Líder: Tom<1>Repetitivo, en las escaleras de la posada,<1>lo oye todo.
 $Q5: Al Sector Sur
@@ -668,7 +668,7 @@ $Q9bT: Devuelve la Máscara Sepik a Sepikmon en la<1>Casa del Chamán, Pantano T
 $Q10: La Insignia de Suzaku
 $Q10T: Muestra la Hierba Apestosa a Zanbamon en la<1>Tumba de la Selva, cruza la Bahía Fénix y<1>reta al Líder en el Salón Suzaku.
 $Q11: Descanso
-$Q11T: Sal del Salón Suzaku: Kail te espera.<1>Luego escucha al Game Master en el<1>Vestíbulo Principal de Asuka.
+$Q11T: Sal del Salón Suzaku: Kail te espera.<1>Luego escucha a la Game Master en el<1>Vestíbulo Principal de Asuka.
 $Q12: Al Centro Admin.
 $Q12T: Solo entran personal y Digimon. Pregunta a<1>Master John en el Lamb Chop, avisa a Kail y<1>luego averigua quién disfrazó de Agumon a la<1>pareja mayor del parque: busca en las<1>Alcantarillas de Asuka.
 $Q12b: Dos Agumon
@@ -694,7 +694,7 @@ $Q20T: Las puertas de Asuka están cerradas. Desde<1>el muelle del Puente Asuka,
 $Q21: Abre la puerta
 $Q21T: Muestra el Pase de Personal a Datamon en la<1>Sala de Control de las alcantarillas Asuka.
 $Q22: Libera Asuka
-$Q22T: Entra al Centro Admin. por la puerta de las<1>alcantarillas Asuka y sube a la Sala Master,<1>en el segundo piso. Sus cuadros deletrean<1>MONSTER. Vence al Game Master.
+$Q22T: Entra al Centro Admin. por la puerta de las<1>alcantarillas Asuka y sube a la Sala Master,<1>en el segundo piso. Sus cuadros deletrean<1>MONSTER. Vence a la Game Master.
 $Q23: Asuka está libre
 $Q23T: Busca a Teddy en el Vestíbulo.
 $Q24: Camino a Amaterasu
@@ -744,7 +744,7 @@ $Q45T: El mundo está a salvo. Los Agentes DRI, los<1>torneos y los maestros de 
 $M0: ID El Dorado
 $M0T: Ponchomon, en El Dorado (el techo azul<1>de la ciudad Asuka), lo da en la segunda<1>charla a un grupo con 210 Carisma. Abre<1>las subastas de la Torre de Carga.
 $M4: El Mercado Negro
-$M4T: El encapuchado del Laberinto Bug ahora<1>comercia en la oscuridad. Entra a la Velvet<1>Room por la puerta azul de una posada:<1>guarda el Mercado Negro tras el mostrador.
+$M4T: El encapuchado del Laberinto Bug ahora<1>comercia en la oscuridad. Entra a la Sala<1>Azul por la puerta azul de una posada:<1>guarda el Mercado Negro tras el mostrador.
 $M1: Bolsa Carpeta
 $M1T: Divermon, en el Yellow Cruiser (el techo<1>amarillo del nivel bajo de Asuka), da la<1>bolsa que necesitan las Batallas de Cartas.
 $M2: Botas Árbol
@@ -772,15 +772,15 @@ TALK05 62: <7>Oikawa<7>...Je. Perdí otra vez.<1>Ya le agarro el truco.<2,2><3>S
 TALK05 63: <7>Sepikmon<7>Una caza limpia.<1>Mis rastreadores la<1>cantarán esta noche.<2,2><3>Ve. La última prueba<1>te espera.<2,2>
 TALK05 64: <7>Gennai<7>Bien hecho. La vigilia<1>valió la pena, después<1>de todo.<2,2><3>Vuelve a la sala.<1>La puerta es tuya.<2,2>
 TALK05 65: <7>Gennai<7>Hm... Bastante fuerte.<1>Por ahora.<2,2><3>Cuida a tus<1>compañeros.<1>Nos veremos de nuevo.<2,2>
-TALK06 5: <7>Hooded Man<7>Bulbmon era una<1>palanca. La bajaste<1>por mí. Gracias.<2,2><3>Llevo mucho tiempo<1>buscando una puerta<1>por estos servidores.<2,2><3>La encontraste con<1>facilidad. ¿Una azul,<1>verdad?<2,2><3>Veamos qué te hace<1>merecer esa puerta.<2,2>
-TALK06 6: <7>Hooded Man<7>¿Ya de vuelta? Bien.<1>Perder es un hábito<1>que conozco muy bien.<2,2><3>Vamos de nuevo.<2,2>
-TALK06 7: <7>Hooded Man<7>...Así que eso es<1>lo que hace falta.<1>Ahora lo veo.<2,2><3>Me llamo Oikawa.<1>Tengo algo que vender<1>y no tengo tienda.<2,2><3>Quizá tu puerta azul.<1>Nos veremos tras ella.<2,2>
+TALK06 5: <7>Encapuchado<7>Bulbmon era una<1>palanca. La bajaste<1>por mí. Gracias.<2,2><3>Llevo mucho tiempo<1>buscando una puerta<1>por estos servidores.<2,2><3>La encontraste con<1>facilidad. ¿Una azul,<1>verdad?<2,2><3>Veamos qué te hace<1>merecer esa puerta.<2,2>
+TALK06 6: <7>Encapuchado<7>¿Ya de vuelta? Bien.<1>Perder es un hábito<1>que conozco muy bien.<2,2><3>Vamos de nuevo.<2,2>
+TALK06 7: <7>Encapuchado<7>...Así que eso es<1>lo que hace falta.<1>Ahora lo veo.<2,2><3>Me llamo Oikawa.<1>Tengo algo que vender<1>y no tengo tienda.<2,2><3>Quizá tu puerta azul.<1>Nos veremos tras ella.<2,2>
 TALK06 8: <7>???<7>...Una voz resuena en<1>ti. Entra primero a<1>una sala azul y vence<2,2><3>a Ogremon en Central<1>Park antes de entrar<1>al Bosque Protocol.<2,2>
 TALK05 99: <7>Oikawa<7>Viniste. Igor me dejó<1>tener un mostrador.<1>Dice que te debo algo.<2,2><3>Lo que vendo, el juego<1>nunca pensó dar.<1>Cristales raros.<2,2><3>Bits por adelantado.<1>Sin preguntas ni<1>devoluciones.<2,2>
 TALK03 311: <7>Igor<7>Alto, mi invitado.<1>Tras esa puerta no hay<1>camino de vuelta.<2,2><3>Tus compañeros siguen<1>malditos, y el camino<1>de Gennai no terminó.<2,2><3>Recórrelo primero...<1>o demuestra que tu<1>poder basta.<2,2><3>La puerta azul a tu<1>izquierda abre la<1>Sala del Tiempo.<2,2>
 TALK03 312: <7>Igor<7>Alto, mi invitado.<1>Tras esa puerta no hay<1>camino de vuelta.<2,2><3>Antes de cruzarla,<1>deja que el tiempo<1>se pare un rato.<2,2><3>La puerta azul a tu<1>izquierda abre la<1>Sala del Tiempo.<2,2><3>Supera sus pruebas<1>y la puerta será tuya.<2,2>
 ITMINF 76: Llena Blast; revive último caído.
-$VelvetTitle: VELVET
+$VelvetTitle: SALA AZUL
 $TimeTitle: TIEMPO
 $TimeTitle2: SALA
 $PfDomTitle: Formas oscuras
@@ -937,13 +937,13 @@ TALK06 361: <7>Guardromon<7>¡Otro domador! Mi<1>búfer está listo.<2,2><3>Guar
 ITMNAM 27: Marca Cazador
 ITMINF 27: Caza rara: 2x núcleos y cristales
 $LimitBreak: LÍMITE ROTO
-$FinIgorKey: <7>Igor<7>Bienvenido de nuevo,<1>invitado... La sombra<1>mostró su forma real.<2,2><3>¿Me prestas la Llave<1>Velvet un momento?<2,2><3>...Mira bien. Está<1>tibia. Ha cambiado.<2,2><3>Esta llave ya no es<1>solo de la Velvet<1>Room.<2,2><3>Tus lazos la<1>moldearon. Tómala,<1>y abre la puerta.<2,2>
+$FinIgorKey: <7>Igor<7>Bienvenido de nuevo,<1>invitado... La sombra<1>mostró su forma real.<2,2><3>¿Me prestas la Llave<1>Azul un momento?<2,2><3>...Mira bien. Está<1>tibia. Ha cambiado.<2,2><3>Esta llave ya no es<1>solo de la Sala<1>Azul.<2,2><3>Tus lazos la<1>moldearon. Tómala,<1>y abre la puerta.<2,2>
 $FinBond1: <7>Ivy<7>¡Oye, Junior! Ni se te<1>ocurra rendirte ahora.<2,2><3>¿Quién te cubrió<1>desde el primer día?<1>¡Termina esto!<2,2>
 $FinBond2: <7>Teddy<7>Aun atrapado en la<1>red, sabía que nunca<1>dejarías de luchar.<2,2><3>Cada compañero criado<1>está de pie contigo<1>ahora mismo!<2,2>
 $FinBond3: <7>Kail<7>Salvaste a Kurt, y<1>nunca le diste la<1>espalda a nadie.<2,2><3>Todos creemos en ti.<2,2><3>Muéstrale a ese bicho<1>lo que vale un<1>verdadero domador!<2,2>
 $FinBond4: <7>Sepikmon<7>Los vientos de cada<1>sector responden a tu<1>llamada, Domador.<2,2><3>Ninguna presa escapa<1>a un corazón que<1>se niega a ceder.<2,2>
 $FinBond5: <7>Gennai<7>Ni los datos oscuros<1>pueden borrar la luz<1>que forjaron juntos.<2,2><3>Que cada lazo sea<1>una sola llama.<1>¡Levántate!<2,2>
-$FinBondAll: <7>Everyone<7>¡No estás sin amigos!<1>Todos estamos aquí,<1>contigo.<2,2><3>¡Tú puedes!<1>Toma nuestra fuerza y<1>¡rompe el límite!<2,2>
+$FinBondAll: <7>Todos<7>¡No estás sin amigos!<1>Todos estamos aquí,<1>contigo.<2,2><3>¡Tú puedes!<1>Toma nuestra fuerza y<1>¡rompe el límite!<2,2>
 $FinSuperEvo: <7>Super Chosen Evolution<7>Los lazos de tus<1>compañeros resuenan<1>como uno!<2,2><3>Más allá del límite...<1>¡SUPER EVO ELEGIDA!<2,2>
 $FinIgorBye: <7>Igor<7>Ah... has recorrido<1>un largo trecho,<1>mi invitado.<2,2><3>Este poder es tuyo.<1>Te servirá bien en el<1>futuro.<2,2><3>Siento que tu corazón<1>aún puede despertar<1>muchos lazos más.<2,2><3>Yo debo irme.<1>A una prisión, una<1>limusina...<2,2><3>...o quizá un<1>ascensor. Es difícil<1>decirlo.<2,2><3>Pues para mí, pasado,<1>presente, futuro,<1>y hasta los lugares...<2,2><3>...todo pasa a la<1>vez, en el mismo<1>instante.<2,2><3>Un pequeño amigo<1>cuidará tus lazos.<1>¡Adiós!<2,2>
 $PipimonMeet: <7>Pipimon<7>¡Pipi! ¡Hola! Señor<1>Igor me pidió vigilar<1>esta sala!<2,2><3>¡Soy Pipimon! ¡A ver<1>qué lazos de ADN<1>tienen tus compañeros!<2,2>
